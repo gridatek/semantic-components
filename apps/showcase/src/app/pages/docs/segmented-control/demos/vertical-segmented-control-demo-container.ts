@@ -39,7 +39,7 @@ import {
   ],
   template: \`
     <div scField class="w-40">
-      <label scLabel>Vertical alignment</label>
+      <div scLabel>Vertical alignment</div>
       <div scSegmentedControl orientation="vertical" [(value)]="position">
         <div scSegmentedControlIndicator></div>
         @for (item of positions; track item.value) {

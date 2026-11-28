@@ -23,7 +23,7 @@ import {
   template: `
     <div dir="rtl" lang="ar">
       <div scField class="items-center">
-        <label scLabel>العرض</label>
+        <div scLabel>العرض</div>
         <div scSegmentedControl [(value)]="view">
           <div scSegmentedControlIndicator></div>
           @for (item of views; track item.value) {

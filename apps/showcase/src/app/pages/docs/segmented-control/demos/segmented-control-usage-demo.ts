@@ -19,7 +19,7 @@ import {
   ],
   template: `
     <div scField class="items-center">
-      <label scLabel>View</label>
+      <div scLabel>View</div>
       <div scSegmentedControl [(value)]="view">
         <div scSegmentedControlIndicator></div>
         @for (item of views; track item.value) {

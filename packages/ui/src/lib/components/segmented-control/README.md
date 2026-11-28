@@ -14,7 +14,7 @@ div[scSegmentedControl] ([(value)]: T | null, orientation, loop, disabled, reado
 
 ```html
 <div scField>
-  <label scLabel>View</label>
+  <div scLabel>View</div>
   <div scSegmentedControl [formField]="form.view">
     <div scSegmentedControlIndicator></div>
     <button scSegmentedControlItem value="list">List</button>

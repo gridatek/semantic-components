@@ -47,7 +47,7 @@ import {
   template: \`
     <form [formRoot]="settingsForm" class="grid justify-items-start gap-3">
       <div scField>
-        <label scLabel>Density</label>
+        <div scLabel>Density</div>
         <div scSegmentedControl [formField]="settingsForm.density">
           <div scSegmentedControlIndicator></div>
           @for (item of densities; track item.value) {

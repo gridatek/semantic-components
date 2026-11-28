@@ -40,7 +40,7 @@ import {
   template: \`
     <div class="grid gap-6">
       <div scField class="items-center">
-        <label scLabel>Theme</label>
+        <div scLabel>Theme</div>
         <div scSegmentedControl disabled [(value)]="theme">
           <div scSegmentedControlIndicator></div>
           @for (item of themes; track item.value) {
@@ -51,7 +51,7 @@ import {
         </div>
       </div>
       <div scField class="items-center">
-        <label scLabel>Billing period</label>
+        <div scLabel>Billing period</div>
         <div scSegmentedControl [(value)]="period">
           <div scSegmentedControlIndicator></div>
           @for (item of periods; track item.value) {

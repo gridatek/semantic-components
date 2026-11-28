@@ -51,6 +51,28 @@ test.describe('Usage', () => {
     await over(page, 'List');
   });
 
+  test('its label: a div — no native element to tie to: a `for` at a button would rename it, a <label> without one is orphaned (WAVE) — with the same `for`, naming the group; a click on it focuses the checked item', async ({
+    page,
+  }) => {
+    const group = page.getByRole('radiogroup', { name: 'View' });
+    const label = page.locator('[scLabel]', { hasText: 'View' });
+    await expect(label).toHaveJSProperty('tagName', 'DIV');
+    await expect(label).toHaveAttribute(
+      'for',
+      (await group.getAttribute('id')) ?? '',
+    );
+    expect(
+      await page
+        .locator('label')
+        .evaluateAll(
+          (labels) =>
+            (labels as HTMLLabelElement[]).filter((l) => !l.control).length,
+        ),
+    ).toBe(0);
+    await label.click();
+    await expect(radio(page, 'List')).toBeFocused();
+  });
+
   test('one Tab stop; the arrows move and check, both ways, wrapping', async ({
     page,
   }) => {
