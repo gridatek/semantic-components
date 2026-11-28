@@ -155,3 +155,20 @@ test.describe('RTL', () => {
     await expect(page.locator('tbody tr')).toHaveText(['لا توجد نتائج.']);
   });
 });
+
+test('no empty label: a select checkbox is named by its aria-label, with no text-less <label> around it (WAVE: empty form label)', async ({
+  page,
+}) => {
+  for (const name of ['payments', 'rtl', 'featured']) {
+    await page.goto(demo(name));
+    await expect(page.locator('[scDataTableSelectAll]').first()).toBeVisible();
+    expect(
+      await page
+        .locator('label')
+        .evaluateAll(
+          (labels) => labels.filter((l) => !l.textContent?.trim()).length,
+        ),
+      name,
+    ).toBe(0);
+  }
+});

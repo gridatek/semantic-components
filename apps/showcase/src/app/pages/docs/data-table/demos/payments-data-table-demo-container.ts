@@ -37,7 +37,6 @@ import { Component, ViewEncapsulation, computed, signal } from '@angular/core';
 import {
   ScButton,
   ScCheckbox,
-  ScField,
   ScFrame,
   ScMenu,
   ScMenuCheckboxItem,
@@ -125,7 +124,6 @@ const columns = columnHelper.columns([
   imports: [
     ScButton,
     ScCheckbox,
-    ScField,
     ScFrame,
     ScMenu,
     ScMenuCheckboxItem,
@@ -207,14 +205,12 @@ const columns = columnHelper.columns([
                   <th scDataTableHeaderCell [column]="header.column">
                     @switch (header.column.id) {
                       @case ('select') {
-                        <label scField orientation="horizontal">
-                          <input
-                            type="checkbox"
-                            scCheckbox
-                            scDataTableSelectAll
-                            aria-label="Select all"
-                          />
-                        </label>
+                        <input
+                          type="checkbox"
+                          scCheckbox
+                          scDataTableSelectAll
+                          aria-label="Select all"
+                        />
                       }
                       @case ('email') {
                         <button
@@ -258,15 +254,13 @@ const columns = columnHelper.columns([
                   <td scDataTableCell [column]="cell.column">
                     @switch (cell.column.id) {
                       @case ('select') {
-                        <label scField orientation="horizontal">
-                          <input
-                            type="checkbox"
-                            scCheckbox
-                            scDataTableSelectRow
-                            [row]="row"
-                            aria-label="Select row"
-                          />
-                        </label>
+                        <input
+                          type="checkbox"
+                          scCheckbox
+                          scDataTableSelectRow
+                          [row]="row"
+                          aria-label="Select row"
+                        />
                       }
                       @case ('status') {
                         <div class="capitalize">{{ row.original.status }}</div>

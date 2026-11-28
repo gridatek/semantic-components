@@ -42,7 +42,6 @@ import {
 } from '@angular/core';
 import {
   ScCheckbox,
-  ScField,
   ScFrame,
   ScPaginationItem,
   ScPaginationList,
@@ -114,7 +113,6 @@ const columns = columnHelper.columns([
   imports: [
     Dir,
     ScCheckbox,
-    ScField,
     ScFrame,
     ScPaginationItem,
     ScPaginationList,
@@ -164,14 +162,12 @@ const columns = columnHelper.columns([
                 @for (header of group.headers; track header.id) {
                   <th scDataTableHeaderCell [column]="header.column">
                     @if (header.column.id === 'select') {
-                      <label scField orientation="horizontal">
-                        <input
-                          type="checkbox"
-                          scCheckbox
-                          scDataTableSelectAll
-                          aria-label="تحديد الكل"
-                        />
-                      </label>
+                      <input
+                        type="checkbox"
+                        scCheckbox
+                        scDataTableSelectAll
+                        aria-label="تحديد الكل"
+                      />
                     } @else if (header.column.getCanSort()) {
                       <button
                         scDataTableSortButton
@@ -203,15 +199,13 @@ const columns = columnHelper.columns([
             @for (row of table.getRowModel().rows; track row.id) {
               <tr scDataTableRow [row]="row">
                 <td scDataTableCell>
-                  <label scField orientation="horizontal">
-                    <input
-                      type="checkbox"
-                      scCheckbox
-                      scDataTableSelectRow
-                      [row]="row"
-                      [attr.aria-label]="'تحديد ' + row.original.email"
-                    />
-                  </label>
+                  <input
+                    type="checkbox"
+                    scCheckbox
+                    scDataTableSelectRow
+                    [row]="row"
+                    [attr.aria-label]="'تحديد ' + row.original.email"
+                  />
                 </td>
                 <td scDataTableCell>{{ status[row.original.status] }}</td>
                 <td scDataTableCell>

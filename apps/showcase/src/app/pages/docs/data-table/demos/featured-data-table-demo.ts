@@ -351,14 +351,12 @@ const SAMPLE_DATA: User[] = [
                   <th scDataTableHeaderCell [column]="header.column">
                     @switch (header.column.id) {
                       @case ('select') {
-                        <label scField orientation="horizontal">
-                          <input
-                            type="checkbox"
-                            scCheckbox
-                            scDataTableSelectAll
-                            aria-label="Select all rows"
-                          />
-                        </label>
+                        <input
+                          type="checkbox"
+                          scCheckbox
+                          scDataTableSelectAll
+                          aria-label="Select all rows"
+                        />
                       }
                       @case ('actions') {
                         <span class="sr-only">Actions</span>
@@ -396,15 +394,13 @@ const SAMPLE_DATA: User[] = [
                   <td scDataTableCell [column]="cell.column">
                     @switch (cell.column.id) {
                       @case ('select') {
-                        <label scField orientation="horizontal">
-                          <input
-                            type="checkbox"
-                            scCheckbox
-                            scDataTableSelectRow
-                            [row]="row"
-                            [attr.aria-label]="'Select ' + row.original.name"
-                          />
-                        </label>
+                        <input
+                          type="checkbox"
+                          scCheckbox
+                          scDataTableSelectRow
+                          [row]="row"
+                          [attr.aria-label]="'Select ' + row.original.name"
+                        />
                       }
                       @case ('name') {
                         <span class="font-medium">{{ row.original.name }}</span>
