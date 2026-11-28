@@ -1,9 +1,11 @@
+import { Directionality } from '@angular/cdk/bidi';
 import { Overlay, OverlayModule, OverlayRef } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   DestroyRef,
+  ElementRef,
   TemplateRef,
   ViewContainerRef,
   ViewEncapsulation,
@@ -38,6 +40,18 @@ import { ScAlertDialogPortal } from './alert-dialog-portal';
   encapsulation: ViewEncapsulation.None,
 })
 export class ScAlertDialogProvider {
+  private readonly host =
+    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
+  /**
+   * The direction and language of where the dialog was opened from: it is
+   * rendered at the end of the page, outside them (as the Dialog's).
+   */
+  private readonly directionality = inject(Directionality);
+  readonly direction = (): 'ltr' | 'rtl' => this.directionality.valueSignal();
+  readonly lang = (): string | null =>
+    this.host.closest('[lang]')?.getAttribute('lang') ?? null;
+
   private readonly overlay = inject(Overlay);
   private readonly viewContainerRef = inject(ViewContainerRef);
 

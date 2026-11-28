@@ -20,6 +20,8 @@ import { ScAlertDialogProvider } from './alert-dialog-provider';
     '[attr.aria-labelledby]': 'titleId',
     '[attr.aria-describedby]': 'descriptionId',
     '[attr.data-size]': 'size()',
+    '[attr.dir]': 'direction',
+    '[attr.lang]': 'lang',
     '[class]': 'class()',
     '[tabindex]': '-1',
     'animate.enter': 'animate-in fade-in-0 zoom-in-95',
@@ -31,6 +33,9 @@ export class ScAlertDialog {
   private readonly styles = injectStyle().alertDialog;
 
   private readonly alertDialogProvider = inject(ScAlertDialogProvider);
+  // Created as it opens: its provider's direction and language then.
+  private readonly direction = this.alertDialogProvider.direction();
+  private readonly lang = this.alertDialogProvider.lang();
   readonly classInput = input<string>('', { alias: 'class' });
   readonly size = input<'default' | 'sm'>('default');
 

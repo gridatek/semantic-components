@@ -65,7 +65,7 @@ import { SiCircleFadingPlusIcon } from '@semantic-icons/lucide-icons';
           مشاركة المشروع
         </button>
         <ng-template scAlertDialogPortal>
-          <div scAlertDialog dir="rtl" lang="ar">
+          <div scAlertDialog>
             <div scAlertDialogHeader>
               <div scAlertDialogMedia>
                 <svg siCircleFadingPlusIcon></svg>

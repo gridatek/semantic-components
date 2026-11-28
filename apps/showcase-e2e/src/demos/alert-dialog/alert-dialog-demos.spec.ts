@@ -125,6 +125,10 @@ test('RTL: right to left, the icon on the right', async ({ page }) => {
   await page.getByRole('button', { name: 'مشاركة المشروع' }).click();
   const dialog = page.getByRole('alertdialog', { name: 'مشاركة هذا المشروع؟' });
   await expectRtl(dialog);
+  // The direction and language of where it was opened from: the dialog sits
+  // at the end of the page, outside the RTL box — the demo writes neither.
+  await expect(dialog).toHaveAttribute('dir', 'rtl');
+  await expect(dialog).toHaveAttribute('lang', 'ar');
   const [media, title] = [
     await box(dialog.locator('[scAlertDialogMedia]')),
     await box(dialog.getByRole('heading')),
