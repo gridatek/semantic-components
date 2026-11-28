@@ -54,7 +54,7 @@ A panel at the edge of the screen that a swipe dismisses — or moves between it
 - Modal (the default): a backdrop, focus held, the page still. `'trap-focus'`: focus held, the page usable. `false`: neither — focus still moves in and back.
 - Escape closes the front drawer; a press outside too, unless `disablePointerDismissal`. Closing gives focus back to the trigger.
 - Swiping is for the pointer: from the keyboard, Escape or its close button; a handle on a button steps through the snap points.
-- In a right-to-left page its text follows (`dir` and `lang` carried from where it was opened); `inline-start` is the right.
+- In a right-to-left page its text follows (`dir` and `lang` carried from its provider, where it is declared); `inline-start` is the right.
 
 ## Not shadcn's
 

@@ -47,7 +47,7 @@ A dialog at the edge of the screen, sliding in from its side — shadcn's Sheet 
 
 - A modal dialog, named by its title and described by its description (when it has them).
 - Focus moves into it and stays there; closing gives it back to the trigger. Escape or a press on the backdrop closes it.
-- In a right-to-left page its text and its ✕ follow (`dir` and `lang` carried from where it was opened); `inline-start` is the right.
+- In a right-to-left page its text and its ✕ follow (`dir` and `lang` carried from its provider, where it is declared); `inline-start` is the right.
 
 ## Not shadcn's
 

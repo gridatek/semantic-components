@@ -238,6 +238,12 @@ A rule (the user, 2026-11-13). The consumer speaks logical first — `side="inli
 
 Names: `side` is the edge (`top`, `bottom`, `inline-start`, `inline-end`, `left`, `right`); `alignment` is the place along it (`start`, `center`, `end`); their offsets `sideOffset` and `alignmentOffset`. `start` / `end` never name a side.
 
+## An Overlay Takes Its Provider's Direction and Language
+
+A dialog, alert dialog, sheet, drawer or menu is rendered at the end of the page, outside the box it was declared in — outside a right-to-left area, outside a `lang` on a part of the page. So it carries them itself: its provider reads the direction (`Directionality`) and the nearest `lang` from its own element, and the overlay writes `dir` and `lang` on itself as it opens. The provider, not the trigger: the provider is where the overlay is declared and is always there — the overlay may be opened from code, with no trigger — and a trigger sits inside its provider anyway. `lang` matters for screen readers (the voice and pronunciation), hyphenation, quotes and spell-check; `dir` for the layout.
+
+In an app with one language, `<html lang dir>` (set by `loadLocale()`) already reaches the overlay: this only changes an island — a part of the page in another language or direction (the RTL demos: Arabic boxes on an English page). An overlay the CDK opens as a native popover next to its trigger (the Select's list) or a dialog rendered in place (the Native Dialog) sits inside the island and inherits both: nothing to carry.
+
 ## The Default Locale: `en-US`, as Angular's
 
 Angular's `LOCALE_ID` is `en-US` until an app provides another, and the library follows it: every part reads `LOCALE_ID` (no part has a `locale` input), so with nothing provided it is `en-US` — dates, numbers, the words from `Intl`, the week.

@@ -96,7 +96,8 @@ export class ScDrawerProvider {
   });
 
   /**
-   * The direction and language of where the drawer was opened from: it is
+   * The direction and language of its provider (where the drawer is declared;
+   * not its trigger — it may be opened from code): it is
    * rendered at the end of the page, outside them.
    */
   private readonly directionality = inject(Directionality);

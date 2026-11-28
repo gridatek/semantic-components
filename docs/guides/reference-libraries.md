@@ -321,7 +321,7 @@ A menu of actions from a button (`div[scMenuProvider]`; rewritten 2026-11-05, sw
 - **The parts and each style's look**, from each style's `dropdown-menu.tsx`, as the `menu` style key.
 - **Base UI's highlight**: `data-highlighted` on the active item, none after a click open until the pointer moves or a key is pressed; the first ArrowDown then shows the first item.
 - **Checkbox and radio items that stay open**, `[(checked)]` and the group's `[(value)]`.
-- **The menu takes the trigger's direction and language** — no `dir` on the menu.
+- **The menu takes its provider's direction and language** — no `dir` on the menu.
 - **A key that opens a submenu focuses its first item** — Aria tries, but our submenu exists only once its overlay renders, so the item does it then.
 - **Not**: shadcn's default check and chevron icons — the consumer writes them.
 
@@ -411,7 +411,7 @@ A window over the page (`div[scDialogProvider]`): shadcn's Dialog. Its styles, i
 - **Close is behaviour only**, on any button — all of them (not followed since 2026-11-05, below). `scDialogClose` was the ✕ with its look and place built in (a Cancel with it went to the corner); then it was behaviour only on a `scButton`; since the user's revision (2026-11-05) it is the style's button again (`variant`, `size`: ghost / icon-sm by default, `variant="outline" size="default"` for Cancel), and the dialog places a close that is its direct child (`data-slot="dialog-close"`) where the style says — no second part. Unlike the other libraries, the look is ours.
 - **Code first closes through the state** (`[(open)]`) — everyone. Not Material's result value: ours live in the template.
 - **Each style's look**, as the `dialog` key (the ✕'s place and fill too: `top-2 end-2` to `top-5 end-5`, `bg-secondary` in luma, sera, rhea).
-- **The direction and language of where it is opened**, given to the dialog (rendered at the end of the page).
+- **The direction and language of its provider** (where it is declared), given to the dialog (rendered at the end of the page).
 - **shadcn's width** (2026-11-11, the user, after the Command dialog opened narrow and collapsed while zooming in): `w-screen` on `scDialog`, capped by the style's `max-w` — the CDK's pane is as wide as its content, so the style's `w-full` alone left short dialogs narrow.
 
 ## Accordion

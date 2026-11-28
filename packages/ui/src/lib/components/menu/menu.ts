@@ -17,9 +17,9 @@ import { ScMenuPortal } from './menu-portal';
 import { injectMenuStyles } from './menu-styles';
 
 /**
- * The menu's popup, in its portal. It takes its trigger's direction and
- * language (it is rendered in an overlay, outside them), so a menu opened in a
- * right-to-left area is right to left.
+ * The menu's popup, in its portal. It takes its provider's direction and
+ * language (it is rendered in an overlay, outside them), so a menu declared in
+ * a right-to-left area is right to left.
  */
 @Directive({
   selector: 'div[scMenu]',

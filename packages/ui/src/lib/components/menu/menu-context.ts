@@ -12,7 +12,7 @@ export interface ScMenuContext {
    * highlighted (Base UI's way). A keyboard open highlights the first item.
    */
   readonly quiet: WritableSignal<boolean>;
-  /** The trigger's direction and language, given to the menu's overlay. */
+  /** The provider's direction and language, given to the menu's overlay. */
   readonly direction: () => Direction;
   readonly lang: () => string | null;
 }

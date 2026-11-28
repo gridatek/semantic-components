@@ -43,7 +43,8 @@ export class ScDialogProvider {
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   /**
-   * The direction and language of where the dialog was opened from: it is
+   * The direction and language of its provider (where the dialog is declared;
+   * not its trigger — it may be opened from code): it is
    * rendered at the end of the page, outside them.
    */
   private readonly directionality = inject(Directionality);
