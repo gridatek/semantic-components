@@ -90,27 +90,9 @@ import { ThemeToggleDemoContainer } from '../docs/theming/demos/theme-toggle-dem
           with System in it all work.
         </p>
         <p>
-          The mode also sets the page&apos;s
-          <code scTypeset>color-scheme</code>
-          — <code scTypeset>light</code> or <code scTypeset>dark</code>, inline
-          on <code scTypeset>&lt;html&gt;</code>. It tells the browser which
-          mode the page is in: what the browser draws itself follows it —
-          scrollbars, native form controls, the default colours — and so does
-          every <code scTypeset>light-dark()</code> in your CSS. Without it,
-          they follow the operating system: switched to light on a system in
-          dark, the page would show dark scrollbars and native controls. Inline,
-          no stylesheet overrides it — not even one that sets
-          <code scTypeset>:root &#123; color-scheme: light dark &#125;</code>
-          for the whole page, as pdf.js&apos;s own
-          <code scTypeset>pdf_viewer.css</code> does (the PDF Viewer&apos;s
-          stylesheet leaves that rule out;
-          <a
-            href="https://github.com/mozilla/pdf.js/issues/19886"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-medium underline underline-offset-4"
-            >pdf.js issue 19886</a
-          >). The manager always runs —
+          The mode is that class, nothing more: no
+          <code scTypeset>color-scheme</code> is written on the page. The
+          manager always runs —
           <code scTypeset>provideSemanticComponents()</code> starts it, so the
           mode applies on every page — and an app with one mode only says it in
           the config (<code scTypeset

@@ -72,7 +72,7 @@ test.describe('Typeset Page', () => {
 });
 
 test.describe('Inline code', () => {
-  test('on a phone, a long one wraps inside the text column (Theming: document.documentElement.style.colorScheme…)', async ({
+  test('on a phone, a long one wraps inside the text column (the Theming guide)', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 360, height: 800 });

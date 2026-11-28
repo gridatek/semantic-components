@@ -20,8 +20,7 @@ export type ScMode = 'light' | 'dark' | 'system';
 /**
  * The theme and the mode, while the app runs: the user's choices, kept (a
  * cookie the server reads too), else the preset's (`provideSemanticComponents({ preset: { theme, mode } })`).
- * The mode puts `dark` on the page's root, and sets its `color-scheme`
- * (see `applyMode`); the theme, `data-theme`. On the server, a script at
+ * The mode puts `dark` on the page's root; the theme, `data-theme`. On the server, a script at
  * the top of `<head>` does it again before the first paint: "system" from
  * the browser's `prefers-color-scheme`, and the user's choices on a
  * prerendered page (no request, no cookie).
@@ -201,21 +200,7 @@ export class ScPresetManager {
 
   /**
    * The mode shown, on the page's root: the `dark` class (the theme's dark
-   * values), and `color-scheme` — `light` or `dark`, never both.
-   *
-   * `color-scheme` tells the browser which mode the page is in: its own
-   * parts follow it (scrollbars, native form controls, the default canvas
-   * and text colours), and so does every `light-dark()` in the page's CSS.
-   * Without it, they follow the operating system, not the mode chosen here:
-   * a site switched to light on a system in dark would show dark scrollbars
-   * and native controls.
-   *
-   * It's set inline, on `<html>`: an inline style wins over any stylesheet
-   * rule, whatever its order. A stylesheet you import can't override it —
-   * pdf.js's own `pdf_viewer.css`, for one, sets `:root { color-scheme:
-   * light dark }` for the whole page (pdf.js issue 19886; the PDF Viewer's
-   * stylesheet leaves that rule out), which would otherwise hand these back
-   * to the system.
+   * values) — nothing more: no `color-scheme` written (the user, 2026-11-28).
    */
   private applyMode(mode: 'light' | 'dark'): void {
     const root = this.document.documentElement;
@@ -224,7 +209,6 @@ export class ScPresetManager {
     } else {
       root.classList.remove('dark');
     }
-    root.style.colorScheme = mode;
   }
 
   private applyTheme(theme: string): void {

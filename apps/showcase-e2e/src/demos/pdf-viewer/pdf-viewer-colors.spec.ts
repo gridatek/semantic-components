@@ -39,11 +39,8 @@ test.describe('PDF Viewer colours', () => {
     // The first load fetches pdf.js's worker.
     await expect(text.first()).toBeVisible({ timeout: 20_000 });
 
-    // The app's dark mode, as ScPresetManager sets it.
-    await page.evaluate(() => {
-      document.documentElement.classList.add('dark');
-      document.documentElement.style.colorScheme = 'dark';
-    });
+    // The app's dark mode, as ScPresetManager sets it: the class.
+    await page.evaluate(() => document.documentElement.classList.add('dark'));
     await page.getByRole('button', { name: 'View options' }).click();
     await page.getByRole('switch', { name: 'Reading colours' }).check();
     await page.keyboard.press('Escape');

@@ -875,7 +875,7 @@ export class ScPdfViewer {
       }
 
       // The mode or theme changing on the page's root (ScPresetManager's
-      // `dark`, `color-scheme`, `data-theme`).
+      // `dark`, `data-theme`).
       // Only when the page colours' values change: an overlay's scroll
       // blocking touches the root's class and style too.
       const view = this.document.defaultView;
