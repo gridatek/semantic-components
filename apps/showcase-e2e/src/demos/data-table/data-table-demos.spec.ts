@@ -172,3 +172,20 @@ test('no empty label: a select checkbox is named by its aria-label, with no text
     ).toBe(0);
   }
 });
+
+test('no empty table header: the select column named by words out of sight, as Actions is (WAVE: empty table header)', async ({
+  page,
+}) => {
+  for (const name of ['payments', 'rtl', 'featured']) {
+    await page.goto(demo(name));
+    await expect(page.locator('[scDataTableSelectAll]').first()).toBeVisible();
+    expect(
+      await page
+        .locator('th')
+        .evaluateAll(
+          (cells) => cells.filter((th) => !th.textContent?.trim()).length,
+        ),
+      name,
+    ).toBe(0);
+  }
+});

@@ -191,6 +191,7 @@ const columns = columnHelper.columns([
                           scDataTableSelectAll
                           aria-label="Select all"
                         />
+                        <span class="sr-only">Select</span>
                       }
                       @case ('email') {
                         <button

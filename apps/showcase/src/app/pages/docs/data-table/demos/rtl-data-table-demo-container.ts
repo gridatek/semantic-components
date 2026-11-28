@@ -168,6 +168,7 @@ const columns = columnHelper.columns([
                         scDataTableSelectAll
                         aria-label="تحديد الكل"
                       />
+                      <span class="sr-only">تحديد</span>
                     } @else if (header.column.getCanSort()) {
                       <button
                         scDataTableSortButton

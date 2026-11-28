@@ -357,6 +357,7 @@ const SAMPLE_DATA: User[] = [
                           scDataTableSelectAll
                           aria-label="Select all rows"
                         />
+                        <span class="sr-only">Select</span>
                       }
                       @case ('actions') {
                         <span class="sr-only">Actions</span>
