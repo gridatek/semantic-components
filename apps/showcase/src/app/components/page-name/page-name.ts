@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation, computed, input } from '@angular/core';
 
-/** Names that say nothing as a link's text, alone ("Link" reads as a link to WAVE). */
-const VAGUE = new Set(['link']);
+/** Names that say nothing as a link's text, alone ("Link", "Button" to WAVE). */
+const VAGUE = new Set(['link', 'button']);
 
 /**
  * A page's name in a link (the sidebar, the menus, the Components page):

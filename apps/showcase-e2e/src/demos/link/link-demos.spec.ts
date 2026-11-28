@@ -36,9 +36,9 @@ test('Variants: seven links, seven looks', async ({ page }) => {
   const links = page.getByRole('link');
   await expect(links).toHaveText([
     'Default',
-    // "variant" for screen readers: "Link" alone is a vague link text.
+    // "variant" for screen readers: "Link" or "Button" alone is a vague link text.
     'Link variant',
-    'Button',
+    'Button variant',
     'Outline',
     'Secondary',
     'Ghost',

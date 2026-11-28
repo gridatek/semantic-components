@@ -105,13 +105,13 @@ export async function expectNoA11yViolations(
  * included — says nothing out of context ("Learn more", "click here",
  * "Details"), as a screen reader's list of links reads them. Fix: name where
  * it goes, the extra words in an `sr-only` span if the look keeps it short.
- * "Link" alone too, the Link component's page among them: its entries say
- * "Link component" to screen readers.
+ * "Link" and "Button" alone too, their component pages among them: the
+ * site's lists say "Link component", "Button component" to screen readers.
  */
 export async function vagueLinks(page: Page): Promise<string[]> {
   return page.locator('a[href]').evaluateAll((links) => {
     const vague =
-      /^(click here|here|click|more|read more|learn more|more info|more information|continue|link|this|this page|go|details|view|view more|see more|info)\.?$/i;
+      /^(click here|here|click|more|read more|learn more|more info|more information|continue|link|button|this|this page|go|details|view|view more|see more|info)\.?$/i;
     return [
       ...new Set(
         links

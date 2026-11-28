@@ -7,7 +7,7 @@ import { ButtonTextareaDemo } from './button-textarea-demo';
   imports: [DemoContainer, ButtonTextareaDemo],
   template: `
     <app-demo-container
-      title="Button"
+      title="With a send button"
       demoUrl="/demos/textarea/button-textarea-demo"
       [code]="code"
     >

@@ -7,7 +7,7 @@ import { ButtonSpinnerDemo } from './button-spinner-demo';
   imports: [DemoContainer, ButtonSpinnerDemo],
   template: `
     <app-demo-container
-      title="Button"
+      title="In a button"
       demoUrl="/demos/spinner/button-spinner-demo"
       [code]="code"
     >

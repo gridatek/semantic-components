@@ -10,7 +10,9 @@ import { ScLink } from '@semantic-components/ui';
       <a scLink variant="link" href="/docs/components/toggle"
         >Link<span class="sr-only"> variant</span></a
       >
-      <a scLink variant="button" href="/docs/components/button">Button</a>
+      <a scLink variant="button" href="/docs/components/button"
+        >Button<span class="sr-only"> variant</span></a
+      >
       <a scLink variant="outline" href="/docs/components/badge">Outline</a>
       <a scLink variant="secondary" href="/docs/components/card">Secondary</a>
       <a scLink variant="ghost" href="/docs/components/dialog">Ghost</a>

@@ -9,8 +9,8 @@ import { ScLink } from '@semantic-components/ui';
     <div class="max-w-md space-y-4 text-sm">
       <p>
         Read the
-        <a scLink href="/docs/components/button">Button</a>
-        docs before you style a link as one.
+        <a scLink href="/docs/components/button">Button docs</a>
+        before you style a link as one.
       </p>
       <p class="text-muted-foreground">
         By continuing, you agree to our

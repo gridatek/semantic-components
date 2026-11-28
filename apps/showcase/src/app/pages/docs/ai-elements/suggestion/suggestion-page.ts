@@ -32,9 +32,11 @@ import { SuggestionUsageDemoContainer } from './demos/suggestion-usage-demo-cont
         <app-suggestion-usage-demo-container />
         <p>
           Each one is a
-          <a scLink routerLink="/docs/components/button">Button</a> with the
-          prompt as its label; the label is the message, sent as is. Put a row
-          of them above the
+          <a scLink routerLink="/docs/components/button"
+            >Button<span class="sr-only"> component</span></a
+          >
+          with the prompt as its label; the label is the message, sent as is.
+          Put a row of them above the
           <a scLink routerLink="/docs/ai-elements/prompt-input">Prompt Input</a
           >.
         </p>
@@ -64,7 +66,10 @@ import { SuggestionUsageDemoContainer } from './demos/suggestion-usage-demo-cont
       <section class="space-y-4">
         <h2 scTypeset appToc>API reference</h2>
         <p>
-          See the <a scLink routerLink="/docs/components/button">Button</a>.
+          See the
+          <a scLink routerLink="/docs/components/button"
+            >Button<span class="sr-only"> component</span></a
+          >.
         </p>
       </section>
     </div>

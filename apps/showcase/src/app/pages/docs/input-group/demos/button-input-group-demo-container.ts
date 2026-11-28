@@ -7,7 +7,7 @@ import { ButtonInputGroupDemo } from './button-input-group-demo';
   imports: [DemoContainer, ButtonInputGroupDemo],
   template: `
     <app-demo-container
-      title="Button"
+      title="With buttons"
       demoUrl="/demos/input-group/button-input-group-demo"
       [code]="code"
     >

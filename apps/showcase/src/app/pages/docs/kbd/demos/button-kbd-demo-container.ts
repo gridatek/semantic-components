@@ -7,7 +7,7 @@ import { ButtonKbdDemo } from './button-kbd-demo';
   imports: [DemoContainer, ButtonKbdDemo],
   template: `
     <app-demo-container
-      title="Button"
+      title="In a button"
       demoUrl="/demos/kbd/button-kbd-demo"
       [code]="code"
     >

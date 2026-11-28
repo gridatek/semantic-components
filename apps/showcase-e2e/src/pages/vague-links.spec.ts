@@ -18,8 +18,15 @@ test('a link reading only "Learn more" or "Details" is found; one saying what ab
       <a href="/d">Pricing</a>
       <a href="/docs/components/link">Link</a>
       <a href="/docs/components/link">Link<span class="sr-only"> component</span></a>
+      <a href="/docs/components/button">Button</a>
+      <a href="/docs/components/button">Button docs</a>
     </main>
   `);
   // "Link" alone too, even the Link component's page: WAVE flags it.
-  expect(await vagueLinks(page)).toEqual(['Learn more', 'Details', 'Link']);
+  expect(await vagueLinks(page)).toEqual([
+    'Learn more',
+    'Details',
+    'Link',
+    'Button',
+  ]);
 });

@@ -57,7 +57,9 @@ import { RtlCheckpointDemoContainer } from './demos/rtl-checkpoint-demo-containe
         <p>
           See the
           <a scLink routerLink="/docs/components/marker">Marker</a> and the
-          <a scLink routerLink="/docs/components/button">Button</a>.
+          <a scLink routerLink="/docs/components/button"
+            >Button<span class="sr-only"> component</span></a
+          >.
         </p>
       </section>
     </div>

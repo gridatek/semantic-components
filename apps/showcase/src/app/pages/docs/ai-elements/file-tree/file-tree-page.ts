@@ -34,8 +34,9 @@ import { RtlFileTreeDemoContainer } from './demos/rtl-file-tree-demo-container';
           A folder is a
           <a scLink routerLink="/docs/components/collapsible">Collapsible</a>
           on a ghost
-          <a scLink routerLink="/docs/components/button">Button</a>; a file is a
-          button, the selected one marked with
+          <a scLink routerLink="/docs/components/button"
+            >Button<span class="sr-only"> component</span></a
+          >; a file is a button, the selected one marked with
           <code scTypeset>aria-current</code>. For a single file the agent read
           or edited, use a
           <a scLink routerLink="/docs/ai-elements/tool">Tool</a> line instead. A
@@ -64,7 +65,10 @@ import { RtlFileTreeDemoContainer } from './demos/rtl-file-tree-demo-container';
         <p>
           See the
           <a scLink routerLink="/docs/components/collapsible">Collapsible</a>
-          and the <a scLink routerLink="/docs/components/button">Button</a>.
+          and the
+          <a scLink routerLink="/docs/components/button"
+            >Button<span class="sr-only"> component</span></a
+          >.
         </p>
       </section>
     </div>
