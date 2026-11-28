@@ -132,6 +132,10 @@ const TOKENS = {
   '--text-primary-color': 'var(--foreground)',
   '--link-fg-color': 'var(--primary)',
   '--link-hover-fg-color': 'var(--primary)',
+  // Its "new" badge: the theme's primary.
+  '--new-badge-bg': 'var(--primary)',
+  '--new-badge-color': 'var(--primary-foreground)',
+  '--new-badge-border-color': 'var(--border)',
 };
 
 let css = kept.join('\n');
@@ -151,9 +155,17 @@ css = css.replace(
   /border-radius: 6px;/g,
   'border-radius: calc(var(--radius) - 2px);',
 );
-// The page's own `color-scheme` (ScPresetManager's, the app's mode) rules:
-// pdf.js's `light dark` would hand the browser's parts back to the system.
+// No `color-scheme`: the library writes none (the mode is the `dark` class),
+// and pdf.js's `light dark` would set one for the whole page.
 css = css.replace(/^\s*color-scheme: light dark;\n/gm, '');
+// Nor `light-dark()`: with no `color-scheme`, it follows the system's mode,
+// not the app's — its colours are the theme's tokens above. One left fails
+// the build: a new pdf.js colour to map.
+const lightDark = css.match(/^.*light-dark\(.*$/gm);
+if (lightDark)
+  throw new Error(
+    'light-dark() left, map it in TOKENS:\n' + lightDark.join('\n'),
+  );
 /**
  * The library draws no icons: pdf.js's images go. Its icons on the pages are
  * your templates (`scPdfViewerIcon`: the comment button, the missing

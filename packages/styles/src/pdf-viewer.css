@@ -2236,9 +2236,9 @@
   --text-primary-color: var(--foreground);
   --link-fg-color: var(--primary);
   --link-hover-fg-color: var(--primary);
-  --new-badge-bg: light-dark(#070, #37b847);
-  --new-badge-color: light-dark(#fff, #15141a);
-  --new-badge-border-color: light-dark(#fbfbfe / 40%, #15141a / 40%);
+  --new-badge-bg: var(--primary);
+  --new-badge-color: var(--primary-foreground);
+  --new-badge-border-color: var(--border);
 
   @media screen and (forced-colors: active) {
     --pdfViewer-padding-bottom: 9px;
