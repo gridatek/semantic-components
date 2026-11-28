@@ -89,3 +89,21 @@ test('RTL: ArrowLeft moves to the next item', async ({ page }) => {
   await press(page, 'ArrowLeft');
   await expect(page.getByRole('button', { name: 'شبكة' })).toBeFocused();
 });
+
+test('Items added later: an item put before the others takes its place in the keys’ order — Home reaches it', async ({
+  page,
+}) => {
+  await page.goto(demo('added-later'));
+  const group = page.getByRole('group', { name: 'Text formatting' });
+  await expect(group.getByRole('button')).toHaveCount(2);
+  // Bold joins first in the page, though created last.
+  await page.getByRole('button', { name: 'Add Bold' }).click();
+  await expect(group.getByRole('button')).toHaveCount(3);
+  await group.getByRole('button', { name: 'Underline' }).focus();
+  await page.keyboard.press('Home');
+  await expect(group.getByRole('button', { name: 'Bold' })).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(group.getByRole('button', { name: 'Italic' })).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(group.getByRole('button', { name: 'Underline' })).toBeFocused();
+});

@@ -4,6 +4,7 @@ import {
   Directive,
   ElementRef,
   Injector,
+  afterNextRender,
   booleanAttribute,
   computed,
   inject,
@@ -15,6 +16,7 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
+import { ɵinDocumentOrder } from '../../utils';
 import type { ScToggleVariants } from '../toggle/toggle';
 
 /** What the group needs from its items: to focus one, and know its value. */
@@ -76,9 +78,10 @@ export class ScToggleGroup<T = unknown> implements FormValueControl<T[]> {
   readonly touch = output<void>();
 
   private readonly items = signal<readonly ScToggleGroupItemRef[]>([]);
+  private readonly injector = inject(Injector);
   private readonly keys = new FocusKeyManager(
     this.items,
-    inject(Injector),
+    this.injector,
   ).skipPredicate((item: ScToggleGroupItemRef) => item.isDisabled());
   private readonly activeItem = signal<ScToggleGroupItemRef | null>(null);
 
@@ -111,15 +114,34 @@ export class ScToggleGroup<T = unknown> implements FormValueControl<T[]> {
     }
   }
 
-  /** An item joins the group, in document order. */
+  /**
+   * An item joins the group, in the page's order — the keys' order. One in a
+   * view not in the page yet (an `@for` row added later) has no order to
+   * read (WebKit answers at random): it joins last for now, sorted once
+   * rendered.
+   */
   register(item: ScToggleGroupItemRef): void {
-    this.items.update((items) =>
-      [...items, item].sort((a, b) =>
-        a.element.compareDocumentPosition(b.element) &
-        Node.DOCUMENT_POSITION_FOLLOWING
-          ? -1
-          : 1,
-      ),
+    this.items.update((items) => this.inPageOrder([...items, item]));
+    if (!item.element.isConnected) this.sortOnceRendered();
+  }
+
+  private inPageOrder(
+    items: readonly ScToggleGroupItemRef[],
+  ): ScToggleGroupItemRef[] {
+    return [...items].sort((a, b) => ɵinDocumentOrder(a.element, b.element));
+  }
+
+  private sortPending = false;
+
+  private sortOnceRendered(): void {
+    if (this.sortPending) return;
+    this.sortPending = true;
+    afterNextRender(
+      () => {
+        this.sortPending = false;
+        this.items.update((items) => this.inPageOrder(items));
+      },
+      { injector: this.injector },
     );
   }
 

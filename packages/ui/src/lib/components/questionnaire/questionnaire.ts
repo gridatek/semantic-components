@@ -13,10 +13,10 @@ import {
 } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
+import { ɵinDocumentOrder } from '../../utils';
 import {
   type ScQuestionnaireItemRef,
   type ScQuestionnaireShortcuts,
-  inDocumentOrder,
   shortcutKeys,
 } from './questionnaire-types';
 
@@ -80,7 +80,7 @@ export class ScQuestionnaire {
   readonly items = computed(() => {
     this.placed();
     return [...this.registered()].sort((a, b) =>
-      inDocumentOrder(a.element, b.element),
+      ɵinDocumentOrder(a.element, b.element),
     );
   });
   readonly active = computed<ScQuestionnaireItemRef | null>(

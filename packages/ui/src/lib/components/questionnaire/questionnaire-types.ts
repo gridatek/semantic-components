@@ -52,15 +52,3 @@ export function hasAnswer(value: unknown): boolean {
   if (typeof value === 'object') return Object.values(value).some(hasAnswer);
   return true;
 }
-
-/**
- * Sorts elements as they come in the page. Not yet in it (still being
- * created), their order is the browser's whim: they keep the order they
- * came in — sort again once they are placed.
- */
-export function inDocumentOrder(a: Element, b: Element) {
-  if (a === b || !a.isConnected || !b.isConnected) return 0;
-  return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
-    ? -1
-    : 1;
-}

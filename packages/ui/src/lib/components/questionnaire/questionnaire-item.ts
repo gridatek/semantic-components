@@ -13,12 +13,12 @@ import {
 } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
+import { ɵinDocumentOrder } from '../../utils';
 import { ScQuestionnaire } from './questionnaire';
 import {
   type ScQuestionnaireAnswer,
   type ScQuestionnaireItemRef,
   hasAnswer,
-  inDocumentOrder,
 } from './questionnaire-types';
 
 /**
@@ -72,7 +72,7 @@ export class ScQuestionnaireItem implements ScQuestionnaireItemRef {
 
   readonly choiceInputs = computed(() => {
     this.placed();
-    return [...this.choices()].sort(inDocumentOrder);
+    return [...this.choices()].sort(ɵinDocumentOrder);
   });
 
   private readonly describedBy = computed(

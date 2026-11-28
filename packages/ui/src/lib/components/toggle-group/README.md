@@ -20,7 +20,7 @@ Toggles sharing one value: the pressed items' values, an array (Base UI's Toggle
 
 ## Keyboard
 
-One Tab stop (the pressed item, or the first): the arrow keys move between the items — Left and Right mirrored right to left, Up and Down when vertical — Home and End to the ends, wrapping at the ends (`loopFocus`, on by default); Space and Enter press. The CDK's `FocusKeyManager`, as Base UI's toggle group (`role="group"`).
+One Tab stop (the pressed item, or the first): the arrow keys move between the items — Left and Right mirrored right to left, Up and Down when vertical — Home and End to the ends, wrapping at the ends (`loopFocus`, on by default); Space and Enter press. The CDK's `FocusKeyManager`, as Base UI's toggle group (`role="group"`). The keys follow the items' order in the page, items added later too — wherever they come (an `@for` row inserted before the others: sorted once rendered).
 
 **We follow Base UI here, not Angular Aria.** Angular Aria's Toolbar has the same keys, but it makes its host a `role="toolbar"`: a toolbar is its own component (`scToolbar`), so the toggle group stays Base UI's group, with the CDK's key manager.
 

@@ -4,6 +4,7 @@ import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
+import { AddedLaterToggleGroupDemoContainer } from './demos/added-later-toggle-group-demo-container';
 import { DisabledToggleGroupDemoContainer } from './demos/disabled-toggle-group-demo-container';
 import { FontWeightToggleGroupDemoContainer } from './demos/font-weight-toggle-group-demo-container';
 import { MultipleToggleGroupDemoContainer } from './demos/multiple-toggle-group-demo-container';
@@ -28,6 +29,7 @@ import { VerticalToggleGroupDemoContainer } from './demos/vertical-toggle-group-
     VerticalToggleGroupDemoContainer,
     DisabledToggleGroupDemoContainer,
     FontWeightToggleGroupDemoContainer,
+    AddedLaterToggleGroupDemoContainer,
     SingleToggleGroupDemoContainer,
     MultipleToggleGroupDemoContainer,
     RtlToggleGroupDemoContainer,
@@ -96,6 +98,7 @@ import { VerticalToggleGroupDemoContainer } from './demos/vertical-toggle-group-
         <app-vertical-toggle-group-demo-container />
         <app-disabled-toggle-group-demo-container />
         <app-font-weight-toggle-group-demo-container />
+        <app-added-later-toggle-group-demo-container />
         <app-single-toggle-group-demo-container />
         <app-multiple-toggle-group-demo-container />
         <app-rtl-toggle-group-demo-container />

@@ -8169,6 +8169,13 @@ export const demosRoutes: Route[] = [
           ),
       },
       {
+        path: 'added-later-toggle-group-demo',
+        loadComponent: () =>
+          import('../pages/docs/toggle-group/demos/added-later-toggle-group-demo').then(
+            (m) => m.AddedLaterToggleGroupDemo,
+          ),
+      },
+      {
         path: 'font-weight-toggle-group-demo',
         loadComponent: () =>
           import('../pages/docs/toggle-group/demos/font-weight-toggle-group-demo').then(
