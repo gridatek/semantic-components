@@ -25,6 +25,8 @@ bootstrapApplication(AppComponent, {
 
 ## ScPresetManager
 
+`provideSemanticComponents()` starts it: the saved mode and theme (or the config's) apply on every page, from the start — a page with nothing of the theme on it too (no theme menu, a demo on its own route). Inject it to read or change them:
+
 ```typescript
 import { ScPresetManager } from '@semantic-components/ui';
 
@@ -91,12 +93,6 @@ It's always one mode, never `light dark`: `light dark` means "either, the system
 
 `ScPresetManager` (and the server's theme script, before the first paint) sets it in `<html>`'s `style` attribute. An inline style wins over every stylesheet rule, whatever their order or specificity (short of `!important`), so a stylesheet you import can't hand the page back to the system. One does: pdf.js's own `pdf_viewer.css` sets `:root { color-scheme: light dark; }` for the whole page, not only its viewer ([pdf.js issue 19886](https://github.com/mozilla/pdf.js/issues/19886)). With the mode set inline, that rule has no effect — no `!important`, no import order to get right — and pdf.js's own colours, written with `light-dark()` (selection outlines, form fields, tooltips on the pages), follow the app's mode too. The PDF Viewer's own stylesheet (`@semantic-components/styles/pdf-viewer.css`, pdf.js's rebuilt) leaves that rule out; the inline mode still covers any other stylesheet that sets it.
 
-### Without `ScPresetManager`
+### One mode only
 
-An app that doesn't use it (its own mode switch, or a single mode) sets `color-scheme` itself, the same way — inline on `<html>`, with its mode:
-
-```typescript
-document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-```
-
-A light-only app can write `<html style="color-scheme: light">` in its `index.html`. A stylesheet rule (`:root { color-scheme: light }`) works too, but loses to a later or more specific rule, such as pdf.js's when `pdf_viewer.css` comes after it.
+`ScPresetManager` always runs (`provideSemanticComponents()` starts it), and sets the class and `color-scheme` from the mode. An app with a single mode says it in the config — `provideSemanticComponents({ preset: { style: nova, mode: 'light' } })` — and offers no switch: with no saved choice, the config's mode is the one.

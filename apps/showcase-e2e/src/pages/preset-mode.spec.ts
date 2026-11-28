@@ -100,3 +100,16 @@ test.describe('Preset mode: across tabs', () => {
     await expect(other.locator('html')).not.toHaveClass(/\bdark\b/);
   });
 });
+
+test('a page with nothing of the theme on it (a demo alone, the dev-only iframe) still takes the saved mode: the app starts the preset manager itself', async ({
+  page,
+  baseURL,
+}) => {
+  await page
+    .context()
+    .addCookies([{ name: 'sc-mode', value: 'dark', url: baseURL ?? '' }]);
+  // No header, no theme menu: nothing on it injects the manager.
+  await page.goto('/demos/toc/toc-usage-demo');
+  await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+});

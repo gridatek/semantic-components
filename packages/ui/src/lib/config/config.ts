@@ -4,9 +4,13 @@ import {
   type Provider,
   inject,
   makeEnvironmentProviders,
+  provideEnvironmentInitializer,
 } from '@angular/core';
 import type { ScStyle } from '@semantic-components/styles';
-import type { ScMode } from '../components/preset/preset-manager';
+import {
+  type ScMode,
+  ScPresetManager,
+} from '../components/preset/preset-manager';
 import type { ScToasterConfig } from '../components/toast/toast-types';
 
 /**
@@ -89,6 +93,9 @@ export function makeScFeature<Kind extends string>(
  * component's defaults — and the features of their entries:
  * `provideSemanticComponents({ preset: { style: nova } }, withCodeHighlighter())`.
  * Given again lower down (a lazy route), its parts merge into those above.
+ * It starts the preset manager: the saved mode and theme apply on every page,
+ * one with nothing of the theme on it too (a demo alone, an app with no theme
+ * menu) — before, only a part injecting `ScPresetManager` did.
  */
 export function provideSemanticComponents(
   config: ScConfig = {},
@@ -110,6 +117,8 @@ export function provideSemanticComponents(
   };
   return makeEnvironmentProviders([
     provider,
+    // The mode and theme, applied from the start (a root service: once).
+    provideEnvironmentInitializer(() => inject(ScPresetManager)),
     ...features.flatMap((feature) => feature.providers),
   ]);
 }

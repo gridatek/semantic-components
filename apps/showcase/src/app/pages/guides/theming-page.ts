@@ -110,11 +110,12 @@ import { ThemeToggleDemoContainer } from '../docs/theming/demos/theme-toggle-dem
             rel="noopener noreferrer"
             class="font-medium underline underline-offset-4"
             >pdf.js issue 19886</a
-          >). An app without <code scTypeset>ScPresetManager</code> sets it
-          itself, the same way:
-          <code scTypeset
-            >document.documentElement.style.colorScheme = 'dark'</code
-          >.
+          >). The manager always runs —
+          <code scTypeset>provideSemanticComponents()</code> starts it, so the
+          mode applies on every page — and an app with one mode only says it in
+          the config (<code scTypeset
+            >preset: {{ '{' }} mode: 'light' {{ '}' }}</code
+          >).
         </p>
         <app-doc-code [code]="modeCode" language="angular-ts" />
         <p>
