@@ -17,3 +17,12 @@ test.describe('Data Table Page', () => {
     await expectNoA11yViolations(page, { dark: true });
   });
 });
+
+test("Select All's input is mode ('page' or 'all'), not scope — an HTML attribute (th's), which angular-eslint reserves", async ({
+  page,
+}) => {
+  await page.goto('/docs/components/data-table');
+  const row = page.getByRole('row', { name: /ScDataTableSelectAll/ });
+  await expect(row).toContainText("mode ('page', default, or 'all')");
+  await expect(row).not.toContainText('scope');
+});

@@ -7,8 +7,8 @@ import type { ScDataTableSelectAllTable } from './data-table-types';
 
 /**
  * "Select all" checkbox: checked when every row is selected, indeterminate
- * when some are. `scope="page"` (default) covers the current page, `"all"`
- * every row. On an `scCheckbox`; the table from `scDataTableProvider`.
+ * when some are. `mode="page"` (default) covers the current page, `"all"`
+ * every row (not `scope`: an HTML attribute, `<th>`'s). On an `scCheckbox`; the table from `scDataTableProvider`.
  *
  * ```html
  * <input type="checkbox" scCheckbox scDataTableSelectAll aria-label="Select all rows" />
@@ -24,11 +24,11 @@ import type { ScDataTableSelectAllTable } from './data-table-types';
 export class ScDataTableSelectAll {
   private readonly table = inject(ScDataTableProvider)
     .table as () => ScDataTableSelectAllTable;
-  readonly scope = input<'page' | 'all'>('page');
+  readonly mode = input<'page' | 'all'>('page');
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly allSelected = computed(() =>
-    this.scope() === 'page'
+    this.mode() === 'page'
       ? this.table().getIsAllPageRowsSelected()
       : this.table().getIsAllRowsSelected(),
   );
@@ -37,7 +37,7 @@ export class ScDataTableSelectAll {
   private readonly indeterminate = computed(
     () =>
       !this.allSelected() &&
-      (this.scope() === 'page'
+      (this.mode() === 'page'
         ? this.table().getIsSomePageRowsSelected()
         : this.table().getIsSomeRowsSelected()),
   );
@@ -51,8 +51,7 @@ export class ScDataTableSelectAll {
 
   private toggle(event: Event): void {
     const checked = (event.target as HTMLInputElement).checked;
-    if (this.scope() === 'page')
-      this.table().toggleAllPageRowsSelected(checked);
+    if (this.mode() === 'page') this.table().toggleAllPageRowsSelected(checked);
     else this.table().toggleAllRowsSelected(checked);
   }
 }

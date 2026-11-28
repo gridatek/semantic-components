@@ -17,6 +17,15 @@ Consumers provide:
 
 ## Naming Conventions
 
+### Input Names Aren't HTML Attributes
+
+A part is a directive on the consumer's own element, so a static input stays in the DOM as an attribute of that name. An input named like an HTML attribute is then read twice: by Angular, and by the browser or a linter for what HTML says it means.
+
+- `align` → **`alignment`** (2026-11-13): browsers read `align="end"` on a `div` as text alignment.
+- `scope` → **`mode`** (2026-11-28, `scDataTableSelectAll`: `'page' | 'all'`): `scope` is `<th>`'s (`scope="col"`), and angular-eslint's `table-scope` rule flags it anywhere else.
+
+Before naming an input, check it isn't an HTML global attribute (`hidden`, `title`, `dir`, `lang`, `id`, `style`…) or one of its host element's (`width` / `height` on an `img`, a `canvas` or a `video`; `size` and `type` on an `input`; `value` and `name` on a form element…), and name what it means instead. An attribute the host element doesn't have is free: a button's `size` and `variant`. The exceptions are deliberate and on the matching element: a form control's `value`, `disabled`, `required` — what HTML means by them. (An audit of the existing inputs is on the [to do list](../todo.md).)
+
 ### Use Semantic Names
 
 Component names should describe **what they are**, not just what they contain.

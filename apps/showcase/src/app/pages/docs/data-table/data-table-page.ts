@@ -95,7 +95,7 @@ import { RtlDataTableDemoContainer } from './demos/rtl-data-table-demo-container
           </li>
           <li>
             Selection: <code scTypeset>rowSelectionFeature</code>; select all
-            covers the page (<code scTypeset>scope="all"</code>: every row).
+            covers the page (<code scTypeset>mode="all"</code>: every row).
           </li>
           <li>
             Pages: <code scTypeset>rowPaginationFeature</code> and a paginated
@@ -244,7 +244,7 @@ export default class DataTablePage {
       name: 'ScDataTableSelectAll',
       selector: 'input[type="checkbox"][scDataTableSelectAll]',
       description:
-        "Checked when every row is selected, indeterminate when some are. scope ('page', default, or 'all'). On an scCheckbox; name it.",
+        "Checked when every row is selected, indeterminate when some are. mode ('page', default, or 'all'). On an scCheckbox; name it.",
     },
     {
       name: 'ScDataTableSelectRow',
