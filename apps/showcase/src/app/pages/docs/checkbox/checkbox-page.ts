@@ -78,7 +78,9 @@ import { TableCheckboxDemoContainer } from './demos/table-checkbox-demo-containe
           <li>
             Name it by its text: a label round both (label scField
             orientation="horizontal"), or a scLabel in a div field; a checkbox
-            with no text (a table row) by aria-label.
+            with no text (a table row) by aria-label, alone — no field around
+            it: a field is a label, and a label with no text is an empty form
+            label to checkers such as WAVE.
           </li>
           <li>
             Indeterminate is announced as mixed; a description is read with its

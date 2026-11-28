@@ -33,6 +33,7 @@ Base UI's `data-checked` is `:checked` here, and `:indeterminate` is filled too.
 
 - A native checkbox: Tab, Space; indeterminate is announced as mixed. Nothing drawn beside it: no hidden element.
 - Named by its label (a label field, or `scLabel` in a div field or `scField` — `for` is set), or `aria-label`.
+- A checkbox with no text of its own (a table row's, a "Select all") stands alone, named by `aria-label` — no field around it: a field is a label, and a label with no text is an empty form label (WAVE), adding nothing to the checkbox's name.
 - A description in its field is read with it (`aria-describedby`); invalid once touched (`aria-invalid`).
 
 ## Checkbox Group

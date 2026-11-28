@@ -240,7 +240,7 @@ Labels and inputs on the same line:
 [Label] [Input]
 ```
 
-Around a checkbox, a radio or a switch (they tell the field, `SC_FIELD_CHOICE`), a grid: the control first, it is at the start; last, at the end. The description goes under the label, no wrapper needed. A `label` holding its control and text is a field too — the whole line clicks, its text in the label's look, dimmed with a disabled control:
+A field holds a control and its text: a checkbox with no text (a table row's) needs none — it stands alone, named by `aria-label` (a `label` field with no text is an empty form label). Around a checkbox, a radio or a switch (they tell the field, `SC_FIELD_CHOICE`), a grid: the control first, it is at the start; last, at the end. The description goes under the label, no wrapper needed. A `label` holding its control and text is a field too — the whole line clicks, its text in the label's look, dimmed with a disabled control:
 
 ```html
 <label scField orientation="horizontal">
