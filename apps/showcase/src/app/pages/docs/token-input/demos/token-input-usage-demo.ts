@@ -28,7 +28,7 @@ import { SiFileTextIcon, SiXIcon } from '@semantic-icons/lucide-icons';
   ],
   template: `
     <div scField class="w-full max-w-md">
-      <label scLabel>Prompt</label>
+      <div scLabel>Prompt</div>
       <div scTokenInput [(value)]="prompt">
         <div scTokenInputEditor placeholder="Ask anything…"></div>
         <ng-template scTokenInputToken let-token>

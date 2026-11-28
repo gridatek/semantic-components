@@ -18,7 +18,7 @@ div[scTokenInput] ([(value)] / [formField], tokenDeletion, submitShortcut, codec
 
 ```html
 <div scField>
-  <label scLabel>Prompt</label>
+  <div scLabel>Prompt</div>
   <div scTokenInput [(value)]="prompt">
     <div scTokenInputEditor placeholder="Ask anything…"></div>
     <ng-template scTokenInputToken let-token>

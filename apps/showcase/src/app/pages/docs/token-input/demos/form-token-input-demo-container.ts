@@ -63,7 +63,7 @@ import {
   template: \`
     <form [formRoot]="reviewForm" class="grid w-full max-w-md gap-3">
       <div scField>
-        <label scLabel>Review request</label>
+        <div scLabel>Review request</div>
         <div scTokenInput [formField]="reviewForm.request">
           <div scTokenInputEditor></div>
           <ng-template scTokenInputToken let-token>

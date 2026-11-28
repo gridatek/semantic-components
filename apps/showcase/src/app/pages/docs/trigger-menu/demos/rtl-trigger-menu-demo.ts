@@ -38,7 +38,7 @@ import {
   template: `
     <div dir="rtl" lang="ar" class="w-full max-w-md">
       <div scField>
-        <label scLabel>الرسالة</label>
+        <div scLabel>الرسالة</div>
         <div scTokenInput>
           <div scTokenInputEditor placeholder="اكتب @ لذكر شخص…"></div>
           <ng-template scTokenInputToken let-token>

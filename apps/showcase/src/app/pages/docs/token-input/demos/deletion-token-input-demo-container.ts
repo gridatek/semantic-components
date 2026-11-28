@@ -74,7 +74,7 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         </div>
       </div>
       <div scField>
-        <label scLabel>Message</label>
+        <div scLabel>Message</div>
         <div scTokenInput [tokenDeletion]="mode()" [(value)]="message">
           <div scTokenInputEditor></div>
           <ng-template scTokenInputToken let-token>

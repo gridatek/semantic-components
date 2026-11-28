@@ -44,6 +44,28 @@ test.describe('Usage', () => {
     await expect(chips(page)).toHaveCount(1);
   });
 
+  test('its label: a div — the editor is no native element to tie to (a <label> would be orphaned: WAVE) — with the same `for`, naming the editor; a click on it focuses the editor', async ({
+    page,
+  }) => {
+    const label = page.locator('[scLabel]', { hasText: 'Prompt' });
+    await expect(label).toHaveJSProperty('tagName', 'DIV');
+    await expect(label).toHaveAttribute(
+      'for',
+      (await editor(page).getAttribute('id')) ?? '',
+    );
+    await expect(page.getByRole('textbox', { name: 'Prompt' })).toBeVisible();
+    expect(
+      await page
+        .locator('label')
+        .evaluateAll(
+          (labels) =>
+            (labels as HTMLLabelElement[]).filter((l) => !l.control).length,
+        ),
+    ).toBe(0);
+    await label.click();
+    await expect(editor(page)).toBeFocused();
+  });
+
   test('the arrows step over the token in one press', async ({ page }) => {
     await toEnd(page);
     await press(page, 'Control+Home');

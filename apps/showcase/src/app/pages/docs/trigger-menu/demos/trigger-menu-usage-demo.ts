@@ -41,7 +41,7 @@ interface Person {
   ],
   template: `
     <div scField class="w-full max-w-md">
-      <label scLabel>Message</label>
+      <div scLabel>Message</div>
       <div scTokenInput>
         <div scTokenInputEditor placeholder="Type @ to mention someone…"></div>
         <ng-template scTokenInputToken let-token>
