@@ -63,8 +63,9 @@ test("the mobile menu lists the docs' pages, as the sidebar does, and scrolls in
   for (const group of ['Overview', 'Guides', 'Components', 'AI Elements'])
     await expect(menu.getByRole('list', { name: group })).toBeVisible();
   await expect(
+    // "Button component" to screen readers: "Button" alone is a vague link.
     menu.getByRole('list', { name: 'Components' }).getByRole('link', {
-      name: 'Button',
+      name: 'Button component',
       exact: true,
     }),
   ).toHaveAttribute('href', '/docs/components/button');
