@@ -26,8 +26,9 @@ export function editorContentExtensions(
     TaskList,
     TaskItem.configure({
       nested: true,
-      // The checkbox is named by its task.
-      a11y: { checkboxLabel: (node) => node.textContent },
+      // The checkbox is named by its task's own text: its first paragraph,
+      // not its sub-tasks' (a nested list follows it in the item).
+      a11y: { checkboxLabel: (node) => node.firstChild?.textContent ?? '' },
     }),
     ...features.flatMap((feature) => feature.content ?? []),
   ];

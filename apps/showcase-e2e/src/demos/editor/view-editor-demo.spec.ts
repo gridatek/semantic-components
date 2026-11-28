@@ -168,6 +168,36 @@ test.describe('View Editor Demo', () => {
     ).not.toBeChecked();
   });
 
+  test("a task's checkbox: named by its label — the task's own text, not its sub-tasks', no empty label (WAVE)", async ({
+    page,
+  }) => {
+    // Exactly its own text: a nested task's isn't run into it.
+    await expect(
+      view(page).getByRole('checkbox', { name: 'Write the docs', exact: true }),
+    ).toBeVisible();
+    await expect(
+      view(page).getByRole('checkbox', {
+        name: 'The editor page',
+        exact: true,
+      }),
+    ).toBeVisible();
+    // Each label holds words: the checkbox's name, out of sight.
+    expect(
+      await view(page)
+        .locator('label')
+        .evaluateAll(
+          (labels) => labels.filter((l) => !l.textContent?.trim()).length,
+        ),
+    ).toBe(0);
+    // And the editor names it the same way.
+    await expect(
+      editor(page).getByRole('checkbox', {
+        name: 'Write the docs',
+        exact: true,
+      }),
+    ).toBeVisible();
+  });
+
   test('both documents are Typeset containers: its headings, the style’s corners', async ({
     page,
   }) => {

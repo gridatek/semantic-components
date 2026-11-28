@@ -237,7 +237,7 @@ Their group is the Toolbar's `scToolbarWidgetGroup`, without a `value`: it group
 </div>
 ```
 
-`select(block)` takes the text out of the list or quote it's in first, so one menu goes from a list to a heading and back. A value that isn't a block (another item of the menu) is ignored. A task's checkbox is named by the task's text.
+`select(block)` takes the text out of the list or quote it's in first, so one menu goes from a list to a heading and back. A value that isn't a block (another item of the menu) is ignored. A task's checkbox is named by the task's own text (its first paragraph, not its sub-tasks').
 
 ## Popovers: link and highlight
 
@@ -440,7 +440,7 @@ readonly noteForm = form(signal<{ body: ScEditorValue }>({ body: null }), (path)
 - **The same features**: it reads the features of `provideEditor`, as the editor does — give them both the same, or a table the editor wrote isn't shown.
 - **Safe**: HTML is read through the editor's schema in a document of its own; JSON is checked against the schema (a document the editor couldn't have written shows nothing). Either is then built as elements — never set as `innerHTML`. Only what the editor can hold is shown: no scripts, no event attributes, no unsafe links (from HTML or JSON).
 - **The same styles**: the editor's document and the view both have `data-slot="editor-document"`, which the editor's styles are written for.
-- **Tasks** are shown, not changed: their checkboxes are disabled, named by their task.
+- **Tasks** are shown, not changed: their checkboxes are disabled, named by their task's own text (not its sub-tasks') — in the `<label>` Tiptap wraps them in, as words out of sight (`sr-only`): a label with no text is an empty form label (WAVE).
 - **`layout`**: `page` centres it in the same column as `scEditorContent`'s page layout; `default` adds no space around it.
 
 `editorContentExtensions([withTables()])` are the extensions the document is made of, with these features: use them with Tiptap's `generateHTML` / `generateJSON` to read or write the editor's HTML elsewhere (a server, a migration).

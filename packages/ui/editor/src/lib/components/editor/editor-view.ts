@@ -85,15 +85,27 @@ export class ScEditorView {
       doc.content,
       { document: this.document },
     );
-    // Tasks: their checkboxes show the state, named by the task.
+    // Tasks: their checkboxes show the state, named by the task's own text
+    // (not its sub-tasks'), in the label Tiptap wraps them in — out of sight:
+    // a label with no text is an empty form label (WAVE).
     for (const task of fragment.querySelectorAll('li[data-type="taskItem"]')) {
       const checkbox = task.querySelector('input');
       if (!checkbox) continue;
       checkbox.disabled = true;
-      checkbox.setAttribute(
-        'aria-label',
-        task.querySelector(':scope > div')?.textContent ?? '',
-      );
+      const own = [...(task.querySelector(':scope > div')?.childNodes ?? [])]
+        .filter(
+          (node) => node.nodeType !== 1 || !(node as Element).matches('ul, ol'),
+        )
+        .map((node) => node.textContent ?? '')
+        .join(' ')
+        .trim();
+      const label = checkbox.closest('label');
+      if (label) {
+        const name = this.document.createElement('span');
+        name.className = 'sr-only';
+        name.textContent = own;
+        label.append(name);
+      } else checkbox.setAttribute('aria-label', own);
     }
     // Code blocks scroll sideways: the keyboard can reach and scroll them.
     for (const code of fragment.querySelectorAll('pre')) code.tabIndex = 0;
