@@ -51,7 +51,7 @@ import {
   template: \`
     <form [formRoot]="brandForm" class="grid w-64 gap-3">
       <div scField>
-        <label scLabel>Brand color</label>
+        <div scLabel>Brand color</div>
         <div scColorPicker class="grid gap-3" [formField]="brandForm.color">
           <div scColorPickerArea aria-label="Color"></div>
           <input scColorPickerSlider="hue" aria-label="Hue" />

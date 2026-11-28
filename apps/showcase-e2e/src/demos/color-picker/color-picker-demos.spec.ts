@@ -174,6 +174,30 @@ test('Form: required, a colour picked, saved', async ({ page }) => {
   await expect(page.getByRole('status')).toHaveText(/^Saved #/);
 });
 
+test("Form: its label a div — a group of parts, no one native control to tie to (a <label> would be orphaned: WAVE) — its `for` at the group, which takes the field's id; a click on it focuses the first part", async ({
+  page,
+}) => {
+  await open(page, 'form-color-picker');
+  const group = page.getByRole('group', { name: 'Brand color' });
+  const label = page.locator('[scLabel]', { hasText: 'Brand color' });
+  await expect(label).toHaveJSProperty('tagName', 'DIV');
+  await expect(group).toHaveAttribute('id', /.+/);
+  await expect(label).toHaveAttribute(
+    'for',
+    (await group.getAttribute('id')) ?? '',
+  );
+  expect(
+    await page
+      .locator('label')
+      .evaluateAll(
+        (labels) =>
+          (labels as HTMLLabelElement[]).filter((l) => !l.control).length,
+      ),
+  ).toBe(0);
+  await label.click();
+  await expect(group.locator(':focus')).toHaveCount(1);
+});
+
 test('In a popover: the trigger shows the colour the picker edits', async ({
   page,
 }) => {

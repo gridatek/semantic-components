@@ -64,6 +64,8 @@ const BLACK: ScColorValues = {
   host: {
     'data-slot': 'color-picker',
     role: 'group',
+    // In a field, the field's id: its label's `for` points here.
+    '[attr.id]': 'field?.id() ?? null',
     '[attr.aria-labelledby]': 'labelledBy()',
     '[attr.data-disabled]': 'disabled() || null',
     '[attr.data-readonly]': 'readonly() || null',
