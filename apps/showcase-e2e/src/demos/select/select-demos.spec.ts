@@ -171,6 +171,13 @@ test('RTL: from the right, the list from the trigger’s right edge', async ({
   await trigger.click();
   const list = page.locator('[scSelectPopup]');
   await expect(list).toBeVisible();
+  // Its direction and language, inherited: the overlay opens as a popover
+  // next to the trigger, inside the RTL box — the demo writes neither on it.
+  await expect(list).not.toHaveAttribute('dir');
+  await expect(list).toHaveCSS('direction', 'rtl');
+  expect(
+    await list.evaluate((el) => el.closest('[lang]')?.getAttribute('lang')),
+  ).toBe('ar');
   const [t, l] = [await box(trigger), await box(list)];
   expect(Math.abs(t.x + t.width - (l.x + l.width))).toBeLessThan(4);
 });

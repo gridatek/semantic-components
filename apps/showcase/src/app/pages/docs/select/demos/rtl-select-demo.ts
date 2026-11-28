@@ -49,7 +49,7 @@ import { SiCheckIcon, SiChevronDownIcon } from '@semantic-icons/lucide-icons';
             <svg scSelectIcon siChevronDownIcon></svg>
           </button>
           <ng-template scSelectPortal>
-            <div scSelectPopup dir="rtl" lang="ar">
+            <div scSelectPopup>
               <div scSelectList>
                 <div scSelectGroup>
                   <div scSelectGroupLabel>الفواكه</div>
