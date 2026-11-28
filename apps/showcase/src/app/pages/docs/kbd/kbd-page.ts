@@ -9,6 +9,7 @@ import { GroupKbdDemoContainer } from './demos/group-kbd-demo-container';
 import { InputGroupKbdDemoContainer } from './demos/input-group-kbd-demo-container';
 import { KbdUsageDemoContainer } from './demos/kbd-usage-demo-container';
 import { RtlKbdDemoContainer } from './demos/rtl-kbd-demo-container';
+import { TooltipKbdDemoContainer } from './demos/tooltip-kbd-demo-container';
 
 @Component({
   selector: 'app-kbd-page',
@@ -18,6 +19,7 @@ import { RtlKbdDemoContainer } from './demos/rtl-kbd-demo-container';
     KbdUsageDemoContainer,
     GroupKbdDemoContainer,
     ButtonKbdDemoContainer,
+    TooltipKbdDemoContainer,
     InputGroupKbdDemoContainer,
     RtlKbdDemoContainer,
     TocHeading,
@@ -67,6 +69,7 @@ import { RtlKbdDemoContainer } from './demos/rtl-kbd-demo-container';
         <h2 scTypeset appToc>Examples</h2>
         <app-group-kbd-demo-container />
         <app-button-kbd-demo-container />
+        <app-tooltip-kbd-demo-container />
         <app-input-group-kbd-demo-container />
         <app-rtl-kbd-demo-container />
       </section>

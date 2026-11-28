@@ -45,6 +45,30 @@ test('Button: the key at its end, the button padded for it', async ({
   expect(b.x + b.width - (key.x + key.width)).toBeLessThan(12);
 });
 
+test('Tooltip: a key in a tooltip — Save Changes S, Print Document Ctrl + P; the buttons side by side', async ({
+  page,
+}) => {
+  await page.goto(demo('tooltip'));
+  const group = page.getByRole('group', { name: 'Document' });
+  const [save, print] = [
+    group.getByRole('button', { name: 'Save' }),
+    group.getByRole('button', { name: 'Print' }),
+  ];
+  // Joined, as a button group: no gap between them.
+  const [a, b] = [await box(save), await box(print)];
+  expect(Math.abs(b.x - (a.x + a.width))).toBeLessThan(1.5);
+  // Each says its shortcut; its tooltip shows it as keys.
+  await expect(save).toHaveAttribute('aria-keyshortcuts', 'S');
+  await expect(print).toHaveAttribute('aria-keyshortcuts', 'Control+P');
+  // Each tooltip by its name: one may still be fading out as the next shows.
+  await save.focus();
+  const saveTip = page.getByRole('tooltip', { name: /^Save Changes/ });
+  await expect(saveTip.locator('[data-slot="kbd"]')).toHaveText('S');
+  await print.focus();
+  const printTip = page.getByRole('tooltip', { name: /^Print Document/ });
+  await expect(printTip.locator('[data-slot="kbd"]')).toHaveText('Ctrl + P');
+});
+
 test('Input group: the shortcut at the field’s end', async ({ page }) => {
   await page.goto(demo('input-group'));
   const [field, key] = [

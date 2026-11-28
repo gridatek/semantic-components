@@ -3709,6 +3709,13 @@ export const demosRoutes: Route[] = [
           ),
       },
       {
+        path: 'tooltip-kbd-demo',
+        loadComponent: () =>
+          import('../pages/docs/kbd/demos/tooltip-kbd-demo').then(
+            (m) => m.TooltipKbdDemo,
+          ),
+      },
+      {
         path: 'button-kbd-demo',
         loadComponent: () =>
           import('../pages/docs/kbd/demos/button-kbd-demo').then(
