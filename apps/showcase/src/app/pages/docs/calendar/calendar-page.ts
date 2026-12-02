@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BasicCalendarDemoContainer } from './demos/basic-calendar-demo-container';
@@ -25,6 +26,7 @@ import { WeekNumbersCalendarDemoContainer } from './demos/week-numbers-calendar-
 @Component({
   selector: 'app-calendar-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -53,7 +55,7 @@ import { WeekNumbersCalendarDemoContainer } from './demos/week-numbers-calendar-
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Calendar</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Days, months and years in the app&apos;s language — one day, several,
           or a range; reached by the keyboard across months; a [formField]. In
           the look of the app&apos;s style.

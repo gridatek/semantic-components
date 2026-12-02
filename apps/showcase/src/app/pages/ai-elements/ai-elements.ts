@@ -8,12 +8,14 @@ import {
   ScItemTitle,
   ScLink,
 } from '@semantic-components/ui';
+import { PageDescription } from '../../components/page-description/page-description';
 import { ChatUsageDemo } from '../docs/ai-elements/chat/demos/chat-usage-demo';
 
 /** AI Elements: shadcn's patterns for agentic interfaces, built with the library. */
 @Component({
   selector: 'app-ai-elements',
   imports: [
+    PageDescription,
     ChatUsageDemo,
     RouterLink,
     ScFrame,
@@ -32,7 +34,10 @@ import { ChatUsageDemo } from '../docs/ai-elements/chat/demos/chat-usage-demo';
       >
         AI Elements
       </h1>
-      <p class="text-foreground max-w-2xl text-base text-balance sm:text-lg">
+      <p
+        appPageDescription
+        class="text-foreground max-w-2xl text-base text-balance sm:text-lg"
+      >
         Patterns for agentic interfaces — reasoning, tool calls, plans, sources
         — built from the components. Copy them into your app: there is no
         package to install, and the code is yours.

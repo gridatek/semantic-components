@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { DisabledTabsDemoContainer } from './demos/disabled-tabs-demo-container';
@@ -14,6 +15,7 @@ import { VerticalTabsDemoContainer } from './demos/vertical-tabs-demo-container'
 @Component({
   selector: 'app-tabs-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -31,7 +33,7 @@ import { VerticalTabsDemoContainer } from './demos/vertical-tabs-demo-container'
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Tabs</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Tabs and their panels, one shown at a time. In the look of the
           app&apos;s style.
         </p>

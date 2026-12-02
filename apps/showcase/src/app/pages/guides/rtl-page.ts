@@ -21,6 +21,7 @@ import {
   ScCodeBlockTitle,
 } from '@semantic-components/ui/code-block';
 import { SiCheckIcon, SiCopyIcon } from '@semantic-icons/lucide-icons';
+import { PageDescription } from '../../components/page-description/page-description';
 import { TocHeading } from '../../components/toc/toc-heading';
 
 interface ScCodeSample {
@@ -90,6 +91,7 @@ class RtlWithoutDir {}
 @Component({
   selector: 'app-rtl-page',
   imports: [
+    PageDescription,
     NgTemplateOutlet,
     RtlWithDir,
     RtlWithoutDir,
@@ -129,7 +131,7 @@ class RtlWithoutDir {}
     <div class="space-y-8">
       <div class="space-y-2">
         <h1 scTypeset>Right to left</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The components follow the direction of the page: set it once, on
           <code scTypeset>&lt;html&gt;</code>, and everything flips. Only an app
           that mixes directions — a right-to-left box inside a left-to-right

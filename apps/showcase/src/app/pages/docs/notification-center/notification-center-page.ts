@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ByDayNotificationCenterDemoContainer } from './demos/by-day-notification-center-demo-container';
 import { NotificationCenterUsageDemoContainer } from './demos/notification-center-usage-demo-container';
@@ -10,6 +11,7 @@ import { RtlNotificationCenterDemoContainer } from './demos/rtl-notification-cen
 @Component({
   selector: 'app-notification-center-page',
   imports: [
+    PageDescription,
     Anatomy,
     RouterLink,
     ScLink,
@@ -23,7 +25,7 @@ import { RtlNotificationCenterDemoContainer } from './demos/rtl-notification-cen
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Notification Center</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A recipe: notifications behind a bell, or in a page section — a
           <a scLink routerLink="/docs/components/popover">Popover</a>, an
           <a scLink routerLink="/docs/components/item">Item</a> for each, a

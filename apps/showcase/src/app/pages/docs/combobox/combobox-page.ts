@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AsyncComboboxDemoContainer } from './demos/async-combobox-demo-container';
@@ -21,6 +22,7 @@ import { RtlComboboxDemoContainer } from './demos/rtl-combobox-demo-container';
 @Component({
   selector: 'app-combobox-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -45,7 +47,7 @@ import { RtlComboboxDemoContainer } from './demos/rtl-combobox-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Combobox</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A select to filter: an input over a list of options, one or several of
           which are its value.
         </p>

@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { CountdownUsageDemoContainer } from './demos/countdown-usage-demo-container';
 import { RtlCountdownDemoContainer } from './demos/rtl-countdown-demo-container';
@@ -10,6 +11,7 @@ import { TimerCountdownDemoContainer } from './demos/timer-countdown-demo-contai
 @Component({
   selector: 'app-countdown-page',
   imports: [
+    PageDescription,
     Anatomy,
     RouterLink,
     ScLink,
@@ -23,7 +25,7 @@ import { TimerCountdownDemoContainer } from './demos/timer-countdown-demo-contai
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Countdown</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A recipe: the time left to a moment, or a timer, its digits rolling —
           a
           <a scLink routerLink="/docs/components/number-ticker"

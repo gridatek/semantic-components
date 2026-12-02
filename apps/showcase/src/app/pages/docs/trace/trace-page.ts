@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ChainOfThoughtTraceDemoContainer } from './demos/chain-of-thought-trace-demo-container';
@@ -25,6 +26,7 @@ import { TurnTraceDemoContainer } from './demos/turn-trace-demo-container';
 @Component({
   selector: 'app-trace-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     TraceUsageDemoContainer,
@@ -52,7 +54,7 @@ import { TurnTraceDemoContainer } from './demos/turn-trace-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Trace</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The steps an agent takes — searches, reads, commands, edits — a line
           each, with a status, a detail and the output it opens on. In the look
           of the app&apos;s style.

@@ -12,6 +12,7 @@ import {
   ScTypeset,
 } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { DetailsSubagentDemoContainer } from './demos/details-subagent-demo-container';
 import { RtlSubagentDemoContainer } from './demos/rtl-subagent-demo-container';
@@ -22,6 +23,7 @@ import { SubagentUsageDemoContainer } from './demos/subagent-usage-demo-containe
 @Component({
   selector: 'app-subagent-page',
   imports: [
+    PageDescription,
     Anatomy,
     DetailsSubagentDemoContainer,
     RouterLink,
@@ -43,7 +45,7 @@ import { SubagentUsageDemoContainer } from './demos/subagent-usage-demo-containe
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Subagent</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A line for work the agent hands to a subagent. The run is the title,
           like &quot;Ran the research agent&quot;; open it for the tool calls
           the subagent made and what it found.

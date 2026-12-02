@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScKbd, ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { EmailsTagsInputDemoContainer } from './demos/emails-tags-input-demo-container';
 import { FormTagsInputDemoContainer } from './demos/form-tags-input-demo-container';
@@ -11,6 +12,7 @@ import { TagsInputUsageDemoContainer } from './demos/tags-input-usage-demo-conta
 @Component({
   selector: 'app-tags-input-page',
   imports: [
+    PageDescription,
     Anatomy,
     RouterLink,
     ScKbd,
@@ -26,7 +28,7 @@ import { TagsInputUsageDemoContainer } from './demos/tags-input-usage-demo-conta
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Tags Input</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A recipe: tags typed into one field, a list of strings for Signal
           Forms — the
           <a scLink routerLink="/docs/components/combobox">Combobox</a> with

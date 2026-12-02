@@ -16,6 +16,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ControlledTimeInputDemoContainer } from './demos/controlled-time-input-demo-container';
@@ -31,6 +32,7 @@ import { TimeInputUsageDemoContainer } from './demos/time-input-usage-demo-conta
 @Component({
   selector: 'app-time-input-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTable,
     ScTableBody,
@@ -59,7 +61,7 @@ import { TimeInputUsageDemoContainer } from './demos/time-input-usage-demo-conta
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Time Input</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A time typed part by part — hour, minute, second, AM/PM — on the clock
           and in the order of its locale. Each part is an input: a number pad on
           a phone, digits that move on by themselves, arrows that step. In a

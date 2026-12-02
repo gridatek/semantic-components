@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { DeselectableRatingDemoContainer } from './demos/deselectable-rating-demo-container';
@@ -17,6 +18,7 @@ import { SizeRatingDemoContainer } from './demos/size-rating-demo-container';
 @Component({
   selector: 'app-rating-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -37,7 +39,7 @@ import { SizeRatingDemoContainer } from './demos/size-rating-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Rating</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A score in stars, or any icon: one control, whole or half stars, read
           out by your words. Not rated is null — a Signal Forms field.
         </p>

@@ -6,6 +6,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BoundsMeterDemoContainer } from './demos/bounds-meter-demo-container';
@@ -18,6 +19,7 @@ import { ValueLabelMeterDemoContainer } from './demos/value-label-meter-demo-con
 @Component({
   selector: 'app-meter-page',
   imports: [
+    PageDescription,
     ScTypeset,
     Anatomy,
     ApiTable,
@@ -35,7 +37,7 @@ import { ValueLabelMeterDemoContainer } from './demos/value-label-meter-demo-con
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Meter</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A measurement within a known range — storage used, a quota, a score: a
           bar filled to it, and the value screen readers hear. For a task
           getting done, a Progress.

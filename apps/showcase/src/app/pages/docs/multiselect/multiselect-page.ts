@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScKbd, ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { FormMultiselectDemoContainer } from './demos/form-multiselect-demo-container';
 import { MultiselectUsageDemoContainer } from './demos/multiselect-usage-demo-container';
@@ -11,6 +12,7 @@ import { SelectAllMultiselectDemoContainer } from './demos/select-all-multiselec
 @Component({
   selector: 'app-multiselect-page',
   imports: [
+    PageDescription,
     Anatomy,
     RouterLink,
     ScKbd,
@@ -26,7 +28,7 @@ import { SelectAllMultiselectDemoContainer } from './demos/select-all-multiselec
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Multiselect</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A recipe: several values from a list, an array for Signal Forms — the
           <a scLink routerLink="/docs/components/combobox">Combobox</a> with
           several values: chips for the chosen, a search for the list. No

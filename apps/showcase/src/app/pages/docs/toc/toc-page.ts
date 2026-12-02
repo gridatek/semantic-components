@@ -12,6 +12,7 @@ import {
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ApiTable } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BasicTocDemoContainer } from './demos/basic-toc-demo-container';
@@ -30,6 +31,7 @@ interface ApiRow {
 @Component({
   selector: 'app-toc-page',
   imports: [
+    PageDescription,
     ApiTable,
     PartsTable,
     Anatomy,
@@ -53,7 +55,7 @@ interface ApiRow {
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Table of Contents</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The sections of a page, as links beside it: listed from its headings
           or written by you, the section read marked as it scrolls.
         </p>

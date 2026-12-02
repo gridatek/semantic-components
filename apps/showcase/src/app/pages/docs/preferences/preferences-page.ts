@@ -6,6 +6,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { GlobalPreferenceDemoContainer } from './demos/global-preference-demo-container';
@@ -16,6 +17,7 @@ import { SeveralPreferencesDemoContainer } from './demos/several-preferences-dem
 @Component({
   selector: 'app-preferences-page',
   imports: [
+    PageDescription,
     ScTypeset,
     Anatomy,
     ApiTable,
@@ -31,7 +33,7 @@ import { SeveralPreferencesDemoContainer } from './demos/several-preferences-dem
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Preferences</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A user&apos;s choices from fixed lists — list or grid, a density, a
           panel open — kept, and written as
           <code scTypeset>data-*</code> attributes for your styles to follow.

@@ -1,6 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink } from '@semantic-components/ui';
+import { PageDescription } from '../../components/page-description/page-description';
 import { AreaChartDemoContainer } from '../docs/area-chart/demos/area-chart-demo-container';
 import { ExpandedAreaChartDemoContainer } from '../docs/area-chart/demos/expanded-area-chart-demo-container';
 import { InteractiveAreaChartDemoContainer } from '../docs/area-chart/demos/interactive-area-chart-demo-container';
@@ -45,6 +46,7 @@ import { TreemapChartDemoContainer } from '../docs/treemap-chart/demos/treemap-c
 @Component({
   selector: 'app-charts',
   imports: [
+    PageDescription,
     RouterLink,
     ScLink,
     AreaChartDemoContainer,
@@ -93,7 +95,10 @@ import { TreemapChartDemoContainer } from '../docs/treemap-chart/demos/treemap-c
       >
         Charts
       </h1>
-      <p class="text-foreground max-w-2xl text-base text-balance sm:text-lg">
+      <p
+        appPageDescription
+        class="text-foreground max-w-2xl text-base text-balance sm:text-lg"
+      >
         Charts made of parts, in your style's look: area, bar, line, pie, radar,
         radial and more. Copy them into your app.
       </p>

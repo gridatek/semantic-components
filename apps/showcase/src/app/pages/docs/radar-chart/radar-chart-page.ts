@@ -8,6 +8,7 @@ import {
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { LinesRadarChartDemoContainer } from './demos/lines-radar-chart-demo-container';
 import { MultipleRadarChartDemoContainer } from './demos/multiple-radar-chart-demo-container';
@@ -17,6 +18,7 @@ import { RtlRadarChartDemoContainer } from './demos/rtl-radar-chart-demo-contain
 @Component({
   selector: 'app-radar-chart-page',
   imports: [
+    PageDescription,
     ScKbd,
     RadarChartUsageDemoContainer,
     Anatomy,
@@ -34,7 +36,7 @@ import { RtlRadarChartDemoContainer } from './demos/rtl-radar-chart-demo-contain
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Radar Chart</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Series as polygons over the categories, each on its spoke: filled or
           outlined, with dots, on a polygon or circle grid. Names and colors
           come from the chart's config; the keyboard moves through the rows, and

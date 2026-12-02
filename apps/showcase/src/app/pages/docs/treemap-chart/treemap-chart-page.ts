@@ -8,6 +8,7 @@ import {
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { GroupedTreemapChartDemoContainer } from './demos/grouped-treemap-chart-demo-container';
 import { RtlTreemapChartDemoContainer } from './demos/rtl-treemap-chart-demo-container';
@@ -16,6 +17,7 @@ import { TreemapChartUsageDemoContainer } from './demos/treemap-chart-usage-demo
 @Component({
   selector: 'app-treemap-chart-page',
   imports: [
+    PageDescription,
     ScKbd,
     TreemapChartUsageDemoContainer,
     Anatomy,
@@ -32,7 +34,7 @@ import { TreemapChartUsageDemoContainer } from './demos/treemap-chart-usage-demo
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Treemap Chart</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A series as boxes, each as large as its value, squarified — gathered
           in groups if you like. Names and colors come from the chart's config;
           the keyboard moves through the boxes, and the tooltip says their

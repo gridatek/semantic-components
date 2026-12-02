@@ -8,6 +8,7 @@ import {
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { GridRadialChartDemoContainer } from './demos/grid-radial-chart-demo-container';
 import { LabelRadialChartDemoContainer } from './demos/label-radial-chart-demo-container';
@@ -18,6 +19,7 @@ import { StackedRadialChartDemoContainer } from './demos/stacked-radial-chart-de
 @Component({
   selector: 'app-radial-chart-page',
   imports: [
+    PageDescription,
     ScKbd,
     RadialChartUsageDemoContainer,
     Anatomy,
@@ -36,7 +38,7 @@ import { StackedRadialChartDemoContainer } from './demos/stacked-radial-chart-de
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Radial Chart</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A series as radial bars: a ring per row, its value as an arc — on a
           track, stacked, on a half circle with your text in its center. Names
           and colors come from the chart's config; the keyboard moves through

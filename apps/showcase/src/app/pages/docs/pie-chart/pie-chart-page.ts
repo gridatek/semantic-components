@@ -8,6 +8,7 @@ import {
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { DonutChartDemoContainer } from './demos/donut-chart-demo-container';
 import { LabelPieChartDemoContainer } from './demos/label-pie-chart-demo-container';
@@ -18,6 +19,7 @@ import { StackedPieChartDemoContainer } from './demos/stacked-pie-chart-demo-con
 @Component({
   selector: 'app-pie-chart-page',
   imports: [
+    PageDescription,
     ScKbd,
     PieChartUsageDemoContainer,
     Anatomy,
@@ -36,7 +38,7 @@ import { StackedPieChartDemoContainer } from './demos/stacked-pie-chart-demo-con
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Pie Chart</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A series as slices of a whole, each in its category's color: a pie, a
           donut with your text in its center, rings. Names and colors come from
           the chart's config; the keyboard moves through the rows, and the

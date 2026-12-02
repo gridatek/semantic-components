@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AgendaSchedulerDemoContainer } from './demos/agenda-scheduler-demo-container';
@@ -15,6 +16,7 @@ import { WorkingHoursSchedulerDemoContainer } from './demos/working-hours-schedu
 @Component({
   selector: 'app-scheduler-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTypeset,
     Anatomy,
@@ -33,7 +35,7 @@ import { WorkingHoursSchedulerDemoContainer } from './demos/working-hours-schedu
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Scheduler</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Events in a month, a week, a day or an agenda, put together from
           parts: the scheduler holds the events, the view and the date; its
           views place the events — overlapping ones side by side, bars across

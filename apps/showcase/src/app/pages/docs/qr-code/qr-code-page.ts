@@ -7,6 +7,7 @@ import {
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ColorsQrCodeDemoContainer } from './demos/colors-qr-code-demo-container';
@@ -22,6 +23,7 @@ import { UseCasesQrCodeDemoContainer } from './demos/use-cases-qr-code-demo-cont
 @Component({
   selector: 'app-qr-code-page',
   imports: [
+    PageDescription,
     ScTypeset,
     Anatomy,
     ApiTable,
@@ -43,7 +45,7 @@ import { UseCasesQrCodeDemoContainer } from './demos/use-cases-qr-code-demo-cont
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>QR Code</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A QR code drawn as one SVG path, named for where it leads — and, from
           the same value, a file to download or print.
         </p>

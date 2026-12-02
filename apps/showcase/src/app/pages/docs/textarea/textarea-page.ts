@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ButtonTextareaDemoContainer } from './demos/button-textarea-demo-container';
@@ -17,6 +18,7 @@ import { TextareaUsageDemoContainer } from './demos/textarea-usage-demo-containe
 @Component({
   selector: 'app-textarea-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     TextareaUsageDemoContainer,
@@ -36,7 +38,7 @@ import { TextareaUsageDemoContainer } from './demos/textarea-usage-demo-containe
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Textarea</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A text field of several lines, growing with its text. In the look of
           the app&apos;s style.
         </p>

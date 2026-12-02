@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { CollapsibleGroupSidebarDemoContainer } from './demos/collapsible-group-sidebar-demo-container';
@@ -25,6 +26,7 @@ import { SubMenuSidebarDemoContainer } from './demos/sub-menu-sidebar-demo-conta
 @Component({
   selector: 'app-sidebar-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -53,7 +55,7 @@ import { SubMenuSidebarDemoContainer } from './demos/sub-menu-sidebar-demo-conta
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Sidebar</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A sidebar beside the page: it collapses, to icons or off the screen,
           and is a sheet on phones.
         </p>

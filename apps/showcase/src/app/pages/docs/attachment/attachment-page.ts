@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AttachmentUsageDemoContainer } from './demos/attachment-usage-demo-container';
@@ -15,6 +16,7 @@ import { TriggerAttachmentDemoContainer } from './demos/trigger-attachment-demo-
 @Component({
   selector: 'app-attachment-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     AttachmentUsageDemoContainer,
@@ -32,7 +34,7 @@ import { TriggerAttachmentDemoContainer } from './demos/trigger-attachment-demo-
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Attachment</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A file and its upload state, on its own or in a scrolling row. In the
           look of the app&apos;s style.
         </p>

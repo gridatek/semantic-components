@@ -15,6 +15,7 @@ import {
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ChartUsageDemoContainer } from './demos/chart-usage-demo-container';
 import { TooltipChartDemoContainer } from './demos/tooltip-chart-demo-container';
@@ -22,6 +23,7 @@ import { TooltipChartDemoContainer } from './demos/tooltip-chart-demo-container'
 @Component({
   selector: 'app-chart-page',
   imports: [
+    PageDescription,
     ScKbd,
     ChartUsageDemoContainer,
     Anatomy,
@@ -44,7 +46,7 @@ import { TooltipChartDemoContainer } from './demos/tooltip-chart-demo-container'
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Chart</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The parts every chart is made of, as shadcn/ui's: the chart, with its
           rows and its series' names and colors (its config); the plot, with a
           grid, axes and a cursor; around it, a tooltip and a legend. The series

@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScKbd, ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { PromptInputUsageDemoContainer } from './demos/prompt-input-usage-demo-container';
 import { RtlPromptInputDemoContainer } from './demos/rtl-prompt-input-demo-container';
@@ -10,6 +11,7 @@ import { RtlPromptInputDemoContainer } from './demos/rtl-prompt-input-demo-conta
 @Component({
   selector: 'app-prompt-input-page',
   imports: [
+    PageDescription,
     ScKbd,
     Anatomy,
     PromptInputUsageDemoContainer,
@@ -23,7 +25,7 @@ import { RtlPromptInputDemoContainer } from './demos/rtl-prompt-input-demo-conta
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Prompt Input</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The field the person types into to message the agent, with attachments
           and a send button.
         </p>

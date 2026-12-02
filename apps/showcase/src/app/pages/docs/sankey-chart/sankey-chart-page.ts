@@ -8,6 +8,7 @@ import {
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { RtlSankeyChartDemoContainer } from './demos/rtl-sankey-chart-demo-container';
 import { SankeyChartUsageDemoContainer } from './demos/sankey-chart-usage-demo-container';
@@ -15,6 +16,7 @@ import { SankeyChartUsageDemoContainer } from './demos/sankey-chart-usage-demo-c
 @Component({
   selector: 'app-sankey-chart-page',
   imports: [
+    PageDescription,
     ScKbd,
     SankeyChartUsageDemoContainer,
     Anatomy,
@@ -30,7 +32,7 @@ import { SankeyChartUsageDemoContainer } from './demos/sankey-chart-usage-demo-c
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Sankey Chart</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Flows between nodes, each as thick as its value: the nodes in columns,
           the flows in their source's color. Names and colors come from the
           chart's config; the keyboard moves through the flows, and the tooltip

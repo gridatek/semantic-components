@@ -10,6 +10,7 @@ import {
   ScCodeBlockTitle,
 } from '@semantic-components/ui/code-block';
 import { SiCheckIcon, SiCopyIcon } from '@semantic-icons/lucide-icons';
+import { PageDescription } from '../../components/page-description/page-description';
 import { TocHeading } from '../../components/toc/toc-heading';
 
 interface ScCodeSample {
@@ -22,6 +23,7 @@ interface ScCodeSample {
 @Component({
   selector: 'app-custom-style-page',
   imports: [
+    PageDescription,
     NgTemplateOutlet,
     ScCodeBlock,
     ScCodeBlockActions,
@@ -58,7 +60,7 @@ interface ScCodeSample {
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Custom style</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A style is a plain object: every component's classes, typed by
           <code scTypeset>ScStyle</code>. To have your own look, start from one
           of ours: copy it into your app, give it your name, then change what

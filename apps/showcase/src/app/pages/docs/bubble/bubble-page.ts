@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AlignmentBubbleDemoContainer } from './demos/alignment-bubble-demo-container';
@@ -18,6 +19,7 @@ import { VariantsBubbleDemoContainer } from './demos/variants-bubble-demo-contai
 @Component({
   selector: 'app-bubble-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     BubbleUsageDemoContainer,
@@ -38,7 +40,7 @@ import { VariantsBubbleDemoContainer } from './demos/variants-bubble-demo-contai
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Bubble</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A message&apos;s surface in a conversation: at the start or the end,
           in a variant, with reactions. In the look of the app&apos;s style.
         </p>

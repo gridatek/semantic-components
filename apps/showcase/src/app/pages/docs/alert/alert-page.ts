@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ActionAlertDemoContainer } from './demos/action-alert-demo-container';
@@ -16,6 +17,7 @@ import { StatusAlertDemoContainer } from './demos/status-alert-demo-container';
 @Component({
   selector: 'app-alert-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     AlertUsageDemoContainer,
@@ -34,7 +36,7 @@ import { StatusAlertDemoContainer } from './demos/status-alert-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Alert</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A callout for something to notice — a success, a warning, an error —
           with an icon, a title, a description and an action. In the look of the
           app&apos;s style.

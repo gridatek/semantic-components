@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScKbd, ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AddKanbanBoardDemoContainer } from './demos/add-kanban-board-demo-container';
 import { BasicKanbanBoardDemoContainer } from './demos/basic-kanban-board-demo-container';
@@ -11,6 +12,7 @@ import { RichKanbanBoardDemoContainer } from './demos/rich-kanban-board-demo-con
 @Component({
   selector: 'app-kanban-board-page',
   imports: [
+    PageDescription,
     Anatomy,
     RouterLink,
     ScKbd,
@@ -26,7 +28,7 @@ import { RichKanbanBoardDemoContainer } from './demos/rich-kanban-board-demo-con
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Kanban Board</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A recipe: your columns and cards, your items by column as the value —
           <a scLink routerLink="/docs/components/sortable">Sortable</a>
           lists, linked in a group. No component of its own.

@@ -6,6 +6,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AlternateTimelineDemoContainer } from './demos/alternate-timeline-demo-container';
@@ -20,6 +21,7 @@ import { TimelineUsageDemoContainer } from './demos/timeline-usage-demo-containe
 @Component({
   selector: 'app-timeline-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTypeset,
     Anatomy,
@@ -40,7 +42,7 @@ import { TimelineUsageDemoContainer } from './demos/timeline-usage-demo-containe
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Timeline</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Dated events in order — an activity feed, a changelog, an order&apos;s
           steps: a list for screen readers, one tab stop, the arrow keys between
           events.

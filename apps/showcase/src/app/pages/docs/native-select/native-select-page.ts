@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { DisabledNativeSelectDemoContainer } from './demos/disabled-native-select-demo-container';
@@ -14,6 +15,7 @@ import { SizesNativeSelectDemoContainer } from './demos/sizes-native-select-demo
 @Component({
   selector: 'app-native-select-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     NativeSelectUsageDemoContainer,
@@ -30,7 +32,7 @@ import { SizesNativeSelectDemoContainer } from './demos/sizes-native-select-demo
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Native Select</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The browser&apos;s own select, in the look of the app&apos;s style.
         </p>
         <app-component-badges path="native-select" />

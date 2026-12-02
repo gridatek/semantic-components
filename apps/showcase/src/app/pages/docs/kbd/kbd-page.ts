@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ButtonKbdDemoContainer } from './demos/button-kbd-demo-container';
@@ -14,6 +15,7 @@ import { TooltipKbdDemoContainer } from './demos/tooltip-kbd-demo-container';
 @Component({
   selector: 'app-kbd-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     KbdUsageDemoContainer,
@@ -30,7 +32,7 @@ import { TooltipKbdDemoContainer } from './demos/tooltip-kbd-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Kbd</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A key or a shortcut, as it is pressed. In the look of the app&apos;s
           style.
         </p>

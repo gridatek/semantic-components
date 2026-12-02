@@ -7,6 +7,7 @@ import {
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ConfettiUsageDemoContainer } from './demos/confetti-usage-demo-container';
@@ -20,6 +21,7 @@ import { SidesConfettiDemoContainer } from './demos/sides-confetti-demo-containe
 @Component({
   selector: 'app-confetti-page',
   imports: [
+    PageDescription,
     Anatomy,
     ApiTable,
     PartsTable,
@@ -39,7 +41,7 @@ import { SidesConfettiDemoContainer } from './demos/sides-confetti-demo-containe
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Confetti</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A burst, two cannons or fireworks, in the theme’s colours — on a
           click, or from code. Decorative only, and none for reduced motion.
         </p>

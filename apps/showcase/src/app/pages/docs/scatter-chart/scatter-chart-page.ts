@@ -8,6 +8,7 @@ import {
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BubbleScatterChartDemoContainer } from './demos/bubble-scatter-chart-demo-container';
 import { RtlScatterChartDemoContainer } from './demos/rtl-scatter-chart-demo-container';
@@ -16,6 +17,7 @@ import { ScatterChartUsageDemoContainer } from './demos/scatter-chart-usage-demo
 @Component({
   selector: 'app-scatter-chart-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScatterChartUsageDemoContainer,
     Anatomy,
@@ -32,7 +34,7 @@ import { ScatterChartUsageDemoContainer } from './demos/scatter-chart-usage-demo
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Scatter Chart</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Points at two values, x and y, both axes numeric — sized by a third: a
           bubble chart. Names and colors come from the chart's config; the
           keyboard moves through the points, and the tooltip says their values.

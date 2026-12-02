@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AvatarUsageDemoContainer } from './demos/avatar-usage-demo-container';
@@ -19,6 +20,7 @@ import { SizesAvatarDemoContainer } from './demos/sizes-avatar-demo-container';
 @Component({
   selector: 'app-avatar-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     AvatarUsageDemoContainer,
@@ -40,7 +42,7 @@ import { SizesAvatarDemoContainer } from './demos/sizes-avatar-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Avatar</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A person&apos;s picture, with initials when there is none — alone, in
           a group, with a status badge. In the look of the app&apos;s style.
         </p>

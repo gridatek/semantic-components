@@ -16,6 +16,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { DisabledSegmentedControlDemoContainer } from './demos/disabled-segmented-control-demo-container';
@@ -29,6 +30,7 @@ import { VerticalSegmentedControlDemoContainer } from './demos/vertical-segmente
 @Component({
   selector: 'app-segmented-control-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTable,
     ScTableBody,
@@ -55,7 +57,7 @@ import { VerticalSegmentedControlDemoContainer } from './demos/vertical-segmente
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Segmented Control</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           One value from a short row of buttons — List or Grid, a view, a
           setting — an indicator sliding to the one checked. A radio group, in
           the look of the style&apos;s tabs.

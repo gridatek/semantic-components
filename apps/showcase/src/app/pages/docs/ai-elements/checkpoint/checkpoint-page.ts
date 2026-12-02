@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { CheckpointUsageDemoContainer } from './demos/checkpoint-usage-demo-container';
 import { RtlCheckpointDemoContainer } from './demos/rtl-checkpoint-demo-container';
@@ -10,6 +11,7 @@ import { RtlCheckpointDemoContainer } from './demos/rtl-checkpoint-demo-containe
 @Component({
   selector: 'app-checkpoint-page',
   imports: [
+    PageDescription,
     Anatomy,
     CheckpointUsageDemoContainer,
     RouterLink,
@@ -22,7 +24,7 @@ import { RtlCheckpointDemoContainer } from './demos/rtl-checkpoint-demo-containe
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Checkpoint</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Marks a point in the conversation you can return to.
         </p>
       </div>

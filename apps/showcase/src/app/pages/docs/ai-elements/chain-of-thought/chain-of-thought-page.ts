@@ -12,6 +12,7 @@ import {
   ScTypeset,
 } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { ChainOfThoughtUsageDemoContainer } from './demos/chain-of-thought-usage-demo-container';
 import { RtlChainOfThoughtDemoContainer } from './demos/rtl-chain-of-thought-demo-container';
@@ -22,6 +23,7 @@ import { StepsChainOfThoughtDemoContainer } from './demos/steps-chain-of-thought
 @Component({
   selector: 'app-chain-of-thought-page',
   imports: [
+    PageDescription,
     Anatomy,
     ChainOfThoughtUsageDemoContainer,
     RouterLink,
@@ -43,7 +45,7 @@ import { StepsChainOfThoughtDemoContainer } from './demos/steps-chain-of-thought
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Chain of Thought</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A summary line that expands into the steps an agent took. The summary
           says what happened, like &quot;Researched in 3 steps&quot;; the steps
           sit inside it, each one a line of its own.

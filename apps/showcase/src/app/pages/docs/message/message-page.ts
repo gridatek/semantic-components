@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ActionsMessageDemoContainer } from './demos/actions-message-demo-container';
@@ -17,6 +18,7 @@ import { StatusMessageDemoContainer } from './demos/status-message-demo-containe
 @Component({
   selector: 'app-message-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     MessageUsageDemoContainer,
@@ -36,7 +38,7 @@ import { StatusMessageDemoContainer } from './demos/status-message-demo-containe
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Message</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A row of a conversation: an avatar beside its bubbles, a sender above,
           a status or actions below. In the look of the app&apos;s style.
         </p>

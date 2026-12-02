@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { CloseButtonDialogDemoContainer } from './demos/close-button-dialog-demo-container';
@@ -14,6 +15,7 @@ import { StickyFooterDialogDemoContainer } from './demos/sticky-footer-dialog-de
 @Component({
   selector: 'app-dialog-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -31,7 +33,7 @@ import { StickyFooterDialogDemoContainer } from './demos/sticky-footer-dialog-de
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Dialog</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A window over the page, which waits until it is closed: the page
           behind it can&apos;t be reached. In the look of the app&apos;s style.
         </p>

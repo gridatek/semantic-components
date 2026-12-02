@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ListSeparatorDemoContainer } from './demos/list-separator-demo-container';
@@ -13,6 +14,7 @@ import { VerticalSeparatorDemoContainer } from './demos/vertical-separator-demo-
 @Component({
   selector: 'app-separator-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     SeparatorUsageDemoContainer,
@@ -28,7 +30,7 @@ import { VerticalSeparatorDemoContainer } from './demos/vertical-separator-demo-
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Separator</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A line between sections, across or up and down. The same in every
           style.
         </p>

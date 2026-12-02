@@ -6,6 +6,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { CompareUsageDemoContainer } from './demos/compare-usage-demo-container';
@@ -18,6 +19,7 @@ import { VerticalCompareDemoContainer } from './demos/vertical-compare-demo-cont
 @Component({
   selector: 'app-compare-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTypeset,
     Anatomy,
@@ -36,7 +38,7 @@ import { VerticalCompareDemoContainer } from './demos/vertical-compare-demo-cont
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Compare</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Two things compared, one over the other, split by a divider you drag —
           photos before and after an edit, two themes of a design, any content.
         </p>

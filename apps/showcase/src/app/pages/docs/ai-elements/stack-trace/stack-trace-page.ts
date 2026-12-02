@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { MutedFramesStackTraceDemoContainer } from './demos/muted-frames-stack-trace-demo-container';
 import { RtlStackTraceDemoContainer } from './demos/rtl-stack-trace-demo-container';
@@ -11,6 +12,7 @@ import { StackTraceUsageDemoContainer } from './demos/stack-trace-usage-demo-con
 @Component({
   selector: 'app-stack-trace-page',
   imports: [
+    PageDescription,
     Anatomy,
     MutedFramesStackTraceDemoContainer,
     RouterLink,
@@ -24,7 +26,7 @@ import { StackTraceUsageDemoContainer } from './demos/stack-trace-usage-demo-con
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Stack Trace</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A line for a tool call that failed. The error is the title, like
           &quot;Failed: TypeError&quot;; open it for the stack frames, which can
           link to the file and line.

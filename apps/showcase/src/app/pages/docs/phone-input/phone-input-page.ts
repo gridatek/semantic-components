@@ -9,6 +9,7 @@ import { ComponentBadges } from '../../../components/component-badges/component-
 import { DocCode } from '../../../components/doc-code/doc-code';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
 import { PackageManagerInstall } from '../../../components/package-manager-install/package-manager-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { DisabledPhoneInputDemoContainer } from './demos/disabled-phone-input-demo-container';
@@ -22,6 +23,7 @@ import { RtlPhoneInputDemoContainer } from './demos/rtl-phone-input-demo-contain
 @Component({
   selector: 'app-phone-input-page',
   imports: [
+    PageDescription,
     ScTypeset,
     Anatomy,
     DocCode,
@@ -43,7 +45,7 @@ import { RtlPhoneInputDemoContainer } from './demos/rtl-phone-input-demo-contain
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Phone Input</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           An international phone number: a country, searched by name, code or
           dial code, and the number, formatted as you type — its value the whole
           number in E.164. On libphonenumber-js.

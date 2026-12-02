@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AnchoringMessageScrollerDemoContainer } from './demos/anchoring-message-scroller-demo-container';
@@ -20,6 +21,7 @@ import { VisibilityMessageScrollerDemoContainer } from './demos/visibility-messa
 @Component({
   selector: 'app-message-scroller-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -43,7 +45,7 @@ import { VisibilityMessageScrollerDemoContainer } from './demos/visibility-messa
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Message Scroller</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A conversation that scrolls itself: it opens on the last turn, holds a
           new turn near the top while its reply arrives, follows the end until
           you scroll away, and keeps your place when older messages load above.

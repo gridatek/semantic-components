@@ -10,6 +10,7 @@ import {
   ScTypeset,
 } from '@semantic-components/ui';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { OptingOutScrollbarDemoContainer } from './demos/opting-out-scrollbar-demo-container';
 import { ScrollbarUsageDemoContainer } from './demos/scrollbar-usage-demo-container';
@@ -24,6 +25,7 @@ interface Row {
 @Component({
   selector: 'app-scrollbar-page',
   imports: [
+    PageDescription,
     ScrollbarUsageDemoContainer,
     TuningScrollbarDemoContainer,
     OptingOutScrollbarDemoContainer,
@@ -42,7 +44,7 @@ interface Row {
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Scrollbar</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The browser&apos;s own scrollbars in your style&apos;s look — every
           scrollbar of the page: the page&apos;s, a list, a textarea, a code
           block, a widget you didn&apos;t write. One CSS file, no directive;

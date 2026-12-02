@@ -3,6 +3,7 @@ import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ApiTable } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BadgeInputDemoContainer } from './demos/badge-input-demo-container';
 import { BasicInputDemoContainer } from './demos/basic-input-demo-container';
@@ -23,6 +24,7 @@ import { RtlInputDemoContainer } from './demos/rtl-input-demo-container';
 @Component({
   selector: 'app-input-page',
   imports: [
+    PageDescription,
     ApiTable,
     Anatomy,
     InputUsageDemoContainer,
@@ -48,7 +50,7 @@ import { RtlInputDemoContainer } from './demos/rtl-input-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Input</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A native text field, in the look of the app&apos;s style. In a Field
           it takes the field&apos;s label and description; with Signal Forms it
           shows itself invalid once touched. For a longer text, use a Textarea;

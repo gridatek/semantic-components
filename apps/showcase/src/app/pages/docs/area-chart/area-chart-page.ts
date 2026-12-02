@@ -7,6 +7,7 @@ import {
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AreaChartUsageDemoContainer } from './demos/area-chart-usage-demo-container';
 import { ExpandedAreaChartDemoContainer } from './demos/expanded-area-chart-demo-container';
@@ -17,6 +18,7 @@ import { StackedAreaChartDemoContainer } from './demos/stacked-area-chart-demo-c
 @Component({
   selector: 'app-area-chart-page',
   imports: [
+    PageDescription,
     ScKbd,
     AreaChartUsageDemoContainer,
     Anatomy,
@@ -34,7 +36,7 @@ import { StackedAreaChartDemoContainer } from './demos/stacked-area-chart-demo-c
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Area Chart</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Series as areas, filled down to 0 or stacked — to 100% if you like —
           with natural, linear, step or monotone edges; gradients of your own.
           Each series' name and color come from the chart's config; the keyboard

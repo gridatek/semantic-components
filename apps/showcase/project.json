@@ -176,6 +176,30 @@
           ],
           "outputHashing": "all"
         },
+        "prerender": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2mb",
+              "maximumError": "4mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all",
+          "polyfills": ["temporal-polyfill/global"],
+          "server": "apps/showcase/src/main.server.ts",
+          "outputMode": "static",
+          "fileReplacements": [
+            {
+              "replace": "apps/showcase/src/app/app.routes.server.ts",
+              "with": "apps/showcase/src/app/app-routes-server-prerender.ts"
+            }
+          ]
+        },
         "development": {
           "optimization": false,
           "extractLicenses": false,

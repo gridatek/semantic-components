@@ -11,6 +11,7 @@ import {
 } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import {
   type ApiPart,
   PartsTable,
@@ -34,6 +35,7 @@ interface Row {
 @Component({
   selector: 'app-typeset-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     TypesetUsageDemoContainer,
@@ -59,7 +61,7 @@ interface Row {
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Typeset</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Styles for content you don't write the markup of — rendered markdown,
           a chat answer — in a typeset container, and the same look for a
           heading, a paragraph or a quote on its own. One CSS file, started from

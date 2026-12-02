@@ -12,6 +12,7 @@ import {
   ScTypeset,
 } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { RtlToolDemoContainer } from './demos/rtl-tool-demo-container';
 import { SheetToolDemoContainer } from './demos/sheet-tool-demo-container';
@@ -22,6 +23,7 @@ import { ToolUsageDemoContainer } from './demos/tool-usage-demo-container';
 @Component({
   selector: 'app-tool-page',
   imports: [
+    PageDescription,
     Anatomy,
     RouterLink,
     RtlToolDemoContainer,
@@ -43,7 +45,7 @@ import { ToolUsageDemoContainer } from './demos/tool-usage-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Tool</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A tool call the agent makes, from input to output.
         </p>
       </div>

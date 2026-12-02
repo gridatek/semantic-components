@@ -5,6 +5,7 @@ import { ApiTable } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { DocCode } from '../../../components/doc-code/doc-code';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { PdfViewerDemoContainer } from './demos/pdf-viewer-demo-container';
@@ -18,6 +19,7 @@ import { PdfViewerUsageDemoContainer } from './demos/pdf-viewer-usage-demo-conta
 @Component({
   selector: 'app-pdf-viewer-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTypeset,
     Anatomy,
@@ -39,7 +41,7 @@ import { PdfViewerUsageDemoContainer } from './demos/pdf-viewer-usage-demo-conta
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>PDF Viewer</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A document viewer for PDF files — navigation, zoom, find, forms,
           annotations, signatures, comments, presentation mode and page
           organisation. The pages are pdf.js&apos;s own viewer; everything

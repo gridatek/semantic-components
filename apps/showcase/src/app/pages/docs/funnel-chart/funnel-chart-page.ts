@@ -8,6 +8,7 @@ import {
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { FunnelChartUsageDemoContainer } from './demos/funnel-chart-usage-demo-container';
 import { LabelFunnelChartDemoContainer } from './demos/label-funnel-chart-demo-container';
@@ -16,6 +17,7 @@ import { RtlFunnelChartDemoContainer } from './demos/rtl-funnel-chart-demo-conta
 @Component({
   selector: 'app-funnel-chart-page',
   imports: [
+    PageDescription,
     ScKbd,
     FunnelChartUsageDemoContainer,
     Anatomy,
@@ -32,7 +34,7 @@ import { RtlFunnelChartDemoContainer } from './demos/rtl-funnel-chart-demo-conta
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Funnel Chart</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A series as stages, top to bottom, each as wide as its value and
           narrowing to the next, in its category's color. Names and colors come
           from the chart's config; the keyboard moves through the stages, and

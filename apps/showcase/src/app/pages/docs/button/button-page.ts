@@ -4,6 +4,7 @@ import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ApiTable } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AsLinkButtonDemoContainer } from './demos/as-link-button-demo-container';
 import { ButtonUsageDemoContainer } from './demos/button-usage-demo-container';
@@ -32,6 +33,7 @@ import { WithIconButtonDemoContainer } from './demos/with-icon-button-demo-conta
 @Component({
   selector: 'app-button-page',
   imports: [
+    PageDescription,
     ApiTable,
     Anatomy,
     RouterLink,
@@ -66,7 +68,7 @@ import { WithIconButtonDemoContainer } from './demos/with-icon-button-demo-conta
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Button</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A native button for an action: submit, open, delete. Six variants and
           eight sizes, in the look of the app&apos;s style, with room for icons
           and a spinner. In a form it submits only when told to; to go

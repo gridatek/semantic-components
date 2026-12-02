@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BasicMenuDemoContainer } from './demos/basic-menu-demo-container';
@@ -18,6 +19,7 @@ import { SubmenuMenuDemoContainer } from './demos/submenu-menu-demo-container';
 @Component({
   selector: 'app-menu-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -39,7 +41,7 @@ import { SubmenuMenuDemoContainer } from './demos/submenu-menu-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Menu</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A menu of actions from a button: groups, checkbox and radio items,
           submenus, shortcuts. In the look of the app&apos;s style.
         </p>

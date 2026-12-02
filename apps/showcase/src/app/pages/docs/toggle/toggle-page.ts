@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { DisabledToggleDemoContainer } from './demos/disabled-toggle-demo-container';
@@ -15,6 +16,7 @@ import { WithTextToggleDemoContainer } from './demos/with-text-toggle-demo-conta
 @Component({
   selector: 'app-toggle-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -33,7 +35,7 @@ import { WithTextToggleDemoContainer } from './demos/with-text-toggle-demo-conta
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Toggle</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A button that stays pressed, in the look of the app&apos;s style.
         </p>
         <app-component-badges path="toggle" />

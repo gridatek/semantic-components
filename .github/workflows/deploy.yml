@@ -36,7 +36,10 @@ jobs:
         run: node scripts/showcase-config.mjs prod
 
       - name: Build Angular app
-        run: npx nx build showcase
+        run: npx nx build showcase --configuration=prerender
+
+      - name: Write the sitemap
+        run: node scripts/sitemap.mjs
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
@@ -67,7 +70,10 @@ jobs:
         run: node scripts/showcase-config.mjs dev
 
       - name: Build Angular app
-        run: npx nx build showcase
+        run: npx nx build showcase --configuration=prerender
+
+      - name: Write the sitemap
+        run: node scripts/sitemap.mjs
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4

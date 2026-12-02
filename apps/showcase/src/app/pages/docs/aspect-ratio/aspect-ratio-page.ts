@@ -3,6 +3,7 @@ import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ApiTable } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AspectRatioUsageDemoContainer } from './demos/aspect-ratio-usage-demo-container';
 import { PortraitAspectRatioDemoContainer } from './demos/portrait-aspect-ratio-demo-container';
@@ -14,6 +15,7 @@ import { VideoAspectRatioDemoContainer } from './demos/video-aspect-ratio-demo-c
 @Component({
   selector: 'app-aspect-ratio-page',
   imports: [
+    PageDescription,
     ApiTable,
     Anatomy,
     AspectRatioUsageDemoContainer,
@@ -30,7 +32,7 @@ import { VideoAspectRatioDemoContainer } from './demos/video-aspect-ratio-demo-c
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Aspect Ratio</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Keeps its content to a ratio of width to height — a photo, a video, a
           map — whatever its width.
         </p>

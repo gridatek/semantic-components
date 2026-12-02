@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { FileTreeUsageDemoContainer } from './demos/file-tree-usage-demo-container';
 import { RtlFileTreeDemoContainer } from './demos/rtl-file-tree-demo-container';
@@ -10,6 +11,7 @@ import { RtlFileTreeDemoContainer } from './demos/rtl-file-tree-demo-container';
 @Component({
   selector: 'app-file-tree-page',
   imports: [
+    PageDescription,
     Anatomy,
     FileTreeUsageDemoContainer,
     RouterLink,
@@ -22,7 +24,7 @@ import { RtlFileTreeDemoContainer } from './demos/rtl-file-tree-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>File Tree</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The files the agent changed, shown as folders you can open.
         </p>
       </div>

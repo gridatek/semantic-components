@@ -3,6 +3,7 @@ import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ApiTable } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { DisabledPaginationDemoContainer } from './demos/disabled-pagination-demo-container';
 import { EllipsisPaginationDemoContainer } from './demos/ellipsis-pagination-demo-container';
@@ -24,6 +25,7 @@ interface ScApiRow {
 @Component({
   selector: 'app-pagination-page',
   imports: [
+    PageDescription,
     ApiTable,
     Anatomy,
     PaginationUsageDemoContainer,
@@ -43,7 +45,7 @@ interface ScApiRow {
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Pagination</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Moves through pages of results: the pages, previous and next, in the
           look of the app&apos;s style. It counts the pages from the number of
           items and the page size, and works out which to show.

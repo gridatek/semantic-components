@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { FooterTableDemoContainer } from './demos/footer-table-demo-container';
@@ -13,6 +14,7 @@ import { TableUsageDemoContainer } from './demos/table-usage-demo-container';
 @Component({
   selector: 'app-table-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     TableUsageDemoContainer,
@@ -29,7 +31,7 @@ import { TableUsageDemoContainer } from './demos/table-usage-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Table</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A table of data: the native table elements, in the look of the
           app&apos;s style. For sorting, filtering, selection and pages, use a
           <a scLink variant="button" routerLink="/docs/components/data-table"

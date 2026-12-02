@@ -3,6 +3,7 @@ import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ApiTable } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { DisabledLinkDemoContainer } from './demos/disabled-link-demo-container';
 import { ExternalLinkDemoContainer } from './demos/external-link-demo-container';
@@ -17,6 +18,7 @@ import { WithIconLinkDemoContainer } from './demos/with-icon-link-demo-container
 @Component({
   selector: 'app-link-page',
   imports: [
+    PageDescription,
     ApiTable,
     Anatomy,
     LinkUsageDemoContainer,
@@ -36,7 +38,7 @@ import { WithIconLinkDemoContainer } from './demos/with-icon-link-demo-container
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Link</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A link: it goes somewhere, so it stays a link — opened in a new tab,
           copied, announced as a link. A link in text by default — underlined,
           the text&apos;s colour and size — or a button&apos;s look (variant).

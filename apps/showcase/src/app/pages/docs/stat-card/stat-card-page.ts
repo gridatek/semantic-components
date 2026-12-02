@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { DashboardStatCardDemoContainer } from './demos/dashboard-stat-card-demo-container';
 import { GoodStatCardDemoContainer } from './demos/good-stat-card-demo-container';
@@ -11,6 +12,7 @@ import { StatCardUsageDemoContainer } from './demos/stat-card-usage-demo-contain
 @Component({
   selector: 'app-stat-card-page',
   imports: [
+    PageDescription,
     Anatomy,
     RouterLink,
     ScLink,
@@ -25,7 +27,7 @@ import { StatCardUsageDemoContainer } from './demos/stat-card-usage-demo-contain
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Stat Card</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A recipe: one figure, how it changed and whether that is good news — a
           <a scLink routerLink="/docs/components/card">Card</a> holding a
           description list, its numbers written by a

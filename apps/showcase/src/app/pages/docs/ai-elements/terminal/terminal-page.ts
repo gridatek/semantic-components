@@ -12,6 +12,7 @@ import {
   ScTypeset,
 } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { ExitCodeTerminalDemoContainer } from './demos/exit-code-terminal-demo-container';
 import { RtlTerminalDemoContainer } from './demos/rtl-terminal-demo-container';
@@ -21,6 +22,7 @@ import { TerminalUsageDemoContainer } from './demos/terminal-usage-demo-containe
 @Component({
   selector: 'app-terminal-page',
   imports: [
+    PageDescription,
     Anatomy,
     ExitCodeTerminalDemoContainer,
     RouterLink,
@@ -41,7 +43,7 @@ import { TerminalUsageDemoContainer } from './demos/terminal-usage-demo-containe
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Terminal</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A shell command the agent runs — a lint, a test run, a build. The line
           shows the command, and its output streams in underneath while it runs.
         </p>

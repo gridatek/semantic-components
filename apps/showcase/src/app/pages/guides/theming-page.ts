@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { DocCode } from '../../components/doc-code/doc-code';
+import { PageDescription } from '../../components/page-description/page-description';
 import { TocHeading } from '../../components/toc/toc-heading';
 import { ThemeMenuDemoContainer } from '../docs/theming/demos/theme-menu-demo-container';
 import { ThemeToggleDemoContainer } from '../docs/theming/demos/theme-toggle-demo-container';
@@ -9,6 +10,7 @@ import { ThemeToggleDemoContainer } from '../docs/theming/demos/theme-toggle-dem
 @Component({
   selector: 'app-theming-page',
   imports: [
+    PageDescription,
     DocCode,
     RouterLink,
     ScLink,
@@ -21,7 +23,7 @@ import { ThemeToggleDemoContainer } from '../docs/theming/demos/theme-toggle-dem
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Theming</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Three things decide how your app looks — together, its preset: the
           style (how the components are drawn), the theme (every CSS variable
           shadcn gives: colours, radius, fonts, charts, sidebar) and the mode

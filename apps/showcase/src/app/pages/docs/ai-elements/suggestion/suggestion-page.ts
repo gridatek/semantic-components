@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { RtlSuggestionDemoContainer } from './demos/rtl-suggestion-demo-container';
 import { SuggestionUsageDemoContainer } from './demos/suggestion-usage-demo-container';
@@ -10,6 +11,7 @@ import { SuggestionUsageDemoContainer } from './demos/suggestion-usage-demo-cont
 @Component({
   selector: 'app-suggestion-page',
   imports: [
+    PageDescription,
     Anatomy,
     RouterLink,
     RtlSuggestionDemoContainer,
@@ -22,7 +24,7 @@ import { SuggestionUsageDemoContainer } from './demos/suggestion-usage-demo-cont
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Suggestion</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A short prompt you can send to the agent in one click.
         </p>
       </div>

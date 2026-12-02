@@ -16,6 +16,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AcceptedTypesFileInputDemoContainer } from './demos/accepted-types-file-input-demo-container';
@@ -36,6 +37,7 @@ import { ValidationFileInputDemoContainer } from './demos/validation-file-input-
 @Component({
   selector: 'app-file-input-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTable,
     ScTableBody,
@@ -69,7 +71,7 @@ import { ValidationFileInputDemoContainer } from './demos/validation-file-input-
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>File Input</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Files picked, dropped or pasted — chosen, never uploaded — as a File[]
           for Signal Forms; those that break a rule kept out, with every reason.
         </p>

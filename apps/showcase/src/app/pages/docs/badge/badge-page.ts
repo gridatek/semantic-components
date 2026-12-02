@@ -3,6 +3,7 @@ import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ApiTable } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BadgeUsageDemoContainer } from './demos/badge-usage-demo-container';
 import { ColorsBadgeDemoContainer } from './demos/colors-badge-demo-container';
@@ -15,6 +16,7 @@ import { VariantsBadgeDemoContainer } from './demos/variants-badge-demo-containe
 @Component({
   selector: 'app-badge-page',
   imports: [
+    PageDescription,
     ApiTable,
     Anatomy,
     BadgeUsageDemoContainer,
@@ -32,7 +34,7 @@ import { VariantsBadgeDemoContainer } from './demos/variants-badge-demo-containe
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Badge</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A short label — a status, a count, a tag — in the look of the
           app&apos;s style.
         </p>

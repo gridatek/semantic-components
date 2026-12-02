@@ -6,6 +6,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AspectRatioFrameDemoContainer } from './demos/aspect-ratio-frame-demo-container';
 import { FrameUsageDemoContainer } from './demos/frame-usage-demo-container';
@@ -14,6 +15,7 @@ import { TableFrameDemoContainer } from './demos/table-frame-demo-container';
 @Component({
   selector: 'app-frame-page',
   imports: [
+    PageDescription,
     ApiTable,
     Anatomy,
     FrameUsageDemoContainer,
@@ -27,7 +29,7 @@ import { TableFrameDemoContainer } from './demos/table-frame-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Frame</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A frame round a box, in the app&apos;s style: the style&apos;s card
           radius, ring and shadow — for an aspect ratio, a table, any box that
           isn&apos;t a card.

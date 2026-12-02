@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { InlineSideSheetDemoContainer } from './demos/inline-side-sheet-demo-container';
@@ -13,6 +14,7 @@ import { SideSheetDemoContainer } from './demos/side-sheet-demo-container';
 @Component({
   selector: 'app-sheet-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -29,7 +31,7 @@ import { SideSheetDemoContainer } from './demos/side-sheet-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Sheet</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A dialog at the edge of the screen, sliding in from its side. In the
           look of the app&apos;s style.
         </p>

@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { CheckboxFieldDemoContainer } from './demos/checkbox-field-demo-container';
@@ -23,6 +24,7 @@ import { TextareaFieldDemoContainer } from './demos/textarea-field-demo-containe
 @Component({
   selector: 'app-field-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     FieldUsageDemoContainer,
@@ -48,7 +50,7 @@ import { TextareaFieldDemoContainer } from './demos/textarea-field-demo-containe
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Field</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A control with its label, description and errors; fields in groups and
           fieldsets. In the look of the app&apos;s style.
         </p>

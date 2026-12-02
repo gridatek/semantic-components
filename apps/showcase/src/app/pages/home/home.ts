@@ -1,6 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScBadge, ScLink } from '@semantic-components/ui';
+import { PageDescription } from '../../components/page-description/page-description';
 import { HomeCards } from './cards/home-cards';
 
 /**
@@ -9,7 +10,7 @@ import { HomeCards } from './cards/home-cards';
  */
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ScBadge, ScLink, HomeCards],
+  imports: [PageDescription, RouterLink, ScBadge, ScLink, HomeCards],
   template: `
     <section
       class="flex flex-col items-center gap-2 px-6 py-8 text-center md:py-16 lg:py-20 xl:gap-4"
@@ -22,7 +23,10 @@ import { HomeCards } from './cards/home-cards';
       >
         The Missing Piece in the Angular World
       </h1>
-      <p class="text-foreground max-w-4xl text-base text-balance sm:text-lg">
+      <p
+        appPageDescription
+        class="text-foreground max-w-4xl text-base text-balance sm:text-lg"
+      >
         Accessible components for modern Angular, built with Tailwind CSS on
         Angular Aria and the CDK: parts you compose, in the look of your style.
       </p>

@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { DurationReasoningDemoContainer } from './demos/duration-reasoning-demo-container';
 import { PartsReasoningDemoContainer } from './demos/parts-reasoning-demo-container';
@@ -12,6 +13,7 @@ import { RtlReasoningDemoContainer } from './demos/rtl-reasoning-demo-container'
 @Component({
   selector: 'app-reasoning-page',
   imports: [
+    PageDescription,
     Anatomy,
     DurationReasoningDemoContainer,
     PartsReasoningDemoContainer,
@@ -26,7 +28,7 @@ import { RtlReasoningDemoContainer } from './demos/rtl-reasoning-demo-container'
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Reasoning</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The agent&apos;s thinking as it streams. A line that reads
           &quot;Thinking&quot; and opens while the model thinks, then reads
           &quot;Thought&quot; and closes when it is done; the thinking itself

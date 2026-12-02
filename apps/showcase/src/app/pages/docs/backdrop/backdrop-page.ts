@@ -7,6 +7,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BackdropUsageDemoContainer } from './demos/backdrop-usage-demo-container';
 import { CustomBackdropDemoContainer } from './demos/custom-backdrop-demo-container';
@@ -14,6 +15,7 @@ import { CustomBackdropDemoContainer } from './demos/custom-backdrop-demo-contai
 @Component({
   selector: 'app-backdrop-page',
   imports: [
+    PageDescription,
     ApiTable,
     Anatomy,
     BackdropUsageDemoContainer,
@@ -28,7 +30,7 @@ import { CustomBackdropDemoContainer } from './demos/custom-backdrop-demo-contai
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Backdrop</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The dimmed, blurred layer behind an overlay, in the look of the
           app&apos;s style. The
           <a scLink routerLink="/docs/components/dialog">Dialog</a>,

@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import BasicNumberGroupDemoContainer from './demos/basic-number-group-demo-container';
@@ -19,6 +20,7 @@ import WithoutLabelNumberGroupDemoContainer from './demos/without-label-number-g
 @Component({
   selector: 'app-number-group-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     BasicNumberGroupDemoContainer,
@@ -40,7 +42,7 @@ import WithoutLabelNumberGroupDemoContainer from './demos/without-label-number-g
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Number Group</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A number input with its buttons, as Base UI's NumberField: typed and
           read in the locale (currencies, percents, units), stepped with the
           keyboard, held buttons, the wheel or by dragging its label, and a

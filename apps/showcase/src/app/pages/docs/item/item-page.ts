@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AvatarItemDemoContainer } from './demos/avatar-item-demo-container';
@@ -19,6 +20,7 @@ import { VariantItemDemoContainer } from './demos/variant-item-demo-container';
 @Component({
   selector: 'app-item-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     ItemUsageDemoContainer,
@@ -40,7 +42,7 @@ import { VariantItemDemoContainer } from './demos/variant-item-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Item</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A row of content: media, a title and a description, actions. In the
           look of the app&apos;s style.
         </p>

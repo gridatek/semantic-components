@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AlertDialogUsageDemoContainer } from './demos/alert-dialog-usage-demo-container';
@@ -15,6 +16,7 @@ import { SmallMediaAlertDialogDemoContainer } from './demos/small-media-alert-di
 @Component({
   selector: 'app-alert-dialog-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -33,7 +35,7 @@ import { SmallMediaAlertDialogDemoContainer } from './demos/small-media-alert-di
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Alert Dialog</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A modal dialog that asks for an answer before going on — to confirm,
           to cancel. In the look of the app&apos;s style. For a dialog that can
           simply be dismissed, use a Dialog.

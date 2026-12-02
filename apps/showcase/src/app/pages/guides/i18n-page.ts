@@ -11,6 +11,7 @@ import {
 import { SiCheckIcon, SiCopyIcon } from '@semantic-icons/lucide-icons';
 import { DocCode } from '../../components/doc-code/doc-code';
 import { PackageManagerInstall } from '../../components/package-manager-install/package-manager-install';
+import { PageDescription } from '../../components/page-description/page-description';
 import { TocHeading } from '../../components/toc/toc-heading';
 
 interface Step {
@@ -24,6 +25,7 @@ interface Step {
 @Component({
   selector: 'app-i18n-page',
   imports: [
+    PageDescription,
     DocCode,
     ScFrame,
     ScCodeBlock,
@@ -42,7 +44,7 @@ interface Step {
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Internationalization</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The components have no text of their own: your templates hold it, so
           they translate with the rest of your app, whichever way you translate
           it.

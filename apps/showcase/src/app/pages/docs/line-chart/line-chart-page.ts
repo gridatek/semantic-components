@@ -8,6 +8,7 @@ import {
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { LabelLineChartDemoContainer } from './demos/label-line-chart-demo-container';
 import { LineChartUsageDemoContainer } from './demos/line-chart-usage-demo-container';
@@ -18,6 +19,7 @@ import { StepLineChartDemoContainer } from './demos/step-line-chart-demo-contain
 @Component({
   selector: 'app-line-chart-page',
   imports: [
+    PageDescription,
     ScKbd,
     LineChartUsageDemoContainer,
     Anatomy,
@@ -36,7 +38,7 @@ import { StepLineChartDemoContainer } from './demos/step-line-chart-demo-contain
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Line Chart</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Series as lines through their values: natural, linear, step or
           monotone; dots if you like. Each series' name and color come from the
           chart's config; the keyboard moves through the categories, and the

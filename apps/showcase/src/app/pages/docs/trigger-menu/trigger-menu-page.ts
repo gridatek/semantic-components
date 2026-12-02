@@ -16,6 +16,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { CommandsTriggerMenuDemoContainer } from './demos/commands-trigger-menu-demo-container';
@@ -29,6 +30,7 @@ import { TriggerMenuUsageDemoContainer } from './demos/trigger-menu-usage-demo-c
 @Component({
   selector: 'app-trigger-menu-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTable,
     ScTableBody,
@@ -55,7 +57,7 @@ import { TriggerMenuUsageDemoContainer } from './demos/trigger-menu-usage-demo-c
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Trigger Menu</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Suggestions as you type a trigger — &#64; for people, / for commands —
           in a Token Input, a textarea or an input: a list at the character,
           filtered by what follows it; the one chosen becomes a token, or its

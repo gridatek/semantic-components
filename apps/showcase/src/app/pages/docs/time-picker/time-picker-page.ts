@@ -16,6 +16,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ConfirmTimePickerDemoContainer } from './demos/confirm-time-picker-demo-container';
@@ -34,6 +35,7 @@ import { TimePickerUsageDemoContainer } from './demos/time-picker-usage-demo-con
 @Component({
   selector: 'app-time-picker-page',
   imports: [
+    PageDescription,
     ConfirmTimePickerDemoContainer,
     StaysOpenTimePickerDemoContainer,
     ScKbd,
@@ -65,7 +67,7 @@ import { TimePickerUsageDemoContainer } from './demos/time-picker-usage-demo-con
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Time Picker</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A time typed in a Time Input, or picked in columns — hour, minute,
           second, AM/PM — in a popover beside it: on the input&apos;s clock,
           locale and limits. For a range&apos;s end, how long it makes.

@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScKbd, ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { InlineCitationUsageDemoContainer } from './demos/inline-citation-usage-demo-container';
 import { RtlInlineCitationDemoContainer } from './demos/rtl-inline-citation-demo-container';
@@ -10,6 +11,7 @@ import { RtlInlineCitationDemoContainer } from './demos/rtl-inline-citation-demo
 @Component({
   selector: 'app-inline-citation-page',
   imports: [
+    PageDescription,
     ScKbd,
     Anatomy,
     InlineCitationUsageDemoContainer,
@@ -23,7 +25,7 @@ import { RtlInlineCitationDemoContainer } from './demos/rtl-inline-citation-demo
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Inline Citation</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A source that sits in the sentence it supports, and opens on hover.
         </p>
       </div>

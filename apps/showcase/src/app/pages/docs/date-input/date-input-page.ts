@@ -16,6 +16,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ControlledDateInputDemoContainer } from './demos/controlled-date-input-demo-container';
@@ -31,6 +32,7 @@ import { UnavailableDateInputDemoContainer } from './demos/unavailable-date-inpu
 @Component({
   selector: 'app-date-input-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTable,
     ScTableBody,
@@ -59,7 +61,7 @@ import { UnavailableDateInputDemoContainer } from './demos/unavailable-date-inpu
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Date Input</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A date typed part by part — day, month, year — in the order of its
           locale. Each part is an input: a number pad on a phone, digits that
           move on by themselves, arrows that step. In a form, a

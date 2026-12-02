@@ -12,6 +12,7 @@ import {
   ScTypeset,
 } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { DescriptionsQueueDemoContainer } from './demos/descriptions-queue-demo-container';
 import { QueueUsageDemoContainer } from './demos/queue-usage-demo-container';
@@ -21,6 +22,7 @@ import { RtlQueueDemoContainer } from './demos/rtl-queue-demo-container';
 @Component({
   selector: 'app-queue-page',
   imports: [
+    PageDescription,
     Anatomy,
     DescriptionsQueueDemoContainer,
     QueueUsageDemoContainer,
@@ -41,7 +43,7 @@ import { RtlQueueDemoContainer } from './demos/rtl-queue-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Queue</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The agent&apos;s todo list, split into what is left and what is done.
           A todo moves from one section to the other when it is done.
         </p>

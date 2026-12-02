@@ -6,6 +6,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ButtonInfiniteScrollDemoContainer } from './demos/button-infinite-scroll-demo-container';
@@ -18,6 +19,7 @@ import { RtlInfiniteScrollDemoContainer } from './demos/rtl-infinite-scroll-demo
 @Component({
   selector: 'app-infinite-scroll-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTypeset,
     Anatomy,
@@ -36,7 +38,7 @@ import { RtlInfiniteScrollDemoContainer } from './demos/rtl-infinite-scroll-demo
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Infinite Scroll</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           More as the reader nears the end — or the start, for a chat — with
           whatever scrolls. It keeps asking until the content fills the box,
           keeps the reading place, and gives a feed its keys.

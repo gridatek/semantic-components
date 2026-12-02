@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AvatarEmptyDemoContainer } from './demos/avatar-empty-demo-container';
@@ -16,6 +17,7 @@ import { RtlEmptyDemoContainer } from './demos/rtl-empty-demo-container';
 @Component({
   selector: 'app-empty-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     EmptyUsageDemoContainer,
@@ -34,7 +36,7 @@ import { RtlEmptyDemoContainer } from './demos/rtl-empty-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Empty</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           What to show where there is nothing yet: what is empty, why, and what
           to do. In the look of the app&apos;s style.
         </p>

@@ -11,14 +11,36 @@ What search engines and link previews see of [semantic-components.com](https://s
 
 ## Prerendering, not a server
 
-Prerendering renders every page **once, at build** (on CI), and saves each as a plain `.html` file (`/docs/components/button/index.html`…), filled with its content. Those are static files: deployed to Cloudflare Pages exactly as today, on its free plan — no server to run or pay for. The JavaScript still loads and takes over (hydration), so the site works the same. Server-side rendering at each visit would need a running Node server; the docs are the same for everyone, so rendering them once at build is enough.
+Prerendering renders every page **once, at build** (on CI), and saves each as a plain `.html` file (`/docs/components/button/index.html`…), filled with its content. Those are static files: deployed to Cloudflare Pages exactly as today, on its free plan — no server to run or pay for. The JavaScript still loads and renders the page again, so the site works the same. Server-side rendering at each visit would need a running Node server; the docs are the same for everyone, so rendering them once at build is enough.
+
+## Done: prerendering (2026-12-02)
+
+- **The `prerender` build configuration** (`npx nx build showcase -c prerender`, `apps/showcase/project.json`): Angular's static output (`outputMode: 'static'`), every route prerendered — its routes in `app-routes-server-prerender.ts`, swapped in for `app.routes.server.ts`. `deploy.yml` builds it and deploys `dist/apps/showcase/browser` as before.
+- **The demo routes stay in the browser** (`/demos/…`, the iframes' and the tests' pages, over a thousand): they get the client-rendered shell, `index.csr.html`, through `apps/showcase/public/_redirects` (Cloudflare Pages).
+- **No hydration**: the build keeps the client entry (`main.ts`), which renders each page again over the prerendered HTML. The style comes from the visitor's `sc-style` cookie, which a build can't know: hydrating would keep the build's classes. The `ssr` configuration (`main-ssr.ts`) stays the hydrating one.
+- **Unknown paths** get the root `index.html` (the home page's HTML, Cloudflare's fallback), then the app — as before, with no "not found" page yet.
+- **The check**: `apps/showcase-e2e/src/pages/prerender.spec.ts`, JavaScript off, against the build served as static files (`PRERENDER=1 BASE_URL=<its server>`).
+
+## Done: each page's tags (2026-12-02)
+
+- **The router's title strategy** (`PageMetaTitleStrategy`, `apps/showcase/src/app/services/page-meta.ts`): at each navigation, the route's `title`, and with it the canonical link and `og:url` (`https://semantic-components.com` + the path), `og:title`, `twitter:title`, `og:type`, `og:site_name`, the preview image and `twitter:card` (`summary_large_image`) — and the site's description until the page gives its own.
+- **The description is the page's lead paragraph**, the `<p>` under its `<h1>`: marked `appPageDescription` (`components/page-description`), its text becomes `description`, `og:description` and `twitter:description`. One text, written once, on the page — a new page marks its lead paragraph. Without one (`/customize`): the site's description.
+- **The preview image**: `apps/showcase/public/images/og.png` (1200×630), the same for every page.
+- **`index.html`**: "Semantic Components" and the site's description, until the app runs.
+- **The checks**: `apps/showcase-e2e/src/pages/page-meta.spec.ts` (the app, moving between pages) and `prerender.spec.ts` (the tags in the prerendered HTML).
+
+## Done: sitemap and robots.txt (2026-12-02)
+
+- **`scripts/sitemap.mjs`**, run after the prerender build (`deploy.yml`, "Write the sitemap"), writes `sitemap.xml` into `dist/apps/showcase/browser`: every route Angular prerendered (`prerendered-routes.json`), but the redirects (a `refresh` meta tag) and the pages with no `<h1>` (a layout with no page at its address — none now: `/docs/utilities` redirects to its first page). A new page is in it once it's routed.
+- **`apps/showcase/public/robots.txt`**: everything allowed, and the sitemap's address.
+- **The check**: `prerender.spec.ts` (both are real files; the sitemap lists the pages, not the demos nor the redirects).
 
 ## The plan, by impact
 
-1. **Prerender every page at build** — a real HTML page per route, with its content. The `ssr` build configuration already exists and CI tests it (the `ssr` jobs): prerender its routes (Angular's static output, the component pages' paths from `components.json`) and deploy that output to Cloudflare Pages instead of the empty shell. By far the biggest win.
-2. **A title, description and canonical link per page**, with Open Graph and Twitter tags and a preview image: from the route's data (Angular's `Title` and `Meta`), the component pages' descriptions from `components.json`. Rendered into the prerendered HTML by 1.
-3. **A `sitemap.xml` generated at build** from the routes and `components.json`, and a `robots.txt` pointing to it (in `apps/showcase/public`). Then submit the sitemap in Google Search Console.
-4. **`index.html`'s default title and description**: "Semantic Components" and the library's one-line description, for any page without its own.
+1. ~~**Prerender every page at build**~~ — done, above.
+2. ~~**A title, description and canonical link per page**~~ — done, below.
+3. ~~**A `sitemap.xml` generated at build**~~ — done, below. Left: submit the sitemap in Google Search Console.
+4. ~~**`index.html`'s default title and description**~~ — done, below.
 
 Later, once the above is in: structured data (JSON-LD, `SoftwareSourceCode` for the library), and checking Search Console for what Google indexes.
 

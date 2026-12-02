@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ScKbd, ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { LinearStepperDemoContainer } from './demos/linear-stepper-demo-container';
@@ -14,6 +15,7 @@ import { VerticalStepperDemoContainer } from './demos/vertical-stepper-demo-cont
 @Component({
   selector: 'app-stepper-page',
   imports: [
+    PageDescription,
     RouterLink,
     ScKbd,
     ScLink,
@@ -32,7 +34,7 @@ import { VerticalStepperDemoContainer } from './demos/vertical-stepper-demo-cont
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Stepper</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A flow in steps — sign-up, checkout, a form too long for one screen:
           each step a tab and its panel, in order if you like, each step&apos;s
           form valid before the next. It looks like the

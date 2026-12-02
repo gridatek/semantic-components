@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { CapsLockPasswordGroupDemoContainer } from './demos/caps-lock-password-group-demo-container';
@@ -17,6 +18,7 @@ import { VisiblePasswordGroupDemoContainer } from './demos/visible-password-grou
 @Component({
   selector: 'app-password-group-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     PasswordGroupUsageDemoContainer,
@@ -36,7 +38,7 @@ import { VisiblePasswordGroupDemoContainer } from './demos/visible-password-grou
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Password Group</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A password input in its box, with a button to show or hide the
           password — the caret stays in the input — and one to generate a strong
           one, on your Signal Form. In a scField, as any input: its label and

@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BasicProgressDemoContainer } from './demos/basic-progress-demo-container';
@@ -16,6 +17,7 @@ import { StepsProgressDemoContainer } from './demos/steps-progress-demo-containe
 @Component({
   selector: 'app-progress-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     ProgressUsageDemoContainer,
@@ -34,7 +36,7 @@ import { StepsProgressDemoContainer } from './demos/steps-progress-demo-containe
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Progress</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           How far a task has gone, as a bar or a circle. In the look of the
           app&apos;s style.
         </p>

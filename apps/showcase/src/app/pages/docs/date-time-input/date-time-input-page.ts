@@ -16,6 +16,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ControlledDateTimeInputDemoContainer } from './demos/controlled-date-time-input-demo-container';
@@ -31,6 +32,7 @@ import { RtlDateTimeInputDemoContainer } from './demos/rtl-date-time-input-demo-
 @Component({
   selector: 'app-date-time-input-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTable,
     ScTableBody,
@@ -59,7 +61,7 @@ import { RtlDateTimeInputDemoContainer } from './demos/rtl-date-time-input-demo-
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Date Time Input</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A date and a time typed part by part — day, month, year, hour, minute,
           AM/PM — in the order and on the clock of its locale, as the Date and
           Time Inputs. In a form, a Temporal.PlainDateTime; in a Date Time

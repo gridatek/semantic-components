@@ -8,6 +8,7 @@ import {
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BarChartUsageDemoContainer } from './demos/bar-chart-usage-demo-container';
 import { CustomLabelBarChartDemoContainer } from './demos/custom-label-bar-chart-demo-container';
@@ -21,6 +22,7 @@ import { StackedBarChartDemoContainer } from './demos/stacked-bar-chart-demo-con
 @Component({
   selector: 'app-bar-chart-page',
   imports: [
+    PageDescription,
     ScKbd,
     BarChartUsageDemoContainer,
     Anatomy,
@@ -42,7 +44,7 @@ import { StackedBarChartDemoContainer } from './demos/stacked-bar-chart-demo-con
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Bar Chart</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Series as bars: side by side, stacked, below 0; each corner's radius
           of your choice. Each series' name and color come from the chart's
           config; the keyboard moves through the categories, and the tooltip

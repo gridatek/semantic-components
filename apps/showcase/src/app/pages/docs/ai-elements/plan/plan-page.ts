@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { DetailsPlanDemoContainer } from './demos/details-plan-demo-container';
 import { PlanUsageDemoContainer } from './demos/plan-usage-demo-container';
@@ -11,6 +12,7 @@ import { RtlPlanDemoContainer } from './demos/rtl-plan-demo-container';
 @Component({
   selector: 'app-plan-page',
   imports: [
+    PageDescription,
     Anatomy,
     DetailsPlanDemoContainer,
     PlanUsageDemoContainer,
@@ -24,7 +26,7 @@ import { RtlPlanDemoContainer } from './demos/rtl-plan-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Plan</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The steps the agent decides on before it starts, and how far it has
           got. Each step is done, running or pending, and the title counts how
           many are done.

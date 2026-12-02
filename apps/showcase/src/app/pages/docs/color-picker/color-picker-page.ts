@@ -16,6 +16,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AllFeaturesColorPickerDemoContainer } from './demos/all-features-color-picker-demo-container';
@@ -33,6 +34,7 @@ import { SpacesColorPickerDemoContainer } from './demos/spaces-color-picker-demo
 @Component({
   selector: 'app-color-picker-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTable,
     ScTableBody,
@@ -63,7 +65,7 @@ import { SpacesColorPickerDemoContainer } from './demos/spaces-color-picker-demo
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Color Picker</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A colour, picked on an area, sliders, fields, presets or the screen —
           in HSV, HSL, sRGB or OKLCH, held to a gamut. Its value is a CSS
           colour; a form field.

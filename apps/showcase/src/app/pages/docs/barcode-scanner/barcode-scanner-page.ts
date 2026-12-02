@@ -8,6 +8,7 @@ import {
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { DocCode } from '../../../components/doc-code/doc-code';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BarcodeScannerUsageDemoContainer } from './demos/barcode-scanner-usage-demo-container';
@@ -19,6 +20,7 @@ import { RtlBarcodeScannerDemoContainer } from './demos/rtl-barcode-scanner-demo
 @Component({
   selector: 'app-barcode-scanner-page',
   imports: [
+    PageDescription,
     ScLink,
     ScTypeset,
     Anatomy,
@@ -38,7 +40,7 @@ import { RtlBarcodeScannerDemoContainer } from './demos/rtl-barcode-scanner-demo
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Barcode Scanner</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Reads barcodes and QR codes from the camera or a picture, each code
           outlined where it is; with the browser&apos;s BarcodeDetector, or
           barcode-detector&apos;s where it has none.

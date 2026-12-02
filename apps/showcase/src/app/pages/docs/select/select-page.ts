@@ -3,6 +3,7 @@ import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ApiTable } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { DisabledSelectDemoContainer } from './demos/disabled-select-demo-container';
 import { GroupsSelectDemoContainer } from './demos/groups-select-demo-container';
@@ -21,6 +22,7 @@ interface ScApiRow {
 @Component({
   selector: 'app-select-page',
   imports: [
+    PageDescription,
     ScKbd,
     ApiTable,
     Anatomy,
@@ -38,7 +40,7 @@ interface ScApiRow {
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Select</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A choice among a short list of options: a trigger showing the value,
           the options in a popup below it. In the look of the app&apos;s style,
           with Signal Forms. For a long list to filter, use a Combobox; for

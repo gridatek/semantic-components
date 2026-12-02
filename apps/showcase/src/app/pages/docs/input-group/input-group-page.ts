@@ -3,6 +3,7 @@ import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ApiTable } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BlockEndInputGroupDemoContainer } from './demos/block-end-input-group-demo-container';
 import { BlockStartInputGroupDemoContainer } from './demos/block-start-input-group-demo-container';
@@ -30,6 +31,7 @@ interface ScApiRow {
 @Component({
   selector: 'app-input-group-page',
   imports: [
+    PageDescription,
     ApiTable,
     Anatomy,
     InputGroupUsageDemoContainer,
@@ -55,7 +57,7 @@ interface ScApiRow {
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Input Group</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           An input or a textarea with icons, text and buttons in one box: beside
           it, above or below. In the look of the app&apos;s style; a click on an
           addon focuses the field. To join a field with buttons outside its box,

@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { RtlTestResultsDemoContainer } from './demos/rtl-test-results-demo-container';
 import { SuitesTestResultsDemoContainer } from './demos/suites-test-results-demo-container';
@@ -11,6 +12,7 @@ import { TestResultsUsageDemoContainer } from './demos/test-results-usage-demo-c
 @Component({
   selector: 'app-test-results-page',
   imports: [
+    PageDescription,
     Anatomy,
     RouterLink,
     RtlTestResultsDemoContainer,
@@ -24,7 +26,7 @@ import { TestResultsUsageDemoContainer } from './demos/test-results-usage-demo-c
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Test Results</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A test run by the agent. The summary line counts what passed and
           failed; open it to see each suite, its tests, and the error for each
           failure.

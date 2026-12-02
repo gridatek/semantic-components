@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { RtlSourcesDemoContainer } from './demos/rtl-sources-demo-container';
 import { SourcesUsageDemoContainer } from './demos/sources-usage-demo-container';
@@ -10,6 +11,7 @@ import { SourcesUsageDemoContainer } from './demos/sources-usage-demo-container'
 @Component({
   selector: 'app-sources-page',
   imports: [
+    PageDescription,
     Anatomy,
     RouterLink,
     RtlSourcesDemoContainer,
@@ -22,7 +24,7 @@ import { SourcesUsageDemoContainer } from './demos/sources-usage-demo-container'
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Sources</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The links the agent used for a reply: a line that says how many there
           are, like &quot;Used 3 sources&quot;, and opens into a link for each.
         </p>

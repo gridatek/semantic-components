@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AvatarSkeletonDemoContainer } from './demos/avatar-skeleton-demo-container';
@@ -15,6 +16,7 @@ import { TextSkeletonDemoContainer } from './demos/text-skeleton-demo-container'
 @Component({
   selector: 'app-skeleton-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     SkeletonUsageDemoContainer,
@@ -32,7 +34,7 @@ import { TextSkeletonDemoContainer } from './demos/text-skeleton-demo-container'
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Skeleton</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A placeholder while content loads. In the look of the app&apos;s
           style.
         </p>

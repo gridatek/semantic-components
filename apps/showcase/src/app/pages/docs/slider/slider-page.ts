@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ControlledSliderDemoContainer } from './demos/controlled-slider-demo-container';
@@ -15,6 +16,7 @@ import { VerticalSliderDemoContainer } from './demos/vertical-slider-demo-contai
 @Component({
   selector: 'app-slider-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -33,7 +35,7 @@ import { VerticalSliderDemoContainer } from './demos/vertical-slider-demo-contai
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Slider</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A native range input, its track and thumb in the look of the
           app&apos;s style.
         </p>

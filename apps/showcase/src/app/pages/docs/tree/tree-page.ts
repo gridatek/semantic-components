@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { CheckboxesTreeDemoContainer } from './demos/checkboxes-tree-demo-container';
@@ -17,6 +18,7 @@ import { TreeUsageDemoContainer } from './demos/tree-usage-demo-container';
 @Component({
   selector: 'app-tree-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTypeset,
     Anatomy,
@@ -37,7 +39,7 @@ import { TreeUsageDemoContainer } from './demos/tree-usage-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Tree</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A hierarchy of files, pages or choices, its branches opening on their
           children — files in folders, pages in a docs sidebar. Start with
           nested items; add selection, checkboxes, links or children loaded on

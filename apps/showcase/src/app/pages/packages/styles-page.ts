@@ -26,6 +26,7 @@ import {
   ScCodeBlockTitle,
 } from '@semantic-components/ui/code-block';
 import { SiCheckIcon, SiCopyIcon } from '@semantic-icons/lucide-icons';
+import { PageDescription } from '../../components/page-description/page-description';
 import { TocHeading } from '../../components/toc/toc-heading';
 import { STYLES as STYLE_CLASSES } from '../../styles';
 
@@ -58,6 +59,7 @@ const STYLES: { name: ScStyleName; description: string }[] = [
 @Component({
   selector: 'app-styles-page',
   imports: [
+    PageDescription,
     NgTemplateOutlet,
     RouterLink,
     ScBadge,
@@ -130,7 +132,10 @@ const STYLES: { name: ScStyleName; description: string }[] = [
     <div class="space-y-12">
       <div class="space-y-4">
         <h1 scTypeset>Styles</h1>
-        <p class="text-muted-foreground text-lg text-balance">
+        <p
+          appPageDescription
+          class="text-muted-foreground text-lg text-balance"
+        >
           A style is the look of the components: shadcn/ui&apos;s eight styles,
           one entry point each. It holds every component&apos;s classes —
           corners, spacing, sizes, rings, shadows — and leaves the colors to

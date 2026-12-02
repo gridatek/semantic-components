@@ -6,6 +6,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ExportSignaturePadDemoContainer } from './demos/export-signature-pad-demo-container';
@@ -19,6 +20,7 @@ import { TypeSignaturePadDemoContainer } from './demos/type-signature-pad-demo-c
 @Component({
   selector: 'app-signature-pad-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTypeset,
     Anatomy,
@@ -38,7 +40,7 @@ import { TypeSignaturePadDemoContainer } from './demos/type-signature-pad-demo-c
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Signature Pad</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Sign with a pen, a mouse or a finger: one part, ink that follows the
           pen, the strokes as a value to store and draw again — and exported,
           trimmed to the ink.

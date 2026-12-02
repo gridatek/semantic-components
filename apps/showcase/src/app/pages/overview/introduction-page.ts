@@ -18,11 +18,13 @@ import {
   ScCodeBlockContent,
 } from '@semantic-components/ui/code-block';
 import { DocCode } from '../../components/doc-code/doc-code';
+import { PageDescription } from '../../components/page-description/page-description';
 import { TocHeading } from '../../components/toc/toc-heading';
 
 @Component({
   selector: 'app-introduction-page',
   imports: [
+    PageDescription,
     DocCode,
     RouterLink,
     ScBadge,
@@ -44,7 +46,10 @@ import { TocHeading } from '../../components/toc/toc-heading';
     <div class="space-y-12">
       <div class="space-y-4">
         <h1 scTypeset>Introduction</h1>
-        <p class="text-muted-foreground text-lg text-balance">
+        <p
+          appPageDescription
+          class="text-muted-foreground text-lg text-balance"
+        >
           An accessible, semi-headless UI library for Angular: the component
           logic decoupled from its look — shadcn/ui&apos;s eight styles, or your
           own — with Tailwind CSS.

@@ -7,6 +7,7 @@ import {
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ChatVirtualListDemoContainer } from './demos/chat-virtual-list-demo-container';
@@ -22,6 +23,7 @@ import { VirtualListUsageDemoContainer } from './demos/virtual-list-usage-demo-c
 @Component({
   selector: 'app-virtual-list-page',
   imports: [
+    PageDescription,
     ScTypeset,
     Anatomy,
     ApiTable,
@@ -43,7 +45,7 @@ import { VirtualListUsageDemoContainer } from './demos/virtual-list-usage-demo-c
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Virtual List</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A long list rendered only where it is seen — rows measured as they
           render, in a box or the page, down, along or in lanes; a chat that
           opens at its end. On TanStack Virtual&apos;s engine.

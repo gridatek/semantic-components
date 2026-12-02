@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { DisabledRangeSliderDemoContainer } from './demos/disabled-range-slider-demo-container';
@@ -16,6 +17,7 @@ import { VerticalRangeSliderDemoContainer } from './demos/vertical-range-slider-
 @Component({
   selector: 'app-range-slider-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -35,7 +37,7 @@ import { VerticalRangeSliderDemoContainer } from './demos/vertical-range-slider-
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Range Slider</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A range on one track: two thumbs that never cross, in the look of the
           app&apos;s Slider. The value is the pair — one Signal Forms field.
         </p>

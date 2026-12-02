@@ -1,15 +1,16 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
+import { PageDescription } from '../../components/page-description/page-description';
 import { TocHeading } from '../../components/toc/toc-heading';
 
 @Component({
   selector: 'app-mcp-server-page',
-  imports: [TocHeading, ScTypeset],
+  imports: [PageDescription, TocHeading, ScTypeset],
   template: `
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>MCP Server</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           <code scTypeset>&#64;semantic-components/mcp-server</code>
           — the library&apos;s documentation for AI coding assistants (Claude
           Code, Cursor, Copilot…), over the Model Context Protocol, so they

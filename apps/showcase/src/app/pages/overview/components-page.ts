@@ -14,12 +14,14 @@ import {
   ScTypeset,
 } from '@semantic-components/ui';
 import { ComponentStatusBadge } from '../../components/component-status-badge/component-status-badge';
+import { PageDescription } from '../../components/page-description/page-description';
 import { ComponentCategory, docsPath } from '../../data/components';
 import { ComponentsService } from '../../services/components-service';
 
 @Component({
   selector: 'app-components-page',
   imports: [
+    PageDescription,
     RouterLink,
     ComponentStatusBadge,
     ScBadge,
@@ -32,7 +34,7 @@ import { ComponentsService } from '../../services/components-service';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Components</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Beautifully designed components built with Angular ARIA and Tailwind
           CSS.
         </p>

@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BasicContextMenuDemoContainer } from './demos/basic-context-menu-demo-container';
@@ -19,6 +20,7 @@ import { SubmenuContextMenuDemoContainer } from './demos/submenu-context-menu-de
 @Component({
   selector: 'app-context-menu-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -41,7 +43,7 @@ import { SubmenuContextMenuDemoContainer } from './demos/submenu-context-menu-de
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Context Menu</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A menu at the pointer, opened by a right-click on an area — a long
           press on touch, <kbd scKbd>Shift + F10</kbd> or the Menu key on the
           focused area. In the look of the app&apos;s style.

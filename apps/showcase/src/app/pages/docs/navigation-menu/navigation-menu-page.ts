@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AlignNavigationMenuDemoContainer } from './demos/align-navigation-menu-demo-container';
@@ -13,6 +14,7 @@ import { SeparateNavigationMenuDemoContainer } from './demos/separate-navigation
 @Component({
   selector: 'app-navigation-menu-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -29,7 +31,7 @@ import { SeparateNavigationMenuDemoContainer } from './demos/separate-navigation
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Navigation Menu</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Site navigation with panels of links: opened by hover, click or
           keyboard, in one box that moves from item to item.
         </p>

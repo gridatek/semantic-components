@@ -17,12 +17,14 @@ import {
 } from '@semantic-icons/lucide-icons';
 import { DocCode } from '../../components/doc-code/doc-code';
 import { PackageManagerInstall } from '../../components/package-manager-install/package-manager-install';
+import { PageDescription } from '../../components/page-description/page-description';
 import { TocHeading } from '../../components/toc/toc-heading';
 import { ButtonUsageDemoContainer } from '../docs/button/demos/button-usage-demo-container';
 
 @Component({
   selector: 'app-get-started-page',
   imports: [
+    PageDescription,
     DocCode,
     RouterLink,
     ScLink,
@@ -46,7 +48,7 @@ import { ButtonUsageDemoContainer } from '../docs/button/demos/button-usage-demo
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Get started</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Everything an Angular app needs for the components: Angular Aria and
           the CDK, Tailwind CSS, the utilities and the font, then the packages
           and your styles.css.

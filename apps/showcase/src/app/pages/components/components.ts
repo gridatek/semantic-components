@@ -14,6 +14,7 @@ import {
   ScToggleGroupItem,
 } from '@semantic-components/ui';
 import { ComponentStatusBadge } from '../../components/component-status-badge/component-status-badge';
+import { PageDescription } from '../../components/page-description/page-description';
 import { ComponentCategory, docsPath } from '../../data/components';
 import { ComponentsService } from '../../services/components-service';
 
@@ -21,6 +22,7 @@ import { ComponentsService } from '../../services/components-service';
 @Component({
   selector: 'app-components',
   imports: [
+    PageDescription,
     ComponentStatusBadge,
     RouterLink,
     ScBadge,
@@ -38,7 +40,10 @@ import { ComponentsService } from '../../services/components-service';
       >
         Components
       </h1>
-      <p class="text-foreground max-w-2xl text-base text-balance sm:text-lg">
+      <p
+        appPageDescription
+        class="text-foreground max-w-2xl text-base text-balance sm:text-lg"
+      >
         Beautifully designed components built with Angular Aria and Tailwind CSS
         — directives on your own elements, in the look of your style.
       </p>

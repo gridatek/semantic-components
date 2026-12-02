@@ -12,6 +12,7 @@ import {
   ScTypeset,
 } from '@semantic-components/ui';
 import { DocCode } from '../../components/doc-code/doc-code';
+import { PageDescription } from '../../components/page-description/page-description';
 import { TocHeading } from '../../components/toc/toc-heading';
 
 interface EntryPoint {
@@ -26,6 +27,7 @@ interface EntryPoint {
 @Component({
   selector: 'app-ui-package-page',
   imports: [
+    PageDescription,
     DocCode,
     RouterLink,
     ScLink,
@@ -43,7 +45,7 @@ interface EntryPoint {
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>UI</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           <code scTypeset>&#64;semantic-components/ui</code>
           — the components, the layouts and the utilities. The light ones in one
           entry point; those built on another library in entry points of their

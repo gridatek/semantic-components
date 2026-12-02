@@ -1,6 +1,16 @@
 import { expect, test } from '../test';
 
 test.describe('Docs layout', () => {
+  test('a group’s own address opens its first page, not an empty layout', async ({
+    page,
+  }) => {
+    await page.goto('/docs/utilities');
+    await expect(page).toHaveURL(/\/docs\/utilities\/focus-trap$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Focus Trap',
+    );
+  });
+
   test('the sidebar’s scrollbar is the list’s — the rail at its edge doesn’t take it', async ({
     page,
     browserName,

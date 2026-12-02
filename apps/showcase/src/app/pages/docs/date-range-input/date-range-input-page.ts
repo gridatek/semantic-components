@@ -6,6 +6,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ControlledDateRangeInputDemoContainer } from './demos/controlled-date-range-input-demo-container';
@@ -19,6 +20,7 @@ import { RtlDateRangeInputDemoContainer } from './demos/rtl-date-range-input-dem
 @Component({
   selector: 'app-date-range-input-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTypeset,
     Anatomy,
@@ -38,7 +40,7 @@ import { RtlDateRangeInputDemoContainer } from './demos/rtl-date-range-input-dem
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Date Range Input</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A range of days typed in one box: your two Date Inputs, start and end,
           named by you. In a form, a range of Temporal.PlainDate; in a Date
           Range Picker, the picker&apos;s field.

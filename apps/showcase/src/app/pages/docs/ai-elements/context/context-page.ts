@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { ContextUsageDemoContainer } from './demos/context-usage-demo-container';
 import { RtlContextDemoContainer } from './demos/rtl-context-demo-container';
@@ -10,6 +11,7 @@ import { RtlContextDemoContainer } from './demos/rtl-context-demo-container';
 @Component({
   selector: 'app-context-page',
   imports: [
+    PageDescription,
     Anatomy,
     ContextUsageDemoContainer,
     RouterLink,
@@ -22,7 +24,7 @@ import { RtlContextDemoContainer } from './demos/rtl-context-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Context</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           How much of the model&apos;s context window the conversation has used.
         </p>
       </div>

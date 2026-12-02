@@ -23,6 +23,7 @@ import { SiCheckIcon, SiCopyIcon } from '@semantic-icons/lucide-icons';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { PackageManagerInstall } from '../../../components/package-manager-install/package-manager-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import {
   type ApiPart,
   PartsTable,
@@ -46,6 +47,7 @@ import { ViewEditorDemoContainer } from './demos/view-editor-demo-container';
 @Component({
   selector: 'app-editor-page',
   imports: [
+    PageDescription,
     RouterLink,
     ScCodeBlock,
     ScCodeBlockHeader,
@@ -88,7 +90,7 @@ import { ViewEditorDemoContainer } from './demos/view-editor-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Editor</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A rich text editor for articles, posts and notes, built on Tiptap:
           headings, lists and task lists, code blocks and links, with tables,
           images, search and replace and more as features you add. Its value is

@@ -1,16 +1,17 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { DocCode } from '../../components/doc-code/doc-code';
+import { PageDescription } from '../../components/page-description/page-description';
 import { TocHeading } from '../../components/toc/toc-heading';
 
 @Component({
   selector: 'app-ssr-page',
-  imports: [DocCode, ScLink, ScTypeset, TocHeading],
+  imports: [PageDescription, DocCode, ScLink, ScTypeset, TocHeading],
   template: `
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Server-side rendering</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The components render on the server and hydrate in the browser without
           a mismatch: Angular SSR, prerendered or per request, works as it is.
           The user&apos;s choices — theme, sidebar, language — are cookies, so

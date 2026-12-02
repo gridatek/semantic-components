@@ -16,6 +16,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { CodecTokenInputDemoContainer } from './demos/codec-token-input-demo-container';
@@ -31,6 +32,7 @@ import { TokenInputUsageDemoContainer } from './demos/token-input-usage-demo-con
 @Component({
   selector: 'app-token-input-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTable,
     ScTableBody,
@@ -59,7 +61,7 @@ import { TokenInputUsageDemoContainer } from './demos/token-input-usage-demo-con
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Token Input</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A text field that holds tokens in its text — people mentioned, files
           attached to a prompt — each moving, deleting and copying whole. With a
           Trigger Menu, typing &#64; or / suggests them.

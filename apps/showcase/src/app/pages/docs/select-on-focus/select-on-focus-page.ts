@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { KeyboardSelectOnFocusDemoContainer } from './demos/keyboard-select-on-focus-demo-container';
@@ -10,6 +11,7 @@ import { SelectOnFocusUsageDemoContainer } from './demos/select-on-focus-usage-d
 @Component({
   selector: 'app-select-on-focus-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     KeyboardSelectOnFocusDemoContainer,
@@ -22,7 +24,7 @@ import { SelectOnFocusUsageDemoContainer } from './demos/select-on-focus-usage-d
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Select On Focus</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A directive that automatically selects input text on focus.
           Configurable to respond to specific focus origins.
         </p>

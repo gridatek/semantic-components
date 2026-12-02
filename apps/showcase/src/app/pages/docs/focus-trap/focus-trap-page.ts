@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import BasicFocusTrapDemoContainer from './demos/basic-focus-trap-demo-container';
@@ -10,6 +11,7 @@ import { FocusTrapUsageDemoContainer } from './demos/focus-trap-usage-demo-conta
 @Component({
   selector: 'app-focus-trap-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -23,7 +25,7 @@ import { FocusTrapUsageDemoContainer } from './demos/focus-trap-usage-demo-conta
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Focus Trap</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A directive that keeps focus inside an element while it is shown — the
           dialog, alert dialog, drawer, sheet and popover use it.
         </p>

@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AlignmentsPopoverDemoContainer } from './demos/alignments-popover-demo-container';
@@ -16,6 +17,7 @@ import { SidesPopoverDemoContainer } from './demos/sides-popover-demo-container'
 @Component({
   selector: 'app-popover-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -35,7 +37,7 @@ import { SidesPopoverDemoContainer } from './demos/sides-popover-demo-container'
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Popover</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Rich content in a panel beside its trigger: a dialog, modal or not,
           opened by a click or a hover. In the look of the app&apos;s style.
         </p>

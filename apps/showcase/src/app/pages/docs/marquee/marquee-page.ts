@@ -6,6 +6,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { MarqueeUsageDemoContainer } from './demos/marquee-usage-demo-container';
@@ -18,6 +19,7 @@ import { VerticalMarqueeDemoContainer } from './demos/vertical-marquee-demo-cont
 @Component({
   selector: 'app-marquee-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTypeset,
     Anatomy,
@@ -36,7 +38,7 @@ import { VerticalMarqueeDemoContainer } from './demos/vertical-marquee-demo-cont
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Marquee</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Your content written once and repeated to fill, at a speed in pixels a
           second, in four directions; it waits under the pointer and with focus,
           pauses on a button, and stands still for reduced motion.

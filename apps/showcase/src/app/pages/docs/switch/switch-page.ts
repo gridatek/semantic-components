@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ChoiceCardSwitchDemoContainer } from './demos/choice-card-switch-demo-container';
@@ -18,6 +19,7 @@ import { SwitchUsageDemoContainer } from './demos/switch-usage-demo-container';
 @Component({
   selector: 'app-switch-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -39,7 +41,7 @@ import { SwitchUsageDemoContainer } from './demos/switch-usage-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Switch</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A native checkbox shown as a switch, drawn by itself, in the look of
           the app&apos;s style.
         </p>

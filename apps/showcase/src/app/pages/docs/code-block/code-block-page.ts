@@ -12,6 +12,7 @@ import { SiCheckIcon, SiCopyIcon } from '@semantic-icons/lucide-icons';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ActionsCodeBlockDemoContainer } from './demos/actions-code-block-demo-container';
@@ -36,6 +37,7 @@ import { WrapCodeBlockDemoContainer } from './demos/wrap-code-block-demo-contain
 @Component({
   selector: 'app-code-block-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     CodeBlockUsageDemoContainer,
@@ -73,7 +75,7 @@ import { WrapCodeBlockDemoContainer } from './demos/wrap-code-block-demo-contain
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Code Block</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Code to read and copy: a header (title, actions), the code —
           highlighted, numbered, wrapped, its lines marked — and a footer. In
           the look of the app&apos;s style.

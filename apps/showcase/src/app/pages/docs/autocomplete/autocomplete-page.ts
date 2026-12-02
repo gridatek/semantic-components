@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ScKbd, ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AsyncAutocompleteDemoContainer } from './demos/async-autocomplete-demo-container';
@@ -19,6 +20,7 @@ import { RtlAutocompleteDemoContainer } from './demos/rtl-autocomplete-demo-cont
 @Component({
   selector: 'app-autocomplete-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScLink,
     RouterLink,
@@ -42,7 +44,7 @@ import { RtlAutocompleteDemoContainer } from './demos/rtl-autocomplete-demo-cont
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Autocomplete</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Free text with suggestions: the value is what is typed, and a
           suggestion picked completes it. When the value must be one of the
           options, use the Combobox.

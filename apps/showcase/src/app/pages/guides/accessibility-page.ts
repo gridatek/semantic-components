@@ -2,16 +2,25 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScKbd, ScLink, ScTypeset } from '@semantic-components/ui';
 import { DocCode } from '../../components/doc-code/doc-code';
+import { PageDescription } from '../../components/page-description/page-description';
 import { TocHeading } from '../../components/toc/toc-heading';
 
 @Component({
   selector: 'app-accessibility-page',
-  imports: [DocCode, RouterLink, ScKbd, ScLink, ScTypeset, TocHeading],
+  imports: [
+    PageDescription,
+    DocCode,
+    RouterLink,
+    ScKbd,
+    ScLink,
+    ScTypeset,
+    TocHeading,
+  ],
   template: `
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Accessibility</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Every component is built to WCAG AA: native elements first, the
           WAI-ARIA pattern where there is one, complete keyboard use, visible
           focus that is never trapped, and every page checked by axe in light

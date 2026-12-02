@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { ChatUsageDemoContainer } from './demos/chat-usage-demo-container';
 import { RtlChatDemoContainer } from './demos/rtl-chat-demo-container';
@@ -10,6 +11,7 @@ import { RtlChatDemoContainer } from './demos/rtl-chat-demo-container';
 @Component({
   selector: 'app-chat-page',
   imports: [
+    PageDescription,
     Anatomy,
     ChatUsageDemoContainer,
     RouterLink,
@@ -22,7 +24,7 @@ import { RtlChatDemoContainer } from './demos/rtl-chat-demo-container';
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Chat</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The thread of a conversation with the agent. The Message Scroller
           keeps your place while the reply streams.
         </p>

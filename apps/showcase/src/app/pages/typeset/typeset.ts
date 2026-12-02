@@ -11,6 +11,7 @@ import {
   ScTabsPanelContent,
   ScTabsTab,
 } from '@semantic-components/ui';
+import { PageDescription } from '../../components/page-description/page-description';
 import {
   ARTICLE_SAMPLE,
   CHANGELOG_SAMPLE,
@@ -36,6 +37,7 @@ interface Sample {
 @Component({
   selector: 'app-typeset',
   imports: [
+    PageDescription,
     RouterLink,
     ScBubble,
     ScBubbleContent,
@@ -56,7 +58,10 @@ interface Sample {
       >
         Typeset
       </h1>
-      <p class="text-foreground max-w-2xl text-base text-balance sm:text-lg">
+      <p
+        appPageDescription
+        class="text-foreground max-w-2xl text-base text-balance sm:text-lg"
+      >
         Styles for the text you don't write the markup of — docs, a chat answer,
         an article. One CSS file: put your content in a container, and every
         heading, list, table and code block in it is set.

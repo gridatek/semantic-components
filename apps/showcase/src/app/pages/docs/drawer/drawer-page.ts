@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { DrawerUsageDemoContainer } from './demos/drawer-usage-demo-container';
@@ -16,6 +17,7 @@ import { SwipeHandleDrawerDemoContainer } from './demos/swipe-handle-drawer-demo
 @Component({
   selector: 'app-drawer-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -35,7 +37,7 @@ import { SwipeHandleDrawerDemoContainer } from './demos/swipe-handle-drawer-demo
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Drawer</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A panel at the edge of the screen that a swipe dismisses — or moves
           between its snap points. In the look of the app&apos;s style.
         </p>

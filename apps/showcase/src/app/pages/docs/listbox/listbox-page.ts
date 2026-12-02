@@ -16,6 +16,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ActivationListboxDemoContainer } from './demos/activation-listbox-demo-container';
@@ -38,6 +39,7 @@ import { VirtualFocusListboxDemoContainer } from './demos/virtual-focus-listbox-
 @Component({
   selector: 'app-listbox-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTable,
     ScTableBody,
@@ -73,7 +75,7 @@ import { VirtualFocusListboxDemoContainer } from './demos/virtual-focus-listbox-
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Listbox</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           One option or several, chosen from a list always in view — like a
           native select with several rows. In a form, the value chosen, or the
           values.

@@ -3,6 +3,7 @@ import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { DataTableUsageDemoContainer } from './demos/data-table-usage-demo-container';
@@ -14,6 +15,7 @@ import { RtlDataTableDemoContainer } from './demos/rtl-data-table-demo-container
 @Component({
   selector: 'app-data-table-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     DataTableUsageDemoContainer,
@@ -31,7 +33,7 @@ import { RtlDataTableDemoContainer } from './demos/rtl-data-table-demo-container
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Data Table</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Styled, accessible parts for data tables powered by TanStack Table:
           sorting, filtering, column visibility, row selection, pinning and
           pagination.

@@ -16,6 +16,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AudioMediaPlayerDemoContainer } from './demos/audio-media-player-demo-container';
@@ -30,6 +31,7 @@ import { RtlMediaPlayerDemoContainer } from './demos/rtl-media-player-demo-conta
 @Component({
   selector: 'app-media-player-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTable,
     ScTableBody,
@@ -57,7 +59,7 @@ import { RtlMediaPlayerDemoContainer } from './demos/rtl-media-player-demo-conta
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Media Player</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Your video or audio, with controls as parts that fit the player&apos;s
           width — its state two ways, captions, chapters, keyboard shortcuts and
           the system&apos;s media controls.

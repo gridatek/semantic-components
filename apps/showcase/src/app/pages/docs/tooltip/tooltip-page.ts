@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ControlledTooltipDemoContainer } from './demos/controlled-tooltip-demo-container';
@@ -15,6 +16,7 @@ import { TooltipUsageDemoContainer } from './demos/tooltip-usage-demo-container'
 @Component({
   selector: 'app-tooltip-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -33,7 +35,7 @@ import { TooltipUsageDemoContainer } from './demos/tooltip-usage-demo-container'
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Tooltip</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A short label shown when the pointer rests on a control or the
           keyboard reaches it. In the look of the app&apos;s style.
         </p>

@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BasicCollapsibleDemoContainer } from './demos/basic-collapsible-demo-container';
@@ -17,6 +18,7 @@ import { TriggerElsewhereCollapsibleDemoContainer } from './demos/trigger-elsewh
 @Component({
   selector: 'app-collapsible-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -37,7 +39,7 @@ import { TriggerElsewhereCollapsibleDemoContainer } from './demos/trigger-elsewh
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Collapsible</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A trigger that shows and hides a panel of content.
         </p>
         <app-component-badges path="collapsible" />

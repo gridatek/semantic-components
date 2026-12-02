@@ -6,6 +6,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ConfirmDateTimePickerDemoContainer } from './demos/confirm-date-time-picker-demo-container';
@@ -19,6 +20,7 @@ import { StepsDateTimePickerDemoContainer } from './demos/steps-date-time-picker
 @Component({
   selector: 'app-date-time-picker-page',
   imports: [
+    PageDescription,
     ConfirmDateTimePickerDemoContainer,
     ScKbd,
     ScTypeset,
@@ -38,7 +40,7 @@ import { StepsDateTimePickerDemoContainer } from './demos/steps-date-time-picker
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Date Time Picker</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A date and a time typed in a Date Time Input, or picked in a popover
           beside it: the day in a calendar, the time in columns — on the
           input&apos;s clock, locale and limits.

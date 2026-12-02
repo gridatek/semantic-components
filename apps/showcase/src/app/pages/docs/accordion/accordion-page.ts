@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AccordionUsageDemoContainer } from './demos/accordion-usage-demo-container';
@@ -15,6 +16,7 @@ import { RtlAccordionDemoContainer } from './demos/rtl-accordion-demo-container'
 @Component({
   selector: 'app-accordion-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -33,7 +35,7 @@ import { RtlAccordionDemoContainer } from './demos/rtl-accordion-demo-container'
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Accordion</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Items whose panels open and close under their heading. In the look of
           the app&apos;s style.
         </p>

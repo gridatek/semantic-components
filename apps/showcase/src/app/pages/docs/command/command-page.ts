@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AsyncCommandDemoContainer } from './demos/async-command-demo-container';
@@ -19,6 +20,7 @@ import { ShortcutsCommandDemoContainer } from './demos/shortcuts-command-demo-co
 @Component({
   selector: 'app-command-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -41,7 +43,7 @@ import { ShortcutsCommandDemoContainer } from './demos/shortcuts-command-demo-co
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Command</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A search over commands: typing filters them, the arrows move the
           highlight, <kbd scKbd>Enter</kbd> runs it.
         </p>

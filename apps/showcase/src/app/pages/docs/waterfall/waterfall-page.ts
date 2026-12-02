@@ -16,6 +16,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { LargeWaterfallDemoContainer } from './demos/large-waterfall-demo-container';
@@ -27,6 +28,7 @@ import { ZoomWaterfallDemoContainer } from './demos/zoom-waterfall-demo-containe
 @Component({
   selector: 'app-waterfall-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTable,
     ScTableBody,
@@ -51,7 +53,7 @@ import { ZoomWaterfallDemoContainer } from './demos/zoom-waterfall-demo-containe
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Waterfall</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Spans — a page&apos;s requests, a trace, a build — as bars on a shared
           time axis; a span that started others opens on them.
         </p>

@@ -6,6 +6,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { CardNumberTickerDemoContainer } from './demos/card-number-ticker-demo-container';
 import { ChartNumberTickerDemoContainer } from './demos/chart-number-ticker-demo-container';
@@ -18,6 +19,7 @@ import { VisibleNumberTickerDemoContainer } from './demos/visible-number-ticker-
 @Component({
   selector: 'app-number-ticker-page',
   imports: [
+    PageDescription,
     NumberTickerUsageDemoContainer,
     RollNumberTickerDemoContainer,
     FormatsNumberTickerDemoContainer,
@@ -35,7 +37,7 @@ import { VisibleNumberTickerDemoContainer } from './demos/visible-number-ticker-
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Number Ticker</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A number that moves to its new value — counting, or each digit rolling
           — written in the reader’s language. No animation library: it runs
           frame by frame, and works on an SVG text too (a chart’s total).

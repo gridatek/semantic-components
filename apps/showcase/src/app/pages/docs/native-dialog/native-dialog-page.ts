@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ScKbd, ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { CloseButtonNativeDialogDemoContainer } from './demos/close-button-native-dialog-demo-container';
@@ -15,6 +16,7 @@ import { StickyFooterNativeDialogDemoContainer } from './demos/sticky-footer-nat
 @Component({
   selector: 'app-native-dialog-page',
   imports: [
+    PageDescription,
     RouterLink,
     ScKbd,
     ScLink,
@@ -34,7 +36,7 @@ import { StickyFooterNativeDialogDemoContainer } from './demos/sticky-footer-nat
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Native Dialog</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           The
           <a scLink routerLink="/docs/components/dialog">Dialog</a>
           — its parts, its look, its behaviour — on the browser&apos;s own

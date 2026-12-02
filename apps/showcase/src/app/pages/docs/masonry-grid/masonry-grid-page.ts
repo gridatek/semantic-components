@@ -6,6 +6,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { CardsMasonryGridDemoContainer } from './demos/cards-masonry-grid-demo-container';
@@ -18,6 +19,7 @@ import { RtlMasonryGridDemoContainer } from './demos/rtl-masonry-grid-demo-conta
 @Component({
   selector: 'app-masonry-grid-page',
   imports: [
+    PageDescription,
     ScTypeset,
     Anatomy,
     ApiTable,
@@ -35,7 +37,7 @@ import { RtlMasonryGridDemoContainer } from './demos/rtl-masonry-grid-demo-conta
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Masonry Grid</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Items of any height packed into columns by width, the source order
           kept for reading and Tab — laid out again whenever anything changes
           size, the moves animated; native where the browser can.

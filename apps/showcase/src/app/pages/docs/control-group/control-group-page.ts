@@ -4,6 +4,7 @@ import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ApiTable } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ControlGroupUsageDemoContainer } from './demos/control-group-usage-demo-container';
 import { InputControlGroupDemoContainer } from './demos/input-control-group-demo-container';
@@ -23,6 +24,7 @@ interface ScApiRow {
 @Component({
   selector: 'app-control-group-page',
   imports: [
+    PageDescription,
     ScKbd,
     ApiTable,
     Anatomy,
@@ -42,7 +44,7 @@ interface ScApiRow {
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Control Group</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           An input or a select joined with its buttons into one control: shared
           borders, the outer corners rounded, in the look of the app&apos;s
           style. Text and input groups join in too.

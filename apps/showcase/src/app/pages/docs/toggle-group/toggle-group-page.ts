@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AddedLaterToggleGroupDemoContainer } from './demos/added-later-toggle-group-demo-container';
@@ -19,6 +20,7 @@ import { VerticalToggleGroupDemoContainer } from './demos/vertical-toggle-group-
 @Component({
   selector: 'app-toggle-group-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -41,7 +43,7 @@ import { VerticalToggleGroupDemoContainer } from './demos/vertical-toggle-group-
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Toggle Group</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Toggles sharing one value: one pressed at a time, or several. In the
           look of the app&apos;s style.
         </p>

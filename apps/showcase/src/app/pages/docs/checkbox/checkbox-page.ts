@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { CheckboxUsageDemoContainer } from './demos/checkbox-usage-demo-container';
@@ -20,6 +21,7 @@ import { TableCheckboxDemoContainer } from './demos/table-checkbox-demo-containe
 @Component({
   selector: 'app-checkbox-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -43,7 +45,7 @@ import { TableCheckboxDemoContainer } from './demos/table-checkbox-demo-containe
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Checkbox</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A native checkbox that draws itself, in the look of the app&apos;s
           style.
         </p>

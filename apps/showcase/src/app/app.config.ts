@@ -9,6 +9,7 @@ import {
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 import {
+  TitleStrategy,
   provideRouter,
   withInMemoryScrolling,
   withRouterConfig,
@@ -21,6 +22,7 @@ import {
 import { withCodeHighlighter } from '@semantic-components/ui/code-block';
 import { withPhoneInput } from '@semantic-components/ui/phone-input';
 import { appRoutes } from './app-routes';
+import { PageMetaTitleStrategy } from './services/page-meta';
 import { STYLES, provideStyleSheets, styleFrom } from './styles';
 
 export const appConfig: ApplicationConfig = {
@@ -59,6 +61,8 @@ export const appConfig: ApplicationConfig = {
     // Overlays (dialogs, menus, tooltips) stay visible in fullscreen, e.g. in
     // the PDF viewer's presentation mode.
     { provide: OverlayContainer, useClass: FullscreenOverlayContainer },
+    // Each page's title, description, canonical link and preview tags.
+    { provide: TitleStrategy, useClass: PageMetaTitleStrategy },
     provideRouter(
       appRoutes,
       withRouterConfig({ onSameUrlNavigation: 'reload' }), // Enable reloading on same URL navigation for mobile menu

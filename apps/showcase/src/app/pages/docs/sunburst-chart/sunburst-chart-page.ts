@@ -8,6 +8,7 @@ import {
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { LabelSunburstChartDemoContainer } from './demos/label-sunburst-chart-demo-container';
 import { RtlSunburstChartDemoContainer } from './demos/rtl-sunburst-chart-demo-container';
@@ -16,6 +17,7 @@ import { SunburstChartUsageDemoContainer } from './demos/sunburst-chart-usage-de
 @Component({
   selector: 'app-sunburst-chart-page',
   imports: [
+    PageDescription,
     ScKbd,
     SunburstChartUsageDemoContainer,
     Anatomy,
@@ -32,7 +34,7 @@ import { SunburstChartUsageDemoContainer } from './demos/sunburst-chart-usage-de
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Sunburst Chart</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A series in two rings: its rows' groups inside, each their total, and
           the rows around them in their group's color. Names and colors come
           from the chart's config; the keyboard moves through the rows, and the

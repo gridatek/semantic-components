@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BasicBreadcrumbDemoContainer } from './demos/basic-breadcrumb-demo-container';
@@ -16,6 +17,7 @@ import { SeparatorBreadcrumbDemoContainer } from './demos/separator-breadcrumb-d
 @Component({
   selector: 'app-breadcrumb-page',
   imports: [
+    PageDescription,
     PartsTable,
     Anatomy,
     BreadcrumbUsageDemoContainer,
@@ -34,7 +36,7 @@ import { SeparatorBreadcrumbDemoContainer } from './demos/separator-breadcrumb-d
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Breadcrumb</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Where the page is, in the site: the pages above it as links, the page
           itself last. In the look of the app&apos;s style.
         </p>

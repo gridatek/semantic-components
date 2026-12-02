@@ -6,6 +6,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BasicDateRangePickerDemoContainer } from './demos/basic-date-range-picker-demo-container';
@@ -20,6 +21,7 @@ import { TypedDateRangePickerDemoContainer } from './demos/typed-date-range-pick
 @Component({
   selector: 'app-date-range-picker-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTypeset,
     Anatomy,
@@ -40,7 +42,7 @@ import { TypedDateRangePickerDemoContainer } from './demos/typed-date-range-pick
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Date Range Picker</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A range of days, picked in a calendar — the start, then the end —
           typed in a Date Range Input, or a preset; written as one span in your
           language. Its own part: a range, nothing else.

@@ -6,6 +6,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { ButtonsSortableDemoContainer } from './demos/buttons-sortable-demo-container';
@@ -20,6 +21,7 @@ import { SortableUsageDemoContainer } from './demos/sortable-usage-demo-containe
 @Component({
   selector: 'app-sortable-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTypeset,
     Anatomy,
@@ -40,7 +42,7 @@ import { SortableUsageDemoContainer } from './demos/sortable-usage-demo-containe
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Sortable</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Your array, reordered — dragged by mouse, touch or pen, or lifted and
           moved by the keyboard, each step announced in your words; a list, a
           row, a grid, or items carried between linked lists.

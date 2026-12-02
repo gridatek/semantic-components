@@ -1,5 +1,6 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
+import { PageDescription } from '../../components/page-description/page-description';
 import { TocHeading } from '../../components/toc/toc-heading';
 
 interface Credit {
@@ -10,12 +11,12 @@ interface Credit {
 
 @Component({
   selector: 'app-credits-page',
-  imports: [ScLink, ScTypeset, TocHeading],
+  imports: [PageDescription, ScLink, ScTypeset, TocHeading],
   template: `
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Credits</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Semantic Components stands on the work of others: the libraries that
           showed the way, and the open-source projects it is built with. Thank
           you.

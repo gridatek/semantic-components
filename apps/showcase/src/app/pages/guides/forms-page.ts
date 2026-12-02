@@ -2,16 +2,24 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { DocCode } from '../../components/doc-code/doc-code';
+import { PageDescription } from '../../components/page-description/page-description';
 import { TocHeading } from '../../components/toc/toc-heading';
 
 @Component({
   selector: 'app-forms-page',
-  imports: [DocCode, RouterLink, ScLink, ScTypeset, TocHeading],
+  imports: [
+    PageDescription,
+    DocCode,
+    RouterLink,
+    ScLink,
+    ScTypeset,
+    TocHeading,
+  ],
   template: `
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Forms</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Every input is a Signal Forms control: bind it with [formField], put
           the rules in the form&apos;s schema, and a scField round it shows the
           label, the description and the errors — named, described and marked

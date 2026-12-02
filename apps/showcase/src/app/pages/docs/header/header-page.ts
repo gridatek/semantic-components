@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BasicHeaderDemoContainer } from './demos/basic-header-demo-container';
@@ -15,6 +16,7 @@ import { StickyHeaderDemoContainer } from './demos/sticky-header-demo-container'
 @Component({
   selector: 'app-header-page',
   imports: [
+    PageDescription,
     ScKbd,
     PartsTable,
     Anatomy,
@@ -33,7 +35,7 @@ import { StickyHeaderDemoContainer } from './demos/sticky-header-demo-container'
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Header</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A site&apos;s top bar, the page&apos;s banner: your brand, the
           Navigation Menu&apos;s links and your actions; on narrow screens a
           toggle and a menu that covers the page below the bar. It can stay at

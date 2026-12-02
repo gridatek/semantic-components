@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { ConfirmationUsageDemoContainer } from './demos/confirmation-usage-demo-container';
 import { RtlConfirmationDemoContainer } from './demos/rtl-confirmation-demo-container';
@@ -10,6 +11,7 @@ import { RtlConfirmationDemoContainer } from './demos/rtl-confirmation-demo-cont
 @Component({
   selector: 'app-confirmation-page',
   imports: [
+    PageDescription,
     Anatomy,
     ConfirmationUsageDemoContainer,
     RouterLink,
@@ -22,7 +24,7 @@ import { RtlConfirmationDemoContainer } from './demos/rtl-confirmation-demo-cont
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Confirmation</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Asks the person for a yes or no before a tool runs.
         </p>
       </div>

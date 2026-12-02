@@ -7,6 +7,8 @@ export const utilitiesRoutes: Route[] = [
     path: 'docs/utilities',
     component: DocsLayout,
     children: [
+      // The group's own address: its first page.
+      { path: '', pathMatch: 'full', redirectTo: 'focus-trap' },
       {
         path: 'focus-trap',
         title: 'Focus Trap - Semantic Components',

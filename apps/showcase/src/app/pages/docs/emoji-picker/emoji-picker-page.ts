@@ -4,6 +4,7 @@ import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ApiTable } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
 import { EntryInstall } from '../../../components/entry-install/entry-install';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BasicEmojiPickerDemoContainer } from './demos/basic-emoji-picker-demo-container';
@@ -19,6 +20,7 @@ import { TriggerEmojiPickerDemoContainer } from './demos/trigger-emoji-picker-de
 @Component({
   selector: 'app-emoji-picker-page',
   imports: [
+    PageDescription,
     EntryInstall,
     Anatomy,
     ApiTable,
@@ -41,7 +43,7 @@ import { TriggerEmojiPickerDemoContainer } from './demos/trigger-emoji-picker-de
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Emoji Picker</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A searchable emoji picker, assembled from parts: one scrolling list of
           every category with sticky headers — virtualised — through which the
           arrow keys move from the search field, skin tones, the emojis&apos;

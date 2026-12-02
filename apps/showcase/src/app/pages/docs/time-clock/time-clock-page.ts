@@ -16,6 +16,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BasicTimeClockDemoContainer } from './demos/basic-time-clock-demo-container';
@@ -30,6 +31,7 @@ import { StepTimeClockDemoContainer } from './demos/step-time-clock-demo-contain
 @Component({
   selector: 'app-time-clock-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTable,
     ScTableBody,
@@ -57,7 +59,7 @@ import { StepTimeClockDemoContainer } from './demos/step-time-clock-demo-contain
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Time Clock</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           A time picked on a clock face — the hour, then the minute, then the
           second — by pointer or keyboard, each pick moving on to the next. The
           locale&apos;s numbers, 12 hours with AM/PM or 24 on two rings. In a

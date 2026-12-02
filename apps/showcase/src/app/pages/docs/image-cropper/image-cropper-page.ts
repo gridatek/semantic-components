@@ -6,6 +6,7 @@ import {
   ApiTable,
 } from '../../../components/api-table/api-table';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AspectRatioImageCropperDemoContainer } from './demos/aspect-ratio-image-cropper-demo-container';
@@ -20,6 +21,7 @@ import { RtlImageCropperDemoContainer } from './demos/rtl-image-cropper-demo-con
 @Component({
   selector: 'app-image-cropper-page',
   imports: [
+    PageDescription,
     ScKbd,
     ScTypeset,
     Anatomy,
@@ -40,7 +42,7 @@ import { RtlImageCropperDemoContainer } from './demos/rtl-image-cropper-demo-con
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Image Cropper</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Choose the part of an image to keep: a box moved and resized over it,
           or a frame it moves under. The crop is a box in the image&apos;s own
           pixels, with a quarter turn and a flip — two-way, and a file with

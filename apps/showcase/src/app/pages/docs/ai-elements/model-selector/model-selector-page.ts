@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScLink, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../../components/anatomy/anatomy';
+import { PageDescription } from '../../../../components/page-description/page-description';
 import { TocHeading } from '../../../../components/toc/toc-heading';
 import { ModelSelectorUsageDemoContainer } from './demos/model-selector-usage-demo-container';
 import { RtlModelSelectorDemoContainer } from './demos/rtl-model-selector-demo-container';
@@ -10,6 +11,7 @@ import { RtlModelSelectorDemoContainer } from './demos/rtl-model-selector-demo-c
 @Component({
   selector: 'app-model-selector-page',
   imports: [
+    PageDescription,
     Anatomy,
     ModelSelectorUsageDemoContainer,
     RouterLink,
@@ -22,7 +24,7 @@ import { RtlModelSelectorDemoContainer } from './demos/rtl-model-selector-demo-c
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Model Selector</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Two menus: one picks the model the agent runs, the other picks how
           hard it thinks.
         </p>

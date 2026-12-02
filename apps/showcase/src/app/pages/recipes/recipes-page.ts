@@ -1,6 +1,7 @@
 import { Component, ViewEncapsulation, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScFrame, ScTypeset } from '@semantic-components/ui';
+import { PageDescription } from '../../components/page-description/page-description';
 import { ComponentsService } from '../../services/components-service';
 
 /**
@@ -9,12 +10,12 @@ import { ComponentsService } from '../../services/components-service';
  */
 @Component({
   selector: 'app-recipes-page',
-  imports: [RouterLink, ScFrame, ScTypeset],
+  imports: [PageDescription, RouterLink, ScFrame, ScTypeset],
   template: `
     <div class="space-y-12">
       <div class="space-y-2">
         <h1 scTypeset>Recipes</h1>
-        <p class="text-muted-foreground">
+        <p appPageDescription class="text-muted-foreground">
           Patterns made from the components you already have, with no component
           of their own: which parts to put together, and how — so there is one
           way to do each thing, and less to learn.
