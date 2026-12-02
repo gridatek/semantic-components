@@ -1,4 +1,5 @@
 # Cloudflare Pages. The prerendered build (nx build showcase -c prerender)
 # leaves the demo routes to the browser: they get the app's client-rendered
 # shell. Every other page is its own prerendered HTML file. See docs/seo.md.
-/demos/* /index.csr.html 200
+# Its pretty address (no .html): Pages redirects an .html address, even here.
+/demos/* /index.csr 200

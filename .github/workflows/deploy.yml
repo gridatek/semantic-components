@@ -38,8 +38,8 @@ jobs:
       - name: Build Angular app
         run: npx nx build showcase --configuration=prerender
 
-      - name: Write the sitemap
-        run: node scripts/sitemap.mjs
+      - name: Finish the prerendered site (pages as files, sitemap)
+        run: node scripts/prerender-finish.mjs
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
@@ -72,8 +72,8 @@ jobs:
       - name: Build Angular app
         run: npx nx build showcase --configuration=prerender
 
-      - name: Write the sitemap
-        run: node scripts/sitemap.mjs
+      - name: Finish the prerendered site (pages as files, sitemap)
+        run: node scripts/prerender-finish.mjs
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4

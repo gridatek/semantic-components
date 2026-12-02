@@ -193,6 +193,7 @@
           "polyfills": ["temporal-polyfill/global"],
           "server": "apps/showcase/src/main.server.ts",
           "outputMode": "static",
+          "deployUrl": "/",
           "fileReplacements": [
             {
               "replace": "apps/showcase/src/app/app.routes.server.ts",

@@ -16,7 +16,9 @@ Prerendering renders every page **once, at build** (on CI), and saves each as a 
 ## Done: prerendering (2026-12-02)
 
 - **The `prerender` build configuration** (`npx nx build showcase -c prerender`, `apps/showcase/project.json`): Angular's static output (`outputMode: 'static'`), every route prerendered — its routes in `app-routes-server-prerender.ts`, swapped in for `app.routes.server.ts`. `deploy.yml` builds it and deploys `dist/apps/showcase/browser` as before.
-- **The demo routes stay in the browser** (`/demos/…`, the iframes' and the tests' pages, over a thousand): they get the client-rendered shell, `index.csr.html`, through `apps/showcase/public/_redirects` (Cloudflare Pages).
+- **Each page a file named as its address** (`docs/components/button.html`, not `…/button/index.html`): `scripts/prerender-finish.mjs`, after the build. Pages serves a folder's `index.html` at `/button/` only and redirects `/button` there (308), the address the app, the canonical links and the sitemap use.
+- **Scripts addressed from the root** (`deployUrl: "/"` in the configuration): Pages copies the `modulepreload` links into a `Link` header (Early Hints), where `<base href="/">` doesn't apply — `chunk-….js` was fetched as `/customize/chunk-….js`, the HTML page, a console error.
+- **The demo routes stay in the browser** (`/demos/…`, the iframes' and the tests' pages, over a thousand): they get the client-rendered shell, `index.csr.html`, through `apps/showcase/public/_redirects` (Cloudflare Pages) — by its pretty address, `/index.csr`: Pages answered `/index.csr.html` with a redirect, the demos with it.
 - **No hydration**: the build keeps the client entry (`main.ts`), which renders each page again over the prerendered HTML. The style comes from the visitor's `sc-style` cookie, which a build can't know: hydrating would keep the build's classes. The `ssr` configuration (`main-ssr.ts`) stays the hydrating one.
 - **Another style than lyra**: the pages are prerendered in lyra (`data-sc-style` on `<html>`). A visitor whose `sc-style` cookie names another style would see them in lyra until the app redraws them: a script in `index.html` hides the page (`sc-style-pending`) until the app has drawn its first page (`revealPage()`, `styles.ts`), or for 4 seconds at most. No cookie, lyra, or JavaScript off: shown at once. The way sites keep a dark mode from flashing; one prerender per style, served by cookie, would need a Cloudflare Function at every page view.
 - **Unknown paths** get the root `index.html` (the home page's HTML, Cloudflare's fallback), then the app — as before, with no "not found" page yet.
@@ -32,7 +34,7 @@ Prerendering renders every page **once, at build** (on CI), and saves each as a 
 
 ## Done: sitemap and robots.txt (2026-12-02)
 
-- **`scripts/sitemap.mjs`**, run after the prerender build (`deploy.yml`, "Write the sitemap"), writes `sitemap.xml` into `dist/apps/showcase/browser`: every route Angular prerendered (`prerendered-routes.json`), but the redirects (a `refresh` meta tag) and the pages with no `<h1>` (a layout with no page at its address — none now: `/docs/utilities` redirects to its first page). A new page is in it once it's routed.
+- **`scripts/prerender-finish.mjs`**, run after the prerender build (`deploy.yml`), writes `sitemap.xml` into `dist/apps/showcase/browser`: every route Angular prerendered (`prerendered-routes.json`), but the redirects (a `refresh` meta tag) and the pages with no `<h1>` (a layout with no page at its address — none now: `/docs/utilities` redirects to its first page). A new page is in it once it's routed.
 - **`apps/showcase/public/robots.txt`**: everything allowed, and the sitemap's address.
 - **The check**: `prerender.spec.ts` (both are real files; the sitemap lists the pages, not the demos nor the redirects).
 

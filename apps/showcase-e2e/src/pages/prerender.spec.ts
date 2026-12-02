@@ -1,4 +1,6 @@
 import { BrowserContext, Page, expect, test } from '@playwright/test';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 /**
  * The prerendered site (`nx build showcase -c prerender`, served as static
@@ -86,6 +88,36 @@ test.describe('Prerendered pages', () => {
     );
     expect(urls.filter((url) => url.includes('/demos/'))).toEqual([]);
     expect(new Set(urls).size).toBe(urls.length);
+  });
+
+  test('each page is a file named as its address (button.html), not a folder: served without a slash, no redirect', () => {
+    // Cloudflare Pages serves `button/index.html` at `/button/` only,
+    // redirecting `/button` there — the address the app, the canonical link
+    // and the sitemap use.
+    const dist =
+      process.env['PRERENDER_DIST'] ?? '../../dist/apps/showcase/browser';
+    expect(existsSync(join(dist, 'docs/components/button.html'))).toBe(true);
+    expect(existsSync(join(dist, 'customize.html'))).toBe(true);
+    expect(existsSync(join(dist, 'docs/components/button/index.html'))).toBe(
+      false,
+    );
+    expect(existsSync(join(dist, 'customize/index.html'))).toBe(false);
+    expect(existsSync(join(dist, 'index.html'))).toBe(true);
+  });
+
+  test('the preloaded scripts: addresses from the root, whatever the page’s', async ({
+    page,
+  }) => {
+    // Cloudflare copies them into a `Link` header, where `<base href="/">`
+    // doesn't apply: a relative one is fetched under the page's address.
+    await page.goto('/docs/components/button');
+    const hrefs = await page
+      .locator('link[rel="modulepreload"], script[src]')
+      .evaluateAll((elements) =>
+        elements.map((el) => el.getAttribute('href') ?? el.getAttribute('src')),
+      );
+    expect(hrefs.length).toBeGreaterThan(0);
+    expect(hrefs.filter((href) => !href?.startsWith('/'))).toEqual([]);
   });
 
   test('a demo route is not prerendered: the app renders it in the browser', async ({
