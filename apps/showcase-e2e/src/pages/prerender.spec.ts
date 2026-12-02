@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { BrowserContext, Page, expect, test } from '@playwright/test';
 
 /**
  * The prerendered site (`nx build showcase -c prerender`, served as static
@@ -94,5 +94,71 @@ test.describe('Prerendered pages', () => {
     // JavaScript off: the client-rendered shell has no content of its own.
     await page.goto('/demos/button/button-usage-demo');
     await expect(page.locator('app-root')).toBeEmpty();
+  });
+});
+
+/**
+ * The pages are prerendered in lyra; a visitor who chose another style
+ * (`sc-style`) doesn't see them in it: the page stays hidden until the app has
+ * drawn it in theirs. JavaScript on.
+ */
+test.describe('Prerendered pages: another style', () => {
+  test.skip(!process.env['PRERENDER'], 'The prerendered build only');
+
+  const chooseStyle = (context: BrowserContext, style: string) =>
+    context.addCookies([
+      {
+        name: 'sc-style',
+        value: style,
+        url: test.info().project.use.baseURL ?? '',
+      },
+    ]);
+  // The app doesn't start: what the prerendered HTML shows on its own.
+  const withoutApp = (page: Page) =>
+    page.route(/\/main-[^/]*\.js$/, (route) => route.abort());
+
+  test("another style: the page is hidden while the app hasn't drawn it", async ({
+    page,
+    context,
+  }) => {
+    await chooseStyle(context, 'nova');
+    await withoutApp(page);
+    await page.goto('/docs/components/button');
+    await expect(page.locator('app-root')).toHaveCSS('visibility', 'hidden');
+  });
+
+  test('another style, and the app never starts: shown after a moment', async ({
+    page,
+    context,
+  }) => {
+    await chooseStyle(context, 'nova');
+    await withoutApp(page);
+    await page.goto('/docs/components/button');
+    await expect(page.locator('app-root')).toHaveCSS('visibility', 'visible', {
+      timeout: 10_000,
+    });
+  });
+
+  test('another style: shown once the app has drawn it, in that style', async ({
+    page,
+    context,
+  }) => {
+    await chooseStyle(context, 'nova');
+    await page.goto('/docs/components/button');
+    await expect(page.locator('app-root')).toHaveCSS('visibility', 'visible');
+    await expect(page.locator('html')).toHaveAttribute('data-sc-style', 'nova');
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Button' }),
+    ).toBeVisible();
+  });
+
+  test('lyra, or no style chosen: shown at once', async ({ page, context }) => {
+    await withoutApp(page);
+    await page.goto('/docs/components/button');
+    await expect(page.locator('app-root')).toHaveCSS('visibility', 'visible');
+
+    await chooseStyle(context, 'lyra');
+    await page.reload();
+    await expect(page.locator('app-root')).toHaveCSS('visibility', 'visible');
   });
 });

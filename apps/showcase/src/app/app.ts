@@ -1,6 +1,9 @@
+import { DOCUMENT } from '@angular/common';
 import {
   Component,
+  Injector,
   ViewEncapsulation,
+  afterNextRender,
   computed,
   inject,
   input,
@@ -8,10 +11,11 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { cn } from 'cn';
-import { filter, map } from 'rxjs';
+import { filter, map, take } from 'rxjs';
 import { CommandPalette } from './components/command-palette/command-palette';
 import { NavigationProgress } from './components/navigation-progress/navigation-progress';
 import { Toaster } from './components/toaster/toaster';
+import { revealPage } from './styles';
 
 @Component({
   selector: 'app-root',
@@ -57,4 +61,19 @@ export class App {
   private readonly class = computed(() =>
     cn('block', this.demoGutter() && 'px-4', this.classInput()),
   );
+
+  constructor() {
+    // The first page drawn, in the visitor's style: shown (index.html hid a
+    // prerendered page drawn in another).
+    const document = inject(DOCUMENT);
+    const injector = inject(Injector);
+    this.router.events
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        take(1),
+      )
+      .subscribe(() =>
+        afterNextRender(() => revealPage(document), { injector }),
+      );
+  }
 }

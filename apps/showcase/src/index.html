@@ -11,6 +11,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <!--
+      A prerendered page is drawn in lyra (data-sc-style); a visitor who chose
+      another style (the sc-style cookie) doesn't see it in lyra: hidden until
+      the app has drawn it in theirs (revealPage() in styles.ts) — or after
+      4 seconds, if the app doesn't start. JavaScript off: never hidden.
+    -->
+    <style>
+      html.sc-style-pending app-root {
+        visibility: hidden;
+      }
+    </style>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var drawn = root.getAttribute('data-sc-style');
+        var match = document.cookie.match(/(?:^|;\s*)sc-style=([^;]*)/);
+        var chosen = match ? decodeURIComponent(match[1]) : null;
+        if (!drawn || !chosen || chosen === drawn) return;
+        root.classList.add('sc-style-pending');
+        setTimeout(function () {
+          root.classList.remove('sc-style-pending');
+        }, 4000);
+      })();
+    </script>
   </head>
   <body>
     <app-root></app-root>
