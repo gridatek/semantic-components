@@ -83,9 +83,24 @@ export class PageMetaTitleStrategy extends TitleStrategy {
     let route = snapshot.root;
     while (route.firstChild) route = route.firstChild;
     this.pageMeta.page(
-      this.buildTitle(snapshot) ?? SITE_NAME,
+      searchedTitle(this.buildTitle(snapshot) ?? SITE_NAME, path),
       path,
       route.data['robots'],
     );
   }
+}
+
+/** The pages whose title says what people search: a component's, a chart's, an AI element's. */
+const COMPONENT_PAGE = /^\/docs\/(components|charts|ai-elements)\/[^/]+$/;
+const SUFFIX = ` - ${SITE_NAME}`;
+
+/**
+ * The title search engines show: "Angular Button component - Semantic
+ * Components" for a component's page (its route's title, "Button - Semantic
+ * Components", stays the name — the page's heading). The words people
+ * search, in one rule (docs/seo.md). The other pages: their route's title.
+ */
+function searchedTitle(title: string, path: string): string {
+  if (!COMPONENT_PAGE.test(path) || !title.endsWith(SUFFIX)) return title;
+  return `Angular ${title.slice(0, -SUFFIX.length)} component${SUFFIX}`;
 }

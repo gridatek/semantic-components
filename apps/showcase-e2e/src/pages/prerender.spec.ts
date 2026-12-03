@@ -23,7 +23,9 @@ test.describe('Prerendered pages', () => {
     page,
   }) => {
     await page.goto('/docs/components/button');
-    await expect(page).toHaveTitle('Button - Semantic Components');
+    await expect(page).toHaveTitle(
+      'Angular Button component - Semantic Components',
+    );
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Button');
     await expect(
       page.getByRole('heading', { level: 2, name: 'API reference' }),
@@ -45,7 +47,10 @@ test.describe('Prerendered pages', () => {
     );
     await expect(
       page.locator('head meta[property="og:title"]'),
-    ).toHaveAttribute('content', 'Button - Semantic Components');
+    ).toHaveAttribute(
+      'content',
+      'Angular Button component - Semantic Components',
+    );
     await expect(
       page.locator('head meta[property="og:image"]'),
     ).toHaveAttribute(

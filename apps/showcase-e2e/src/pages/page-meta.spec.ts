@@ -18,7 +18,9 @@ test.describe('Page meta tags', () => {
     page,
   }) => {
     await page.goto('/docs/components/button');
-    await expect(page).toHaveTitle('Button - Semantic Components');
+    await expect(page).toHaveTitle(
+      'Angular Button component - Semantic Components',
+    );
 
     const description =
       /^A native button for an action: submit, open, delete\. Six variants and eight sizes, .* use a Link\.$/;
@@ -38,11 +40,11 @@ test.describe('Page meta tags', () => {
 
     await expect(meta(page, 'property', 'og:title')).toHaveAttribute(
       'content',
-      'Button - Semantic Components',
+      'Angular Button component - Semantic Components',
     );
     await expect(meta(page, 'name', 'twitter:title')).toHaveAttribute(
       'content',
-      'Button - Semantic Components',
+      'Angular Button component - Semantic Components',
     );
     await expect(meta(page, 'property', 'og:url')).toHaveAttribute(
       'content',
@@ -68,6 +70,27 @@ test.describe('Page meta tags', () => {
     await expect(meta(page, 'name', 'twitter:card')).toHaveAttribute(
       'content',
       'summary_large_image',
+    );
+  });
+
+  test('titles with the words people search: "Angular … component" for components, charts and AI elements; the other pages their name', async ({
+    page,
+  }) => {
+    for (const [path, title] of [
+      ['/docs/charts/area-chart', 'Angular Area Chart component'],
+      ['/docs/ai-elements/chat', 'Angular Chat component'],
+      ['/docs/overview/introduction', 'Introduction'],
+    ]) {
+      await page.goto(path);
+      await expect(page).toHaveTitle(`${title} - Semantic Components`);
+      await expect(meta(page, 'property', 'og:title')).toHaveAttribute(
+        'content',
+        `${title} - Semantic Components`,
+      );
+    }
+    // The page's own heading stays its name.
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Introduction',
     );
   });
 
