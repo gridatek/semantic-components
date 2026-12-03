@@ -23,7 +23,7 @@ export const overviewRoutes: Route[] = [
       },
       {
         path: 'components',
-        title: 'Components - Semantic Components',
+        title: 'Components overview - Semantic Components',
         loadComponent: () => import('../pages/overview/components-page'),
       },
       {

@@ -79,6 +79,14 @@ test.describe('Page meta tags', () => {
     for (const [path, title] of [
       ['/docs/charts/area-chart', 'Angular Area Chart component'],
       ['/docs/ai-elements/chat', 'Angular Chat component'],
+      // Not the same title as the Message component's page.
+      ['/docs/ai-elements/message', 'Angular AI Message component'],
+      ['/docs/components/message', 'Angular Message component'],
+      // The docs' pages, not the same titles as the site's.
+      ['/docs/overview/components', 'Components overview'],
+      ['/components', 'Components'],
+      ['/docs/guides/typeset', 'Typeset guide'],
+      ['/typeset', 'Typeset'],
       ['/docs/overview/introduction', 'Introduction'],
     ]) {
       await page.goto(path);

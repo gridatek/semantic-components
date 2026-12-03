@@ -61,7 +61,7 @@ export const aiElementsRoutes: Route[] = [
       },
       {
         path: 'message',
-        title: 'Message - Semantic Components',
+        title: 'AI Message - Semantic Components',
         loadComponent: () =>
           import('../pages/docs/ai-elements/message/message-page'),
       },

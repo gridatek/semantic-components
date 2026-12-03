@@ -23,7 +23,7 @@ export const guidesRoutes: Route[] = [
       },
       {
         path: 'typeset',
-        title: 'Typeset - Semantic Components',
+        title: 'Typeset guide - Semantic Components',
         loadComponent: () => import('../pages/docs/typeset/typeset-page'),
       },
       {
