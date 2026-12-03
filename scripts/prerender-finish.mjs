@@ -60,7 +60,67 @@ ${pages.map((route) => `  <url><loc>${origin}${route}</loc></url>`).join('\n')}
 `;
 writeFileSync(join(browser, 'sitemap.xml'), xml);
 
+// 3. llms.txt (llmstxt.org): the docs for AI tools — what the library is and
+// how it's used, then each docs page by its sidebar group: its name (its
+// heading), its address, its description (its lead paragraph).
+const GROUPS = [
+  ['overview', 'Overview'],
+  ['packages', 'Packages'],
+  ['guides', 'Guides'],
+  ['components', 'Components'],
+  ['charts', 'Charts'],
+  ['utilities', 'Utilities'],
+  ['recipes', 'Recipes'],
+  ['ai-elements', 'AI Elements'],
+];
+const decode = (text) =>
+  text
+    .replace(/<[^>]*>/g, '')
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+const entry = (route) => {
+  const html = readFileSync(file(route), 'utf8');
+  const name = decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? route);
+  const description = decode(
+    html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '',
+  );
+  return { name, line: `- [${name}](${origin}${route}): ${description}` };
+};
+const sections = GROUPS.map(([group, label]) => {
+  const entries = pages
+    .filter((route) => route.startsWith(`/docs/${group}/`))
+    .map(entry)
+    .sort((a, b) => a.name.localeCompare(b.name));
+  return `## ${label}\n\n${entries.map((e) => e.line).join('\n')}`;
+});
+const llms = `# Semantic Components
+
+> An accessible, semi-headless UI library for Angular: shadcn/ui's eight styles, or your own, with Tailwind CSS — built on Angular Aria and the Angular CDK.
+
+These are the docs of \`@semantic-components/ui\` (the components; the heavy ones in entry points of their own: \`@semantic-components/ui/editor\`, \`@semantic-components/ui/charts\`…) and \`@semantic-components/styles\` (the looks: \`nova\`, \`vega\`, \`maia\`, \`lyra\`, \`mira\`, \`luma\`, \`sera\`, \`rhea\`).
+
+When writing code with it:
+
+- Set it up once: \`provideSemanticComponents({ preset: { style: nova } })\` in the app's providers, \`nova\` from \`@semantic-components/styles/nova\`; the stylesheet setup is on the Get Started page.
+- A part is an attribute directive on your own element, never a custom element: \`<button scButton>\`, \`<div scCard>\`. You write the markup and the text; the part brings behaviour, ARIA and its look.
+- Forms use Angular Signal Forms (\`@angular/forms/signals\`): bind a control with \`[formField]\`, and put constraints (\`required\`, \`min\`, \`max\`…) in the \`form()\` schema. Not \`ngModel\`, \`FormControl\` or \`formControlName\`.
+- Icons go in your template (e.g. \`<svg siChevronDownIcon></svg>\` from \`@semantic-icons/lucide-icons\`), bare: the part sizes them.
+- Components are standalone and signal-based (\`input()\`, \`output()\`, \`model()\`); import each part you use.
+
+${sections.join('\n\n')}
+`;
+writeFileSync(join(browser, 'llms.txt'), llms);
+
 console.log(`${moved} pages made files of their own`);
 console.log(
   `sitemap.xml: ${pages.length} pages (${routes.length - pages.length} left out)`,
+);
+console.log(
+  `llms.txt: ${pages.filter((route) => GROUPS.some(([group]) => route.startsWith(`/docs/${group}/`))).length} docs pages`,
 );

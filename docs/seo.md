@@ -38,6 +38,12 @@ Prerendering renders every page **once, at build** (on CI), and saves each as a 
 - **`apps/showcase/public/robots.txt`**: everything allowed, and the sitemap's address.
 - **The check**: `prerender.spec.ts` (both are real files; the sitemap lists the pages, not the demos nor the redirects).
 
+## Done: llms.txt (2026-12-03)
+
+- **`/llms.txt`** ([llmstxt.org](https://llmstxt.org), as [Base UI's](https://base-ui.com/llms.txt)): the docs for AI tools (Cursor, Claude, ChatGPT search; not a Google ranking signal). Written by `scripts/prerender-finish.mjs`: what the library is and how it's used (setup, parts as directives, Signal Forms, icons), then each docs page by its sidebar group — its heading, its address, its description (its lead paragraph). Keep its "When writing code with it" list in step with the API.
+- **Next**: a Markdown version of each page (`/docs/components/button.md`, from its prerendered HTML) for the links to point to, as Base UI's; then maybe an `llms-full.txt`.
+- **The check**: `prerender.spec.ts`.
+
 ## The plan, by impact
 
 1. ~~**Prerender every page at build**~~ — done, above.

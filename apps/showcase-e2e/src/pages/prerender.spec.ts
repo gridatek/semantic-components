@@ -59,6 +59,44 @@ test.describe('Prerendered pages', () => {
     );
   });
 
+  test('llms.txt: the docs for AI tools — what the library is, then each page by its sidebar group', async ({
+    page,
+  }) => {
+    const response = await page.request.get('/llms.txt');
+    expect(response.ok()).toBe(true);
+    expect(response.headers()['content-type']).toContain('text/plain');
+    const text = await response.text();
+    const lines = text.split('\n');
+    expect(lines[0]).toBe('# Semantic Components');
+    expect(text).toMatch(/^> .+/m);
+    expect(text).toContain('[formField]');
+    // The groups, in the sidebar's order.
+    const groups = lines.filter((line) => line.startsWith('## '));
+    expect(groups).toEqual([
+      '## Overview',
+      '## Packages',
+      '## Guides',
+      '## Components',
+      '## Charts',
+      '## Utilities',
+      '## Recipes',
+      '## AI Elements',
+    ]);
+    // A page: its name, its address, its description (its lead paragraph).
+    expect(text).toMatch(
+      /^- \[Button\]\(https:\/\/semantic-components\.com\/docs\/components\/button\): A native button for an action: .+$/m,
+    );
+    expect(text).toMatch(
+      /^- \[Introduction\]\(https:\/\/semantic-components\.com\/docs\/overview\/introduction\): .+$/m,
+    );
+    // Not the demos, the redirects nor "not found"; no HTML entity left.
+    expect(text).not.toContain('/demos/');
+    expect(text).not.toContain('404');
+    expect(text).not.toMatch(/&(?:amp|apos|quot|#\d+);/);
+    const entries = lines.filter((line) => line.startsWith('- ['));
+    expect(entries.length).toBeGreaterThan(150);
+  });
+
   test('robots.txt: a real file, pointing to the sitemap', async ({ page }) => {
     const response = await page.request.get('/robots.txt');
     expect(response.ok()).toBe(true);
