@@ -54,6 +54,14 @@ export const appRoutes: Route[] = [
         title: 'Typeset - Semantic Components',
         loadComponent: () => import('./pages/typeset/typeset'),
       },
+      // No page at the address. `404`: the address it's prerendered at
+      // (404.html, Cloudflare's "not found" page); `**`: every other one.
+      ...['404', '**'].map((path) => ({
+        path,
+        title: 'Page not found - Semantic Components',
+        data: { robots: 'noindex' },
+        loadComponent: () => import('./pages/not-found/not-found'),
+      })),
     ],
   },
 ];

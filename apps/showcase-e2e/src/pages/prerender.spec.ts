@@ -120,6 +120,25 @@ test.describe('Prerendered pages', () => {
     expect(hrefs.filter((href) => !href?.startsWith('/'))).toEqual([]);
   });
 
+  test('an unknown address: a 404, with the "Page not found" page — not in the sitemap', async ({
+    page,
+  }) => {
+    const response = await page.goto('/nope/unknown');
+    expect(response?.status()).toBe(404);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Page not found' }),
+    ).toBeVisible();
+    await expect(page.locator('head meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'noindex',
+    );
+    const dist =
+      process.env['PRERENDER_DIST'] ?? '../../dist/apps/showcase/browser';
+    expect(existsSync(join(dist, '404.html'))).toBe(true);
+    const sitemap = await (await page.request.get('/sitemap.xml')).text();
+    expect(sitemap).not.toContain('404');
+  });
+
   test('a demo route is not prerendered: the app renders it in the browser', async ({
     page,
   }) => {

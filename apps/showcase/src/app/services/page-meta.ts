@@ -23,8 +23,12 @@ export class PageMeta {
   private readonly title = inject(Title);
   private readonly document = inject(DOCUMENT);
 
-  /** A new page: its title and address; the site's description until the page gives its own. */
-  page(title: string, path: string): void {
+  /**
+   * A new page: its title and address; the site's description until the page
+   * gives its own. `robots`: its `robots` meta tag (`noindex` for "not
+   * found"), none for the others.
+   */
+  page(title: string, path: string, robots?: string): void {
     const url = SITE_ORIGIN + path;
     this.title.setTitle(title);
     this.tag('property', 'og:title', title);
@@ -38,6 +42,8 @@ export class PageMeta {
     this.tag('name', 'twitter:card', 'summary_large_image');
     this.canonical(url);
     this.describe(SITE_DESCRIPTION);
+    if (robots) this.tag('name', 'robots', robots);
+    else this.meta.removeTag('name="robots"');
   }
 
   /** The page's own description: its lead paragraph (`appPageDescription`). */
@@ -74,6 +80,12 @@ export class PageMetaTitleStrategy extends TitleStrategy {
 
   override updateTitle(snapshot: RouterStateSnapshot): void {
     const path = snapshot.url.split(/[?#]/)[0];
-    this.pageMeta.page(this.buildTitle(snapshot) ?? SITE_NAME, path);
+    let route = snapshot.root;
+    while (route.firstChild) route = route.firstChild;
+    this.pageMeta.page(
+      this.buildTitle(snapshot) ?? SITE_NAME,
+      path,
+      route.data['robots'],
+    );
   }
 }

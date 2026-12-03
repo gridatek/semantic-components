@@ -21,7 +21,7 @@ Prerendering renders every page **once, at build** (on CI), and saves each as a 
 - **The demo routes stay in the browser** (`/demos/…`, the iframes' and the tests' pages, over a thousand): they get the client-rendered shell, `index.csr.html`, through `apps/showcase/public/_redirects` (Cloudflare Pages) — by its pretty address, `/index.csr`: Pages answered `/index.csr.html` with a redirect, the demos with it.
 - **No hydration**: the build keeps the client entry (`main.ts`), which renders each page again over the prerendered HTML. The style comes from the visitor's `sc-style` cookie, which a build can't know: hydrating would keep the build's classes. The `ssr` configuration (`main-ssr.ts`) stays the hydrating one.
 - **Another style than lyra**: the pages are prerendered in lyra (`data-sc-style` on `<html>`). A visitor whose `sc-style` cookie names another style would see them in lyra until the app redraws them: a script in `index.html` hides the page (`sc-style-pending`) until the app has drawn its first page (`revealPage()`, `styles.ts`), or for 4 seconds at most. No cookie, lyra, or JavaScript off: shown at once. The way sites keep a dark mode from flashing; one prerender per style, served by cookie, would need a Cloudflare Function at every page view.
-- **Unknown paths** get the root `index.html` (the home page's HTML, Cloudflare's fallback), then the app — as before, with no "not found" page yet.
+- **Unknown paths: a 404** (2026-12-03). A "Page not found" page (`pages/not-found`, the `**` route, and `/404`, the address it's prerendered at): `404.html` at the root, which Cloudflare Pages serves for every address with no file, with a **404 status** — before, the home page's HTML with a 200, a "soft 404" to Google, and the router's error in the console. Its route data `robots: 'noindex'` sets `<meta name="robots" content="noindex">` (PageMeta, removed on the next page); the sitemap leaves it out. A top-level `404.html` turns off Cloudflare's fallback to `index.html`: every page is a file and the demos have their `_redirects` rule, so nothing needed it.
 - **The check**: `apps/showcase-e2e/src/pages/prerender.spec.ts`, JavaScript off, against the build served as static files (`PRERENDER=1 BASE_URL=<its server>`).
 
 ## Done: each page's tags (2026-12-02)
@@ -42,10 +42,16 @@ Prerendering renders every page **once, at build** (on CI), and saves each as a 
 
 1. ~~**Prerender every page at build**~~ — done, above.
 2. ~~**A title, description and canonical link per page**~~ — done, below.
-3. ~~**A `sitemap.xml` generated at build**~~ — done, below. Left: submit the sitemap in Google Search Console.
+3. ~~**A `sitemap.xml` generated at build**~~ — done, below. Left: submit the sitemap in Google Search Console — how: [search-console.md](search-console.md).
 4. ~~**`index.html`'s default title and description**~~ — done, below.
 
-Later, once the above is in: structured data (JSON-LD, `SoftwareSourceCode` for the library), and checking Search Console for what Google indexes.
+Next (2026-12-03), by impact:
+
+1. ~~**A real "not found" page**~~ — done, above.
+2. **Titles with the words people search for**: "Angular Button component – Semantic Components" for a component's page (the same for charts and AI elements), one rule in the title strategy.
+3. **Structured data (JSON-LD)**: `SoftwareSourceCode` for the library (its repository, its npm package); a `BreadcrumbList` per docs page (Docs › Components › Button).
+4. **Page weight**: the heaviest prerendered pages (`/customize`, about 800 KB of HTML), measured with Lighthouse — speed counts in ranking.
+5. **Search Console**, once it has data: **Indexing → Pages** (what Google leaves out) and **Performance** (the searches that bring people). See [search-console.md](search-console.md).
 
 ## Checking it
 

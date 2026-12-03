@@ -7,8 +7,9 @@
 //    address the app, the canonical links and the sitemap use. A file:
 //    served at `/button`, no redirect.
 // 2. sitemap.xml: every prerendered page (prerendered-routes.json) but the
-//    redirects (a `refresh` meta tag) and the pages with no heading of their
-//    own (a layout with no page at its address).
+//    redirects (a `refresh` meta tag), the pages kept out of search engines
+//    (`noindex`: "not found", 404.html) and the pages with no heading of
+//    their own (a layout with no page at its address).
 import {
   existsSync,
   readFileSync,
@@ -46,7 +47,11 @@ const file = (route) =>
 // 2. The sitemap.
 const pages = routes.filter((route) => {
   const html = readFileSync(file(route), 'utf8');
-  return !/http-equiv="refresh"/i.test(html) && /<h1[\s>]/.test(html);
+  return (
+    !/http-equiv="refresh"/i.test(html) &&
+    !/<meta name="robots" content="[^"]*noindex/i.test(html) &&
+    /<h1[\s>]/.test(html)
+  );
 });
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
