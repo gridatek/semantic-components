@@ -6,6 +6,7 @@ import {
   ViewEncapsulation,
   afterNextRender,
   computed,
+  effect,
   inject,
   input,
   viewChild,
@@ -79,6 +80,7 @@ import { CommandPaletteService } from '../../services/command-palette-service';
 import { ComponentsService } from '../../services/components-service';
 import { ConfigService } from '../../services/config-service';
 import { DocsNavService } from '../../services/docs-nav-service';
+import { PageMeta } from '../../services/page-meta';
 
 /** The sidebar groups with a page listing them: their breadcrumb links to it. */
 const GROUP_PAGES: Partial<Record<string, string>> = {
@@ -661,6 +663,10 @@ export class DocsLayout {
   private readonly pages = this.docsNav.pages;
 
   constructor() {
+    // The breadcrumb, for search engines too: structured data (docs/seo.md).
+    const pageMeta = inject(PageMeta);
+    effect(() => pageMeta.breadcrumb(this.crumbs()));
+
     afterNextRender(() => {
       this.extractTocHeadings();
 

@@ -125,6 +125,25 @@ test.describe('Prerendered pages', () => {
     expect(hrefs.filter((href) => !href?.startsWith('/'))).toEqual([]);
   });
 
+  test('structured data in the HTML: the library on the home page, the breadcrumb on a docs page', async ({
+    page,
+  }) => {
+    const jsonLd = () =>
+      page
+        .locator('script[type="application/ld+json"]')
+        .evaluate((script) => JSON.parse(script.textContent ?? '{}'));
+    await page.goto('/');
+    expect(JSON.stringify(await jsonLd())).toContain(
+      '"codeRepository":"https://github.com/gridatek/semantic-components"',
+    );
+    await page.goto('/docs/components/button');
+    const graph = (await jsonLd())['@graph'] as { '@type': string }[];
+    expect(graph.map((node) => node['@type'])).toEqual(['BreadcrumbList']);
+    expect(JSON.stringify(graph)).toContain(
+      '"name":"Button","item":"https://semantic-components.com/docs/components/button"',
+    );
+  });
+
   test('an unknown address: a 404, with the "Page not found" page — not in the sitemap', async ({
     page,
   }) => {

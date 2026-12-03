@@ -44,6 +44,9 @@ export class PageMeta {
     this.describe(SITE_DESCRIPTION);
     if (robots) this.tag('name', 'robots', robots);
     else this.meta.removeTag('name="robots"');
+    this.path = path;
+    this.crumbs = [];
+    this.structuredData();
   }
 
   /** The page's own description: its lead paragraph (`appPageDescription`). */
@@ -51,6 +54,76 @@ export class PageMeta {
     this.tag('name', 'description', description);
     this.tag('property', 'og:description', description);
     this.tag('name', 'twitter:description', description);
+  }
+
+  /**
+   * Where the page is: the docs header's breadcrumb (Docs › Components ›
+   * Button), as structured data (`BreadcrumbList`). The last is the page.
+   */
+  breadcrumb(crumbs: readonly { name: string; path?: string }[]): void {
+    this.crumbs = crumbs;
+    this.structuredData();
+  }
+
+  /** The page shown, and its breadcrumb (none until its layout gives one). */
+  private path = '/';
+  private crumbs: readonly { name: string; path?: string }[] = [];
+
+  /**
+   * The page's structured data (JSON-LD, schema.org), one script in the head:
+   * the site and the library on the home page, where a docs page is on it.
+   */
+  private structuredData(): void {
+    const graph: Record<string, unknown>[] = [];
+    if (this.path === '/') {
+      graph.push(
+        { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+        {
+          '@type': 'SoftwareSourceCode',
+          name: SITE_NAME,
+          description: SITE_DESCRIPTION,
+          url: `${SITE_ORIGIN}/`,
+          codeRepository: 'https://github.com/gridatek/semantic-components',
+          programmingLanguage: 'TypeScript',
+          runtimePlatform: 'Angular',
+          license: 'https://opensource.org/licenses/MIT',
+        },
+      );
+    }
+    if (this.crumbs.length > 1) {
+      graph.push({
+        '@type': 'BreadcrumbList',
+        itemListElement: this.crumbs.map((crumb, i) => {
+          const last = i === this.crumbs.length - 1;
+          const path = last ? this.path : crumb.path;
+          return {
+            '@type': 'ListItem',
+            position: i + 1,
+            name: crumb.name,
+            ...(path ? { item: SITE_ORIGIN + path } : {}),
+          };
+        }),
+      });
+    }
+
+    let script = this.document.head.querySelector<HTMLScriptElement>(
+      'script#sc-structured-data',
+    );
+    if (!graph.length) {
+      script?.remove();
+      return;
+    }
+    if (!script) {
+      script = this.document.createElement('script');
+      script.id = 'sc-structured-data';
+      script.type = 'application/ld+json';
+      this.document.head.appendChild(script);
+    }
+    // `<` escaped: no text in it can close the script.
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': graph,
+    }).replace(/</g, '\\u003c');
   }
 
   private tag(attr: 'name' | 'property', key: string, content: string): void {

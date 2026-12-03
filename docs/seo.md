@@ -49,7 +49,7 @@ Next (2026-12-03), by impact:
 
 1. ~~**A real "not found" page**~~ — done, above.
 2. ~~**Titles with the words people search for**~~ — done (2026-12-03): `searchedTitle()` in `services/page-meta.ts` turns a component's, a chart's or an AI element's route title ("Button - Semantic Components") into "Angular Button component - Semantic Components" — the `<title>` and `og:title`; the page's heading stays its name, the other pages keep their route's title.
-3. **Structured data (JSON-LD)**: `SoftwareSourceCode` for the library (its repository, its npm package); a `BreadcrumbList` per docs page (Docs › Components › Button).
+3. ~~**Structured data (JSON-LD)**~~ — done (2026-12-03): one `<script type="application/ld+json">` in the head (PageMeta, `services/page-meta.ts`), rewritten at each page — on the home page `WebSite` and `SoftwareSourceCode` (the repository, TypeScript, Angular, MIT); on a docs page a `BreadcrumbList`, the docs header's breadcrumb (Docs › Components › Button), handed over by the docs layout. Check a page with Google's [Rich Results Test](https://search.google.com/test/rich-results).
 4. **Page weight**: the heaviest prerendered pages (`/customize`, about 800 KB of HTML), measured with Lighthouse — speed counts in ranking.
 5. **Search Console**, once it has data: **Indexing → Pages** (what Google leaves out) and **Performance** (the searches that bring people). See [search-console.md](search-console.md).
 
