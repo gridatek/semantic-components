@@ -10,6 +10,7 @@
 //    redirects (a `refresh` meta tag), the pages kept out of search engines
 //    (`noindex`: "not found", 404.html) and the pages with no heading of
 //    their own (a layout with no page at its address).
+// 3. llms.txt, and each docs page's Markdown version (prerender-markdown.mjs).
 import {
   existsSync,
   readFileSync,
@@ -19,6 +20,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { join } from 'node:path';
+import { demoCodes, pageMarkdown } from './prerender-markdown.mjs';
 
 const origin = 'https://semantic-components.com';
 const dist = 'dist/apps/showcase';
@@ -84,13 +86,23 @@ const decode = (text) =>
     .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
     .trim();
+// Each docs page's Markdown version next to it (`button.md`): what the
+// entries link to.
+const codes = demoCodes('apps/showcase/src/app/pages');
+let markdown = 0;
 const entry = (route) => {
   const html = readFileSync(file(route), 'utf8');
   const name = decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? route);
   const description = decode(
     html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '',
   );
-  return { name, line: `- [${name}](${origin}${route}): ${description}` };
+  const md = pageMarkdown(html, { url: origin + route, origin, codes });
+  if (md) {
+    writeFileSync(join(browser, `${route}.md`), md);
+    markdown++;
+  }
+  const link = md ? `${origin}${route}.md` : `${origin}${route}`;
+  return { name, line: `- [${name}](${link}): ${description}` };
 };
 const sections = GROUPS.map(([group, label]) => {
   const entries = pages
@@ -121,6 +133,7 @@ console.log(`${moved} pages made files of their own`);
 console.log(
   `sitemap.xml: ${pages.length} pages (${routes.length - pages.length} left out)`,
 );
+console.log(`Markdown versions: ${markdown} pages`);
 console.log(
   `llms.txt: ${pages.filter((route) => GROUPS.some(([group]) => route.startsWith(`/docs/${group}/`))).length} docs pages`,
 );

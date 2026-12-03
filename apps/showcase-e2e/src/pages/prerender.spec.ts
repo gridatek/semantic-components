@@ -82,12 +82,13 @@ test.describe('Prerendered pages', () => {
       '## Recipes',
       '## AI Elements',
     ]);
-    // A page: its name, its address, its description (its lead paragraph).
+    // A page: its name, its Markdown version, its description (its lead
+    // paragraph).
     expect(text).toMatch(
-      /^- \[Button\]\(https:\/\/semantic-components\.com\/docs\/components\/button\): A native button for an action: .+$/m,
+      /^- \[Button\]\(https:\/\/semantic-components\.com\/docs\/components\/button\.md\): A native button for an action: .+$/m,
     );
     expect(text).toMatch(
-      /^- \[Introduction\]\(https:\/\/semantic-components\.com\/docs\/overview\/introduction\): .+$/m,
+      /^- \[Introduction\]\(https:\/\/semantic-components\.com\/docs\/overview\/introduction\.md\): .+$/m,
     );
     // Not the demos, the redirects nor "not found"; no HTML entity left.
     expect(text).not.toContain('/demos/');
@@ -95,6 +96,39 @@ test.describe('Prerendered pages', () => {
     expect(text).not.toMatch(/&(?:amp|apos|quot|#\d+);/);
     const entries = lines.filter((line) => line.startsWith('- ['));
     expect(entries.length).toBeGreaterThan(150);
+  });
+
+  test("a docs page's Markdown version: its text, its tables and every demo's whole code", async ({
+    page,
+  }) => {
+    const response = await page.request.get('/docs/components/button.md');
+    expect(response.ok()).toBe(true);
+    expect(response.headers()['content-type']).toContain('markdown');
+    const md = await response.text();
+    expect(md).toMatch(
+      /^---\ntitle: Button\ndescription: A native button for an action: .+\nurl: https:\/\/semantic-components\.com\/docs\/components\/button\n---\n/,
+    );
+    expect(md).toMatch(/^# Button$/m);
+    expect(md).toMatch(/^## API reference$/m);
+    expect(md).toContain('| Input | Type | Default | Description |');
+    // Links: absolute, to the site's pages.
+    expect(md).toMatch(/\]\(https:\/\/semantic-components\.com\/docs\//);
+
+    // The code: in fences. A demo's is whole (the page shows the first lines).
+    const fences = [...md.matchAll(/^```(\w*)\n([\s\S]*?)^```$/gm)];
+    expect(fences.length).toBeGreaterThan(10);
+    // A demo: a component, from its imports to its class.
+    const demos = fences.filter(([, , code]) => code.includes('@Component('));
+    expect(demos.length).toBeGreaterThan(10);
+    for (const [, lang, code] of demos) {
+      expect(lang).toBe('ts');
+      expect(code).toContain('export class');
+    }
+
+    // Outside the code, no HTML left: no demo's markup, icon or button.
+    const prose = md.replace(/^```[\s\S]*?^```$/gm, '');
+    expect(prose).not.toMatch(/<(div|span|svg|button|pre|table)\b/);
+    expect(prose).not.toMatch(/&(?:amp|apos|quot|lt|gt|#\d+);/);
   });
 
   test('robots.txt: a real file, pointing to the sitemap', async ({ page }) => {

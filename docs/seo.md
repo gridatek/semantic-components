@@ -41,7 +41,8 @@ Prerendering renders every page **once, at build** (on CI), and saves each as a 
 ## Done: llms.txt (2026-12-03)
 
 - **`/llms.txt`** ([llmstxt.org](https://llmstxt.org), as [Base UI's](https://base-ui.com/llms.txt)): the docs for AI tools (Cursor, Claude, ChatGPT search; not a Google ranking signal). Written by `scripts/prerender-finish.mjs`: what the library is and how it's used (setup, parts as directives, Signal Forms, icons), then each docs page by its sidebar group — its heading, its address, its description (its lead paragraph). Keep its "When writing code with it" list in step with the API.
-- **Next**: a Markdown version of each page (`/docs/components/button.md`, from its prerendered HTML) for the links to point to, as Base UI's; then maybe an `llms-full.txt`.
+- **Each docs page's Markdown version** (`/docs/components/button.md`, 2026-12-03), what llms.txt's entries link to: `scripts/prerender-markdown.mjs` converts the page's prerendered HTML (what the router outlet shows): headings, text, lists, tables, code. A demo becomes its title, its description and its whole code, from its container file (the page shows a long one's first lines); an install command, from its `packages` (its tabs fill in in the browser only); buttons, icons, badges and the previous / next links are left out. 178 pages, about 3.4 MB. A part rendered differently may need a rule there.
+- **Maybe next**: an `llms-full.txt` (every page's Markdown in one file), as Base UI's.
 - **The check**: `prerender.spec.ts`.
 
 ## The plan, by impact
