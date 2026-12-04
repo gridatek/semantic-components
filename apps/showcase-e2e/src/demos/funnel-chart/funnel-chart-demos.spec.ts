@@ -42,6 +42,10 @@ test('Labels: each stage named inside, its value beside it', async ({
 test('Entrance: the stages grow out of their centers, then the labels come', async ({
   page,
 }) => {
+  test.skip(
+    !!process.env['SSR'],
+    'Drawn by the server, in view: kept whole, no entrance (docs/seo.md)',
+  );
   await page.goto(demo('label-funnel'));
   const stage = page.locator('[data-slot=chart-funnel] path').first();
   const height = () =>

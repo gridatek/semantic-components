@@ -67,6 +67,10 @@ test('Labels: each value beyond its slice', async ({ page }) => {
 });
 
 test('Entrance: it sweeps round, then its labels come', async ({ page }) => {
+  test.skip(
+    !!process.env['SSR'],
+    'Drawn by the server, in view: kept whole, no entrance (docs/seo.md)',
+  );
   await page.goto(demo('label-pie'));
   const pie = page.locator('[data-slot=chart-pie]').first();
   // Sweeping: part of the circle drawn (not round yet), no labels.

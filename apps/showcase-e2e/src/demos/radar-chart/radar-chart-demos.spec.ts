@@ -51,6 +51,10 @@ test('Two radars: a legend; the pointer finds the nearest spoke', async ({
 });
 
 test('Entrance: its points move out from the center', async ({ page }) => {
+  test.skip(
+    !!process.env['SSR'],
+    'Drawn by the server, in view: kept whole, no entrance (docs/seo.md)',
+  );
   await page.goto(demo('radar'));
   const radar = page.locator('[data-slot=chart-radar] path').first();
   const width = () =>

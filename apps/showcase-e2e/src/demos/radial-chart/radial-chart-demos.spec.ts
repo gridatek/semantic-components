@@ -63,6 +63,10 @@ test('Labels: each browser on its ring', async ({ page }) => {
 test('Entrance: the arcs grow along their rings, then the labels come', async ({
   page,
 }) => {
+  test.skip(
+    !!process.env['SSR'],
+    'Drawn by the server, in view: kept whole, no entrance (docs/seo.md)',
+  );
   await page.goto(demo('label-radial'));
   const labels = page.locator('[data-slot=chart-labels] text');
   const arc = page

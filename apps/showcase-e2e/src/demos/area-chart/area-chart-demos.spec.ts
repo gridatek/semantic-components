@@ -71,6 +71,10 @@ test('Area: the keyboard moves through the months; the tooltip says them', async
 test('Entrance: unveiled from its first month, then whole', async ({
   page,
 }) => {
+  test.skip(
+    !!process.env['SSR'],
+    'Drawn by the server, in view: kept whole, no entrance (docs/seo.md)',
+  );
   await page.goto(demo('area'));
   const area = page.locator('[data-slot=chart-area]').first();
   // Unveiling: clipped to a box widening from January.

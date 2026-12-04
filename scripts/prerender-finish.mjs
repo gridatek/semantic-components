@@ -1,6 +1,7 @@
 // Finishes the prerendered website for Cloudflare Pages, after
 // `nx build showcase -c prerender` (deploy.yml runs both). See docs/seo.md.
 //
+// 0. The font preloaded in every page.
 // 1. Each page a file named as its address: `docs/components/button.html`,
 //    not `docs/components/button/index.html`. Cloudflare serves a folder's
 //    index.html at `/button/` only, redirecting `/button` there — the
@@ -30,6 +31,33 @@ const routes = Object.keys(
   JSON.parse(readFileSync(join(dist, 'prerendered-routes.json'), 'utf8'))
     .routes,
 );
+
+// 0. The font preloaded in every page (Geist's Latin file, its name hashed by
+// the build): fetched with the page (Cloudflare's Early Hints too), not once
+// the stylesheet is read — the text isn't drawn in a fallback font first.
+const font = readdirSync(join(browser, 'media')).find((name) =>
+  /^geist-latin-wght-normal-[\w-]+\.woff2$/.test(name),
+);
+if (!font) throw new Error('Geist’s Latin font not found in media/');
+const preload = `<link rel="preload" href="/media/${font}" as="font" type="font/woff2" crossorigin>`;
+const htmlFiles = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory()
+      ? htmlFiles(join(dir, entry.name))
+      : entry.name.endsWith('.html')
+        ? [join(dir, entry.name)]
+        : [],
+  );
+let preloaded = 0;
+for (const path of htmlFiles(browser)) {
+  const html = readFileSync(path, 'utf8');
+  if (html.includes(preload)) continue; // Already done.
+  writeFileSync(
+    path,
+    html.replace(/<meta charset="[^"]*"\s*\/?>/i, `$&${preload}`),
+  );
+  preloaded++;
+}
 
 // 1. The pages as files. The home page stays index.html.
 let moved = 0;
@@ -129,6 +157,7 @@ ${sections.join('\n\n')}
 `;
 writeFileSync(join(browser, 'llms.txt'), llms);
 
+console.log(`${preloaded} pages preload ${font}`);
 console.log(`${moved} pages made files of their own`);
 console.log(
   `sitemap.xml: ${pages.length} pages (${routes.length - pages.length} left out)`,

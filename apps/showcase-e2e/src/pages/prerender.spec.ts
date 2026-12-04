@@ -182,6 +182,37 @@ test.describe('Prerendered pages', () => {
     expect(existsSync(join(dist, 'index.html'))).toBe(true);
   });
 
+  test('the stylesheets: loaded before the first paint — no page drawn with part of its CSS', async ({
+    page,
+  }) => {
+    // Critical CSS inlining (`media="print"`, swapped on load) drew the page
+    // light, in a fallback font, before the rest: the dark mode and the
+    // fonts came after, a flash.
+    await page.goto('/');
+    const sheets = page.locator('head link[rel="stylesheet"]');
+    await expect(sheets.first()).toBeAttached();
+    expect(
+      await sheets.evaluateAll((links) =>
+        links
+          .filter((link) => (link.getAttribute('media') ?? 'all') !== 'all')
+          .map((link) => link.getAttribute('href')),
+      ),
+    ).toEqual([]);
+  });
+
+  test('the font: preloaded, so the text isn’t drawn in a fallback first', async ({
+    page,
+  }) => {
+    await page.goto('/docs/components/button');
+    const preload = page.locator(
+      'head link[rel="preload"][as="font"][type="font/woff2"][crossorigin]',
+    );
+    await expect(preload).toHaveCount(1);
+    const href = (await preload.getAttribute('href')) ?? '';
+    expect(href).toMatch(/^\/media\/geist-latin-wght-normal-[\w-]+\.woff2$/);
+    expect((await page.request.get(href)).ok()).toBe(true);
+  });
+
   test('the preloaded scripts: addresses from the root, whatever the page’s', async ({
     page,
   }) => {
@@ -352,14 +383,62 @@ test.describe('Prerendered pages: the app keeps them', () => {
     ).toBeGreaterThan(50);
   });
 
-  test('a saved choice (a theme): the app draws the page itself, in it', async ({
+  // The mode and the theme: on <html>, set by the head script before the
+  // first paint — the page's markup is the same, kept.
+  for (const path of ['/', '/customize']) {
+    test(`${path}: the dark mode and a theme saved — kept too, in them, the mode's icon right, the console clean`, async ({
+      page,
+      context,
+    }) => {
+      const url = test.info().project.use.baseURL ?? '';
+      await context.addCookies([
+        { name: 'sc-mode', value: 'dark', url },
+        { name: 'sc-theme', value: 'blue', url },
+      ]);
+      const errors: string[] = [];
+      page.on('console', (message) => {
+        if (message.type() === 'error' || message.type() === 'warning')
+          errors.push(message.text());
+      });
+      page.on('pageerror', (error) => errors.push(error.message));
+      await watchRemovals(page);
+      await page.goto(path);
+      await expect(page.locator('html')).toHaveAttribute('data-hydrated', '', {
+        timeout: 20_000,
+      });
+      expect(await removed(page)).toBe(0);
+      await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'blue');
+      // The header's mode button: the moon (dark), not the prerender's
+      // monitor (system).
+      const modeButton = page
+        .getByRole('banner')
+        .getByRole('button', { name: 'Theme' });
+      await expect(modeButton.locator('svg')).toHaveCount(1);
+      // Its attribute's case: the parser's (lowercase) or Angular's.
+      await expect
+        .poll(() =>
+          modeButton
+            .locator('svg')
+            .evaluate((svg) =>
+              svg.getAttributeNames().map((name) => name.toLowerCase()),
+            ),
+        )
+        .toContain('simoonicon');
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test('a saved style: the app draws the page itself, in it', async ({
     page,
     context,
   }) => {
+    // The style changes the parts' classes: the prerender's (lyra) can't be
+    // kept.
     await context.addCookies([
       {
-        name: 'sc-theme',
-        value: 'blue',
+        name: 'sc-style',
+        value: 'nova',
         url: test.info().project.use.baseURL ?? '',
       },
     ]);
@@ -367,6 +446,7 @@ test.describe('Prerendered pages: the app keeps them', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: 'Button' }),
     ).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-sc-style', 'nova');
     await expect(page.locator('html')).not.toHaveAttribute('data-hydrated');
   });
 

@@ -59,6 +59,10 @@ test('Line: a dot on each month; the keyboard moves through them', async ({
 test('Entrance: the line draws itself, then its dots come', async ({
   page,
 }) => {
+  test.skip(
+    !!process.env['SSR'],
+    'Drawn by the server, in view: kept whole, no entrance (docs/seo.md)',
+  );
   await page.goto(demo('line'));
   const path = page.locator('[data-slot=chart-line] path').first();
   // Drawing: a share of its length (pathLength 1), the dots not yet there.

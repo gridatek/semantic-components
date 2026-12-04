@@ -26,14 +26,28 @@ export interface ScChartEntranceOptions {
   start?: () => boolean;
 }
 
+/** Drawn already (on the page: hydrated) and in the window. */
+function seenDrawn(element: Element, view: Window): boolean {
+  if (!element.isConnected) return false;
+  const box = element.getBoundingClientRect();
+  return (
+    box.bottom > 0 &&
+    box.right > 0 &&
+    box.top < view.innerHeight &&
+    box.left < view.innerWidth
+  );
+}
+
 /**
  * A series' entrance (Recharts' animation on mount): its progress, 0 to 1,
  * eased, after the first render in the browser — or once `start` says so
  * (the chart first seen). 1 from the start on the
  * server, when the user asks for reduced motion, and when the series is
- * already drawn — the server's, taken over by hydration (its element on the
- * page as the series starts: one the app creates is added after). Call it in a
- * constructor; whether to use it (`isAnimationActive`) is the series'.
+ * already drawn where the user sees it — the server's, taken over by
+ * hydration (its element on the page as the series starts: one the app
+ * creates is added after), in view: kept, not emptied to enter again. Out of
+ * view, it enters when first seen. Call it in a constructor; whether to use
+ * it (`isAnimationActive`) is the series'.
  */
 export function scChartEntrance(
   options: ScChartEntranceOptions,
@@ -42,8 +56,10 @@ export function scChartEntrance(
   const view = inject(DOCUMENT).defaultView;
   const reduced = !!view?.matchMedia?.('(prefers-reduced-motion: reduce)')
     .matches;
-  const drawn = (inject(ElementRef).nativeElement as Element).isConnected;
-  const progress = signal(browser && !reduced && !drawn ? 0 : 1);
+  const element = inject(ElementRef).nativeElement as Element;
+  const progress = signal(
+    browser && !reduced && !(view && seenDrawn(element, view)) ? 0 : 1,
+  );
   if (progress() === 1 || !view) return progress.asReadonly();
 
   let frame = 0;

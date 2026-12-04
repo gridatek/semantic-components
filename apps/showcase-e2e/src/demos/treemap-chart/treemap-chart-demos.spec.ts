@@ -44,6 +44,10 @@ test('Groups: boxes under their folders; the keyboard moves through them', async
 });
 
 test('Entrance: the boxes slide in from the left', async ({ page }) => {
+  test.skip(
+    !!process.env['SSR'],
+    'Drawn by the server, in view: kept whole, no entrance (docs/seo.md)',
+  );
   await page.goto(demo('treemap'));
   const box = page.locator('[data-slot=chart-treemap] > rect').first();
   const x = () => box.evaluate((rect) => Number(rect.getAttribute('x')));

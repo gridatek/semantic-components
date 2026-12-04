@@ -190,6 +190,11 @@
             }
           ],
           "outputHashing": "all",
+          "optimization": {
+            "scripts": true,
+            "styles": { "minify": true, "inlineCritical": false },
+            "fonts": true
+          },
           "polyfills": ["temporal-polyfill/global"],
           "server": "apps/showcase/src/main.server.ts",
           "outputMode": "static",

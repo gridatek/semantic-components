@@ -42,6 +42,10 @@ test('Bubbles: sized by population', async ({ page }) => {
 });
 
 test('Entrance: its points grow from nothing', async ({ page }) => {
+  test.skip(
+    !!process.env['SSR'],
+    'Drawn by the server, in view: kept whole, no entrance (docs/seo.md)',
+  );
   await page.goto(demo('scatter'));
   const point = page.locator('[data-slot=chart-scatter] circle').first();
   // Caught growing (its radius, 5, not yet reached), then whole.
