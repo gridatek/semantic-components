@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { cn } from 'cn';
 import { arc } from 'd3-shape';
+import { ɵchartColor } from '../chart/chart-color';
 import {
   SC_CHART_SERIES,
   type ScChartLabelPoint,
@@ -134,7 +135,7 @@ export class ScChartSunburst implements ScChartSeriesLabels {
     let angle = start;
     for (const group of this.order()) {
       const from = angle;
-      const color = `var(--color-${group.name})`;
+      const color = ɵchartColor(group.name);
       for (const index of group.indices) {
         const to = angle + value(index) * per;
         leaves.push({
@@ -172,7 +173,7 @@ export class ScChartSunburst implements ScChartSeriesLabels {
       kind: 'sunburst',
       stack: computed(() => null),
       colorBy: computed(() => 'category' as const),
-      colorOf: (index) => `var(--color-${this.groupOf(index)})`,
+      colorOf: (index) => ɵchartColor(this.groupOf(index)),
       // The keyboard's item: its arc's outer edge, at its middle.
       anchor: (index) => {
         const leaf = this.leaves().find((l) => l.index === index);

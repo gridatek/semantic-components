@@ -16,6 +16,7 @@ import {
   scChartEntrance,
   scChartTransition,
 } from '../chart/chart-animation';
+import { ɵchartColor } from '../chart/chart-color';
 import {
   SC_CHART_SERIES,
   type ScChartLabelPoint,
@@ -208,7 +209,9 @@ export class ScChartRadialBar implements ScChartSeriesLabels {
         radius: inner + (index + 0.5) * step,
         path: shape({ ...angles, startAngle: from, endAngle: to }) ?? '',
         track: shape({ ...angles, startAngle: start, endAngle: end }) ?? '',
-        color: `var(--color-${this.colorBy() === 'category' ? categories[index] : this.key()})`,
+        color: ɵchartColor(
+          this.colorBy() === 'category' ? categories[index] : this.key(),
+        ),
       };
     });
   });

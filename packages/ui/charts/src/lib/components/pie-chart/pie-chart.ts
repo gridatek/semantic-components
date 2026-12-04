@@ -16,6 +16,7 @@ import {
   scChartEntrance,
   scChartTransition,
 } from '../chart/chart-animation';
+import { ɵchartColor } from '../chart/chart-color';
 import {
   SC_CHART_SERIES,
   type ScChartLabelPoint,
@@ -202,7 +203,7 @@ export class ScChartPie implements ScChartSeriesLabels {
       middle: (a.startAngle + a.endAngle) / 2,
       inner: radius * this.innerRadius(),
       outer: radius * this.outerRadius(),
-      color: `var(--color-${categories[a.data]})`,
+      color: ɵchartColor(categories[a.data]),
       path:
         arc()
           .innerRadius(radius * this.innerRadius())

@@ -12,6 +12,7 @@ export {
   scChartTransition,
 } from './chart-animation';
 export { ScChartCategoryAxis } from './chart-category-axis';
+export { ɵchartColor, ɵchartColorName } from './chart-color';
 export type { ScChartsConfig } from './chart-config';
 export { ScChartCenter } from './chart-center';
 export { ScChartCursor } from './chart-cursor';

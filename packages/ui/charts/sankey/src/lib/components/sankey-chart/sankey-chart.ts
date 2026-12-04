@@ -12,6 +12,7 @@ import {
   type ScChartSeriesLabels,
   ScChartState,
   numberOf,
+  ɵchartColor,
 } from '@semantic-components/ui/charts';
 import { cn } from 'cn';
 import { sankey } from 'd3-sankey';
@@ -168,7 +169,7 @@ export class ScChartSankey implements ScChartSeriesLabels {
         return {
           index: link.index,
           path: path(link) ?? '',
-          color: `var(--color-${this.sourceOf(link.index)})`,
+          color: ɵchartColor(this.sourceOf(link.index)),
           width: Math.max(1, link.width ?? 0),
           x: (sourceX(link) + targetX(link)) / 2,
           y: ((link.y0 ?? 0) + (link.y1 ?? 0)) / 2,
@@ -198,7 +199,7 @@ export class ScChartSankey implements ScChartSeriesLabels {
         y: node.y0 ?? 0,
         width,
         height: Math.max(1, (node.y1 ?? 0) - (node.y0 ?? 0)),
-        color: `var(--color-${node.name})`,
+        color: ɵchartColor(node.name),
         labelX: before ? x - 6 : x + width + 6,
         anchor: before ? 'end' : 'start',
       };
@@ -213,7 +214,7 @@ export class ScChartSankey implements ScChartSeriesLabels {
       kind: 'sankey',
       stack: computed(() => null),
       colorBy: computed(() => 'category' as const),
-      colorOf: (index) => `var(--color-${this.sourceOf(index)})`,
+      colorOf: (index) => ɵchartColor(this.sourceOf(index)),
       legend: computed(() => this.layout().nodes.map((node) => node.name)),
       // The keyboard's item: across its flow's middle, as thick as it.
       anchor: (index) => {

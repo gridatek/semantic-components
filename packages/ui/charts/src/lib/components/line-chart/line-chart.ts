@@ -17,6 +17,7 @@ import {
   scChartEntrance,
   scChartTransition,
 } from '../chart/chart-animation';
+import { ɵchartColor } from '../chart/chart-color';
 import { curveOf } from '../chart/chart-curve';
 import {
   SC_CHART_SERIES,
@@ -145,7 +146,7 @@ export class ScChartLine implements ScChartSeriesLabels {
     this.isAnimationActive() ? this.entrance() : 1,
   );
 
-  private readonly color = computed(() => `var(--color-${this.key()})`);
+  private readonly color = computed(() => ɵchartColor(this.key()));
 
   /** Its points where they belong now. */
   private readonly targets = computed<ScLineChartPoint[]>(() => {

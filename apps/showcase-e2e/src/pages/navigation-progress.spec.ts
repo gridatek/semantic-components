@@ -15,6 +15,40 @@ const shown = (page: Page) =>
     return style.opacity === '1' && scale > 0;
   });
 
+test('the first load: no bar — the page itself is loading, no click to answer', async ({
+  page,
+}) => {
+  // Each frame: was the bar ever shown?
+  await page.addInitScript(() => {
+    const w = window as unknown as { barShown: boolean };
+    w.barShown = false;
+    const check = () => {
+      const element = document.querySelector('app-navigation-progress');
+      if (element) {
+        const style = getComputedStyle(element);
+        if (style.opacity === '1' && new DOMMatrix(style.transform).a > 0)
+          w.barShown = true;
+      }
+      requestAnimationFrame(check);
+    };
+    requestAnimationFrame(check);
+  });
+  // The page's scripts slow: the first navigation lasts past the bar's delay.
+  await page.route('**/*.js', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    await route.continue();
+  });
+  await page.goto('/docs/components/button');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Button' }),
+  ).toBeVisible({ timeout: 30_000 });
+  expect(
+    await page.evaluate(
+      () => (window as unknown as { barShown: boolean }).barShown,
+    ),
+  ).toBe(false);
+});
+
 test('a slow navigation: the bar shows while the page loads, then goes', async ({
   page,
 }) => {
@@ -24,7 +58,6 @@ test('a slow navigation: the bar shows while the page loads, then goes', async (
   await page.setViewportSize({ width: 1440, height: 800 });
   await page.goto('/');
   await expect(bar(page)).toHaveAttribute('aria-hidden', 'true');
-  // The first load's bar may still be fading out.
   await expect.poll(() => shown(page)).toBe(false);
 
   // The page picked is slow (its scripts held back a second each).

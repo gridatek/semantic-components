@@ -15,6 +15,7 @@ import {
   scChartEntrance,
   scChartTransition,
 } from '../chart/chart-animation';
+import { ɵchartColor } from '../chart/chart-color';
 import {
   SC_CHART_SERIES,
   type ScChartLabelPoint,
@@ -247,7 +248,7 @@ export class ScChartBar implements ScChartSeriesLabels {
     easing: this.animationEasing,
   });
 
-  private readonly color = computed(() => `var(--color-${this.key()})`);
+  private readonly color = computed(() => ɵchartColor(this.key()));
 
   /** Its bars where they belong now: no entrance, no change under way. */
   private readonly targets = computed<ScBarChartTarget[]>(() => {
@@ -301,7 +302,7 @@ export class ScChartBar implements ScChartSeriesLabels {
         outer,
         inner,
         id: typeof matchBy === 'function' ? matchBy(rows[index], index) : null,
-        color: byCategory ? `var(--color-${names[index]})` : this.color(),
+        color: byCategory ? ɵchartColor(names[index]) : this.color(),
         up,
         start: (categories(index) ?? 0) + offset,
         thickness,

@@ -26,6 +26,7 @@ import {
   placedSide,
 } from '@semantic-components/ui';
 import { cn } from 'cn';
+import { ɵchartColor } from './chart-color';
 import { ScChartState, numberOf } from './chart-state';
 import type { ScChartBox } from './chart-state';
 import { ScChartTooltipPortal } from './chart-tooltip-portal';
@@ -140,7 +141,7 @@ export class ScChartTooltipProvider {
         dataKey: key,
         name: config[nameKey]?.label ?? nameKey,
         value: numberOf(row[key]),
-        color: own ?? `var(--color-${colorKey})`,
+        color: own ?? ɵchartColor(colorKey),
       };
     });
   });

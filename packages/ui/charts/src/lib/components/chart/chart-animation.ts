@@ -2,6 +2,7 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   ApplicationRef,
   DestroyRef,
+  ElementRef,
   PLATFORM_ID,
   type Signal,
   afterNextRender,
@@ -29,7 +30,9 @@ export interface ScChartEntranceOptions {
  * A series' entrance (Recharts' animation on mount): its progress, 0 to 1,
  * eased, after the first render in the browser — or once `start` says so
  * (the chart first seen). 1 from the start on the
- * server, and when the user asks for reduced motion. Call it in a
+ * server, when the user asks for reduced motion, and when the series is
+ * already drawn — the server's, taken over by hydration (its element on the
+ * page as the series starts: one the app creates is added after). Call it in a
  * constructor; whether to use it (`isAnimationActive`) is the series'.
  */
 export function scChartEntrance(
@@ -39,7 +42,8 @@ export function scChartEntrance(
   const view = inject(DOCUMENT).defaultView;
   const reduced = !!view?.matchMedia?.('(prefers-reduced-motion: reduce)')
     .matches;
-  const progress = signal(browser && !reduced ? 0 : 1);
+  const drawn = (inject(ElementRef).nativeElement as Element).isConnected;
+  const progress = signal(browser && !reduced && !drawn ? 0 : 1);
   if (progress() === 1 || !view) return progress.asReadonly();
 
   let frame = 0;

@@ -1,5 +1,6 @@
 import { Directive, computed, inject, input } from '@angular/core';
 import { cn } from 'cn';
+import { ɵchartColor } from './chart-color';
 import { ScChartState } from './chart-state';
 import type { ScChartLegendPayload } from './chart-types';
 
@@ -38,7 +39,7 @@ export class ScChartLegend {
     return keys.map((key) => ({
       dataKey: key,
       name: config[key]?.label ?? key,
-      color: `var(--color-${key})`,
+      color: ɵchartColor(key),
     }));
   });
 

@@ -9,6 +9,7 @@ import {
   scalePoint,
 } from 'd3-scale';
 import { stack, stackOffsetDiverging, stackOffsetExpand } from 'd3-shape';
+import { ɵchartColorName } from './chart-color';
 import './chart-config';
 import { scChartNiceTicks } from './chart-nice-ticks';
 import type {
@@ -231,7 +232,7 @@ export class ScChartState {
     Object.fromEntries(
       Object.entries(this.config())
         .filter(([, series]) => series.color)
-        .map(([key, series]) => [`--color-${key}`, series.color]),
+        .map(([key, series]) => [ɵchartColorName(key), series.color]),
     ),
   );
   readonly stackOffset = computed(() => this.plot()?.stackOffset() ?? 'none');

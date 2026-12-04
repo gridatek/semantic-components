@@ -235,6 +235,35 @@ test.describe('Prerendered pages', () => {
     expect(sitemap).not.toContain('404');
   });
 
+  test("a chart's colours in the HTML: each bar's, one its chart defines — keys with capitals too (Dec, Jan…)", async ({
+    page,
+  }) => {
+    // The server lowercases a CSS variable's name (`--color-Dec`): the
+    // names are lowercase on both sides, or the bars are black until the
+    // app runs.
+    await page.goto('/');
+    const chart = page
+      .locator('[data-slot=chart]')
+      .filter({ has: page.locator('svg[aria-label^="Contributions"]') });
+    await expect(chart.locator('rect[fill^="var("]')).toHaveCount(5);
+    const { defined, used } = await chart.evaluate((element) => ({
+      defined: [
+        ...(element.getAttribute('style') ?? '').matchAll(/(--[\w-]+):/g),
+      ].map((m) => m[1]),
+      used: [...element.querySelectorAll('rect[fill^="var("]')].map(
+        (rect) => rect.getAttribute('fill')?.match(/var\((--[\w-]+)\)/)?.[1],
+      ),
+    }));
+    expect(used).toEqual([
+      '--color-dec',
+      '--color-jan',
+      '--color-feb',
+      '--color-mar',
+      '--color-apr',
+    ]);
+    for (const name of used) expect(defined).toContain(name);
+  });
+
   test('a demo route is not prerendered: the app renders it in the browser', async ({
     page,
   }) => {
@@ -287,6 +316,41 @@ test.describe('Prerendered pages: the app keeps them', () => {
       expect(errors).toEqual([]);
     });
   }
+
+  test('a chart already drawn: kept as it is — its bars don’t vanish to enter again', async ({
+    page,
+  }) => {
+    // Each frame, the shortest bar of the home page's chart.
+    await page.addInitScript(() => {
+      const w = window as unknown as { shortest: number };
+      w.shortest = Number.POSITIVE_INFINITY;
+      const check = () => {
+        const bars = document.querySelectorAll(
+          'svg[aria-label^="Contributions"] rect[fill^="var("]',
+        );
+        for (const bar of bars)
+          w.shortest = Math.min(w.shortest, Number(bar.getAttribute('height')));
+        requestAnimationFrame(check);
+      };
+      requestAnimationFrame(check);
+    });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-hydrated', '', {
+      timeout: 20_000,
+    });
+    // An entrance would have run by now (its first frames).
+    await expect(
+      page.locator('svg[aria-label^="Contributions"] rect[fill^="var("]'),
+    ).toHaveCount(5);
+    await page.evaluate(
+      () => new Promise((resolve) => setTimeout(resolve, 500)),
+    );
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { shortest: number }).shortest,
+      ),
+    ).toBeGreaterThan(50);
+  });
 
   test('a saved choice (a theme): the app draws the page itself, in it', async ({
     page,

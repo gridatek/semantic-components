@@ -30,8 +30,8 @@ const FADE = 300;
  * only: it shows after 150ms, grows toward 80% while the page loads, fills
  * and fades when it's there. The page you leave may show meanwhile (a link
  * closes its popup at once, docs/principles/component-design-principles.md): the bar says
- * the click was heard. Decorative (`aria-hidden`); listens in the browser
- * only, after the first render.
+ * the click was heard — not on the first load. Decorative (`aria-hidden`);
+ * listens in the browser only, after the first render.
  */
 @Component({
   selector: 'app-navigation-progress',
@@ -72,6 +72,9 @@ export class NavigationProgress {
       const subscription = router.events.subscribe((event) => {
         if (event instanceof NavigationStart) {
           clearTimeout(timer);
+          // The first load: the page itself is loading (the prerendered one
+          // shows meanwhile) — no click to answer.
+          if (!router.navigated) return;
           if (this.state() === 'hidden' || this.state() === 'done')
             timer = setTimeout(() => this.start(), SHOW_AFTER);
         } else if (

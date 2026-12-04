@@ -14,6 +14,7 @@ import {
   scChartEntrance,
   scChartTransition,
 } from '../chart/chart-animation';
+import { ɵchartColor } from '../chart/chart-color';
 import {
   SC_CHART_SERIES,
   type ScChartLabelPoint,
@@ -219,7 +220,7 @@ export class ScChartFunnel implements ScChartSeriesLabels {
         half,
         top: y0,
         bottom: y1,
-        color: `var(--color-${categories[index]})`,
+        color: ɵchartColor(categories[index]),
         path: roundedPath(
           [
             [cx - half, y0],

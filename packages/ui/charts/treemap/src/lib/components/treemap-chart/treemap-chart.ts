@@ -16,6 +16,7 @@ import {
   ScChartState,
   numberOf,
   scChartEntrance,
+  ɵchartColor,
 } from '@semantic-components/ui/charts';
 import { cn } from 'cn';
 import { hierarchy, treemap, treemapSquarify } from 'd3-hierarchy';
@@ -222,7 +223,7 @@ export class ScChartTreemap implements ScChartSeriesLabels {
           y: top + leaf.y0,
           width: Math.max(0, leaf.x1 - leaf.x0),
           height: Math.max(0, leaf.y1 - leaf.y0),
-          color: `var(--color-${name})`,
+          color: ɵchartColor(name),
         };
       })
       .sort((a, b) => a.index - b.index);
@@ -260,8 +261,8 @@ export class ScChartTreemap implements ScChartSeriesLabels {
         const groupKey = this.groupKey();
         const row = this.state.data()[index];
         return groupKey
-          ? `var(--color-${String(row?.[groupKey] ?? '')})`
-          : `var(--color-${this.state.categories()[index]})`;
+          ? ɵchartColor(String(row?.[groupKey] ?? ''))
+          : ɵchartColor(this.state.categories()[index]);
       },
       // The keyboard's item: its box.
       anchor: (index) => {
