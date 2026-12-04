@@ -6,7 +6,7 @@ An app's side panel, as shadcn's, in the look of the app's style (the `sidebar` 
 
 - **Variants** — `sidebar`, `floating`, `inset` (the page a raised card)
 - **`side`** — `inline-start` or `inline-end` of the line: right-to-left just works (or `left` / `right`, which stay put)
-- **`[(open)]`**, kept between visits (`storageKey`: a cookie the server reads too, plus `localStorage`)
+- **`[(open)]`**, kept between visits once the user opens or closes it (`storageKey`: a cookie the server reads too, plus `localStorage`; a visit alone saves nothing)
 - **Ctrl/⌘+B** (`shortcut`, `null` to turn off)
 - **Phones** — a sheet: a named dialog, the focus kept inside, Escape closes it and gives the trigger back the focus; following a link closes it
 - **Collapsed to icons** — each button keeps its name (its hidden text); `tooltip` shows it in the Tooltip's own parts (`scTooltip`, `scTooltipArrow`), only then

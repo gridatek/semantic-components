@@ -1,3 +1,4 @@
+import { press } from '../interaction';
 import { expect, test } from '../test';
 
 test.describe('Docs layout', () => {
@@ -42,5 +43,32 @@ test.describe('Docs layout', () => {
       'data-state',
       'expanded',
     );
+  });
+
+  test('the sidebar’s state: saved once the user opens or closes it, not before', async ({
+    page,
+  }) => {
+    // A saved choice makes the prerendered pages drawn again (main.ts): a
+    // visit alone saves none.
+    const saved = async () => ({
+      cookie: (await page.context().cookies()).find(
+        (cookie) => cookie.name === 'sc-sidebar-state',
+      )?.value,
+      copy: await page.evaluate(() => localStorage.getItem('sc-sidebar-state')),
+    });
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto('/docs/components/button');
+    const sidebar = page.locator('[data-slot=sidebar]').first();
+    await expect(sidebar).toHaveAttribute('data-state', 'expanded');
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Button' }),
+    ).toBeVisible();
+    expect(await saved()).toEqual({ cookie: undefined, copy: null });
+
+    await press(page, 'ControlOrMeta+b');
+    await expect(sidebar).toHaveAttribute('data-state', 'collapsed');
+    await expect.poll(saved).toEqual({ cookie: 'false', copy: 'false' });
+    await page.reload();
+    await expect(sidebar).toHaveAttribute('data-state', 'collapsed');
   });
 });

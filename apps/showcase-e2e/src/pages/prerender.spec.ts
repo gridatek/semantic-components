@@ -245,6 +245,83 @@ test.describe('Prerendered pages', () => {
 });
 
 /**
+ * A visitor with no saved choice sees the prerendered page as it is: the app
+ * takes it over (hydration) instead of emptying it and drawing it again.
+ * JavaScript on.
+ */
+test.describe('Prerendered pages: the app keeps them', () => {
+  test.skip(!process.env['PRERENDER'], 'The prerendered build only');
+
+  // Counts the prerendered content the page loses: its elements removed.
+  const watchRemovals = (page: Page) =>
+    page.addInitScript(() => {
+      const w = window as unknown as { removed: number };
+      w.removed = 0;
+      new MutationObserver((records) => {
+        for (const record of records)
+          for (const node of record.removedNodes)
+            if (node instanceof Element && node.closest('body') === null)
+              w.removed += node.querySelectorAll('h1, main').length;
+      }).observe(document, { childList: true, subtree: true });
+    });
+  const removed = (page: Page) =>
+    page.evaluate(() => (window as unknown as { removed: number }).removed);
+
+  for (const path of ['/', '/docs/components/button', '/customize']) {
+    test(`${path}: no saved choice — the page is kept, never drawn twice, and the console stays clean`, async ({
+      page,
+    }) => {
+      const errors: string[] = [];
+      page.on('console', (message) => {
+        if (message.type() === 'error' || message.type() === 'warning')
+          errors.push(message.text());
+      });
+      page.on('pageerror', (error) => errors.push(error.message));
+      await watchRemovals(page);
+      await page.goto(path);
+      await expect(page.locator('html')).toHaveAttribute('data-hydrated', '', {
+        timeout: 20_000,
+      });
+      expect(await removed(page)).toBe(0);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test('a saved choice (a theme): the app draws the page itself, in it', async ({
+    page,
+    context,
+  }) => {
+    await context.addCookies([
+      {
+        name: 'sc-theme',
+        value: 'blue',
+        url: test.info().project.use.baseURL ?? '',
+      },
+    ]);
+    await page.goto('/docs/components/button');
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Button' }),
+    ).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute('data-hydrated');
+  });
+
+  test('the client-rendered demo pages: drawn by the app, no hydration', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('console', (message) => {
+      if (message.type() === 'error' || message.type() === 'warning')
+        errors.push(message.text());
+    });
+    await page.goto('/demos/button/button-usage-demo');
+    await expect(page.locator('app-root button').first()).toBeVisible();
+    await expect(page.locator('html')).not.toHaveAttribute('data-hydrated');
+    expect(errors).toEqual([]);
+  });
+});
+
+/**
  * The pages are prerendered in lyra; a visitor who chose another style
  * (`sc-style`) doesn't see them in it: the page stays hidden until the app has
  * drawn it in theirs. JavaScript on.

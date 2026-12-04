@@ -77,10 +77,18 @@ export class ScSidebarProvider {
     });
     effect(() => this.state.open.set(this.open()));
     effect(() => this.open.set(this.state.open()));
+    // Saved when it changes (the user opened or closed it), as shadcn's: not
+    // the state it starts in — a visit alone saves nothing.
+    let kept: boolean | undefined;
     effect(() => {
       const name = this.storageKey();
-      if (this.restored() && name)
-        this.storage.set(name, String(this.state.open()));
+      const open = this.state.open();
+      if (!this.restored()) return;
+      if (kept === undefined) kept = open;
+      else if (open !== kept && name) {
+        kept = open;
+        this.storage.set(name, String(open));
+      }
     });
 
     // The screen's size: the browser's, after the first render (the server
