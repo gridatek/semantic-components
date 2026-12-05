@@ -259,21 +259,17 @@ test('The others glide to make room; the dropped item shows it a moment', async 
   await page.goto(demo('basic'));
   await item(page, 'Accessibility').focus();
   await press(page, 'Space');
-  // Performance watched every frame from now: its glide lasts 150ms, which a
-  // poll from the test can miss under load (Firefox on CI). The glide only (a
-  // script's animation), not a CSS transition of its look.
+  // Performance's glide caught as it starts (a script's animation,
+  // element.animate(), not a CSS transition of its look): it lasts 150ms,
+  // which a poll from the test misses under load (Firefox on CI), and so did
+  // a watch each frame (WebKit on CI: a frame longer than the glide).
   const seen = await item(page, 'Performance').evaluateHandle((element) => {
     const state = { glided: false };
-    const watch = () => {
-      const glide = element
-        .getAnimations()
-        .some(
-          (a) => !(a instanceof CSSTransition || a instanceof CSSAnimation),
-        );
-      if (glide) state.glided = true;
-      else requestAnimationFrame(watch);
+    const animate = element.animate.bind(element);
+    element.animate = (...args) => {
+      state.glided = true;
+      return animate(...args);
     };
-    requestAnimationFrame(watch);
     return state;
   });
   await press(page, 'ArrowUp');

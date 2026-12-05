@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { Component, ViewEncapsulation, signal } from '@angular/core';
 import { HomeEmptyDistributeTrack } from '../../home/cards/empty-distribute-track';
 import { HomeNewMilestone } from '../../home/cards/new-milestone';
 import { PreviewAccountAccess } from './account-access';
@@ -15,6 +15,7 @@ import { PreviewContributionsActivity } from './contributions-activity';
 import { PreviewContributors } from './contributors';
 import { PreviewCoverArt } from './cover-art';
 import { PreviewDividendIncome } from './dividend-income';
+import { AppDrawn } from './drawn';
 import { PreviewEmptyConnectBank } from './empty-connect-bank';
 import { PreviewEmptyExploreCatalog } from './empty-explore-catalog';
 import { PreviewEnvironmentVariables } from './environment-variables';
@@ -136,19 +137,22 @@ import { PreviewWeeklyFitnessSummary } from './weekly-fitness-summary';
     PreviewSyncingState,
     PreviewTransferFunds,
     PreviewUpcomingPayments,
+    AppDrawn,
   ],
   template: `
     <!-- Three columns at most, as many as the frame (not the window) fits:
       each card whole, in the order shadcn's Create shows them. Drawn in the
-      browser, all at once as the app starts (on immediate): the server sends
-      a placeholder — the cards' HTML (776 KB) drawn there and hydrated took
-      WebKit on CI minutes, and the columns rule out drawing only the first
-      ones (they fill column after column: the rest arriving would reshuffle
-      them). -->
-    @defer (on immediate) {
-      <div
-        class="columns-1 gap-6 *:mb-6 *:break-inside-avoid @3xl:columns-2 @6xl:columns-3"
-      >
+      browser as the app starts (on immediate): the server sends a
+      placeholder — the cards' HTML (776 KB) drawn there and hydrated took
+      WebKit on CI minutes. Drawn 8 at a time, one group per task: all
+      in one froze WebKit on CI for more than 20 s. Hidden until all are in
+      (invisible, still laid out: the charts measure their width): the columns
+      fill column after column, the groups arriving would move the cards. -->
+    <div
+      class="columns-1 gap-6 *:mb-6 *:break-inside-avoid @3xl:columns-2 @6xl:columns-3"
+      [class.invisible]="drawn() < 8"
+    >
+      @defer (on immediate) {
         <app-preview-contribution-history />
         <app-home-empty-distribute-track />
         <app-preview-qr-connect />
@@ -157,6 +161,11 @@ import { PreviewWeeklyFitnessSummary } from './weekly-fitness-summary';
         <app-preview-syncing-state />
         <app-preview-payout-threshold />
         <app-preview-claimable-balance />
+        <ng-container (appDrawn)="drawn.set(1)" />
+      } @placeholder {
+        <div data-preview-cards-placeholder class="min-h-screen"></div>
+      }
+      @defer (when drawn() >= 1; prefetch on immediate) {
         <app-preview-preferences />
         <app-preview-savings-progress />
         <app-preview-kitchen-island />
@@ -165,6 +174,9 @@ import { PreviewWeeklyFitnessSummary } from './weekly-fitness-summary';
         <app-preview-sidebar-nav />
         <app-preview-faq />
         <app-preview-payments />
+        <ng-container (appDrawn)="drawn.set(2)" />
+      }
+      @defer (when drawn() >= 2; prefetch on immediate) {
         <app-preview-front-door />
         <app-preview-release-catalog />
         <app-preview-account-access />
@@ -173,6 +185,9 @@ import { PreviewWeeklyFitnessSummary } from './weekly-fitness-summary';
         <app-preview-cover-art />
         <app-preview-loading-card />
         <app-preview-receiving-method />
+        <ng-container (appDrawn)="drawn.set(3)" />
+      }
+      @defer (when drawn() >= 3; prefetch on immediate) {
         <app-preview-power-usage />
         <app-preview-empty-connect-bank />
         <app-preview-upcoming-payments />
@@ -181,6 +196,9 @@ import { PreviewWeeklyFitnessSummary } from './weekly-fitness-summary';
         <app-preview-empty-explore-catalog />
         <app-home-new-milestone />
         <app-preview-social-links />
+        <ng-container (appDrawn)="drawn.set(4)" />
+      }
+      @defer (when drawn() >= 4; prefetch on immediate) {
         <app-preview-notification-settings />
         <app-preview-style-overview />
         <app-preview-typography-specimen />
@@ -189,6 +207,9 @@ import { PreviewWeeklyFitnessSummary } from './weekly-fitness-summary';
         <app-preview-icon-preview-grid />
         <app-preview-ui-elements />
         <app-preview-observability-card />
+        <ng-container (appDrawn)="drawn.set(5)" />
+      }
+      @defer (when drawn() >= 5; prefetch on immediate) {
         <app-preview-shipping-address />
         <app-preview-environment-variables />
         <app-preview-bar-chart-card />
@@ -197,6 +218,9 @@ import { PreviewWeeklyFitnessSummary } from './weekly-fitness-summary';
         <app-preview-skeleton-loading />
         <app-preview-pie-chart-card />
         <app-preview-no-team-members />
+        <ng-container (appDrawn)="drawn.set(6)" />
+      }
+      @defer (when drawn() >= 6; prefetch on immediate) {
         <app-preview-report-bug />
         <app-preview-contributors />
         <app-preview-feedback-form />
@@ -205,6 +229,9 @@ import { PreviewWeeklyFitnessSummary } from './weekly-fitness-summary';
         <app-preview-github-profile />
         <app-preview-weekly-fitness-summary />
         <app-preview-file-upload />
+        <ng-container (appDrawn)="drawn.set(7)" />
+      }
+      @defer (when drawn() >= 7; prefetch on immediate) {
         <app-preview-analytics-card />
         <app-preview-usage-card />
         <app-preview-shortcuts />
@@ -213,12 +240,14 @@ import { PreviewWeeklyFitnessSummary } from './weekly-fitness-summary';
         <app-preview-visitors />
         <app-preview-contributions-activity />
         <app-preview-not-found />
-      </div>
-    } @placeholder {
-      <div data-preview-cards-placeholder class="min-h-screen"></div>
-    }
+        <ng-container (appDrawn)="drawn.set(8)" />
+      }
+    </div>
   `,
   host: { class: '@container block' },
   encapsulation: ViewEncapsulation.None,
 })
-export class PreviewCards {}
+export class PreviewCards {
+  /** The groups drawn so far. */
+  private readonly drawn = signal(0);
+}

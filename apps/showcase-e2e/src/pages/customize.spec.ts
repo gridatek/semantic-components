@@ -84,12 +84,63 @@ test.describe('Customize Page', () => {
     expect(html).toContain('Base Color');
     expect(html).not.toMatch(/<app-preview-(?!cards)/);
     expect(html).toContain('data-preview-cards-placeholder');
-    // In the browser: every card, at once.
+    // In the browser: every card.
     await page.goto('/customize');
     await expect(page.locator('app-preview-not-found')).toBeAttached(shown);
     await expect(page.locator('[data-preview-cards-placeholder]')).toHaveCount(
       0,
     );
+  });
+
+  test('the cards are drawn a group at a time, and shown together once all are in', async ({
+    page,
+  }) => {
+    // Each time cards are added: in which task (a timer counts them), how many
+    // in all, and whether they're shown. All 64 drawn in one task froze
+    // WebKit on CI for more than 20 s; shown as they came, the columns would
+    // move them as the rest arrived.
+    await page.addInitScript(() => {
+      const w = window as unknown as {
+        drawn: { task: number; cards: number; shown: boolean }[];
+      };
+      w.drawn = [];
+      let task = 0;
+      setInterval(() => task++, 0);
+      new MutationObserver(() => {
+        const cards = document.querySelectorAll(
+          'app-preview-cards [class*="columns-"] > *',
+        );
+        if (!cards.length) return;
+        const area = cards[0].parentElement as HTMLElement;
+        const now = {
+          task,
+          cards: cards.length,
+          shown: getComputedStyle(area).visibility === 'visible',
+        };
+        const last = w.drawn.at(-1);
+        if (last?.cards === now.cards && last.shown === now.shown) return;
+        w.drawn.push(now);
+      }).observe(document, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class'],
+      });
+    });
+    await page.goto('/customize');
+    await expect(page.locator('app-preview-not-found')).toBeVisible(shown);
+    const drawn = await page.evaluate(
+      () =>
+        (
+          window as unknown as {
+            drawn: { task: number; cards: number; shown: boolean }[];
+          }
+        ).drawn,
+    );
+    expect(new Set(drawn.map((d) => d.task)).size).toBeGreaterThanOrEqual(4);
+    expect(drawn.filter((d) => d.shown).map((d) => d.cards)).toEqual([
+      drawn.at(-1)?.cards,
+    ]);
   });
 
   /** The page's warnings and errors, but the ones expected. */
