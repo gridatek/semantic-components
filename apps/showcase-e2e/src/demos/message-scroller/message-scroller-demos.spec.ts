@@ -33,13 +33,18 @@ const nearTop = async (page: Page, id: string) => {
   return top !== null && top > 60 && top < 100;
 };
 
+/**
+ * At the end, as the scroller counts it: within `scrollEdgeThreshold` (8px).
+ * Without `autoScroll` it doesn't follow a row that grows after it opened —
+ * on CI, Firefox's last row grew by 2px once it had scrolled.
+ */
 const atEnd = async (page: Page) =>
   expect
     .poll(async () => {
       const { top, end } = await scroll(page);
       return end - top;
     })
-    .toBeLessThanOrEqual(1);
+    .toBeLessThanOrEqual(8);
 
 let errors: string[];
 
