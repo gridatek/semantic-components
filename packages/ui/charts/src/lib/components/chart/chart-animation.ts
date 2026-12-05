@@ -26,9 +26,8 @@ export interface ScChartEntranceOptions {
   start?: () => boolean;
 }
 
-/** Drawn already (on the page: hydrated) and in the window. */
-function seenDrawn(element: Element, view: Window): boolean {
-  if (!element.isConnected) return false;
+/** In the window. */
+function inView(element: Element, view: Window): boolean {
   const box = element.getBoundingClientRect();
   return (
     box.bottom > 0 &&
@@ -41,13 +40,15 @@ function seenDrawn(element: Element, view: Window): boolean {
 /**
  * A series' entrance (Recharts' animation on mount): its progress, 0 to 1,
  * eased, after the first render in the browser — or once `start` says so
- * (the chart first seen). 1 from the start on the
- * server, when the user asks for reduced motion, and when the series is
- * already drawn where the user sees it — the server's, taken over by
- * hydration (its element on the page as the series starts: one the app
- * creates is added after), in view: kept, not emptied to enter again. Out of
- * view, it enters when first seen. Call it in a constructor; whether to use
- * it (`isAnimationActive`) is the series'.
+ * (the chart first seen). 1 from the start on the server and when the user
+ * asks for reduced motion. A series the server drew, taken over by hydration
+ * (its element on the page as the series starts: one the app creates is
+ * added after), starts drawn: in view it stays so, not emptied to enter
+ * again; out of view it enters when first seen. Where it is is read after
+ * the first render, every series at once — read as each starts, it was a
+ * layout of the page per series, and a page of charts never became stable in
+ * WebKit (NG0506). Call it in a constructor; whether to use it
+ * (`isAnimationActive`) is the series'.
  */
 export function scChartEntrance(
   options: ScChartEntranceOptions,
@@ -57,10 +58,18 @@ export function scChartEntrance(
   const reduced = !!view?.matchMedia?.('(prefers-reduced-motion: reduce)')
     .matches;
   const element = inject(ElementRef).nativeElement as Element;
-  const progress = signal(
-    browser && !reduced && !(view && seenDrawn(element, view)) ? 0 : 1,
-  );
-  if (progress() === 1 || !view) return progress.asReadonly();
+  const hydrated = element.isConnected;
+  const progress = signal(browser && !reduced && !hydrated ? 0 : 1);
+  if (!browser || reduced || !view) return progress.asReadonly();
+
+  // To enter: at once, or once a drawn series is found out of view.
+  const entering = signal(!hydrated);
+  if (hydrated)
+    afterNextRender(() => {
+      if (inView(element, view)) return;
+      progress.set(0);
+      entering.set(true);
+    });
 
   let frame = 0;
   let destroyed = false;
@@ -82,15 +91,13 @@ export function scChartEntrance(
     frame = view.requestAnimationFrame(step);
   };
   const may = options.start;
-  if (may) {
-    // Once it may (first seen): never again.
-    let started = false;
-    effect(() => {
-      if (started || !may()) return;
-      started = true;
-      untracked(run);
-    });
-  } else afterNextRender(run);
+  // Once it may (first seen): never again.
+  let started = false;
+  effect(() => {
+    if (started || !entering() || !(may?.() ?? true)) return;
+    started = true;
+    untracked(run);
+  });
   inject(DestroyRef).onDestroy(() => {
     destroyed = true;
     view.cancelAnimationFrame(frame);
