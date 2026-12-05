@@ -84,12 +84,14 @@ test('on a scrolled page, the first selection shows it by the text', async ({
   const toolbar = bubble(page);
   // Again if the word wasn't kept: under load, WebKit's double-click focuses
   // the editor but its selection is lost (the editor's late focus handling).
+  // 5 s each: Firefox on CI took more than 2 s to show it, and each new
+  // double-click started it over.
   await expect(async () => {
     await editor.getByText('Select some of this text').dblclick({
       position: { x: 10, y: 8 },
     });
-    await expect(toolbar).toBeVisible({ timeout: 2000 });
-  }).toPass({ timeout: 15_000 });
+    await expect(toolbar).toBeVisible({ timeout: 5_000 });
+  }).toPass({ timeout: 30_000 });
   await expect(toolbar).toBeInViewport({ ratio: 1 });
   const text = await editor.boundingBox();
   const box = await toolbar.boundingBox();
@@ -113,8 +115,8 @@ test('it follows the text as the page scrolls', async ({ page }) => {
     await editor.getByText('Select some of this text').dblclick({
       position: { x: 10, y: 8 },
     });
-    await expect(toolbar).toBeVisible({ timeout: 2000 });
-  }).toPass({ timeout: 15_000 });
+    await expect(toolbar).toBeVisible({ timeout: 5_000 });
+  }).toPass({ timeout: 30_000 });
 
   // The gap from the toolbar's bottom to the text's top.
   const gap = async () => {

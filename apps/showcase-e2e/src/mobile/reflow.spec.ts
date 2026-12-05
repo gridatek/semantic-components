@@ -117,7 +117,13 @@ test.describe('On a phone', { tag: '@mobile' }, () => {
   });
 
   for (const { path } of pages)
-    test(`${path}: nothing wider than the screen`, async ({ page }) => {
+    test(`${path}: nothing wider than the screen`, async ({
+      page,
+      browserName,
+    }) => {
+      // A heavy page (/charts) loads and settles in more than the 30 s of a
+      // test in WebKit on CI, the page drawn.
+      test.slow(browserName !== 'chromium');
       await open(page, path);
       await expect
         .poll(() => page.evaluate(measure, { demo: false, allowance: 0 }), {
