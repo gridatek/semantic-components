@@ -20,16 +20,9 @@ test.describe('Customize Page', () => {
   // To show, and to close (its leave animation, on WebKit's lagging clock).
   const shown = { timeout: 30_000 };
 
-  /**
-   * A card brought into view and used once it has hydrated, as a reader
-   * would: under SSR each keeps the server's HTML (marked `ngh`) until it
-   * comes into view — a click in the moment its hydration starts was lost.
-   * Without SSR, at once.
-   */
+  /** A card brought into view, as a reader would before using it. */
   async function reach(card: Locator): Promise<void> {
-    await card.scrollIntoViewIfNeeded();
-    // A minute: WebKit, hydrating the page under SSR, took more than 30 s.
-    await expect(card).not.toHaveAttribute('ngh', /.*/, { timeout: 60_000 });
+    await card.scrollIntoViewIfNeeded(shown);
   }
 
   test('the style card picks a style, which reloads in it', async ({
@@ -81,30 +74,22 @@ test.describe('Customize Page', () => {
       .toEqual([]);
   });
 
-  test('SSR: the cards hydrate as they come into view, not all at once', async ({
+  test('SSR: the cards are drawn by the browser — the server sends a placeholder, not their HTML', async ({
     page,
   }) => {
     test.skip(!process.env['SSR'], 'The CI job `ssr` only');
-    // Angular's development log of the hydration: on CI, WebKit hydrated
-    // all the cards at once (281 components) and took 57 s, the page
-    // unusable meanwhile.
-    const logs: string[] = [];
-    page.on('console', (m) => logs.push(m.text()));
+    // The server's HTML: the options, not the cards. Drawn there and hydrated,
+    // their 776 KB took WebKit on CI minutes (a scroll alone, 40 s).
+    const html = await (await page.request.get('/customize')).text();
+    expect(html).toContain('Base Color');
+    expect(html).not.toMatch(/<app-preview-(?!cards)/);
+    expect(html).toContain('data-preview-cards-placeholder');
+    // In the browser: every card, at once.
     await page.goto('/customize');
-    await expect
-      .poll(
-        () => logs.find((text) => text.startsWith('Angular hydrated')),
-        shown,
-      )
-      .toBeTruthy();
-    const log = logs.find((text) => text.startsWith('Angular hydrated')) ?? '';
-    const [, components] = /hydrated (\d+) component/.exec(log) ?? [];
-    const [, deferred] =
-      /(\d+) defer block\(s\) were configured/.exec(log) ?? [];
-    // Every card a deferred block, hydrated when it shows…
-    expect(Number(deferred)).toBeGreaterThanOrEqual(50);
-    // …so the page's first hydration is the cards in view, not all of them.
-    expect(Number(components)).toBeLessThan(150);
+    await expect(page.locator('app-preview-not-found')).toBeAttached(shown);
+    await expect(page.locator('[data-preview-cards-placeholder]')).toHaveCount(
+      0,
+    );
   });
 
   /** The page's warnings and errors, but the ones expected. */
@@ -113,11 +98,6 @@ test.describe('Customize Page', () => {
     page.on('console', (m) => {
       // The avatars are GitHub's, as in shadcn's demos.
       if (fromOtherSite(m, page)) return;
-      // The cards hydrate as they come into view (`@defer (hydrate on
-      // viewport)`); built for the browser only there is nothing to hydrate,
-      // and Angular's development check says so (NG0508): they render at
-      // once (`on immediate`), as before.
-      if (!process.env['SSR'] && m.text().includes('NG0508')) return;
       if (m.type() === 'warning' || m.type() === 'error')
         messages.push(m.text().split('\n')[0]);
     });
