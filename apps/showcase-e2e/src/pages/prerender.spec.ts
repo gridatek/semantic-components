@@ -348,6 +348,34 @@ test.describe('Prerendered pages: the app keeps them', () => {
     });
   }
 
+  test('the style’s stylesheets: kept as the app starts — not loaded again, the text never resized', async ({
+    page,
+  }) => {
+    // Each frame, the home page's badge's font size (Typeset's variables).
+    await page.addInitScript(() => {
+      const w = window as unknown as { sizes: Set<string> };
+      w.sizes = new Set();
+      const check = () => {
+        const badge = document.querySelector('[class~="group/badge"]');
+        if (badge) w.sizes.add(getComputedStyle(badge).fontSize);
+        requestAnimationFrame(check);
+      };
+      requestAnimationFrame(check);
+    });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-hydrated', '', {
+      timeout: 20_000,
+    });
+    await page.evaluate(
+      () => new Promise((resolve) => setTimeout(resolve, 500)),
+    );
+    expect(
+      await page.evaluate(() => [
+        ...(window as unknown as { sizes: Set<string> }).sizes,
+      ]),
+    ).toEqual(['12px']);
+  });
+
   test('a chart already drawn: kept as it is — its bars don’t vanish to enter again', async ({
     page,
   }) => {

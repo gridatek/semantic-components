@@ -83,7 +83,11 @@ export function provideStyleSheets(): EnvironmentProviders {
         link.setAttribute('rel', 'stylesheet');
         document.head.appendChild(link);
       }
-      link.setAttribute('href', `${file}-${name}.css`);
+      // Only when it changes: setting it, even to the same address, loads
+      // the sheet again and drops it meanwhile (a prerendered page's: its
+      // text sizes fell back to 16px for a moment).
+      const href = `${file}-${name}.css`;
+      if (link.getAttribute('href') !== href) link.setAttribute('href', href);
     }
   });
 }
