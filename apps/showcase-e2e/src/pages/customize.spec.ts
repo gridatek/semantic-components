@@ -92,55 +92,55 @@ test.describe('Customize Page', () => {
     );
   });
 
-  test('the cards are drawn a group at a time, and shown together once all are in', async ({
+  test('the cards are drawn a few at a time, shown as they come, and none moves', async ({
     page,
   }) => {
     // Each time cards are added: in which task (a timer counts them), how many
-    // in all, and whether they're shown. All 64 drawn in one task froze
-    // WebKit on CI for more than 20 s; shown as they came, the columns would
-    // move them as the rest arrived.
+    // in all, and where each one is (its column, its row). All 64 drawn in one
+    // task froze WebKit on CI for more than 20 s; in CSS columns, each card
+    // added moved the others from column to column.
     await page.addInitScript(() => {
       const w = window as unknown as {
-        drawn: { task: number; cards: number; shown: boolean }[];
+        drawn: { task: number; cards: number }[];
+        places: Record<string, string>;
+        moved: string[];
       };
       w.drawn = [];
+      w.places = {};
+      w.moved = [];
       let task = 0;
       setInterval(() => task++, 0);
       new MutationObserver(() => {
-        const cards = document.querySelectorAll(
-          'app-preview-cards [class*="columns-"] > *',
+        const columns = [
+          ...document.querySelectorAll('app-preview-card-columns > div'),
+        ];
+        let cards = 0;
+        columns.forEach((column, c) =>
+          [...column.children].forEach((card, r) => {
+            cards++;
+            const place = `${c}:${r}`;
+            const name = card.tagName.toLowerCase();
+            w.places[name] ??= place;
+            if (w.places[name] !== place) w.moved.push(name);
+          }),
         );
-        if (!cards.length) return;
-        const area = cards[0].parentElement as HTMLElement;
-        const now = {
-          task,
-          cards: cards.length,
-          shown: getComputedStyle(area).visibility === 'visible',
-        };
-        const last = w.drawn.at(-1);
-        if (last?.cards === now.cards && last.shown === now.shown) return;
-        w.drawn.push(now);
-      }).observe(document, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ['class'],
-      });
+        if (cards && w.drawn.at(-1)?.cards !== cards)
+          w.drawn.push({ task, cards });
+      }).observe(document, { childList: true, subtree: true });
     });
     await page.goto('/customize');
     await expect(page.locator('app-preview-not-found')).toBeVisible(shown);
-    const drawn = await page.evaluate(
-      () =>
-        (
-          window as unknown as {
-            drawn: { task: number; cards: number; shown: boolean }[];
-          }
-        ).drawn,
-    );
+    const { drawn, moved } = await page.evaluate(() => {
+      const w = window as unknown as {
+        drawn: { task: number; cards: number }[];
+        moved: string[];
+      };
+      return { drawn: w.drawn, moved: w.moved };
+    });
     expect(new Set(drawn.map((d) => d.task)).size).toBeGreaterThanOrEqual(4);
-    expect(drawn.filter((d) => d.shown).map((d) => d.cards)).toEqual([
-      drawn.at(-1)?.cards,
-    ]);
+    expect(drawn[0].cards).toBeLessThan(64);
+    expect(drawn.at(-1)?.cards).toBe(64);
+    expect(moved).toEqual([]);
   });
 
   /** The page's warnings and errors, but the ones expected. */
