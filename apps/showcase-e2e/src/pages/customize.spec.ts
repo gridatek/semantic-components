@@ -1,6 +1,6 @@
 import { expectNoA11yViolations } from '../axe';
 import { fromOtherSite } from '../interaction';
-import { type Locator, expect, test } from '../test';
+import { type Locator, type Page, expect, test } from '../test';
 
 test.describe('Customize Page', () => {
   // The largest page: in Firefox and WebKit, beside the other workers, it
@@ -28,7 +28,8 @@ test.describe('Customize Page', () => {
    */
   async function reach(card: Locator): Promise<void> {
     await card.scrollIntoViewIfNeeded();
-    await expect(card).not.toHaveAttribute('ngh', /.*/, shown);
+    // A minute: WebKit, hydrating the page under SSR, took more than 30 s.
+    await expect(card).not.toHaveAttribute('ngh', /.*/, { timeout: 60_000 });
   }
 
   test('the style card picks a style, which reloads in it', async ({
@@ -50,7 +51,7 @@ test.describe('Customize Page', () => {
     await expect(style).toContainText('maia', { ignoreCase: true, ...shown });
     await expect(
       page.getByRole('heading', { name: 'Contribution History' }),
-    ).toBeVisible();
+    ).toBeVisible(shown);
   });
 
   test("the demos' placeholder links stay on this page (a bare # is the home page's)", async ({
@@ -106,7 +107,8 @@ test.describe('Customize Page', () => {
     expect(Number(components)).toBeLessThan(150);
   });
 
-  test("shadcn's Create demos, both pages, at work", async ({ page }) => {
+  /** The page's warnings and errors, but the ones expected. */
+  function watchMessages(page: Page): string[] {
     const messages: string[] = [];
     page.on('console', (m) => {
       // The avatars are GitHub's, as in shadcn's demos.
@@ -119,6 +121,15 @@ test.describe('Customize Page', () => {
       if (m.type() === 'warning' || m.type() === 'error')
         messages.push(m.text().split('\n')[0]);
     });
+    return messages;
+  }
+
+  // Two tests, not one: on CI, WebKit took more than the 180 s of a slow
+  // test for both.
+  test("shadcn's Create demos, both pages: the cards at work", async ({
+    page,
+  }) => {
+    const messages = watchMessages(page);
     await page.goto('/customize');
     // A card from each page of shadcn's preview.
     await expect(
@@ -138,8 +149,16 @@ test.describe('Customize Page', () => {
     await expect(
       kitchen.getByRole('slider', { name: 'Brightness' }),
     ).toBeDisabled(shown);
-    // Its dialog opens on its first field and closes. Focus in it before the
-    // key: WebKit on CI still opens it when the key would come.
+    expect(messages).toEqual([]);
+  });
+
+  test("shadcn's Create demos: a card's dialog opens on its first field and closes", async ({
+    page,
+  }) => {
+    const messages = watchMessages(page);
+    await page.goto('/customize');
+    // Focus in it before the key: WebKit on CI still opens it when the key
+    // would come.
     await reach(page.locator('app-preview-typography-specimen'));
     await page.getByRole('button', { name: 'Share Feedback' }).click();
     await expect(page.getByRole('dialog')).toBeVisible(shown);

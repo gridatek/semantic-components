@@ -172,7 +172,8 @@ export async function smallText(page: Page): Promise<string[]> {
       if (style.visibility === 'hidden') continue;
       const size = parseFloat(style.fontSize);
       if (size <= 10)
-        found.add(`${Math.round(size * 100) / 100}px: ${text.slice(0, 40)}`);
+        // To a tenth: Firefox keeps font sizes in 1/64 px (9.6px reads 9.59).
+        found.add(`${Math.round(size * 10) / 10}px: ${text.slice(0, 40)}`);
     }
     return [...found];
   });
