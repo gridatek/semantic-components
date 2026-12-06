@@ -196,8 +196,11 @@ test.describe('Usage', () => {
     const seek = page.getByRole('slider', { name: 'Seek' });
     await expect(seek).toHaveAttribute('aria-valuetext', /^0?0:00$/);
     await seek.focus();
+    // From where it stopped: played, then paused, it may have run half a
+    // second (Firefox on CI) — still 0:00.
+    const before = await time(page);
     await page.keyboard.press('ArrowRight');
-    await expect.poll(() => time(page)).toBeCloseTo(5, 0);
+    await expect.poll(() => time(page)).toBeCloseTo(before + 5, 0);
     await expect(seek).toHaveAttribute('aria-valuetext', /^0?0:05$/);
     const box = await seek.boundingBox();
     await page.mouse.move(

@@ -128,6 +128,9 @@ test('Collapsible: Enter shuts the sidebar and opens it again; dragged small, it
 
 test('Remembered layout: read again after a reload', async ({ page }) => {
   await page.goto(demo('remembered'));
+  // The demo drawn before the reload: reloaded while its code still loaded,
+  // WebKit logged "Importing a module script failed".
+  await expect(handle(page, 'Resize One')).toBeVisible();
   await page.evaluate(() => localStorage.removeItem('resizable-demo-layout'));
   await page.reload();
   const h = handle(page, 'Resize One');
