@@ -495,8 +495,8 @@ test.describe('Prerendered pages: the app keeps them', () => {
 
 /**
  * The pages are prerendered in lyra; a visitor who chose another style
- * (`sc-style`) doesn't see them in it: the page stays hidden until the app has
- * drawn it in theirs. JavaScript on.
+ * (`sc-style`) sees the page at once, in lyra, until the app draws it again
+ * in theirs — never hidden (a hidden page, shown half drawn, flashed).
  */
 test.describe('Prerendered pages: another style', () => {
   test.skip(!process.env['PRERENDER'], 'The prerendered build only');
@@ -513,35 +513,25 @@ test.describe('Prerendered pages: another style', () => {
   const withoutApp = (page: Page) =>
     page.route(/\/main-[^/]*\.js$/, (route) => route.abort());
 
-  test("another style: the page is hidden while the app hasn't drawn it", async ({
+  test('another style: the page shown at once, before the app starts', async ({
     page,
     context,
   }) => {
     await chooseStyle(context, 'nova');
     await withoutApp(page);
-    await page.goto('/docs/components/button');
-    await expect(page.locator('app-root')).toHaveCSS('visibility', 'hidden');
-  });
-
-  test('another style, and the app never starts: shown after a moment', async ({
-    page,
-    context,
-  }) => {
-    await chooseStyle(context, 'nova');
-    await withoutApp(page);
-    await page.goto('/docs/components/button');
-    await expect(page.locator('app-root')).toHaveCSS('visibility', 'visible', {
-      timeout: 10_000,
-    });
-  });
-
-  test('another style: shown once the app has drawn it, in that style', async ({
-    page,
-    context,
-  }) => {
-    await chooseStyle(context, 'nova');
     await page.goto('/docs/components/button');
     await expect(page.locator('app-root')).toHaveCSS('visibility', 'visible');
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Button' }),
+    ).toBeVisible();
+  });
+
+  test('another style: drawn again by the app, in that style', async ({
+    page,
+    context,
+  }) => {
+    await chooseStyle(context, 'nova');
+    await page.goto('/docs/components/button');
     await expect(page.locator('html')).toHaveAttribute('data-sc-style', 'nova');
     await expect(
       page.getByRole('heading', { level: 1, name: 'Button' }),

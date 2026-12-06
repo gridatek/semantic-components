@@ -48,15 +48,6 @@ export function storeStyle(name: ScStyleName): void {
   writeStorage(KEY, name);
 }
 
-/**
- * Shows the page index.html's script hid: a prerendered page drawn in
- * another style than the visitor's (`sc-style`) stays hidden until the app
- * has drawn its first page — in theirs. Called once, after that page's render.
- */
-export function revealPage(document: Document): void {
-  document.documentElement.classList.remove('sc-style-pending');
-}
-
 /** The style's stylesheets: Typeset's variables, the editor's rules, the scrollbars' variables. */
 const STYLE_SHEETS = ['typeset-variables', 'editor', 'scrollbar-variables'];
 
@@ -72,8 +63,7 @@ export function provideStyleSheets(): EnvironmentProviders {
   return provideEnvironmentInitializer(() => {
     const document = inject(DOCUMENT);
     const name = styleFrom(inject(ScStorage));
-    // The style the page is drawn in: a prerendered page's (lyra), read by
-    // index.html's script before the app starts (see revealPage()).
+    // The style the page is drawn in (a prerendered page's: lyra).
     document.documentElement.setAttribute('data-sc-style', name);
     for (const file of STYLE_SHEETS) {
       let link = document.head.querySelector(`link#${file}`);
