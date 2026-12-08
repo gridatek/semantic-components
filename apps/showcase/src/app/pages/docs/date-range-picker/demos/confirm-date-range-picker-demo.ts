@@ -68,10 +68,15 @@ import {
         <ng-template scPopoverPortal>
           <div
             scPopover
-            class="w-auto flex-row gap-0 p-0"
+            class="w-auto flex-col gap-0 p-0 sm:flex-row"
             aria-label="Choose dates"
           >
-            <div scDateRangePickerPresets aria-label="Presets">
+            <!-- On a phone, the presets above the months: beside them, too wide. -->
+            <div
+              scDateRangePickerPresets
+              aria-label="Presets"
+              class="flex-row flex-wrap border-e-0 border-b sm:flex-col sm:flex-nowrap sm:border-e sm:border-b-0"
+            >
               @for (preset of presets; track preset.label) {
                 <button scDateRangePickerPreset [value]="preset.value">
                   {{ preset.label }}
