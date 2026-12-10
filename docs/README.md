@@ -38,4 +38,5 @@ How the library is built, and how to work on it. The user-facing documentation i
 ## The rest
 
 - [todo.md](todo.md) — open issues and larger items; tick an item when it's done.
+- [repo-review-2026-12.md](repo-review-2026-12.md) — a review of the whole repository (CI, releases, packaging, docs, tooling): what to improve, by priority.
 - [why-semantic-components.md](why-semantic-components.md) — the article introducing the library; kept up to date with every API change.
