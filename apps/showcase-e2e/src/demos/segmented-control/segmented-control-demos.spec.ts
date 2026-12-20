@@ -1,4 +1,5 @@
 import { collectErrors, focus, press } from '../../interaction';
+import { box } from '../../looks';
 import { type Page, expect, test } from '../../test';
 
 const demo = (name: string) => `/demos/segmented-control/${name}-demo`;
@@ -113,9 +114,8 @@ test.describe('Usage', () => {
       await expect(indicator(page)).toBeVisible();
       await expect
         .poll(async () => {
-          const item = await grid.boundingBox();
-          const mark = await indicator(page).boundingBox();
-          if (!item || !mark) return Infinity;
+          const item = await box(grid);
+          const mark = await box(indicator(page));
           return Math.max(
             ...(['x', 'y', 'width', 'height'] as const).map((key) =>
               Math.abs(item[key] - mark[key]),

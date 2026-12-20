@@ -96,17 +96,33 @@ export class ScSegmentedControlIndicator {
         if (untracked(() => this.box())) this.box.set(null);
         return;
       }
+      // Offsets round to whole pixels. Rects keep fractions, but include
+      // any scale on an ancestor. Convert back to the control's CSS pixels.
+      const rect = element.getBoundingClientRect();
+      const parent = host.getBoundingClientRect();
+      const style = getComputedStyle(host);
+      const width = parseFloat(style.width);
+      const height = parseFloat(style.height);
+      const scaleX = parent.width / width || 1;
+      const scaleY = parent.height / height || 1;
       const next = {
-        left: element.offsetLeft,
-        top: element.offsetTop,
-        width: element.offsetWidth,
-        height: element.offsetHeight,
+        left:
+          (rect.left - parent.left) / scaleX -
+          host.clientLeft +
+          host.scrollLeft,
+        top: (rect.top - parent.top) / scaleY - host.clientTop + host.scrollTop,
+        width: rect.width / scaleX,
+        height: rect.height / scaleY,
       };
       // Its own last box, read untracked: written below, it mustn't run it again.
       const previous = untracked(() => this.box());
       const size = untracked(() => this.size());
-      if (size.width !== host.clientWidth || size.height !== host.clientHeight)
-        this.size.set({ width: host.clientWidth, height: host.clientHeight });
+      const innerWidth =
+        width - host.clientLeft - parseFloat(style.borderRightWidth);
+      const innerHeight =
+        height - host.clientTop - parseFloat(style.borderBottomWidth);
+      if (size.width !== innerWidth || size.height !== innerHeight)
+        this.size.set({ width: innerWidth, height: innerHeight });
       if (
         previous &&
         (previous.left !== next.left || previous.top !== next.top)
