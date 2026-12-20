@@ -1,18 +1,18 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { DemoContainer } from '../../../../components/demo-container/demo-container';
-import { InputGroupEmptyDemo } from './input-group-empty-demo';
 
 @Component({
   selector: 'app-input-group-empty-demo-container',
-  imports: [DemoContainer, InputGroupEmptyDemo],
+  imports: [DemoContainer],
   template: `
     <app-demo-container
       title="Input group"
       demoUrl="/demos/empty/input-group-empty-demo"
       [code]="code"
-    >
-      <app-input-group-empty-demo />
-    </app-demo-container>
+      framed
+      [frameWidth]="480"
+      [frameHeight]="320"
+    />
   `,
   host: { class: 'block w-full' },
   encapsulation: ViewEncapsulation.None,
@@ -52,7 +52,7 @@ import { SiSearchIcon } from '@semantic-icons/lucide-icons';
   template: \`
     <div scEmpty>
       <div scEmptyHeader>
-        <h2 scEmptyTitle>404 - Not Found</h2>
+        <h1 scEmptyTitle>404 - Not Found</h1>
         <div scEmptyDescription>
           The page you&apos;re looking for doesn&apos;t exist. Try searching for
           what you need below.

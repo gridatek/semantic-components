@@ -32,7 +32,7 @@ import { SiSearchIcon } from '@semantic-icons/lucide-icons';
   template: `
     <div scEmpty>
       <div scEmptyHeader>
-        <h2 scEmptyTitle>404 - Not Found</h2>
+        <h1 scEmptyTitle>404 - Not Found</h1>
         <div scEmptyDescription>
           The page you&apos;re looking for doesn&apos;t exist. Try searching for
           what you need below.
