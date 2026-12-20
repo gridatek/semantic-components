@@ -95,6 +95,37 @@ test.describe('Usage', () => {
     await expect(radio(page, 'Grid')).toHaveAttribute('tabindex', '-1');
   });
 
+  for (const scale of [1, 0.8]) {
+    test(`the indicator matches fractional item edges at scale ${scale}`, async ({
+      page,
+    }) => {
+      await page.addStyleTag({
+        content: `
+        [scField] { transform: scale(${scale}); }
+        [scSegmentedControl] { border: 1px solid; }
+        [scSegmentedControlItem] { flex: 0 0 66.375px; }
+        [scSegmentedControlIndicator] { transition: none !important; }
+      `,
+      });
+      const grid = radio(page, 'Grid');
+      await grid.click();
+      await expect(grid).toHaveAttribute('aria-checked', 'true');
+      await expect(indicator(page)).toBeVisible();
+      await expect
+        .poll(async () => {
+          const item = await grid.boundingBox();
+          const mark = await indicator(page).boundingBox();
+          if (!item || !mark) return Infinity;
+          return Math.max(
+            ...(['x', 'y', 'width', 'height'] as const).map((key) =>
+              Math.abs(item[key] - mark[key]),
+            ),
+          );
+        })
+        .toBeLessThan(0.05);
+    });
+  }
+
   test('a click checks; the indicator slides to it', async ({ page }) => {
     await radio(page, 'Grid').click();
     await expect(picked(page)).toHaveText('grid');
