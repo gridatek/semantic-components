@@ -9,6 +9,8 @@ import { ScBadge } from '@semantic-components/ui';
       <span scBadge>Default</span>
       <span scBadge variant="secondary">Secondary</span>
       <span scBadge variant="destructive">Destructive</span>
+      <span scBadge variant="success">Success</span>
+      <span scBadge variant="warning">Warning</span>
       <span scBadge variant="outline">Outline</span>
       <span scBadge variant="ghost">Ghost</span>
     </div>
