@@ -122,7 +122,7 @@ export default class TablePage {
       'import {',
       '  ScTableContainer, ScTable, ScTableCaption, ScTableHeader,',
       '  ScTableBody, ScTableFooter, ScTableRow, ScTableHeaderCell,',
-      '  ScTableCell,',
+      '  ScTableRowHeader, ScTableCell,',
       "} from '@semantic-components/ui';",
     ].join('\n'),
     markup: [
@@ -133,7 +133,7 @@ export default class TablePage {
       '      <tr scTableRow><th scTableHeaderCell>…</th></tr>',
       '    </thead>',
       '    <tbody scTableBody>',
-      '      <tr scTableRow><td scTableCell>…</td></tr>',
+      '      <tr scTableRow><th scTableRowHeader>…</th><td scTableCell>…</td></tr>',
       '    </tbody>',
       '    <tfoot scTableFooter>',
       '      <tr scTableRow><td scTableCell>…</td></tr>',
@@ -184,7 +184,13 @@ export default class TablePage {
     {
       name: 'ScTableHeaderCell',
       selector: 'th[scTableHeaderCell]',
-      description: 'Names its column (or its row, with scope="row").',
+      description: 'Names its column.',
+    },
+    {
+      name: 'ScTableRowHeader',
+      selector: 'th[scTableRowHeader]',
+      description:
+        'Names its row with scope="row" and the padding of a body cell.',
     },
     {
       name: 'ScTableCell',

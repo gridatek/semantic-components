@@ -24,6 +24,7 @@ import {
   ScTableHeader,
   ScTableHeaderCell,
   ScTableRow,
+  ScTableRowHeader,
 } from '@semantic-components/ui';
 
 @Component({
@@ -37,6 +38,7 @@ import {
     ScTableHeader,
     ScTableHeaderCell,
     ScTableRow,
+    ScTableRowHeader,
   ],
   template: \`
     <div scTableContainer>
