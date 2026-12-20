@@ -27,6 +27,7 @@ test.describe('Table Page', () => {
       'ScTableFooter',
       'ScTableRow',
       'ScTableHeaderCell',
+      'ScTableRowHeader',
       'ScTableCell',
     ]);
   });
