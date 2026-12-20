@@ -27,11 +27,17 @@ export class ScSidebarTrigger {
   readonly variant = input<ScButtonVariants['variant']>('ghost');
   readonly size = input<ScButtonVariants['size']>('icon-sm');
 
-  private readonly class = computed(() =>
-    cn(
-      this.buttonStyles({ variant: this.variant(), size: this.size() }),
+  private readonly class = computed(() => {
+    const variant = this.variant();
+    const button = this.buttonStyles({ variant, size: this.size() });
+    // The sidebar can stay open all day. Keep the ghost button's hover
+    // styles without the expanded look used by popup triggers.
+    return cn(
+      variant === 'ghost'
+        ? button.split(/\s+/).filter((cls) => !cls.startsWith('aria-expanded:'))
+        : button,
       'rtl:[&_svg]:rotate-180',
       this.classInput(),
-    ),
-  );
+    );
+  });
 }

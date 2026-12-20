@@ -10,9 +10,9 @@ test.describe('Sidebar in its style', () => {
     }) => {
       await page.emulateMedia({ colorScheme });
       await openStill(page, '/demos/sidebar/sidebar-usage-demo');
-      if (colorScheme === 'dark') {
-        await expect(page.locator('html')).toHaveClass(/\bdark\b/);
-      }
+      await expect(page.locator('html.dark')).toBeAttached({
+        attached: colorScheme === 'dark',
+      });
       const trigger = page.getByRole('button', {
         name: 'Sidebar',
         exact: true,
