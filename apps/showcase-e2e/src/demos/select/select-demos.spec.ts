@@ -112,6 +112,16 @@ test('Groups: each group named by its label, a line between', async ({
   await expect(page.getByRole('separator')).toBeVisible();
 });
 
+test('Outside a field, aria-labelledby names both the trigger and the list', async ({
+  page,
+}) => {
+  await openStill(page, demo('scrollable'));
+  const trigger = page.getByRole('combobox');
+  await expect.soft(trigger).toHaveAccessibleName('Timezone');
+  await trigger.click();
+  await expect(page.getByRole('listbox')).toHaveAccessibleName('Timezone');
+});
+
 test('Scrollable: a scroll button while there is more; hovering it scrolls', async ({
   page,
 }) => {

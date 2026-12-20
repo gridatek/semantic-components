@@ -20,7 +20,6 @@ import { ScrollableSelectDemo } from './scrollable-select-demo';
 export class ScrollableSelectDemoContainer {
   private readonly code = `import { Component, ViewEncapsulation, signal } from '@angular/core';
 import {
-  ScField,
   ScLabel,
   ScSelect,
   ScSelectGroup,
@@ -46,7 +45,6 @@ import {
 @Component({
   selector: 'app-scrollable-select-demo',
   imports: [
-    ScField,
     ScLabel,
     ScSelect,
     ScSelectGroup,
@@ -67,10 +65,10 @@ import {
     SiChevronUpIcon,
   ],
   template: \`
-    <div scField class="w-full max-w-64">
-      <label scLabel>Timezone</label>
-      <div scSelect [(value)]="zone" [items]="items">
-        <button scSelectTrigger>
+    <div class="grid w-full max-w-64 gap-2">
+      <div scLabel id="timezone-label">Timezone</div>
+      <div scSelect class="w-full" [(value)]="zone" [items]="items">
+        <button scSelectTrigger aria-labelledby="timezone-label">
           <span scSelectValue placeholder="Select a timezone"></span>
           <svg scSelectIcon siChevronDownIcon></svg>
         </button>
