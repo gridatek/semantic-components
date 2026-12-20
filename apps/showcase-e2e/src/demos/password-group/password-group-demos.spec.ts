@@ -129,6 +129,24 @@ test('Strength: a meter, its value in words', async ({ page }) => {
   await expect(meter).toHaveAttribute('aria-valuetext', 'Strong');
 });
 
+test('Strength: the fills follow the theme at each score', async ({ page }) => {
+  await page.goto(demo('strength'));
+  await page.addStyleTag({
+    content:
+      ':root { --destructive: #ab1234; --sc-warning: #abcd12; --sc-success: #12abcd; }',
+  });
+  const fill = page.locator('[data-slot=password-strength-segment]').first();
+  for (const [value, color] of [
+    ['abc', 'rgb(171, 18, 52)'],
+    ['Abc1', 'rgb(171, 205, 18)'],
+    ['Abc1!', 'rgb(171, 205, 18)'],
+    ['Abcdefghijk1!', 'rgb(18, 171, 205)'],
+  ]) {
+    await password(page, 'New password').fill(value);
+    await expect(fill).toHaveCSS('background-color', color);
+  }
+});
+
 test('Requirements: met or not, read with the input', async ({ page }) => {
   await page.goto(demo('requirements'));
   const input = password(page, 'New password');
