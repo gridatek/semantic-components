@@ -56,7 +56,7 @@ export class ScPasswordStrength {
 
   private readonly segments = [1, 2, 3, 4];
   private readonly colors =
-    injectStyle().passwordStrength ?? nova.passwordStrength!;
+    injectStyle().passwordStrength ?? nova.passwordStrength ?? [];
   private readonly color = computed(() => this.colors[this.score()]);
 
   private readonly class = computed(() =>
