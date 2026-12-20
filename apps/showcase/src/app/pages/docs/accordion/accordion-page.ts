@@ -165,7 +165,7 @@ export default class AccordionPage {
       name: 'ScAccordionPanel, ScAccordionPanelContent',
       selector: '[scAccordionPanel], ng-template[scAccordionPanelContent]',
       description:
-        'The panel (role region, named by its trigger) and its content, in a template.',
+        'The panel (role region, named by its trigger) and its content, in a template. Set contentClass on the panel to style the inner wrapper.',
     },
   ];
 }

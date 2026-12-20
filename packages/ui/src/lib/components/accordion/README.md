@@ -22,6 +22,8 @@ Items whose panels open and close under their heading. In the look of the app's 
 
 The item connects its trigger and its panel: nothing to wire. (Angular Aria's trigger declares its panel a required input, which every template would have to bind; the trigger and panel parts extend Aria's own, so the item sets it.)
 
+Use `class` on the panel itself and `contentClass` on its inner wrapper. For example, `<div scAccordionPanel contentClass="pb-0">` removes the bottom padding while keeping the style’s other content classes.
+
 ## Limitation: panel content
 
 Angular Aria renders a panel only through its template: a panel's content goes in an `ng-template scAccordionPanelContent`. It is created when the panel first opens, then kept, so the panel animates as it closes. Until then the browser's find-in-page doesn't see it (Base UI's `hiddenUntilFound` can't be offered).

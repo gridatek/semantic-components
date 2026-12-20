@@ -31,6 +31,8 @@ import { SC_ACCORDION_ITEM } from './accordion-item-context';
 export class ScAccordionPanel extends AccordionPanel {
   private readonly styles = injectStyle().accordion;
 
+  /** Classes on the inner wrapper, merged with the style's content classes. */
+  readonly contentClassInput = input('', { alias: 'contentClass' });
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly class = computed(() =>
@@ -41,7 +43,9 @@ export class ScAccordionPanel extends AccordionPanel {
       this.classInput(),
     ),
   );
-  private readonly contentClass = computed(() => this.styles.content);
+  private readonly contentClass = computed(() =>
+    cn(this.styles.content, this.contentClassInput()),
+  );
 
   constructor() {
     super();
