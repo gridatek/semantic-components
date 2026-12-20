@@ -24,6 +24,8 @@ A password input in its box, with a button to show or hide the password — the 
 </div>
 ```
 
+Outside a `scField`, give the input an `id` and use the same value for the label's `for`. The input uses your `id` first, then the field's id, then a generated one.
+
 A new password, with what helps choosing it:
 
 ```html
@@ -55,7 +57,7 @@ A new password, with what helps choosing it:
 | Part                         | What it does                                                                                                                                                                                                                                                                                          |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `div[scPasswordGroup]`       | The box around the input and its buttons: one border, one focus ring, red when invalid. Holds `visible` (two-way, `false`). `exportAs`: `visible()`, `toggle()`                                                                                                                                       |
-| `input[scPasswordInput]`     | Hidden, or text while visible. `autocomplete` (`current-password`, `new-password`, `off`), `ignorePasswordManagers` (a key, a code). Never spellchecked, capitalised or corrected. Signal Forms `[formField]`; its id and descriptions from the `scField` it is in                                    |
+| `input[scPasswordInput]`     | Hidden, or text while visible. `autocomplete` (`current-password`, `new-password`, `off`), `ignorePasswordManagers` (a key, a code). Never spellchecked, capitalised or corrected. Signal Forms `[formField]`. The `scField` supplies descriptions and a default `id`.                                |
 | `button[scPasswordToggle]`   | Shows or hides: `aria-controls` the input, `data-state` (`visible`, `hidden`); its name follows the state ("Show password", "Hide password") — not `aria-pressed`; a click leaves the caret in the input. The style's button: `variant` (`ghost`), `size` (`icon-sm`). Your icons and its name inside |
 | `button[scPasswordGenerate]` | In the group, beside the toggle: a strong password into your form, shown — `length` (16), `lower`, `upper`, `digits`, `symbols` (all on; one at least of each; look-alikes left out), from `crypto`. `variant` (`ghost`), `size` (`icon-sm`). Your icon and its name                                  |
 | `[scPasswordCapsLock]`       | In the `scField`: your warning, while Caps Lock is on and the field's input has the focus — a polite live region                                                                                                                                                                                      |
