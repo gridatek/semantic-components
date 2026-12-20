@@ -61,8 +61,8 @@ import { RtlEmptyDemoContainer } from './demos/rtl-empty-demo-container';
         <h2 scTypeset appToc>Accessibility</h2>
         <ul class="list-disc space-y-2 ps-6">
           <li>
-            Make the title a heading (h2–h6, at the page&apos;s level), so it
-            can be found by heading.
+            Choose a heading level that fits the page. Use h1 when the empty
+            state is the whole page.
           </li>
           <li>
             The media is decorative: the title and the description say it.
@@ -130,7 +130,7 @@ export default class EmptyPage {
     },
     {
       name: 'ScEmptyTitle',
-      selector: 'div[scEmptyTitle], h2–h6[scEmptyTitle]',
+      selector: 'div[scEmptyTitle], h1–h6[scEmptyTitle]',
       description: 'What is empty — best a heading.',
     },
     {

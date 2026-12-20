@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { Component, ViewEncapsulation, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   ScEmpty,
@@ -32,7 +32,11 @@ import { SiSearchIcon } from '@semantic-icons/lucide-icons';
   template: `
     <div scEmpty>
       <div scEmptyHeader>
-        <h1 scEmptyTitle>404 - Not Found</h1>
+        @if (pageTitle()) {
+          <h1 scEmptyTitle>404 - Not Found</h1>
+        } @else {
+          <h2 scEmptyTitle>404 - Not Found</h2>
+        }
         <div scEmptyDescription>
           The page you&apos;re looking for doesn&apos;t exist. Try searching for
           what you need below.
@@ -58,4 +62,6 @@ import { SiSearchIcon } from '@semantic-icons/lucide-icons';
   host: { class: 'flex w-full justify-center' },
   encapsulation: ViewEncapsulation.None,
 })
-export class InputGroupEmptyDemo {}
+export class InputGroupEmptyDemo {
+  readonly pageTitle = input(true);
+}
