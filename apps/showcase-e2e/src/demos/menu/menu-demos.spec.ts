@@ -93,8 +93,8 @@ test('Activation: Space clicks a plain item once', async ({ page }) => {
   await expect(billing).toBeFocused();
   await billing.evaluate((el) =>
     el.addEventListener('click', () => {
-      document.body.dataset.clicks = String(
-        Number(document.body.dataset.clicks ?? 0) + 1,
+      document.body.dataset['clicks'] = String(
+        Number(document.body.dataset['clicks'] ?? 0) + 1,
       );
     }),
   );
