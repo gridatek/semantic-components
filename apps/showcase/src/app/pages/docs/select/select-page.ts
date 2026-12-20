@@ -59,12 +59,12 @@ interface ScApiRow {
         <p>
           The select round its trigger; the popup in a template, rendered while
           it is open. Every part is a directive on your element; the icons are
-          yours. It needs a name: its field's label (<code scTypeset
-            >scLabel</code
-          >, before it in a <code scTypeset>scField</code>: a click on it
-          focuses the trigger without opening the list), or
-          <code scTypeset>aria-label</code>
-          on the trigger.
+          yours. In a <code scTypeset>scField</code>, put a
+          <code scTypeset>scLabel</code> before the select. Clicking it focuses
+          the trigger without opening the list. Outside a field, use
+          <code scTypeset>aria-labelledby</code> on the trigger to name both the
+          trigger and the list from a visible label. Without a visible label,
+          give the trigger an <code scTypeset>aria-label</code>.
         </p>
         <app-anatomy [imports]="anatomy.imports" [markup]="anatomy.markup" />
       </section>
@@ -196,6 +196,13 @@ export default class SelectPage {
           type: "'default' | 'sm'",
           default: "'default'",
           description: 'Its height: 32 or 28 px.',
+        },
+        {
+          name: 'aria-labelledby',
+          type: 'string',
+          default: "''",
+          description:
+            'IDs of the elements that name the trigger and list. The field’s label takes precedence.',
         },
         this.classRow,
       ],

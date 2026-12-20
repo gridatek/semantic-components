@@ -7,8 +7,9 @@ export const SC_SELECT = new InjectionToken<ScSelect<unknown>>('SC_SELECT');
 export interface ScSelectTriggerContext {
   readonly combobox: Combobox;
   readonly elementRef: ElementRef<HTMLElement>;
-  /** The id the label points to, and that names the list. */
+  /** The trigger's id, which the field label points to. */
   readonly id: () => string;
+  readonly labelledByInput: () => string;
 }
 
 export const SC_SELECT_TRIGGER = new InjectionToken<ScSelectTriggerContext>(

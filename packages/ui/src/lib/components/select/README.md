@@ -59,7 +59,11 @@ Base UI's parts, each a directive on your element:
 </div>
 ```
 
-The root sets the width — its content's by default, or yours (`class="w-48"`); the trigger fills it and the list matches the trigger. In a field it is `display: contents`: the field sets the width, and its label sits above the trigger. It needs a name: its field's label (`<label scLabel>`, before it in the `scField`), or `aria-label` on the trigger. The trigger is a native `<button>`: the label ties to it by `for` (the trigger takes the field's id) and names the trigger and the list (`aria-labelledby`); a click on it focuses the trigger without opening the list.
+The root sets the width to its content's width by default, or you can set it with `class="w-48"`. The trigger fills it and the list matches the trigger. In a field the root uses `display: contents` so the field sets the width.
+
+In a `scField`, put a `<label scLabel>` before the select. The field's label names both the trigger and the list and takes precedence over the trigger's `aria-labelledby`. Clicking the label focuses the trigger without opening the list.
+
+Outside a field, give the visible label an id, such as `<div scLabel id="timezone-label">Timezone</div>`. Set `aria-labelledby="timezone-label"` on the trigger to name both the trigger and the list. Without a visible label, give the trigger an `aria-label`.
 
 ## Positioning
 
@@ -74,7 +78,7 @@ Focus stays on the trigger (APG select-only combobox). Enter, Space or the arrow
 | Part                                                 | Selector                      | Inputs                                                                                                                                                                                                                            |
 | ---------------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ScSelect`                                           | `div[scSelect]`               | `value` (`[formField]` or `[(value)]`; any type — a string, a number, an object; `''` or `null`: none), `items` (`{ value, label }[]`: labels before the list has opened), `disabled`, `readonly`, `required`, `invalid`, `class` |
-| `ScSelectTrigger`                                    | `button[scSelectTrigger]`     | `size` (`'default'` 32px, `'sm'` 28px), `id`, `class` — a native button (`type="button"`); in a field, the field's id (its label's `for`), described by its description and errors                                                |
+| `ScSelectTrigger`                                    | `button[scSelectTrigger]`     | `size` (`'default'` 32px, `'sm'` 28px), `id`, `aria-labelledby`, `class`. A native button (`type="button"`). In a field it takes the field's id, label, description and errors.                                                   |
 | `ScSelectValue`                                      | `span[scSelectValue]`         | `placeholder`, `class` — its content, if any, shows the value your way                                                                                                                                                            |
 | `ScSelectIcon`                                       | `svg[scSelectIcon]`           | `class` — flips while the list is open                                                                                                                                                                                            |
 | `ScSelectPortal`                                     | `ng-template[scSelectPortal]` | —                                                                                                                                                                                                                                 |

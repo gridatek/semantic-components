@@ -17,8 +17,8 @@ import { openOnTypeahead } from './select-typeahead';
 
 /**
  * The select's button — a native one, which the field's label (`scLabel`)
- * ties to by `for` — a combobox showing the value. Named by that label, or
- * by `aria-label`. In a field, the field's id.
+ * ties to by `for` — a combobox showing the value. Outside a field,
+ * `aria-labelledby` names both the trigger and the list.
  */
 @Directive({
   selector: 'button[scSelectTrigger]',
@@ -55,6 +55,7 @@ export class ScSelectTrigger {
     alias: 'id',
   });
   readonly size = input<'default' | 'sm'>('default');
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
 
   /** In a field, the field's: its label's `for`. */
   private readonly id = computed(() => this.field?.id() ?? this.idInput());
