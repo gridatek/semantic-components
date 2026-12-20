@@ -113,6 +113,18 @@ test('Card: in a card, its first item open', async ({ page }) => {
   );
 });
 
+test('Card: the last answer overrides the content padding', async ({
+  page,
+}) => {
+  await page.goto(demo('card'));
+  await trigger(page, /cancel my subscription/).click();
+  const answer = page.getByRole('region', { name: /cancel my subscription/ });
+  await expect(answer.getByText(/You can cancel/)).toHaveCSS(
+    'padding-bottom',
+    '0px',
+  );
+});
+
 test('RTL: right to left, the chevron on the left', async ({ page }) => {
   await page.goto(demo('rtl'));
   const first = page.locator('button[scAccordionTrigger]').first();

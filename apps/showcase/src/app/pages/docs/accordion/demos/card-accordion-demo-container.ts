@@ -103,7 +103,7 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
                 <svg siChevronDownIcon scAccordionTriggerIcon></svg>
               </button>
             </h3>
-            <div scAccordionPanel>
+            <div scAccordionPanel contentClass="pb-0">
               <ng-template scAccordionPanelContent>
                 You can cancel your subscription anytime from your account
                 settings. There are no cancellation fees or penalties. Your
