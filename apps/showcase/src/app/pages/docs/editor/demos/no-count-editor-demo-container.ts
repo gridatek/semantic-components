@@ -30,10 +30,10 @@ import {
 } from '@semantic-components/ui';
 import {
   ScEditor,
-  provideEditor,
-  withoutTrailingNode,
   ScEditorCommand,
   ScEditorContent,
+  provideEditor,
+  withoutTrailingNode,
 } from '@semantic-components/ui/editor';
 import {
   SiBoldIcon,
