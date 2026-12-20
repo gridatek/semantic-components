@@ -103,6 +103,17 @@ test('Activation: Space clicks a plain item once', async ({ page }) => {
   await expect(page.locator('body')).toHaveAttribute('data-clicks', '1');
 });
 
+test('Activation: Space in a typeahead search keeps the menu open', async ({
+  page,
+}) => {
+  await openStill(page, demo('icons'));
+  await focus(page.getByRole('button', { name: 'Open' }));
+  await press(page, 'Enter');
+  await expect(page.getByRole('menuitem', { name: 'Profile' })).toBeFocused();
+  await page.keyboard.type('log o');
+  await expect(page.getByRole('menuitem', { name: 'Log out' })).toBeFocused();
+});
+
 test('Tab closes the menu and moves on', async ({ page }) => {
   await openStill(page, demo('basic'));
   const trigger = page.getByRole('button', { name: 'Open' });

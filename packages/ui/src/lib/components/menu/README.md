@@ -58,6 +58,8 @@ The menu takes its provider's direction and language (`dir`, `lang`: where it is
 
 ## Keyboard
 
+Enter or Space on an enabled item activates its click handler and follows links, including `<a scMenuItem routerLink="/settings">Settings</a>`. Submenu triggers open their submenu.
+
 On the trigger, Enter, Space or ArrowDown opens the menu on its first item, ArrowUp on its last. A click opens it with nothing highlighted, until the pointer moves or a key is pressed. The arrows move, Home and End go to the ends, a letter goes to the item it starts. The arrow toward the reading end, Enter or Space opens a submenu on its first item; the other arrow closes it. A checkbox or radio item toggles and the menu stays open, unless it has `closeOnClick` (Base UI's, off by default for these two): then it closes as a plain item does, focus back on the trigger. Escape closes and gives focus back to the trigger; Tab closes and moves on. A disabled item is reached, not chosen.
 
 ## API reference
