@@ -203,6 +203,8 @@ export class ScEditor implements FormValueControl<ScEditorValue> {
       onTransaction: () => this.contentVersion.update((v) => v + 1),
       onUpdate: ({ editor }) => {
         if (!this.holds(editor, this.value())) {
+          // A reset can now supply the same value that originally made the document.
+          this.loaded = undefined;
           this.value.set(this.serialize(editor));
         }
       },
