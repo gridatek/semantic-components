@@ -1,8 +1,32 @@
 import { twMerge } from 'cn';
+import { openStill } from '../looks';
 import { expect, test } from '../test';
 import { currentStyle, styleName } from './style';
 
 test.describe('Sidebar in its style', () => {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`the expanded ghost trigger shows a background only on hover in ${colorScheme} mode`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme });
+      await openStill(page, '/demos/sidebar/sidebar-usage-demo');
+      if (colorScheme === 'dark') {
+        await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+      }
+      const trigger = page.getByRole('button', {
+        name: 'Sidebar',
+        exact: true,
+      });
+      await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      await expect(trigger).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await trigger.hover();
+      await expect(trigger).not.toHaveCSS(
+        'background-color',
+        'rgba(0, 0, 0, 0)',
+      );
+    });
+  }
+
   test(`the sidebar's parts have their style's classes`, async ({ page }) => {
     const styles = currentStyle();
     const style = styleName();
