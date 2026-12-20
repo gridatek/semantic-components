@@ -50,6 +50,8 @@ A new password, with what helps choosing it:
 </div>
 ```
 
+The meter uses the theme’s destructive, warning, warning and success colours for scores 1 to 4. A style can set `passwordStrength` to five fill classes, starting with the empty segment at score 0.
+
 ## Parts
 
 | Part                         | What it does                                                                                                                                                                                                                                                                                          |

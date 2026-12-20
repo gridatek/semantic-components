@@ -836,6 +836,8 @@ export interface ScStyle {
   navigationMenu: ScNavigationMenuStyles;
   otpInput: ScOtpInputStyles;
   pagination: ScPaginationStyles;
+  /** Segment fills by score, from empty to strong. */
+  passwordStrength?: readonly [string, string, string, string, string];
   popover: ScPopoverStyles;
   previewCard: ScPreviewCardStyles;
   progress: ScProgressStyles;
