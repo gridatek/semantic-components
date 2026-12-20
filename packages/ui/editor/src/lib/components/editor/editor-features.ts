@@ -45,6 +45,11 @@ export function provideEditor(...features: ScEditorFeature[]): Provider {
   return { provide: SC_EDITOR_FEATURES, useValue: features };
 }
 
+/** Leave the last block as it is, even after editing a list, heading or quote. */
+export function withoutTrailingNode(): ScEditorFeature {
+  return { name: 'withoutTrailingNode' };
+}
+
 /**
  * Your own Tiptap extensions — a mention, an embed —
  * `provideEditor(withExtensions(Mention.configure({ … })))`: the document holds

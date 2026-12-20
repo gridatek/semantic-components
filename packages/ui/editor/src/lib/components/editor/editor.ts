@@ -1,5 +1,10 @@
 import { type ChainedCommands, Editor, type JSONContent } from '@tiptap/core';
-import { CharacterCount, Placeholder, Selection } from '@tiptap/extensions';
+import {
+  CharacterCount,
+  Placeholder,
+  Selection,
+  skipTrailingNodeMeta,
+} from '@tiptap/extensions';
 import {
   Directive,
   InjectionToken,
@@ -129,6 +134,7 @@ export class ScEditor implements FormValueControl<ScEditorValue> {
           editor
             .chain()
             .setMeta('addToHistory', false)
+            .setMeta(skipTrailingNodeMeta, true)
             .setContent(this.toContent(value), { emitUpdate: false })
             .run();
         }

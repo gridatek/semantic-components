@@ -30,6 +30,8 @@ import {
 } from '@semantic-components/ui';
 import {
   ScEditor,
+  provideEditor,
+  withoutTrailingNode,
   ScEditorCommand,
   ScEditorContent,
 } from '@semantic-components/ui/editor';
@@ -43,6 +45,7 @@ import {
 
 @Component({
   selector: 'app-no-count-editor-demo',
+  providers: [provideEditor(withoutTrailingNode())],
   imports: [
     ScToolbar,
     ScToolbarWidget,
