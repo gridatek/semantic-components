@@ -1,6 +1,6 @@
 import { type Page } from '@playwright/test';
 import { collectErrors, press } from '../../interaction';
-import { box } from '../../looks';
+import { box, openStill } from '../../looks';
 import { expect, test } from '../../test';
 
 const demo = (name: string) => `/demos/sheet/${name}-sheet-demo`;
@@ -35,7 +35,8 @@ test('Usage: a modal dialog, named and described; focus in, then back', async ({
 test('The ✕ in its corner; Close in the footer closes it too', async ({
   page,
 }) => {
-  await page.goto('/demos/sheet/sheet-usage-demo');
+  // The panel must stay still between the two box measurements.
+  await openStill(page, '/demos/sheet/sheet-usage-demo');
   await page.getByRole('button', { name: 'Open' }).click();
   const s = sheet(page);
   const x = s.locator('> [data-slot=sheet-close]');
