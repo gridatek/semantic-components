@@ -190,7 +190,11 @@ export class ScPdfViewerCanvas {
 
   private destroyed = false;
 
-  /** pdf.js named a page (its translation, later): ours again. */
+  /**
+   * pdf.js named a page (its translation, later): ours again. At once, not in
+   * the effect: until it ran, a page had a name and no role, which ARIA
+   * prohibits.
+   */
   private watchPageNames(): void {
     const view = this.viewer().nativeElement.ownerDocument.defaultView;
     if (!view?.MutationObserver) return;
@@ -200,7 +204,8 @@ export class ScPdfViewerCanvas {
           (record.target as Element).classList?.contains('page'),
         )
       ) {
-        this.pagesShown.update((count) => count + 1);
+        const engine = this.pdfViewer.engine();
+        if (engine) this.namePages(engine, this.pageName());
       }
     });
     observer.observe(this.viewer().nativeElement, {
