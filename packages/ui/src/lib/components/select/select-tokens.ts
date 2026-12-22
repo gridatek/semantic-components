@@ -9,6 +9,7 @@ export interface ScSelectTriggerContext {
   readonly elementRef: ElementRef<HTMLElement>;
   /** The trigger's id, which the field label points to. */
   readonly id: () => string;
+  /** Your `aria-labelledby`: it names the list too. */
   readonly labelledByInput: () => string;
 }
 

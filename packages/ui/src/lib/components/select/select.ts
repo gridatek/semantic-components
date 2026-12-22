@@ -120,11 +120,11 @@ export class ScSelect<T = string> implements FormValueControl<T> {
   readonly items = input<readonly ScSelectItemData<T>[]>([]);
 
   readonly trigger = contentChild(SC_SELECT_TRIGGER);
-  /** The field's label or the trigger's aria-labelledby names both parts. */
-  readonly labelId = computed(() =>
-    this.field
-      ? `${this.field.id()}-label`
-      : this.trigger()?.labelledByInput() || null,
+  /** What names the trigger and the list: the trigger's own `aria-labelledby`, else its field's label. */
+  readonly labelId = computed(
+    () =>
+      this.trigger()?.labelledByInput() ||
+      (this.field ? `${this.field.id()}-label` : null),
   );
   private readonly portal = contentChild.required(ScSelectPortal);
 

@@ -2,6 +2,7 @@ import { ComboboxWidget } from '@angular/aria/combobox';
 import { Listbox } from '@angular/aria/listbox';
 import {
   Directive,
+  ElementRef,
   computed,
   effect,
   inject,
@@ -14,7 +15,7 @@ import { bindInput } from '../../utils';
 import { SC_SELECT } from './select-tokens';
 
 /**
- * The options: a listbox, named by the select's label. Focus stays on the
+ * The options: a listbox, named as the trigger. Focus stays on the
  * trigger; the active option is announced through `aria-activedescendant`,
  * and only Enter, Space or a click selects.
  */
@@ -44,6 +45,17 @@ export class ScSelectList {
     bindInput(this.listbox.focusMode, 'activedescendant');
     bindInput(this.listbox.selectionMode, 'explicit');
     bindInput(this.widget.activeDescendant, this.listbox.activeDescendant);
+
+    // Named by the trigger's `aria-label` when nothing labels them: read from
+    // the element, so a bound or a translated one counts too.
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    effect(() => {
+      if (this.select.labelId() || host.hasAttribute('aria-label')) return;
+      const label = this.select
+        .trigger()
+        ?.elementRef.nativeElement.getAttribute('aria-label');
+      if (label) host.setAttribute('aria-label', label);
+    });
 
     // select → listbox
     effect(() => {
