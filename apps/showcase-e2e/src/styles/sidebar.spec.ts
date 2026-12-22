@@ -27,6 +27,41 @@ test.describe('Sidebar in its style', () => {
     });
   }
 
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`the outline trigger looks the same open and closed in ${colorScheme} mode`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme });
+      await openStill(page, '/demos/sidebar/floating-sidebar-demo');
+      await expect(page.locator('html.dark')).toBeAttached({
+        attached: colorScheme === 'dark',
+      });
+      const trigger = page.getByRole('button', {
+        name: 'Sidebar',
+        exact: true,
+      });
+      const toggle = async (expanded: boolean) => {
+        await trigger.click();
+        await expect(trigger).toHaveAttribute(
+          'aria-expanded',
+          String(expanded),
+        );
+        // At rest: the pointer off it.
+        await page.mouse.move(0, 0);
+        await expect
+          .poll(() => trigger.evaluate((el) => el.matches(':hover')))
+          .toBe(false);
+      };
+      await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      await toggle(false);
+      const closed = await trigger.evaluate(
+        (el) => getComputedStyle(el).backgroundColor,
+      );
+      await toggle(true);
+      await expect(trigger).toHaveCSS('background-color', closed);
+    });
+  }
+
   test(`the sidebar's parts have their style's classes`, async ({ page }) => {
     const styles = currentStyle();
     const style = styleName();

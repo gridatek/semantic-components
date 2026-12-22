@@ -42,7 +42,7 @@ import {
   SiSettingsIcon,
 } from '@semantic-icons/lucide-icons';
 
-/** variant="floating": a panel of its own, clear of the edges. */
+/** variant="floating": a panel of its own, clear of the edges. Its trigger outlined. */
 @Component({
   selector: 'app-floating-sidebar-demo',
   imports: [
@@ -156,7 +156,7 @@ import {
       </aside>
       <main scSidebarInset aria-label="Floating example">
         <header class="flex h-12 shrink-0 items-center gap-2 px-4">
-          <button scSidebarTrigger>
+          <button scSidebarTrigger variant="outline">
             <svg siPanelLeftIcon></svg>
             <span class="sr-only">Sidebar</span>
           </button>
