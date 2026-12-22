@@ -680,6 +680,12 @@ export class NoteEditor {
           description: 'The features of the editors and displays below.',
         },
         {
+          name: 'withNoTrailingNode()',
+          selector: 'function',
+          description:
+            'No empty paragraph added after a final list, quote or table, even once the document is edited.',
+        },
+        {
           name: 'withExtensions(...extensions)',
           selector: 'function',
           description: 'Your own Tiptap extensions, as a feature.',

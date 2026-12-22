@@ -13,7 +13,7 @@ import {
   ScEditorCommand,
   ScEditorContent,
   provideEditor,
-  withoutTrailingNode,
+  withNoTrailingNode,
 } from '@semantic-components/ui/editor';
 import {
   SiBoldIcon,
@@ -25,7 +25,7 @@ import {
 
 @Component({
   selector: 'app-no-count-editor-demo',
-  providers: [provideEditor(withoutTrailingNode())],
+  providers: [provideEditor(withNoTrailingNode())],
   imports: [
     ScToolbar,
     ScToolbarWidget,

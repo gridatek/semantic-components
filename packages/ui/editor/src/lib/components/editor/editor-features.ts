@@ -46,8 +46,8 @@ export function provideEditor(...features: ScEditorFeature[]): Provider {
 }
 
 /** Leave the last block as it is, even after editing a list, heading or quote. */
-export function withoutTrailingNode(): ScEditorFeature {
-  return { name: 'withoutTrailingNode' };
+export function withNoTrailingNode(): ScEditorFeature {
+  return { name: 'withNoTrailingNode' };
 }
 
 /**

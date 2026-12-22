@@ -26,7 +26,7 @@ export function editorContentExtensions(
   features: readonly ScEditorFeature[] = [],
 ): Extensions {
   const trailingNode = !features.some(
-    (feature) => feature.name === 'withoutTrailingNode',
+    (feature) => feature.name === 'withNoTrailingNode',
   );
   return [
     StarterKit.configure({

@@ -28,7 +28,7 @@ These are the packages of Tiptap's own [install](https://tiptap.dev/docs/editor/
 
 ## Features
 
-Loading or focusing a document leaves its last block intact. After an edit, StarterKit adds a paragraph after a final list, heading or quote so you can keep typing. Use `provideEditor(withoutTrailingNode())` from `@semantic-components/ui/editor` to omit that paragraph even after edits.
+Loading or focusing a document leaves its last block intact. After an edit, StarterKit adds a paragraph after a final list, heading or quote so you can keep typing. Use `provideEditor(withNoTrailingNode())` from `@semantic-components/ui/editor` to omit that paragraph even after edits.
 
 Each feature is an entry point of its own, with its own Tiptap package (an optional peer dependency): install it, import it and provide it only when you use it — a simple editor installs no table, search or Markdown code.
 
