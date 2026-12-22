@@ -24,6 +24,7 @@ import {
   ScAccordionHeader,
   ScAccordionItem,
   ScAccordionPanel,
+  ScAccordionPanelBody,
   ScAccordionPanelContent,
   ScAccordionTrigger,
   ScAccordionTriggerIcon,
@@ -40,6 +41,7 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
     ScAccordionTrigger,
     ScAccordionTriggerIcon,
     ScAccordionPanel,
+    ScAccordionPanelBody,
     ScAccordionPanelContent,
     SiChevronDownIcon,
   ],
@@ -54,8 +56,10 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         </h3>
         <div scAccordionPanel>
           <ng-template scAccordionPanelContent>
-            Manage how you receive notifications. You can enable email alerts
-            for updates or push notifications for mobile devices.
+            <div scAccordionPanelBody>
+              Manage how you receive notifications. You can enable email alerts
+              for updates or push notifications for mobile devices.
+            </div>
           </ng-template>
         </div>
       </div>
@@ -68,10 +72,12 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         </h3>
         <div scAccordionPanel>
           <ng-template scAccordionPanelContent>
-            Control your privacy settings and security preferences. Enable
-            two-factor authentication, manage connected devices, review active
-            sessions, and configure data sharing preferences. You can also
-            download your data or delete your account.
+            <div scAccordionPanelBody>
+              Control your privacy settings and security preferences. Enable
+              two-factor authentication, manage connected devices, review active
+              sessions, and configure data sharing preferences. You can also
+              download your data or delete your account.
+            </div>
           </ng-template>
         </div>
       </div>
@@ -84,9 +90,11 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         </h3>
         <div scAccordionPanel>
           <ng-template scAccordionPanelContent>
-            View your current plan, payment history, and upcoming invoices.
-            Update your payment method, change your subscription tier, or cancel
-            your subscription.
+            <div scAccordionPanelBody>
+              View your current plan, payment history, and upcoming invoices.
+              Update your payment method, change your subscription tier, or
+              cancel your subscription.
+            </div>
           </ng-template>
         </div>
       </div>

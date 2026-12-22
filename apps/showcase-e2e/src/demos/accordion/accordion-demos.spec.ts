@@ -113,6 +113,20 @@ test('Card: in a card, its first item open', async ({ page }) => {
   );
 });
 
+test('Card: the panel body has the style’s padding, its class over it', async ({
+  page,
+}) => {
+  await page.goto(demo('card'));
+  const body = (name: RegExp) =>
+    page.getByRole('region', { name }).locator('[scAccordionPanelBody]');
+  await expect(body(/subscription plans/)).toHaveCSS('padding-bottom', '10px');
+  await trigger(page, /cancel my subscription/).click();
+  await expect(body(/cancel my subscription/)).toHaveCSS(
+    'padding-bottom',
+    '0px',
+  );
+});
+
 test('RTL: right to left, the chevron on the left', async ({ page }) => {
   await page.goto(demo('rtl'));
   const first = page.locator('button[scAccordionTrigger]').first();

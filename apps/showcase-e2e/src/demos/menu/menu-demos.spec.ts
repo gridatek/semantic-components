@@ -358,3 +358,35 @@ test('On a phone: the demos fit, every target 24px; a tap opens the menu @mobile
   await expect(page.getByRole('menu')).toBeVisible();
   await expectTargetSize(page.getByRole('menu'), 24);
 });
+
+test('Near the right edge the menu grows to its natural width without a resize loop', async ({
+  page,
+}) => {
+  await openStill(page, demo('basic'));
+  await page.addStyleTag({
+    content: `
+    app-basic-menu-demo { justify-content: flex-end; padding: 48px; }
+    [scMenu] { min-width: 0; }
+    [scMenuItem], [scMenuLabel] { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+  `,
+  });
+  const trigger = page.getByRole('button', { name: 'Open' });
+  await trigger.click();
+  const menu = page.getByRole('menu');
+  await expect(menu).toBeVisible();
+  const anchor = await box(trigger);
+  await expect
+    .poll(async () => Math.abs((await box(menu)).x - anchor.x))
+    .toBeLessThan(1);
+  // Late content wraps in the space on the right, then widens when the CDK flips the menu.
+  await page.addStyleTag({
+    content: `
+    [scMenuItem]::before { content: "A B C D E F G H I J K L M N O P Q"; }
+  `,
+  });
+  await expect.poll(async () => (await box(menu)).width).toBeGreaterThan(200);
+  const bounds = await box(menu);
+  expect(
+    Math.abs(bounds.x + bounds.width - anchor.x - anchor.width),
+  ).toBeLessThan(1);
+});

@@ -24,6 +24,7 @@ import {
   ScAccordionHeader,
   ScAccordionItem,
   ScAccordionPanel,
+  ScAccordionPanelBody,
   ScAccordionPanelContent,
   ScAccordionTrigger,
   ScAccordionTriggerIcon,
@@ -40,6 +41,7 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
     ScAccordionTrigger,
     ScAccordionTriggerIcon,
     ScAccordionPanel,
+    ScAccordionPanelBody,
     ScAccordionPanelContent,
     SiChevronDownIcon,
   ],
@@ -54,9 +56,11 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         </h3>
         <div scAccordionPanel>
           <ng-template scAccordionPanelContent>
-            Click on 'Forgot Password' on the login page, enter your email
-            address, and we'll send you a link to reset your password. The link
-            will expire in 24 hours.
+            <div scAccordionPanelBody>
+              Click on 'Forgot Password' on the login page, enter your email
+              address, and we'll send you a link to reset your password. The
+              link will expire in 24 hours.
+            </div>
           </ng-template>
         </div>
       </div>
@@ -69,9 +73,11 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         </h3>
         <div scAccordionPanel>
           <ng-template scAccordionPanelContent>
-            Yes, you can upgrade or downgrade your plan at any time from your
-            account settings. Changes will be reflected in your next billing
-            cycle.
+            <div scAccordionPanelBody>
+              Yes, you can upgrade or downgrade your plan at any time from your
+              account settings. Changes will be reflected in your next billing
+              cycle.
+            </div>
           </ng-template>
         </div>
       </div>
@@ -84,8 +90,10 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         </h3>
         <div scAccordionPanel>
           <ng-template scAccordionPanelContent>
-            We accept all major credit cards, PayPal, and bank transfers. All
-            payments are processed securely through our payment partners.
+            <div scAccordionPanelBody>
+              We accept all major credit cards, PayPal, and bank transfers. All
+              payments are processed securely through our payment partners.
+            </div>
           </ng-template>
         </div>
       </div>
