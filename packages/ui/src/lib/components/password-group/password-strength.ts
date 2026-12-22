@@ -10,14 +10,8 @@ import {
 import { cn } from 'cn';
 import { ɵwarnIfUnnamed } from '../../utils';
 
-/** The fill of each strength, from weak to strong — 3:1 on the background. */
-const COLORS = [
-  '',
-  'bg-destructive',
-  'bg-orange-600',
-  'bg-amber-600',
-  'bg-green-600',
-];
+/** The fill of each strength, from weak to strong: the theme's colours. */
+const COLORS = ['', 'bg-destructive', 'bg-warning', 'bg-warning', 'bg-success'];
 
 /**
  * How strong the password is: a `score` from 0 (nothing yet) to 4 (strong),
