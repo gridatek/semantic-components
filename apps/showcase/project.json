@@ -197,7 +197,10 @@
           },
           "polyfills": ["temporal-polyfill/global"],
           "server": "apps/showcase/src/main.server.ts",
-          "outputMode": "static",
+          "outputMode": "server",
+          "ssr": {
+            "entry": "apps/showcase/src/server.ts"
+          },
           "deployUrl": "/",
           "fileReplacements": [
             {

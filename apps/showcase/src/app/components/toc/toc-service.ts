@@ -68,7 +68,8 @@ export class TocService {
    * Loaded (or reloaded) at a section, `#id`: scrolled there. Not by the
    * router alone — the headings have no id until read here. And kept there
    * while the page settles (demos above take their size later and push it
-   * down), until the reader scrolls, clicks or types — or 3 seconds.
+   * down), until the reader scrolls, clicks or types — for good, even before
+   * the page is stable — or 3 seconds after it is.
    */
   private scrollToFragment(): void {
     const { hash, href } = this.document.location;
@@ -82,18 +83,22 @@ export class TocService {
     const pin = () => heading.scrollIntoView({ block: 'start' });
     const settling = new ResizeObserver(pin);
     const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    let stopped = false;
+    let timeout: ReturnType<typeof setTimeout> | undefined;
     const stop = () => {
+      stopped = true;
       settling.disconnect();
       clearTimeout(timeout);
       inputs.forEach((type) => view.removeEventListener(type, stop));
     };
-    const timeout = setTimeout(stop, 3000);
     inputs.forEach((type) =>
       view.addEventListener(type, stop, { passive: true }),
     );
     this.appRef.whenStable().then(() => {
+      if (stopped) return;
       pin();
       settling.observe(this.document.body);
+      timeout = setTimeout(stop, 3000);
     });
     this.destroyRef.onDestroy(stop);
   }

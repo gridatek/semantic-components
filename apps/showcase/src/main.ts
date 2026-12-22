@@ -4,39 +4,29 @@ import {
   provideClientHydration,
   withEventReplay,
 } from '@angular/platform-browser';
+import { readStorage } from '@semantic-components/ui';
 import { App } from './app/app';
 import { appConfig } from './app/app.config';
-
-/**
- * The saved choices a prerendered page can be kept with: the mode and the
- * theme live on `<html>` (`dark`, `data-theme`), set by the head script
- * before the first paint; what shows them in the app (the mode's icon) is
- * drawn again by hydration.
- */
-const KEPT_WITH = new Set(['sc-mode', 'sc-theme']);
+import { styleFrom } from './app/styles';
 
 /**
  * A prerendered page (the deployed site, docs/seo.md) is kept as it is — the
  * app takes it over (hydration) instead of emptying it and drawing it again —
- * when it was drawn as this visitor would see it: they have saved no choice
- * that changes the page's markup (style, sidebar, preferences… `sc-` cookies,
- * copied to `localStorage`), since the prerender knows none. Otherwise, and
- * in development or on the client-rendered demo pages (nothing prerendered),
- * the app draws the page.
+ * when this visitor's choices leave its classes as they are: hydration keeps
+ * the page's classes, and updates its attributes and texts (the sidebar, the
+ * preferences; the mode and the theme are on `<html>` before the first
+ * paint). Two choices change classes: a style other than the page's
+ * (`data-sc-style` on `<html>`), and the week's first day (a calendar's
+ * days move under the marks of others). With those, and in development or on
+ * the client-rendered demo pages (nothing prerendered), the app draws the page.
  */
 function keepsPrerenderedPage(): boolean {
-  if (!document.querySelector('app-root[ng-server-context]')) return false;
-  const changesMarkup = (name: string | null | undefined) =>
-    !!name?.startsWith('sc-') && !KEPT_WITH.has(name);
-  for (const cookie of document.cookie.split(';'))
-    if (changesMarkup(cookie.split('=')[0].trim())) return false;
-  try {
-    for (let i = 0; i < localStorage.length; i++)
-      if (changesMarkup(localStorage.key(i))) return false;
-  } catch {
-    // No storage: the cookies alone.
-  }
-  return true;
+  return (
+    !!document.querySelector('app-root[ng-server-context]') &&
+    document.documentElement.getAttribute('data-sc-style') ===
+      styleFrom({ get: readStorage }) &&
+    readStorage('sc-first-day-of-week') === null
+  );
 }
 
 const hydrates = keepsPrerenderedPage();

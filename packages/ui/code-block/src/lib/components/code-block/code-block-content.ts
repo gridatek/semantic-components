@@ -1,5 +1,8 @@
+import { isPlatformServer } from '@angular/common';
 import {
   Component,
+  PLATFORM_ID,
+  PendingTasks,
   ViewEncapsulation,
   booleanAttribute,
   computed,
@@ -97,7 +100,13 @@ export class ScCodeBlockContent {
   );
 
   constructor() {
-    // Highlighted when the highlighter answers; the last request wins.
+    // Highlighted when the highlighter answers; the last request wins. The
+    // server waits for it (a pending task), so its HTML has the colors. Not
+    // the browser: Angular removes what is left of the server's code once
+    // the app is stable, so until then it would show twice.
+    const pendingTasks = isPlatformServer(inject(PLATFORM_ID))
+      ? inject(PendingTasks)
+      : null;
     let request = 0;
     effect(() => {
       const text = this.text();
@@ -105,13 +114,15 @@ export class ScCodeBlockContent {
       const highlighter = this.highlighter;
       if (!highlighter) return;
       const id = ++request;
+      const done = pendingTasks?.add();
       highlighter
         .highlight(text, language)
         .then((lines) => {
           if (id === request && lines)
             this.highlighted.set({ text, language, lines });
         })
-        .catch(() => undefined);
+        .catch(() => undefined)
+        .finally(done);
     });
   }
 

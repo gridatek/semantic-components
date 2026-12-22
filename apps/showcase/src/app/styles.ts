@@ -38,7 +38,7 @@ const KEY = 'sc-style';
  * (the browser can't change the classes hydration keeps). Lyra without one:
  * the showcase opens in lyra, not in shadcn's default look (nova).
  */
-export function styleFrom(storage: ScStorage): ScStyleName {
+export function styleFrom(storage: Pick<ScStorage, 'get'>): ScStyleName {
   const name = storage.get(KEY);
   return name && name in STYLES ? (name as ScStyleName) : 'lyra';
 }

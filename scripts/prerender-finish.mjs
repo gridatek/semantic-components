@@ -1,26 +1,31 @@
 // Finishes the prerendered website for Cloudflare Pages, after
-// `nx build showcase -c prerender` (deploy.yml runs both). See docs/seo.md.
+// `nx build showcase -c prerender` and prerender-styles.mjs (deploy.yml runs
+// them in this order). See docs/seo.md.
 //
 // 0. The font preloaded in every page.
 // 1. Each page a file named as its address: `docs/components/button.html`,
 //    not `docs/components/button/index.html`. Cloudflare serves a folder's
 //    index.html at `/button/` only, redirecting `/button` there — the
 //    address the app, the canonical links and the sitemap use. A file:
-//    served at `/button`, no redirect.
-// 2. sitemap.xml: every prerendered page (prerendered-routes.json) but the
-//    redirects (a `refresh` meta tag), the pages kept out of search engines
+//    served at `/button`, no redirect. An address that moved: a page that
+//    leads to the new one (`refresh`), as Angular's static output writes —
+//    this build keeps a server bundle, and leaves its redirects to a server.
+// 2. sitemap.xml: every prerendered page (prerendered-routes.json; not the
+//    addresses that moved) but the pages kept out of search engines
 //    (`noindex`: "not found", 404.html) and the pages with no heading of
 //    their own (a layout with no page at its address).
 // 3. llms.txt, and each docs page's Markdown version (prerender-markdown.mjs).
 import {
   existsSync,
+  mkdirSync,
   readFileSync,
   readdirSync,
   renameSync,
   rmdirSync,
   writeFileSync,
 } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { demoCodes, pageMarkdown } from './prerender-markdown.mjs';
 
 const origin = 'https://semantic-components.com';
@@ -74,11 +79,36 @@ for (const route of routes) {
 const file = (route) =>
   route === '/' ? join(browser, 'index.html') : join(browser, `${route}.html`);
 
+// The addresses that moved.
+const { default: manifest } = await import(
+  pathToFileURL(resolve(dist, 'server/angular-app-manifest.mjs')).href
+);
+const redirects = manifest.routes.filter(
+  ({ route, redirectTo }) => redirectTo && !route.includes('*'),
+);
+for (const { route, redirectTo } of redirects) {
+  mkdirSync(dirname(file(route)), { recursive: true });
+  writeFileSync(
+    file(route),
+    `<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Redirecting</title>
+    <meta http-equiv="refresh" content="0; url=${redirectTo}">
+  </head>
+  <body>
+    <pre>Redirecting to <a href="${redirectTo}">${redirectTo}</a></pre>
+  </body>
+</html>
+`,
+  );
+}
+
 // 2. The sitemap.
 const pages = routes.filter((route) => {
   const html = readFileSync(file(route), 'utf8');
   return (
-    !/http-equiv="refresh"/i.test(html) &&
     !/<meta name="robots" content="[^"]*noindex/i.test(html) &&
     /<h1[\s>]/.test(html)
   );
@@ -159,6 +189,7 @@ writeFileSync(join(browser, 'llms.txt'), llms);
 
 console.log(`${preloaded} pages preload ${font}`);
 console.log(`${moved} pages made files of their own`);
+console.log(`${redirects.length} addresses that moved, a page each`);
 console.log(
   `sitemap.xml: ${pages.length} pages (${routes.length - pages.length} left out)`,
 );
