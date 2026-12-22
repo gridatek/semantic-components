@@ -5526,6 +5526,13 @@ export const demosRoutes: Route[] = [
           ),
       },
       {
+        path: 'settings-row-select-demo',
+        loadComponent: () =>
+          import('../pages/docs/select/demos/settings-row-select-demo').then(
+            (m) => m.SettingsRowSelectDemo,
+          ),
+      },
+      {
         path: 'rtl-select-demo',
         loadComponent: () =>
           import('../pages/docs/select/demos/rtl-select-demo').then(
