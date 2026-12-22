@@ -50,8 +50,6 @@ A new password, with what helps choosing it:
 </div>
 ```
 
-The meter uses the theme’s destructive, warning, warning and success colours for scores 1 to 4. A style can set `passwordStrength` to five fill classes, starting with the empty segment at score 0.
-
 ## Parts
 
 | Part                         | What it does                                                                                                                                                                                                                                                                                          |
@@ -61,7 +59,7 @@ The meter uses the theme’s destructive, warning, warning and success colours f
 | `button[scPasswordToggle]`   | Shows or hides: `aria-controls` the input, `data-state` (`visible`, `hidden`); its name follows the state ("Show password", "Hide password") — not `aria-pressed`; a click leaves the caret in the input. The style's button: `variant` (`ghost`), `size` (`icon-sm`). Your icons and its name inside |
 | `button[scPasswordGenerate]` | In the group, beside the toggle: a strong password into your form, shown — `length` (16), `lower`, `upper`, `digits`, `symbols` (all on; one at least of each; look-alikes left out), from `crypto`. `variant` (`ghost`), `size` (`icon-sm`). Your icon and its name                                  |
 | `[scPasswordCapsLock]`       | In the `scField`: your warning, while Caps Lock is on and the field's input has the focus — a polite live region                                                                                                                                                                                      |
-| `div[scPasswordStrength]`    | `score` 0 (nothing yet) to 4 (strong) as four segments; a meter — name it (`aria-label`). From your rules or an estimator (zxcvbn-ts: its 0–4 as at least 1 once there is a password)                                                                                                                 |
+| `div[scPasswordStrength]`    | `score` 0 (nothing yet) to 4 (strong) as four segments, in the theme's destructive, warning (2 and 3) and success colours; a meter — name it (`aria-label`). From your rules or an estimator (zxcvbn-ts: its 0–4 as at least 1 once there is a password)                                              |
 | `[scPasswordStrengthLabel]`  | The strength in your words: the meter's value                                                                                                                                                                                                                                                         |
 | `ul[scPasswordRequirements]` | In the `scField`: your rules, read with its input (`aria-describedby`)                                                                                                                                                                                                                                |
 | `li[scPasswordRequirement]`  | A rule: `met` (`data-met`). Your text, your icons, and the state in words (`sr-only`)                                                                                                                                                                                                                 |

@@ -129,13 +129,6 @@ export const mira: ScStyle = {
   navigationMenu,
   otpInput,
   pagination,
-  passwordStrength: [
-    'bg-muted',
-    'bg-destructive',
-    'bg-warning',
-    'bg-warning',
-    'bg-success',
-  ],
   popover,
   previewCard,
   progress,

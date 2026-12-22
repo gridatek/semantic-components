@@ -7,10 +7,11 @@ import {
   input,
   numberAttribute,
 } from '@angular/core';
-import { nova } from '@semantic-components/styles/nova';
 import { cn } from 'cn';
-import { injectStyle } from '../../config/style';
 import { ɵwarnIfUnnamed } from '../../utils';
+
+/** The fill of each strength, from weak to strong: the theme's colours. */
+const COLORS = ['', 'bg-destructive', 'bg-warning', 'bg-warning', 'bg-success'];
 
 /**
  * How strong the password is: a `score` from 0 (nothing yet) to 4 (strong),
@@ -27,7 +28,7 @@ import { ɵwarnIfUnnamed } from '../../utils';
         <span
           data-slot="password-strength-segment"
           class="h-1 flex-1 rounded-full transition-colors"
-          [class]="segment <= score() ? color() : colors[0]"
+          [class]="segment <= score() ? color() : 'bg-muted'"
         ></span>
       }
     </div>
@@ -55,9 +56,7 @@ export class ScPasswordStrength {
   });
 
   private readonly segments = [1, 2, 3, 4];
-  private readonly colors =
-    injectStyle().passwordStrength ?? nova.passwordStrength ?? [];
-  private readonly color = computed(() => this.colors[this.score()]);
+  private readonly color = computed(() => COLORS[this.score()]);
 
   private readonly class = computed(() =>
     cn('grid gap-1.5', this.classInput()),
