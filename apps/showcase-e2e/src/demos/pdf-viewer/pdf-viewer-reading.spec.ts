@@ -39,6 +39,24 @@ test.describe('PDF Viewer reading', () => {
     expect(errors).toEqual([]);
   });
 
+  test('pages not named: the name pdf.js gives one is off again at once', async ({
+    page,
+  }) => {
+    await openPdf(page, 'find.pdf', findPdf());
+    const first = page.locator('.pdfViewer .page').first();
+    await expect(first.locator('.textLayer')).toBeAttached();
+    await expect(first).not.toHaveAttribute('role');
+    await expect(first).not.toHaveAttribute('aria-label');
+    // As pdf.js's translation does, some time after the page is drawn. Read in
+    // the same task: nothing else (axe, a screen reader) sees it in between.
+    const seen = await first.evaluate(async (element) => {
+      element.setAttribute('aria-label', 'Page 1');
+      await Promise.resolve();
+      return element.getAttribute('aria-label');
+    });
+    expect(seen).toBeNull();
+  });
+
   test('tagged PDF: its structure is exposed to assistive technology', async ({
     page,
   }) => {
