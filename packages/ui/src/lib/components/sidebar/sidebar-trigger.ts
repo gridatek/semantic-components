@@ -29,7 +29,10 @@ export class ScSidebarTrigger {
 
   private readonly class = computed(() =>
     cn(
-      this.buttonStyles({ variant: this.variant(), size: this.size() }),
+      // A sidebar stays open: not the pressed look of a popup's trigger.
+      this.buttonStyles({ variant: this.variant(), size: this.size() })
+        .split(/\s+/)
+        .filter((name) => !name.startsWith('aria-expanded:')),
       'rtl:[&_svg]:rotate-180',
       this.classInput(),
     ),

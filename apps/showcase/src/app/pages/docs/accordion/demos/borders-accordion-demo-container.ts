@@ -24,6 +24,7 @@ import {
   ScAccordionHeader,
   ScAccordionItem,
   ScAccordionPanel,
+  ScAccordionPanelBody,
   ScAccordionPanelContent,
   ScAccordionTrigger,
   ScAccordionTriggerIcon,
@@ -41,6 +42,7 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
     ScAccordionTrigger,
     ScAccordionTriggerIcon,
     ScAccordionPanel,
+    ScAccordionPanelBody,
     ScAccordionPanelContent,
     ScFrame,
     SiChevronDownIcon,
@@ -60,10 +62,12 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         </h3>
         <div scAccordionPanel>
           <ng-template scAccordionPanelContent>
-            We offer monthly and annual subscription plans. Billing is charged
-            at the beginning of each cycle, and you can cancel anytime. All
-            plans include automatic backups, 24/7 support, and unlimited team
-            members.
+            <div scAccordionPanelBody>
+              We offer monthly and annual subscription plans. Billing is charged
+              at the beginning of each cycle, and you can cancel anytime. All
+              plans include automatic backups, 24/7 support, and unlimited team
+              members.
+            </div>
           </ng-template>
         </div>
       </div>
@@ -80,9 +84,11 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         </h3>
         <div scAccordionPanel>
           <ng-template scAccordionPanelContent>
-            Yes. We use end-to-end encryption, SOC 2 Type II compliance, and
-            regular third-party security audits. All data is encrypted at rest
-            and in transit using industry-standard protocols.
+            <div scAccordionPanelBody>
+              Yes. We use end-to-end encryption, SOC 2 Type II compliance, and
+              regular third-party security audits. All data is encrypted at rest
+              and in transit using industry-standard protocols.
+            </div>
           </ng-template>
         </div>
       </div>
@@ -99,9 +105,11 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         </h3>
         <div scAccordionPanel>
           <ng-template scAccordionPanelContent>
-            We integrate with 500+ popular tools including Slack, Zapier,
-            Salesforce, HubSpot, and more. You can also build custom
-            integrations using our REST API and webhooks.
+            <div scAccordionPanelBody>
+              We integrate with 500+ popular tools including Slack, Zapier,
+              Salesforce, HubSpot, and more. You can also build custom
+              integrations using our REST API and webhooks.
+            </div>
           </ng-template>
         </div>
       </div>

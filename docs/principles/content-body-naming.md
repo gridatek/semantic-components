@@ -52,7 +52,7 @@ Native Dialog shows the whole shape: `scNativeDialogProvider` → `dialog[scNati
 
 ### 2. A nested part's content → named after that part
 
-- [x] `ScAccordionContent` → `ScAccordionPanelContent` (`ng-template`, inside `scAccordionPanel`).
+- [x] `ScAccordionContent` → `ScAccordionPanelContent` (`ng-template`, inside `scAccordionPanel`). What it shows: `ScAccordionPanelBody` (`div`, inside the template; its own element because the panel's height animates — shadcn's inner div).
 - [x] `ScTabsContent` → `ScTabsPanelContent` (`ng-template`, inside `scTabsPanel`).
 - [x] `ScTraceCollapsibleContent` → `ScTraceCollapsiblePanelContent` (`div`, a step's details inside `scCollapsiblePanel`; its own element because the panel's height animates — shadcn's inner div).
 - [x] `ScScrollAreaNextContent` → `ScScrollAreaNextViewportContent` (`div`, what scrolls inside `scScrollAreaNextViewport`).

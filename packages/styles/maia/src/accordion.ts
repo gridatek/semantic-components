@@ -10,6 +10,5 @@ export const accordion: ScAccordionStyles = {
     'group/accordion-trigger relative flex flex-1 items-start justify-between gap-6 border border-transparent p-4 text-start text-sm font-medium transition-all outline-none hover:underline aria-disabled:pointer-events-none aria-disabled:opacity-50',
   icon: 'ms-auto size-4 text-muted-foreground pointer-events-none shrink-0',
   panel: 'overflow-hidden px-4 text-sm',
-  content:
-    'pt-0 pb-4 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4',
+  body: 'pt-0 pb-4 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4',
 };
