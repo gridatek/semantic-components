@@ -131,6 +131,29 @@ test('Caps Lock: the warning while it is on', async ({ page }) => {
   await expect(status).toHaveText('');
 });
 
+test('Caps Lock: the warning, the input with an id of its own', async ({
+  page,
+}) => {
+  await page.goto(demo('caps-lock'));
+  const input = page.locator('input[scPasswordInput]');
+  const status = page.getByRole('status');
+  await expect(status).toHaveText('');
+  await input.focus();
+  await input.evaluate((element) => {
+    element.id = 'own-id';
+    element.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'A',
+        modifierCapsLock: true,
+        bubbles: true,
+      } as KeyboardEventInit),
+    );
+  });
+  await expect(status).toHaveText('Caps Lock is on');
+  await input.blur();
+  await expect(status).toHaveText('');
+});
+
 test('Strength: a meter, its value in words', async ({ page }) => {
   await page.goto(demo('strength'));
   const input = password(page, 'New password');
