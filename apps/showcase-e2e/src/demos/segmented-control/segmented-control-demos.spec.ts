@@ -126,6 +126,42 @@ test.describe('Usage', () => {
     });
   }
 
+  test('scaled, measured again with no item moved: no direction', async ({
+    page,
+  }) => {
+    // Before the app draws it: its first measure is in this layout.
+    await page.addInitScript(() => {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(`
+        [scField] { transform: scale(0.8); }
+        [scSegmentedControl] { width: 300px; justify-content: flex-start !important; }
+        [scSegmentedControlItem] { flex: 0 0 66.39px !important; }
+      `);
+      document.adoptedStyleSheets = [sheet];
+    });
+    await page.reload();
+    const mark = indicator(page);
+    await expect(mark).toBeVisible();
+    await expect(mark).toHaveAttribute('data-activation-direction', 'none');
+    const right = () =>
+      mark.evaluate((el) =>
+        Math.round(
+          parseFloat(
+            el.style.getPropertyValue('--sc-segmented-control-indicator-right'),
+          ),
+        ),
+      );
+    const start = await right();
+    for (const extra of [1, 2, 3, 4]) {
+      await page.locator('[scSegmentedControl]').evaluate((el, width) => {
+        el.style.width = `${width}px`;
+      }, 300 + extra);
+      // Measured again: the control is wider on its right.
+      await expect.poll(right).toBe(start + extra);
+      await expect(mark).toHaveAttribute('data-activation-direction', 'none');
+    }
+  });
+
   test('a click checks; the indicator slides to it', async ({ page }) => {
     await radio(page, 'Grid').click();
     await expect(picked(page)).toHaveText('grid');
