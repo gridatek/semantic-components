@@ -23,6 +23,7 @@ import {
 } from '@angular/core';
 import { cn } from 'cn';
 import { followOverlaySize, setInput } from '../../utils';
+import { ScMenu } from './menu';
 import { injectMenuHighlight } from './menu-highlight';
 import { ScMenuPortal } from './menu-portal';
 import { useDefaultSearchTerm } from './menu-search-term';
@@ -89,6 +90,7 @@ export class ScMenuItem {
   private readonly styles = injectMenuStyles();
   readonly overlayOrigin = inject(CdkOverlayOrigin);
   private readonly menuItem = inject(MenuItem);
+  private readonly menu = inject(ScMenu, { optional: true });
   private readonly parentMenu = inject(Menu);
   private readonly directionality = inject(Directionality);
   private readonly highlight = injectMenuHighlight(
@@ -221,9 +223,37 @@ export class ScMenuItem {
 
   private keydown(event: KeyboardEvent): void {
     this.highlight.keydown(event);
-    if (!this.submenuPortal() || event.defaultPrevented) return;
+    if (event.defaultPrevented) return;
     // Not from an item of its submenu, rendered inside it.
     if (event.target !== this.menuItem.element) return;
+    if (!this.submenuPortal()) {
+      if (
+        (event.key !== 'Enter' && event.key !== ' ') ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.isComposing
+      )
+        return;
+      if (
+        event.key === ' ' &&
+        event.timeStamp < (this.menu?.ɵtypeaheadUntil ?? 0)
+      )
+        return;
+      // Let the click bubble to Aria for selection and dismissal. Passing
+      // the key on as well would select the item twice.
+      event.preventDefault();
+      event.stopPropagation();
+      if (
+        !event.repeat &&
+        !this.menuItem.disabled() &&
+        !this.parentMenu.disabled()
+      ) {
+        this.menuItem.element.click();
+      }
+      return;
+    }
     const expand =
       this.directionality.value === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
     if (event.key === expand || event.key === 'Enter' || event.key === ' ') {

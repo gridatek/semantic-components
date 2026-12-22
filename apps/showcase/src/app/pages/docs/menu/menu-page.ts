@@ -187,7 +187,7 @@ export default class MenuPage {
       name: 'ScMenuItem',
       selector: '[scMenuItem]',
       description:
-        "An item: value, disabled, variant ('default' or 'destructive'), inset. data-highlighted while highlighted.",
+        "An item: value, disabled, variant ('default' or 'destructive'), inset. Enter and Space activate links and click handlers. data-highlighted while highlighted.",
     },
     {
       name: 'ScMenuCheckboxItem',

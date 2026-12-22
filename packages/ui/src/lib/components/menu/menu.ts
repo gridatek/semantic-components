@@ -38,6 +38,7 @@ import { injectMenuStyles } from './menu-styles';
     '[attr.lang]': 'lang()',
     'animate.enter': 'animate-in fade-in-0 zoom-in-95 duration-150',
     '(animate.leave)': 'leave($event)',
+    '(keydown)': 'trackTypeahead($event)',
     '(keydown.tab)': 'onTab($event)',
     '(pointermove)': 'context?.quiet.set(false)',
     '(focusin)': 'focused.set(true)',
@@ -58,6 +59,21 @@ export class ScMenu<V = string> {
   // rendered: a context menu's is created with the page, before it is there.
   private readonly direction = signal(this.context?.direction() ?? null);
   private readonly lang = signal(this.context?.lang() ?? null);
+
+  // Typeahead moves focus between items. A space within the search belongs
+  // to Aria, so keep the deadline on the menu rather than on one item.
+  ɵtypeaheadUntil = 0;
+
+  private trackTypeahead(event: KeyboardEvent): void {
+    if (
+      event.key.length === 1 &&
+      !event.altKey &&
+      !event.ctrlKey &&
+      !event.metaKey
+    ) {
+      this.ɵtypeaheadUntil = event.timeStamp + this.menu.typeaheadDelay();
+    }
+  }
 
   private readonly focused = signal(false);
   private readonly pointerInside = signal(false);

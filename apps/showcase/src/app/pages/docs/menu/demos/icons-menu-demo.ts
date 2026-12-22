@@ -1,4 +1,5 @@
 import { Component, ViewEncapsulation } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import {
   ScButton,
   ScMenu,
@@ -20,6 +21,7 @@ import {
 @Component({
   selector: 'app-icons-menu-demo',
   imports: [
+    RouterLink,
     ScButton,
     ScMenu,
     ScMenuContent,
@@ -39,10 +41,10 @@ import {
       <ng-template scMenuPortal>
         <div scMenu>
           <ng-template scMenuContent>
-            <div scMenuItem value="Profile">
+            <a scMenuItem routerLink="." fragment="profile">
               <svg siUserIcon></svg>
               Profile
-            </div>
+            </a>
             <div scMenuItem value="Billing">
               <svg siCreditCardIcon></svg>
               Billing

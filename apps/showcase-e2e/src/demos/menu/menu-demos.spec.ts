@@ -73,6 +73,47 @@ test('Keyboard: Enter opens on the first item; a disabled one is reached, not ch
   await expect(trigger).toBeFocused();
 });
 
+test('Activation: Enter follows a router link', async ({ page }) => {
+  await openStill(page, demo('icons'));
+  await focus(page.getByRole('button', { name: 'Open' }));
+  await press(page, 'Enter');
+  await expect(page.getByRole('menuitem', { name: 'Profile' })).toBeFocused();
+  await press(page, 'Enter');
+  await expect(page).toHaveURL(/#profile$/);
+  await expect(page.getByRole('menu')).toBeHidden();
+});
+
+test('Activation: Space clicks a plain item once', async ({ page }) => {
+  await openStill(page, demo('icons'));
+  await focus(page.getByRole('button', { name: 'Open' }));
+  await press(page, 'Enter');
+  const billing = page.getByRole('menuitem', { name: 'Billing' });
+  await expect(page.getByRole('menuitem', { name: 'Profile' })).toBeFocused();
+  await press(page, 'ArrowDown');
+  await expect(billing).toBeFocused();
+  await billing.evaluate((el) =>
+    el.addEventListener('click', () => {
+      document.body.dataset['clicks'] = String(
+        Number(document.body.dataset['clicks'] ?? 0) + 1,
+      );
+    }),
+  );
+  await press(page, ' ');
+  await expect(page.getByRole('menu')).toBeHidden();
+  await expect(page.locator('body')).toHaveAttribute('data-clicks', '1');
+});
+
+test('Activation: Space in a typeahead search keeps the menu open', async ({
+  page,
+}) => {
+  await openStill(page, demo('icons'));
+  await focus(page.getByRole('button', { name: 'Open' }));
+  await press(page, 'Enter');
+  await expect(page.getByRole('menuitem', { name: 'Profile' })).toBeFocused();
+  await page.keyboard.type('log o');
+  await expect(page.getByRole('menuitem', { name: 'Log out' })).toBeFocused();
+});
+
 test('Tab closes the menu and moves on', async ({ page }) => {
   await openStill(page, demo('basic'));
   const trigger = page.getByRole('button', { name: 'Open' });
