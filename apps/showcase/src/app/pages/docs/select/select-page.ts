@@ -11,6 +11,7 @@ import { InvalidSelectDemoContainer } from './demos/invalid-select-demo-containe
 import { RtlSelectDemoContainer } from './demos/rtl-select-demo-container';
 import { ScrollableSelectDemoContainer } from './demos/scrollable-select-demo-container';
 import { SelectUsageDemoContainer } from './demos/select-usage-demo-container';
+import { SettingsRowSelectDemoContainer } from './demos/settings-row-select-demo-container';
 
 interface ScApiRow {
   name: string;
@@ -31,6 +32,7 @@ interface ScApiRow {
     ScrollableSelectDemoContainer,
     DisabledSelectDemoContainer,
     InvalidSelectDemoContainer,
+    SettingsRowSelectDemoContainer,
     RtlSelectDemoContainer,
     TocHeading,
     ComponentBadges,
@@ -62,9 +64,10 @@ interface ScApiRow {
           yours. It needs a name: its field's label (<code scTypeset
             >scLabel</code
           >, before it in a <code scTypeset>scField</code>: a click on it
-          focuses the trigger without opening the list), or
-          <code scTypeset>aria-label</code>
-          on the trigger.
+          focuses the trigger without opening the list); outside a field,
+          <code scTypeset>aria-labelledby</code> on the trigger with the id of a
+          text on the page, or <code scTypeset>aria-label</code> where no text
+          names it. Both name the list too.
         </p>
         <app-anatomy [imports]="anatomy.imports" [markup]="anatomy.markup" />
       </section>
@@ -87,6 +90,7 @@ interface ScApiRow {
         <app-scrollable-select-demo-container />
         <app-disabled-select-demo-container />
         <app-invalid-select-demo-container />
+        <app-settings-row-select-demo-container />
         <app-rtl-select-demo-container />
       </section>
 
@@ -196,6 +200,13 @@ export default class SelectPage {
           type: "'default' | 'sm'",
           default: "'default'",
           description: 'Its height: 32 or 28 px.',
+        },
+        {
+          name: 'aria-labelledby',
+          type: 'string',
+          default: "''",
+          description:
+            'The ids of the texts that name the trigger and the list. In a field, instead of its label.',
         },
         this.classRow,
       ],

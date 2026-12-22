@@ -112,6 +112,27 @@ test('Groups: each group named by its label, a line between', async ({
   await expect(page.getByRole('separator')).toBeVisible();
 });
 
+test('In a settings row: the text beside it names the trigger and the list', async ({
+  page,
+}) => {
+  await openStill(page, demo('settings-row'));
+  const trigger = page.getByRole('combobox');
+  await expect(trigger).toHaveAccessibleName('Time zone');
+  await trigger.click();
+  await expect(page.getByRole('listbox')).toHaveAccessibleName('Time zone');
+  await page.getByRole('option', { name: 'Tokyo' }).click();
+  await expect(trigger).toHaveText('Tokyo');
+  await expect(trigger).toHaveAccessibleName('Time zone');
+});
+
+test("Named by aria-label alone: the list takes the trigger's", async ({
+  page,
+}) => {
+  await openStill(page, '/demos/control-group/select-control-group-demo');
+  await page.getByRole('combobox', { name: 'Currency' }).click();
+  await expect(page.getByRole('listbox')).toHaveAccessibleName('Currency');
+});
+
 test('Scrollable: a scroll button while there is more; hovering it scrolls', async ({
   page,
 }) => {
