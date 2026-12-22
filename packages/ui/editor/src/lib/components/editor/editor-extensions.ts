@@ -1,7 +1,19 @@
-import type { Extensions } from '@tiptap/core';
+import { Extension, type Extensions } from '@tiptap/core';
 import { TaskItem, TaskList } from '@tiptap/extension-list';
+import { skipTrailingNodeMeta } from '@tiptap/extensions';
 import StarterKit from '@tiptap/starter-kit';
 import type { ScEditorFeature } from './editor-features';
+
+// StarterKit otherwise adds a paragraph even on a selection or focus
+// transaction. Leave the supplied document alone until it is edited.
+const trailingNodeOnEdit = Extension.create({
+  name: 'trailingNodeOnEdit',
+  dispatchTransaction({ transaction, next }) {
+    if (!transaction.docChanged)
+      transaction.setMeta(skipTrailingNodeMeta, true);
+    next(transaction);
+  },
+});
 
 /**
  * The extensions that make the editor's document: what it can hold and how
@@ -13,8 +25,12 @@ import type { ScEditorFeature } from './editor-features';
 export function editorContentExtensions(
   features: readonly ScEditorFeature[] = [],
 ): Extensions {
+  const trailingNode = !features.some(
+    (feature) => feature.name === 'withNoTrailingNode',
+  );
   return [
     StarterKit.configure({
+      trailingNode: trailingNode ? {} : false,
       link: {
         openOnClick: false,
         HTMLAttributes: {
@@ -23,6 +39,7 @@ export function editorContentExtensions(
         },
       },
     }),
+    ...(trailingNode ? [trailingNodeOnEdit] : []),
     TaskList,
     TaskItem.configure({
       nested: true,
