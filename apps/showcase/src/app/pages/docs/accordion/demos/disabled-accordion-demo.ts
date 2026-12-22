@@ -4,6 +4,7 @@ import {
   ScAccordionHeader,
   ScAccordionItem,
   ScAccordionPanel,
+  ScAccordionPanelBody,
   ScAccordionPanelContent,
   ScAccordionTrigger,
   ScAccordionTriggerIcon,
@@ -20,6 +21,7 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
     ScAccordionTrigger,
     ScAccordionTriggerIcon,
     ScAccordionPanel,
+    ScAccordionPanelBody,
     ScAccordionPanelContent,
     SiChevronDownIcon,
   ],
@@ -34,9 +36,11 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         </h3>
         <div scAccordionPanel>
           <ng-template scAccordionPanelContent>
-            Yes, you can view your complete account history including all
-            transactions, plan changes, and support tickets in the Account
-            History section of your dashboard.
+            <div scAccordionPanelBody>
+              Yes, you can view your complete account history including all
+              transactions, plan changes, and support tickets in the Account
+              History section of your dashboard.
+            </div>
           </ng-template>
         </div>
       </div>
@@ -49,8 +53,10 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         </h3>
         <div scAccordionPanel>
           <ng-template scAccordionPanelContent>
-            This section contains information about premium features. Upgrade
-            your plan to access this content.
+            <div scAccordionPanelBody>
+              This section contains information about premium features. Upgrade
+              your plan to access this content.
+            </div>
           </ng-template>
         </div>
       </div>
@@ -63,9 +69,11 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         </h3>
         <div scAccordionPanel>
           <ng-template scAccordionPanelContent>
-            You can update your email address in your account settings. You’ll
-            receive a verification email at your new address to confirm the
-            change.
+            <div scAccordionPanelBody>
+              You can update your email address in your account settings. You’ll
+              receive a verification email at your new address to confirm the
+              change.
+            </div>
           </ng-template>
         </div>
       </div>

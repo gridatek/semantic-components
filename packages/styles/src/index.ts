@@ -210,8 +210,8 @@ export interface ScAccordionStyles {
   icon: string;
   /** The panel: it clips its content while its height animates. */
   panel: string;
-  /** Its content's padding and text. */
-  content: string;
+  /** What the panel shows: its padding and text. */
+  body: string;
 }
 
 export type ScAttachmentSize = 'default' | 'sm' | 'xs';

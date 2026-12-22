@@ -4,6 +4,7 @@ import {
   ScAccordionHeader,
   ScAccordionItem,
   ScAccordionPanel,
+  ScAccordionPanelBody,
   ScAccordionPanelContent,
   ScAccordionTrigger,
   ScAccordionTriggerIcon,
@@ -29,6 +30,7 @@ interface ScFaqQuestion {
   selector: 'app-preview-faq',
   imports: [
     ScAccordion,
+    ScAccordionPanelBody,
     ScAccordionPanelContent,
     ScAccordionHeader,
     ScAccordionItem,
@@ -70,9 +72,9 @@ interface ScFaqQuestion {
                         </button>
                       </h3>
                       <div scAccordionPanel>
-                        <ng-template scAccordionPanelContent>{{
-                          item.a
-                        }}</ng-template>
+                        <ng-template scAccordionPanelContent>
+                          <div scAccordionPanelBody>{{ item.a }}</div>
+                        </ng-template>
                       </div>
                     </div>
                   }

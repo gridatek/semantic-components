@@ -13,7 +13,10 @@ export function followOverlaySize(
   open: () => boolean,
 ): void {
   let observer: ResizeObserver | undefined;
+  let frame: number | undefined;
   const stop = () => {
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    frame = undefined;
     observer?.disconnect();
     observer = undefined;
   };
@@ -21,7 +24,15 @@ export function followOverlaySize(
     stop();
     const ref = open() ? overlay()?.overlayRef : undefined;
     if (!ref?.hasAttached() || typeof ResizeObserver === 'undefined') return;
-    observer = new ResizeObserver(() => ref.updatePosition());
+    // Flipping can change the available width and resize the pane again.
+    // Reposition outside this resize delivery, at most once per frame.
+    observer = new ResizeObserver(() => {
+      if (frame !== undefined) return;
+      frame = requestAnimationFrame(() => {
+        frame = undefined;
+        if (ref.hasAttached()) ref.updatePosition();
+      });
+    });
     observer.observe(ref.overlayElement);
   });
   inject(DestroyRef).onDestroy(stop);

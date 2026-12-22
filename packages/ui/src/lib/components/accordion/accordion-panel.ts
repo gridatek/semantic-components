@@ -1,12 +1,6 @@
 import { AccordionPanel } from '@angular/aria/accordion';
 import { DeferredContentAware } from '@angular/aria/private';
-import {
-  Component,
-  ViewEncapsulation,
-  computed,
-  inject,
-  input,
-} from '@angular/core';
+import { Directive, computed, inject, input } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
 import { SC_ACCORDION_ITEM } from './accordion-item-context';
@@ -19,14 +13,12 @@ import { SC_ACCORDION_ITEM } from './accordion-item-context';
  * Angular Aria's panel itself (extended, not a host directive), so the item
  * can give it to its trigger.
  */
-@Component({
+@Directive({
   selector: '[scAccordionPanel]',
   exportAs: 'scAccordionPanel',
-  template: `<div [class]="contentClass()"><ng-content /></div>`,
   host: {
     '[class]': 'class()',
   },
-  encapsulation: ViewEncapsulation.None,
 })
 export class ScAccordionPanel extends AccordionPanel {
   private readonly styles = injectStyle().accordion;
@@ -41,7 +33,6 @@ export class ScAccordionPanel extends AccordionPanel {
       this.classInput(),
     ),
   );
-  private readonly contentClass = computed(() => this.styles.content);
 
   constructor() {
     super();
