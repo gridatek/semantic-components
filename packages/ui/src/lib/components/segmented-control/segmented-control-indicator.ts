@@ -21,6 +21,9 @@ interface ScIndicatorBox {
   readonly height: number;
 }
 
+/** Whether two measures differ: under a scale, the same place reads a millionth of a pixel off. */
+const differs = (a: number, b: number) => Math.abs(a - b) > 0.01;
+
 /**
  * The checked item's background, sliding to it: measured from the item —
  * `--sc-segmented-control-indicator-left`, `-top`, `-width`, `-height` (and
@@ -125,10 +128,10 @@ export class ScSegmentedControlIndicator {
         this.size.set({ width: innerWidth, height: innerHeight });
       if (
         previous &&
-        (previous.left !== next.left || previous.top !== next.top)
+        (differs(previous.left, next.left) || differs(previous.top, next.top))
       ) {
         this.direction.set(
-          next.left !== previous.left
+          differs(next.left, previous.left)
             ? next.left > previous.left
               ? 'right'
               : 'left'
@@ -139,10 +142,10 @@ export class ScSegmentedControlIndicator {
       }
       if (
         !previous ||
-        previous.left !== next.left ||
-        previous.top !== next.top ||
-        previous.width !== next.width ||
-        previous.height !== next.height
+        differs(previous.left, next.left) ||
+        differs(previous.top, next.top) ||
+        differs(previous.width, next.width) ||
+        differs(previous.height, next.height)
       )
         this.box.set(next);
     });
