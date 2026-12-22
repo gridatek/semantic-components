@@ -37,6 +37,18 @@ test.describe('Signal Forms Editor Demo', () => {
     await expect(post.locator('strong')).toHaveCount(0);
   });
 
+  test('restoring the last loaded value discards edits', async ({ page }) => {
+    const post = page.getByRole('textbox', { name: 'Post' });
+    const fill = page.getByRole('button', { name: 'Fill' });
+    await fill.click();
+    await expect(post.locator('strong')).toHaveText('world');
+    await post.fill('A new draft');
+    await expect(page.locator('pre')).toContainText('A new draft');
+    await fill.click();
+    await expect(post).toHaveText('Hello, world');
+    await expect(post.locator('strong')).toHaveText('world');
+  });
+
   test('disabled from the schema', async ({ page }) => {
     const post = page.getByRole('textbox', { name: 'Post' });
     const bold = page.getByRole('button', { name: 'Bold' });
