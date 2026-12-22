@@ -10,6 +10,7 @@ export const badge = cva(
         secondary: 'text-muted-foreground [a]:hover:text-foreground',
         destructive:
           'text-destructive focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:text-destructive/70',
+        // Not shadcn's: the alert's colours (the theme's --sc-success, --sc-warning).
         success:
           'text-success focus-visible:ring-success/20 dark:focus-visible:ring-success/40 [a]:hover:text-success/70',
         warning:
