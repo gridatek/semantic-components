@@ -201,23 +201,22 @@ And two app helpers that point at a library gap:
 
 1. **`scFieldSeparator` takes no text** ("Or continue with"): the sign-in
    screens build the line from two `scSeparator`s.
-2. **`scEmptyTitle` can't be an `h1`**: a standalone 404 adds its own.
-3. **No coloured input states** (warning, info, success): left out.
-4. **A select's label is its field's** (`<label scLabel>` before it in a
+2. **No coloured input states** (warning, info, success): left out.
+3. **A select's label is its field's** (`<label scLabel>` before it in a
    `scField`); a select outside a field needs `aria-label` on its trigger.
-5. **Cards are `div` only**: a card that is a `section`, `article`, `li` or
+4. **Cards are `div` only**: a card that is a `section`, `article`, `li` or
    `form` needs a wrapper (met again and again in the new screens: posts,
    grid items, forms).
-6. **Anchors with a button look** are `a[scLink]` with a `variant`; `scButton`
+5. **Anchors with a button look** are `a[scLink]` with a `variant`; `scButton`
    on an `<a>` or a `<span>` matches nothing, silently.
-7. **`checked` as a plain attribute** fails on `scCheckbox` / `scSwitch`
+6. **`checked` as a plain attribute** fails on `scCheckbox` / `scSwitch`
    (`<input scSwitch checked />`: "string is not assignable to boolean"):
    their `checked` input has no `booleanAttribute` transform.
-8. **A core-only TanStack column can't be bound** to `scDataTableHeaderCell` /
+7. **A core-only TanStack column can't be bound** to `scDataTableHeaderCell` /
    `scDataTableCell` (`[column]`): `ScDataTableCellColumn` has only optional
    members, so TypeScript's weak-type check refuses a column with none of them
    (TS2559). With any feature (sorting…) it passes.
-9. **Field part names**: the parts are `scFieldContentWrapper` and `scLabel`;
+8. **Field part names**: the parts are `scFieldContentWrapper` and `scLabel`;
    `scFieldContent` / `scFieldLabel` (shadcn's names) don't exist — easy to
    reach for.
 

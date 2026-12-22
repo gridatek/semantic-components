@@ -27,12 +27,9 @@ import { SiWrenchIcon } from '@semantic-icons/lucide-icons';
     <div scEmpty class="bg-background max-w-md border">
       <div scEmptyHeader>
         <div scEmptyMedia variant="icon"><svg siWrenchIcon></svg></div>
-        <h1 i18n="@@auth.maintenance.maintenance" class="sr-only">
-          Maintenance
-        </h1>
-        <h2 i18n="@@auth.maintenance.maintenanceMode" scEmptyTitle>
+        <h1 i18n="@@auth.maintenance.maintenanceMode" scEmptyTitle>
           Maintenance Mode!!!
-        </h2>
+        </h1>
         <div
           i18n="@@auth.maintenance.websiteIsInUnderMaintenance"
           scEmptyDescription
