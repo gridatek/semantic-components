@@ -8,6 +8,7 @@ import {
   ScTableHeader,
   ScTableHeaderCell,
   ScTableRow,
+  ScTableRowHeader,
 } from '@semantic-components/ui';
 
 @Component({
@@ -21,6 +22,7 @@ import {
     ScTableHeader,
     ScTableHeaderCell,
     ScTableRow,
+    ScTableRowHeader,
   ],
   template: `
     <div scTableContainer>
@@ -39,7 +41,7 @@ import {
         <tbody scTableBody>
           @for (invoice of invoices; track invoice.id) {
             <tr scTableRow>
-              <td scTableCell class="font-medium">{{ invoice.id }}</td>
+              <th scTableRowHeader>{{ invoice.id }}</th>
               <td scTableCell>{{ invoice.status }}</td>
               <td scTableCell>{{ invoice.method }}</td>
               <td scTableCell class="text-end">{{ invoice.amount }}</td>

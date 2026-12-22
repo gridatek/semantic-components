@@ -22,6 +22,7 @@ import {
   ScTableHeader,
   ScTableHeaderCell,
   ScTableRow,
+  ScTableRowHeader,
   ScToaster,
 } from '@semantic-components/ui';
 import { SiCheckIcon, SiMinusIcon } from '@semantic-icons/lucide-icons';
@@ -123,6 +124,7 @@ const compare = (
     ScTableHeader,
     ScTableHeaderCell,
     ScTableRow,
+    ScTableRowHeader,
     SiCheckIcon,
     SiMinusIcon,
     PageHeader,
@@ -230,7 +232,7 @@ const compare = (
             <tbody scTableBody>
               @for (row of compare(); track row.feature) {
                 <tr scTableRow>
-                  <th scTableCell scope="row" class="text-start font-medium">
+                  <th scTableRowHeader>
                     {{ row.feature }}
                   </th>
                   @for (value of row.plans; track $index) {

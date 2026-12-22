@@ -30,9 +30,16 @@ test('Usage: a table named by its caption, its columns by their headers', async 
   ]);
   // The header row and seven invoices.
   await expect(table.getByRole('row')).toHaveCount(8);
-  await expect(
-    table.getByRole('row', { name: /INV003/ }).getByRole('cell'),
-  ).toHaveText(['INV003', 'Unpaid', 'Bank Transfer', '$350.00']);
+  const row = table.getByRole('row', { name: /INV003/ });
+  await expect(row.getByRole('rowheader', { name: 'INV003' })).toHaveAttribute(
+    'scope',
+    'row',
+  );
+  await expect(row.getByRole('cell')).toHaveText([
+    'Unpaid',
+    'Bank Transfer',
+    '$350.00',
+  ]);
 });
 
 test('Rows: highlighted on hover, no line below the last', async ({ page }) => {

@@ -24,6 +24,11 @@ test.describe('Table in its style', () => {
     await page.goto('/demos/table/table-usage-demo');
     const table = page.getByRole('table');
     await expectClasses(table, styles.table.table, `${style} table`);
+    await expectClasses(
+      table.getByRole('rowheader').first(),
+      styles.table.cell + ' text-start font-medium',
+      style + ' row header',
+    );
     // The second column: no class of the demo's own.
     await expectClasses(
       table.getByRole('columnheader').nth(1),
