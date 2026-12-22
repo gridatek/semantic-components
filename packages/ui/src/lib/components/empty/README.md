@@ -7,7 +7,7 @@ What to show where there is nothing yet — what is empty, why, what to do — i
 - `ScEmpty` - Root container with centered layout
 - `ScEmptyHeader` - Groups media, title, and description
 - `ScEmptyMedia` - Icon or image wrapper with variant support
-- `ScEmptyTitle` - What is empty: on a `div`, or best a heading (`h2`–`h6`, at the page's level)
+- `ScEmptyTitle` - What is empty: on a `div`, or best a heading (`h1`–`h6`). Use `h1` when the empty state is the whole page (for example, a 404)
 - `ScEmptyDescription` - Explanatory text below the title
 - `ScEmptyBody` - Slot for action buttons or additional content
 

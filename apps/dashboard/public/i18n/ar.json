@@ -702,7 +702,6 @@
     "auth.login.rememberThisDevice": "تذكّر هذا الجهاز",
     "auth.login.forgotPassword": "نسيت كلمة المرور؟",
     "auth.login.newToTheDashboardCreate": " جديد في لوحة التحكم؟ {$START_LINK}أنشئ حسابًا{$CLOSE_LINK}",
-    "auth.maintenance.maintenance": "الصيانة",
     "auth.maintenance.maintenanceMode": "وضع الصيانة!!!",
     "auth.maintenance.websiteIsInUnderMaintenance": " الموقع قيد الصيانة. عُد لاحقًا! ",
     "auth.maintenance.goBackToHome": "العودة إلى الرئيسية",

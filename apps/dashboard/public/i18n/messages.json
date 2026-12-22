@@ -702,7 +702,6 @@
     "auth.login.rememberThisDevice": "Remember this device",
     "auth.login.forgotPassword": "Forgot Password?",
     "auth.login.newToTheDashboardCreate": " New to the dashboard? {$START_LINK}Create an account{$CLOSE_LINK}",
-    "auth.maintenance.maintenance": " Maintenance ",
     "auth.maintenance.maintenanceMode": " Maintenance Mode!!! ",
     "auth.maintenance.websiteIsInUnderMaintenance": " Website is in under maintenance. Check back later! ",
     "auth.maintenance.goBackToHome": "Go Back to Home",
