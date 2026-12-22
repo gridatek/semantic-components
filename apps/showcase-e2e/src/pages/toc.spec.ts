@@ -60,3 +60,36 @@ test('reloaded at a section: stays there', async ({ page: p }) => {
   await p.reload();
   await expectAtSection(p);
 });
+
+test('scrolled away while the page still starts: not pulled back to the section, then or later', async ({
+  page: p,
+}) => {
+  // The page isn't settled until its data comes: late here.
+  await p.route('**/components.json', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 2500));
+    await route.continue().catch(() => undefined);
+  });
+  const scrollY = () => p.evaluate(() => Math.round(window.scrollY));
+  const settled = p.waitForResponse('**/components.json');
+  await p.goto(`${page}#${section}`);
+  // The headings read (their ids are written then), and the scroll begun.
+  await expect(p.locator(`[id="${section}"]`)).toBeAttached();
+  // The mouse on the page's header: over a demo, its own list would scroll.
+  await p.mouse.move(700, 28);
+  await p.mouse.wheel(0, 300);
+  await p.mouse.wheel(0, -30_000);
+  await expect.poll(scrollY).toBe(0);
+
+  await settled;
+  await p.waitForLoadState('networkidle');
+  expect(await scrollY()).toBe(0);
+
+  // The page grows: still where the reader is.
+  const viewCode = p.getByRole('button', { name: 'View code' }).first();
+  await viewCode.scrollIntoViewIfNeeded();
+  const before = await scrollY();
+  await viewCode.click();
+  await expect(p.getByRole('button', { name: 'Hide code' })).toBeVisible();
+  await p.evaluate(() => new Promise((resolve) => setTimeout(resolve, 500)));
+  expect(Math.abs((await scrollY()) - before)).toBeLessThan(200);
+});
