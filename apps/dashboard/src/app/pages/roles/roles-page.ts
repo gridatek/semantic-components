@@ -29,6 +29,7 @@ import {
   ScTableHeader,
   ScTableHeaderCell,
   ScTableRow,
+  ScTableRowHeader,
   ScToaster,
 } from '@semantic-components/ui';
 import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
@@ -108,6 +109,7 @@ function defaults(): Set<string> {
     ScTableHeader,
     ScTableHeaderCell,
     ScTableRow,
+    ScTableRowHeader,
     SiChevronDownIcon,
     PageHeader,
   ],
@@ -191,7 +193,7 @@ function defaults(): Set<string> {
             <tbody scTableBody>
               @for (resource of resources; track resource) {
                 <tr scTableRow>
-                  <th scTableCell scope="row" class="text-start font-medium">
+                  <th scTableRowHeader>
                     {{ labelOf(resource) }}
                   </th>
                   @for (role of roles; track role.name) {

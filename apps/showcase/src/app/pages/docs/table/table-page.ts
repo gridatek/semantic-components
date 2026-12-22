@@ -80,7 +80,8 @@ import { TableUsageDemoContainer } from './demos/table-usage-demo-container';
             >) when it may scroll, so the keyboard can reach what is hidden.
           </li>
           <li>
-            A header cell for a row, not a column, takes
+            Name each row with <code scTypeset>th scTableRowHeader</code>:
+            screen readers say it with each cell. It sets
             <code scTypeset>scope="row"</code>.
           </li>
           <li>
