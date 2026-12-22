@@ -38,6 +38,9 @@ jobs:
       - name: Build Angular app
         run: npx nx build showcase --configuration=prerender
 
+      - name: Render the pages in the other styles
+        run: node scripts/prerender-styles.mjs
+
       - name: Finish the prerendered site (pages as files, sitemap)
         run: node scripts/prerender-finish.mjs
 
@@ -71,6 +74,9 @@ jobs:
 
       - name: Build Angular app
         run: npx nx build showcase --configuration=prerender
+
+      - name: Render the pages in the other styles
+        run: node scripts/prerender-styles.mjs
 
       - name: Finish the prerendered site (pages as files, sitemap)
         run: node scripts/prerender-finish.mjs

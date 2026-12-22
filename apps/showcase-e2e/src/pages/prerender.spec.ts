@@ -1,5 +1,5 @@
 import { BrowserContext, Page, expect, test } from '@playwright/test';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
@@ -295,6 +295,40 @@ test.describe('Prerendered pages', () => {
     for (const name of used) expect(defined).toContain(name);
   });
 
+  test('code blocks: highlighted in the HTML of every page that has some, in every style', () => {
+    // A page finished before its highlighter had loaded had plain code.
+    const dist =
+      process.env['PRERENDER_DIST'] ?? '../../dist/apps/showcase/browser';
+    const pages = readdirSync(dist, { recursive: true, encoding: 'utf8' })
+      .filter((name) => name.endsWith('.html'))
+      .map((name) => ({ name, html: readFileSync(join(dist, name), 'utf8') }))
+      .filter(({ html }) => html.includes('data-slot="code-block-content"'));
+    expect(pages.length).toBeGreaterThan(100);
+    expect(
+      pages
+        .filter(({ html }) => !html.includes('--shiki-light: #'))
+        .map(({ name }) => name),
+    ).toEqual([]);
+  });
+
+  test('an address that moved (a redirect): a page that leads to the new one, in any style', async ({
+    page,
+    context,
+  }) => {
+    await page.goto('/docs/overview');
+    await expect(page).toHaveURL(/\/docs\/overview\/introduction$/);
+    await context.addCookies([
+      {
+        name: 'sc-style',
+        value: 'nova',
+        url: test.info().project.use.baseURL ?? '',
+      },
+    ]);
+    await page.goto('/docs/overview');
+    await expect(page).toHaveURL(/\/docs\/overview\/introduction$/);
+    await expect(page.locator('html')).toHaveAttribute('data-sc-style', 'nova');
+  });
+
   test('a demo route is not prerendered: the app renders it in the browser', async ({
     page,
   }) => {
@@ -304,6 +338,21 @@ test.describe('Prerendered pages', () => {
   });
 });
 
+// Counts the prerendered content the page loses: its elements removed.
+const watchRemovals = (page: Page) =>
+  page.addInitScript(() => {
+    const w = window as unknown as { removed: number };
+    w.removed = 0;
+    new MutationObserver((records) => {
+      for (const record of records)
+        for (const node of record.removedNodes)
+          if (node instanceof Element && node.closest('body') === null)
+            w.removed += node.querySelectorAll('h1, main').length;
+    }).observe(document, { childList: true, subtree: true });
+  });
+const removed = (page: Page) =>
+  page.evaluate(() => (window as unknown as { removed: number }).removed);
+
 /**
  * A visitor with no saved choice sees the prerendered page as it is: the app
  * takes it over (hydration) instead of emptying it and drawing it again.
@@ -311,21 +360,6 @@ test.describe('Prerendered pages', () => {
  */
 test.describe('Prerendered pages: the app keeps them', () => {
   test.skip(!process.env['PRERENDER'], 'The prerendered build only');
-
-  // Counts the prerendered content the page loses: its elements removed.
-  const watchRemovals = (page: Page) =>
-    page.addInitScript(() => {
-      const w = window as unknown as { removed: number };
-      w.removed = 0;
-      new MutationObserver((records) => {
-        for (const record of records)
-          for (const node of record.removedNodes)
-            if (node instanceof Element && node.closest('body') === null)
-              w.removed += node.querySelectorAll('h1, main').length;
-      }).observe(document, { childList: true, subtree: true });
-    });
-  const removed = (page: Page) =>
-    page.evaluate(() => (window as unknown as { removed: number }).removed);
 
   for (const path of ['/', '/docs/components/button', '/customize']) {
     test(`${path}: no saved choice — the page is kept, never drawn twice, and the console stays clean`, async ({
@@ -457,25 +491,103 @@ test.describe('Prerendered pages: the app keeps them', () => {
     });
   }
 
-  test('a saved style: the app draws the page itself, in it', async ({
+  // Choices that change attributes and texts, not classes, or that nothing
+  // reads any more: they don't cost the page.
+  for (const [what, name, value] of [
+    ['the style it is drawn in (lyra)', 'sc-style', 'lyra'],
+    ['a style that does not exist', 'sc-style', 'gone'],
+    ['the sidebar closed', 'sc-sidebar-state', 'false'],
+    ["a demo's choice", 'sc-demo-view', 'grid'],
+    ['a choice nothing reads', 'sc-gone', 'x'],
+  ] as const) {
+    test(`saved: ${what} — the page is kept, never drawn twice, the console clean`, async ({
+      page,
+      context,
+    }) => {
+      const url = test.info().project.use.baseURL ?? '';
+      await context.addCookies([{ name, value, url }]);
+      const errors: string[] = [];
+      page.on('console', (message) => {
+        if (message.type() === 'error' || message.type() === 'warning')
+          errors.push(message.text());
+      });
+      page.on('pageerror', (error) => errors.push(error.message));
+      await watchRemovals(page);
+      await page.goto('/docs/components/button');
+      await expect(page.locator('html')).toHaveAttribute('data-hydrated', '', {
+        timeout: 20_000,
+      });
+      expect(await removed(page)).toBe(0);
+      await expect(
+        page.getByRole('heading', { level: 1, name: 'Button' }),
+      ).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute(
+        'data-sc-style',
+        'lyra',
+      );
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test('the sidebar saved closed: closed on the kept page, and its button opens it', async ({
     page,
     context,
   }) => {
-    // The style changes the parts' classes: the prerender's (lyra) can't be
-    // kept.
     await context.addCookies([
       {
-        name: 'sc-style',
-        value: 'nova',
+        name: 'sc-sidebar-state',
+        value: 'false',
         url: test.info().project.use.baseURL ?? '',
       },
     ]);
     await page.goto('/docs/components/button');
+    await expect(page.locator('html')).toHaveAttribute('data-hydrated', '', {
+      timeout: 20_000,
+    });
+    const sidebar = page.locator('aside[data-slot="sidebar"]');
+    const place = sidebar.locator('[data-slot="sidebar-gap"]');
+    const trigger = page
+      .getByRole('main')
+      .getByRole('button', { name: 'Toggle Sidebar' });
+    await expect(sidebar).toHaveAttribute('data-state', 'collapsed');
+    await expect(place).toHaveCSS('width', '48px');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+    await trigger.click();
+    await expect(sidebar).toHaveAttribute('data-state', 'expanded');
+    await expect(place).toHaveCSS('width', '256px');
+  });
+
+  test('a style the server cannot read (no cookie, its copy only): the app draws the page itself, in it', async ({
+    page,
+  }) => {
+    // The page comes in lyra: its classes can't be kept.
+    await page.addInitScript(() => localStorage.setItem('sc-style', 'nova'));
+    await page.goto('/docs/components/button');
+    await expect(page.locator('html')).toHaveAttribute('data-sc-style', 'nova');
     await expect(
       page.getByRole('heading', { level: 1, name: 'Button' }),
     ).toBeVisible();
-    await expect(page.locator('html')).toHaveAttribute('data-sc-style', 'nova');
     await expect(page.locator('html')).not.toHaveAttribute('data-hydrated');
+  });
+
+  test("the week's first day saved: the app draws the page itself — a kept calendar would mark another day", async ({
+    page,
+    context,
+  }) => {
+    await context.addCookies([
+      {
+        name: 'sc-first-day-of-week',
+        value: 'mon',
+        url: test.info().project.use.baseURL ?? '',
+      },
+    ]);
+    await watchRemovals(page);
+    await page.goto('/docs/components/calendar');
+    await expect.poll(() => removed(page)).toBeGreaterThan(0);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Calendar' }),
+    ).toBeVisible();
   });
 
   test('the client-rendered demo pages: drawn by the app, no hydration', async ({
@@ -494,12 +606,25 @@ test.describe('Prerendered pages: the app keeps them', () => {
 });
 
 /**
- * The pages are prerendered in lyra; a visitor who chose another style
- * (`sc-style`) sees the page at once, in lyra, until the app draws it again
- * in theirs — never hidden (a hidden page, shown half drawn, flashed).
+ * Every page is built in the eight styles: lyra at its address, the others
+ * under `_styles/<style>/`. `_worker.js` answers a page's address with the
+ * one in the visitor's style (their `sc-style` cookie), so it needs a server
+ * that runs it: Cloudflare's own, `wrangler pages dev`. See docs/seo.md.
  */
 test.describe('Prerendered pages: another style', () => {
   test.skip(!process.env['PRERENDER'], 'The prerendered build only');
+
+  const OTHER_STYLES = [
+    'nova',
+    'vega',
+    'maia',
+    'mira',
+    'luma',
+    'sera',
+    'rhea',
+  ] as const;
+  const dist =
+    process.env['PRERENDER_DIST'] ?? '../../dist/apps/showcase/browser';
 
   const chooseStyle = (context: BrowserContext, style: string) =>
     context.addCookies([
@@ -509,42 +634,166 @@ test.describe('Prerendered pages: another style', () => {
         url: test.info().project.use.baseURL ?? '',
       },
     ]);
-  // The app doesn't start: what the prerendered HTML shows on its own.
-  const withoutApp = (page: Page) =>
-    page.route(/\/main-[^/]*\.js$/, (route) => route.abort());
+  // Each style the page is shown in, frame by frame.
+  const watchStyles = (page: Page) =>
+    page.addInitScript(() => {
+      const w = window as unknown as { styles: string[] };
+      w.styles = [];
+      const check = () => {
+        const style = document.documentElement.getAttribute('data-sc-style');
+        if (document.body && style && !w.styles.includes(style))
+          w.styles.push(style);
+        requestAnimationFrame(check);
+      };
+      requestAnimationFrame(check);
+    });
+  const styles = (page: Page) =>
+    page.evaluate(() => (window as unknown as { styles: string[] }).styles);
 
-  test('another style: the page shown at once, before the app starts', async ({
-    page,
-    context,
-  }) => {
-    await chooseStyle(context, 'nova');
-    await withoutApp(page);
-    await page.goto('/docs/components/button');
-    await expect(page.locator('app-root')).toHaveCSS('visibility', 'visible');
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Button' }),
-    ).toBeVisible();
+  test('every page of the site is built in every style', async ({ page }) => {
+    const sitemap = await (await page.request.get('/sitemap.xml')).text();
+    const paths = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(
+      ([, address]) => new URL(address).pathname,
+    );
+    expect(paths.length).toBeGreaterThan(150);
+    for (const style of OTHER_STYLES)
+      expect(
+        paths.filter(
+          (path) =>
+            !existsSync(
+              join(
+                dist,
+                '_styles',
+                style,
+                path === '/' ? 'index.html' : `${path}.html`,
+              ),
+            ),
+        ),
+      ).toEqual([]);
   });
 
-  test('another style: drawn again by the app, in that style', async ({
+  for (const [style, path] of [
+    ...OTHER_STYLES.map((style) => [style, '/docs/components/button'] as const),
+    ['nova', '/'],
+    ['sera', '/docs/components/calendar'],
+    ['luma', '/customize'],
+  ] as const) {
+    test(`${style} saved, ${path}: the page comes in it, kept — never lyra first, never drawn twice, the console clean`, async ({
+      page,
+      context,
+    }) => {
+      await chooseStyle(context, style);
+      const errors: string[] = [];
+      page.on('console', (message) => {
+        if (message.type() === 'error' || message.type() === 'warning')
+          errors.push(message.text());
+      });
+      page.on('pageerror', (error) => errors.push(error.message));
+      await watchRemovals(page);
+      await watchStyles(page);
+      const response = await page.goto(path);
+      expect(response?.status()).toBe(200);
+      await expect(page.locator('html')).toHaveAttribute('data-hydrated', '', {
+        timeout: 20_000,
+      });
+      expect(await removed(page)).toBe(0);
+      expect(await styles(page)).toEqual([style]);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      // The same address, for the visitor and for search engines.
+      expect(new URL(page.url()).pathname).toBe(path);
+      await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        new RegExp(`^https://semantic-components\\.com${path}$`),
+      );
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test('a style picked on /customize: the site comes back in it, kept', async ({
+    page,
+  }) => {
+    await page.goto('/customize');
+    await expect(page.locator('html')).toHaveAttribute('data-hydrated', '', {
+      timeout: 20_000,
+    });
+    await watchRemovals(page);
+    await watchStyles(page);
+    await page.getByRole('button', { name: /Style/ }).click();
+    await page.getByRole('menuitemradio', { name: 'Maia' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-sc-style', 'maia');
+    await expect(page.locator('html')).toHaveAttribute('data-hydrated', '', {
+      timeout: 20_000,
+    });
+    expect(await removed(page)).toBe(0);
+    expect(await styles(page)).toEqual(['maia']);
+  });
+
+  test('a page asked again in another style: not the browser’s copy of the first', async ({
     page,
     context,
   }) => {
     await chooseStyle(context, 'nova');
-    await page.goto('/docs/components/button');
+    const response = await page.goto('/docs/components/button');
+    expect(response?.headers()['vary']?.toLowerCase()).toContain('cookie');
     await expect(page.locator('html')).toHaveAttribute('data-sc-style', 'nova');
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Button' }),
-    ).toBeVisible();
+    await chooseStyle(context, 'sera');
+    await watchStyles(page);
+    await page.goto('/docs/components/button');
+    await expect(page.locator('html')).toHaveAttribute('data-sc-style', 'sera');
+    expect(await styles(page)).toEqual(['sera']);
   });
 
-  test('lyra, or no style chosen: shown at once', async ({ page, context }) => {
-    await withoutApp(page);
-    await page.goto('/docs/components/button');
-    await expect(page.locator('app-root')).toHaveCSS('visibility', 'visible');
+  test('an address ending with a slash: the page’s own, not the folder it is kept in', async ({
+    page,
+    context,
+  }) => {
+    await chooseStyle(context, 'nova');
+    await page.goto('/docs/components/button/');
+    await expect(page.locator('html')).toHaveAttribute('data-sc-style', 'nova');
+    expect(new URL(page.url()).pathname).toBe('/docs/components/button');
+  });
 
-    await chooseStyle(context, 'lyra');
-    await page.reload();
-    await expect(page.locator('app-root')).toHaveCSS('visibility', 'visible');
+  test('an unknown address: a 404 still, in the style', async ({
+    page,
+    context,
+  }) => {
+    await chooseStyle(context, 'nova');
+    const response = await page.request.get('/docs/components/nothing-here');
+    expect(response.status()).toBe(404);
+    const html = await response.text();
+    expect(html).toContain('Page not found');
+    expect(html).toContain('data-sc-style="nova"');
+  });
+
+  test('scripts, images, demos: served as files, the worker not called', async ({
+    page,
+  }) => {
+    const { include, exclude } = JSON.parse(
+      readFileSync(join(dist, '_routes.json'), 'utf8'),
+    ) as { include: string[]; exclude: string[] };
+    const matches = (rules: string[], path: string) =>
+      rules.some((rule) =>
+        new RegExp(
+          `^${rule.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace('*', '.*')}$`,
+        ).test(path),
+      );
+    const called = (paths: string[]) =>
+      paths
+        .filter((path) => matches(include, path))
+        .filter((path) => !matches(exclude, path));
+    await page.goto('/');
+    const script = await page
+      .locator('script[src^="/main-"]')
+      .getAttribute('src');
+    const pages = ['/', '/customize', '/docs/components/button'];
+    expect(called(pages)).toEqual(pages);
+    expect(
+      called([
+        String(script),
+        '/favicon.svg',
+        '/demos/button/button-usage-demo',
+        '/docs/components/button.md',
+      ]),
+    ).toEqual([]);
   });
 });
