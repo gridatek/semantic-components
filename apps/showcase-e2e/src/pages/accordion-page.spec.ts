@@ -25,6 +25,7 @@ test.describe('Accordion Page', () => {
       'ScAccordionTrigger',
       'ScAccordionTriggerIcon',
       'ScAccordionPanel, ScAccordionPanelContent',
+      'ScAccordionPanelBody',
     ]);
   });
 

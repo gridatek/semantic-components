@@ -20,6 +20,7 @@ import {
   ScAccordionHeader,
   ScAccordionItem,
   ScAccordionPanel,
+  ScAccordionPanelBody,
   ScAccordionPanelContent,
   ScAccordionTrigger,
   ScAccordionTriggerIcon,
@@ -35,6 +36,7 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
     ScAccordionTrigger,
     ScAccordionTriggerIcon,
     ScAccordionPanel,
+    ScAccordionPanelBody,
     ScAccordionPanelContent,
     SiChevronDownIcon,
   ],
@@ -49,8 +51,10 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         </h3>
         <div scAccordionPanel>
           <ng-template scAccordionPanelContent>
-            We offer standard (5-7 days), express (2-3 days), and overnight
-            shipping. Free shipping on international orders.
+            <div scAccordionPanelBody>
+              We offer standard (5-7 days), express (2-3 days), and overnight
+              shipping. Free shipping on international orders.
+            </div>
           </ng-template>
         </div>
       </div>
@@ -63,8 +67,10 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         </h3>
         <div scAccordionPanel>
           <ng-template scAccordionPanelContent>
-            Returns accepted within 30 days. Items must be unused and in
-            original packaging. Refunds processed within 5-7 business days.
+            <div scAccordionPanelBody>
+              Returns accepted within 30 days. Items must be unused and in
+              original packaging. Refunds processed within 5-7 business days.
+            </div>
           </ng-template>
         </div>
       </div>
@@ -77,8 +83,10 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         </h3>
         <div scAccordionPanel>
           <ng-template scAccordionPanelContent>
-            Reach us via email, live chat, or phone. We respond within 24 hours
-            during business days.
+            <div scAccordionPanelBody>
+              Reach us via email, live chat, or phone. We respond within 24
+              hours during business days.
+            </div>
           </ng-template>
         </div>
       </div>
