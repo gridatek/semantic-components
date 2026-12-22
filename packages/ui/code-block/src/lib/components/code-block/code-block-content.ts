@@ -1,5 +1,6 @@
 import {
   Component,
+  PendingTasks,
   ViewEncapsulation,
   booleanAttribute,
   computed,
@@ -97,7 +98,9 @@ export class ScCodeBlockContent {
   );
 
   constructor() {
-    // Highlighted when the highlighter answers; the last request wins.
+    // Highlighted when the highlighter answers; the last request wins. A
+    // pending task: a server waits for it, so its HTML has the colors.
+    const pendingTasks = inject(PendingTasks);
     let request = 0;
     effect(() => {
       const text = this.text();
@@ -105,13 +108,15 @@ export class ScCodeBlockContent {
       const highlighter = this.highlighter;
       if (!highlighter) return;
       const id = ++request;
-      highlighter
-        .highlight(text, language)
-        .then((lines) => {
-          if (id === request && lines)
-            this.highlighted.set({ text, language, lines });
-        })
-        .catch(() => undefined);
+      pendingTasks.run(() =>
+        highlighter
+          .highlight(text, language)
+          .then((lines) => {
+            if (id === request && lines)
+              this.highlighted.set({ text, language, lines });
+          })
+          .catch(() => undefined),
+      );
     });
   }
 
