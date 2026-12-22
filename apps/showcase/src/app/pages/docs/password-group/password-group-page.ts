@@ -129,7 +129,7 @@ export default class PasswordGroupPage {
       name: 'ScPasswordInput',
       selector: 'input[scPasswordInput]',
       description:
-        "The password: hidden, or text while visible; never spellchecked, capitalised or corrected. autocomplete ('current-password', 'new-password', 'off'), ignorePasswordManagers; its state from your Signal Form ([formField]).",
+        "Hidden, or text while visible. Never spellchecked, capitalised or corrected. Outside a field, match the input's id to the label's for. Supports autocomplete ('current-password', 'new-password', 'off'), ignorePasswordManagers and Signal Forms ([formField]).",
     },
     {
       name: 'ScPasswordToggle',

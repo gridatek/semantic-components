@@ -60,6 +60,21 @@ test('Password Group: the toggle shows it, the caret stays', async ({
   await expect(show).toBeVisible();
 });
 
+test('Shown: a label outside a field names and focuses the input by id', async ({
+  page,
+}) => {
+  await page.goto(demo('visible'));
+  const input = page.getByRole('textbox');
+  await expect(input).toHaveAttribute('id', 'api-key');
+  await expect(input).toHaveAccessibleName('API key');
+  await page.getByText('API key', { exact: true }).click();
+  await expect(input).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Hide key' })).toHaveAttribute(
+    'aria-controls',
+    'api-key',
+  );
+});
+
 test('Shown: open at first, for a key password managers ignore', async ({
   page,
 }) => {
@@ -111,6 +126,29 @@ test('Caps Lock: the warning while it is on', async ({ page }) => {
       } as KeyboardEventInit),
     ),
   );
+  await expect(status).toHaveText('Caps Lock is on');
+  await input.blur();
+  await expect(status).toHaveText('');
+});
+
+test('Caps Lock: the warning, the input with an id of its own', async ({
+  page,
+}) => {
+  await page.goto(demo('caps-lock'));
+  const input = page.locator('input[scPasswordInput]');
+  const status = page.getByRole('status');
+  await expect(status).toHaveText('');
+  await input.focus();
+  await input.evaluate((element) => {
+    element.id = 'own-id';
+    element.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'A',
+        modifierCapsLock: true,
+        bubbles: true,
+      } as KeyboardEventInit),
+    );
+  });
   await expect(status).toHaveText('Caps Lock is on');
   await input.blur();
   await expect(status).toHaveText('');

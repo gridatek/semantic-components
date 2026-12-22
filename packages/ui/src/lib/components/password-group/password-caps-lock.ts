@@ -1,5 +1,6 @@
 import {
   Component,
+  ElementRef,
   ViewEncapsulation,
   computed,
   inject,
@@ -7,7 +8,6 @@ import {
   signal,
 } from '@angular/core';
 import { cn } from 'cn';
-import { SC_FIELD } from '../field';
 
 /**
  * Your warning — "Caps Lock is on" — shown while Caps Lock is on and the
@@ -34,7 +34,8 @@ import { SC_FIELD } from '../field';
   encapsulation: ViewEncapsulation.None,
 })
 export class ScPasswordCapsLock {
-  private readonly field = inject(SC_FIELD, { optional: true });
+  private readonly element =
+    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   readonly classInput = input<string>('', { alias: 'class' });
 
@@ -62,8 +63,10 @@ export class ScPasswordCapsLock {
     if (this.isFieldInput(event.target)) this.on.set(false);
   }
 
+  /** By its field, not the field's id: the input may have an id of its own. */
   private isFieldInput(target: EventTarget | null): boolean {
-    const id = this.field?.id();
-    return !!id && (target as Element | null)?.id === id;
+    if (!(target instanceof HTMLInputElement)) return false;
+    const field = this.element.closest('[data-slot=field]');
+    return !!field && target.closest('[data-slot=field]') === field;
   }
 }

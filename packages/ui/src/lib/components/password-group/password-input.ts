@@ -23,7 +23,7 @@ import { ScPasswordGroup } from './password-group';
   selector: 'input[scPasswordInput]',
   host: {
     'data-slot': 'control',
-    '[id]': 'id()',
+    '[attr.id]': 'id()',
     '[type]': 'group.visible() ? "text" : "password"',
     '[autocomplete]': 'autocomplete()',
     spellcheck: 'false',
@@ -46,6 +46,7 @@ export class ScPasswordInput {
   private readonly group = inject(ScPasswordGroup);
   private readonly fallbackId = inject(_IdGenerator).getId('sc-password-');
 
+  readonly idInput = input('', { alias: 'id' });
   readonly classInput = input<string>('', { alias: 'class' });
   /** A password the browser knows (`current-password`), or a new one. */
   readonly autocomplete = input<'current-password' | 'new-password' | 'off'>(
@@ -62,9 +63,9 @@ export class ScPasswordInput {
   readonly touched = input(false);
   readonly disabled = input(false, { transform: booleanAttribute });
 
-  /** The field's id, so its label names it; its own without a field. */
+  /** An explicit id takes precedence over the field's id and the generated id. */
   private readonly id = computed(
-    () => this.group.field?.id() ?? this.fallbackId,
+    () => this.idInput() || this.group.field?.id() || this.fallbackId,
   );
   // Not before it is touched.
   private readonly ariaInvalid = computed(

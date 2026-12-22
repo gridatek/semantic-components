@@ -21,7 +21,6 @@ export class VisiblePasswordGroupDemoContainer {
   private readonly code = `import { Component, ViewEncapsulation, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import {
-  ScField,
   ScLabel,
   ScPasswordGroup,
   ScPasswordInput,
@@ -34,7 +33,6 @@ import { SiEyeIcon, SiEyeOffIcon } from '@semantic-icons/lucide-icons';
   imports: [
     FormField,
     ScLabel,
-    ScField,
     ScPasswordGroup,
     ScPasswordInput,
     ScPasswordToggle,
@@ -42,11 +40,12 @@ import { SiEyeIcon, SiEyeOffIcon } from '@semantic-icons/lucide-icons';
     SiEyeOffIcon,
   ],
   template: \`
-    <div scField class="w-full max-w-sm">
-      <label scLabel>API key</label>
+    <div class="grid w-full max-w-sm gap-2">
+      <label scLabel for="api-key">API key</label>
       <div scPasswordGroup #password="scPasswordGroup" [(visible)]="visible">
         <input
           scPasswordInput
+          id="api-key"
           ignorePasswordManagers
           [formField]="settings.key"
         />
