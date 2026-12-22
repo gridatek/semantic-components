@@ -100,10 +100,11 @@ export class ScEditor implements FormValueControl<ScEditorValue> {
   readonly layout = signal<ScEditorContentLayout>('default');
 
   /**
-   * The value the document was last made from. Its HTML never reads back as
-   * the same string, so without this the first run of the value's effect
-   * would load it again — and loading moves the cursor to the end (into a
-   * table, a list, a quote that ends the document).
+   * The value the document was last made from, until an edit moves it on
+   * (given again then, a reset, it loads). Its HTML never reads back as the
+   * same string, so without this the first run of the value's effect would
+   * load it again — and loading moves the cursor to the end (into a table, a
+   * list, a quote that ends the document).
    */
   private loaded: ScEditorValue | undefined;
 
@@ -203,7 +204,8 @@ export class ScEditor implements FormValueControl<ScEditorValue> {
       onTransaction: () => this.contentVersion.update((v) => v + 1),
       onUpdate: ({ editor }) => {
         if (!this.holds(editor, this.value())) {
-          // A reset can now supply the same value that originally made the document.
+          // The document has moved on from the value it was made from: given
+          // again, it loads.
           this.loaded = undefined;
           this.value.set(this.serialize(editor));
         }
