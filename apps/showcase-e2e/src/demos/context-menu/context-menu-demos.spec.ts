@@ -66,6 +66,25 @@ test('Keyboard: the area takes focus; the contextmenu event opens on the first i
   await expect(area).toBeFocused();
 });
 
+test('Keyboard: Enter on an item clicks it once and closes the menu', async ({
+  page,
+}) => {
+  await openStill(page, demo('basic'));
+  await rightClick(page);
+  await press(page, 'ArrowDown');
+  const back = page.getByRole('menuitem', { name: 'Back' });
+  await expect(back).toBeFocused();
+  await back.evaluate((element) =>
+    element.addEventListener('click', () => {
+      const { dataset } = document.body;
+      dataset['clicks'] = String(Number(dataset['clicks'] ?? 0) + 1);
+    }),
+  );
+  await press(page, 'Enter');
+  await expect.poll(() => openMenuCount(page)).toBe(0);
+  await expect(page.locator('body')).toHaveAttribute('data-clicks', '1');
+});
+
 test('Keyboard: Shift+F10 opens on the first item', async ({
   page,
   browserName,

@@ -59,6 +59,25 @@ test('Keyboard: the bar is one tab stop; ArrowRight moves along it, ArrowDown op
   await expect(barItem(page, 'View')).toBeFocused();
 });
 
+test('Enter on an item clicks it once and closes the menu', async ({
+  page,
+}) => {
+  await openStill(page, usage);
+  await focus(barItem(page, 'Edit'));
+  await press(page, 'ArrowDown');
+  const undo = page.getByRole('menuitem', { name: 'Undo' });
+  await expect(undo).toBeFocused();
+  await undo.evaluate((element) =>
+    element.addEventListener('click', () => {
+      const { dataset } = document.body;
+      dataset['clicks'] = String(Number(dataset['clicks'] ?? 0) + 1);
+    }),
+  );
+  await press(page, 'Enter');
+  await expect.poll(() => openMenuCount(page)).toBe(0);
+  await expect(page.locator('body')).toHaveAttribute('data-clicks', '1');
+});
+
 test('Escape on a bar item closes its menu', async ({ page }) => {
   await openStill(page, usage);
   const file = barItem(page, 'File');
