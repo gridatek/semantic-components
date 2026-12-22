@@ -113,13 +113,15 @@ test('Card: in a card, its first item open', async ({ page }) => {
   );
 });
 
-test('Card: the last answer overrides the content padding', async ({
+test('Card: the panel body has the style’s padding, its class over it', async ({
   page,
 }) => {
   await page.goto(demo('card'));
+  const body = (name: RegExp) =>
+    page.getByRole('region', { name }).locator('[scAccordionPanelBody]');
+  await expect(body(/subscription plans/)).toHaveCSS('padding-bottom', '10px');
   await trigger(page, /cancel my subscription/).click();
-  const answer = page.getByRole('region', { name: /cancel my subscription/ });
-  await expect(answer.getByText(/You can cancel/)).toHaveCSS(
+  await expect(body(/cancel my subscription/)).toHaveCSS(
     'padding-bottom',
     '0px',
   );

@@ -10,6 +10,7 @@ import {
   ScAccordionHeader,
   ScAccordionItem,
   ScAccordionPanel,
+  ScAccordionPanelBody,
   ScAccordionPanelContent,
   ScAccordionTrigger,
   ScAccordionTriggerIcon,
@@ -122,6 +123,7 @@ const TITLES: Record<string, string> = {
     ScAccordionHeader,
     ScAccordionItem,
     ScAccordionPanel,
+    ScAccordionPanelBody,
     ScAccordionPanelContent,
     ScAccordionTrigger,
     ScAccordionTriggerIcon,
@@ -661,9 +663,9 @@ const TITLES: Record<string, string> = {
                   </button>
                 </h3>
                 <div scAccordionPanel>
-                  <ng-template scAccordionPanelContent>{{
-                    item.a
-                  }}</ng-template>
+                  <ng-template scAccordionPanelContent>
+                    <div scAccordionPanelBody>{{ item.a }}</div>
+                  </ng-template>
                 </div>
               </div>
             }

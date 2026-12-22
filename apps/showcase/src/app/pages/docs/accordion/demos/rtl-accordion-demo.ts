@@ -5,6 +5,7 @@ import {
   ScAccordionHeader,
   ScAccordionItem,
   ScAccordionPanel,
+  ScAccordionPanelBody,
   ScAccordionPanelContent,
   ScAccordionTrigger,
   ScAccordionTriggerIcon,
@@ -22,6 +23,7 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
     ScAccordionTrigger,
     ScAccordionTriggerIcon,
     ScAccordionPanel,
+    ScAccordionPanelBody,
     ScAccordionPanelContent,
     SiChevronDownIcon,
   ],
@@ -37,9 +39,11 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
           </h3>
           <div scAccordionPanel>
             <ng-template scAccordionPanelContent>
-              انقر على 'نسيت كلمة المرور' في صفحة تسجيل الدخول، أدخل عنوان بريدك
-              الإلكتروني، وسنرسل لك رابطًا لإعادة تعيين كلمة المرور. سينتهي
-              صلاحية الرابط خلال 24 ساعة.
+              <div scAccordionPanelBody>
+                انقر على 'نسيت كلمة المرور' في صفحة تسجيل الدخول، أدخل عنوان
+                بريدك الإلكتروني، وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.
+                سينتهي صلاحية الرابط خلال 24 ساعة.
+              </div>
             </ng-template>
           </div>
         </div>
@@ -52,8 +56,10 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
           </h3>
           <div scAccordionPanel>
             <ng-template scAccordionPanelContent>
-              نعم، يمكنك ترقية أو تخفيض خطتك في أي وقت من إعدادات حسابك. ستظهر
-              التغييرات في دورة الفوترة التالية.
+              <div scAccordionPanelBody>
+                نعم، يمكنك ترقية أو تخفيض خطتك في أي وقت من إعدادات حسابك. ستظهر
+                التغييرات في دورة الفوترة التالية.
+              </div>
             </ng-template>
           </div>
         </div>
@@ -66,8 +72,10 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
           </h3>
           <div scAccordionPanel>
             <ng-template scAccordionPanelContent>
-              نقبل جميع بطاقات الائتمان الرئيسية و PayPal والتحويلات المصرفية.
-              تتم معالجة جميع المدفوعات بأمان من خلال شركاء الدفع لدينا.
+              <div scAccordionPanelBody>
+                نقبل جميع بطاقات الائتمان الرئيسية و PayPal والتحويلات المصرفية.
+                تتم معالجة جميع المدفوعات بأمان من خلال شركاء الدفع لدينا.
+              </div>
             </ng-template>
           </div>
         </div>

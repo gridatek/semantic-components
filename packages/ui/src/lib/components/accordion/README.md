@@ -14,7 +14,9 @@ Items whose panels open and close under their heading. In the look of the app's 
       </button>
     </h3>
     <div scAccordionPanel>
-      <ng-template scAccordionPanelContent>We offer standard, express and overnight shipping.</ng-template>
+      <ng-template scAccordionPanelContent>
+        <div scAccordionPanelBody>We offer standard, express and overnight shipping.</div>
+      </ng-template>
     </div>
   </div>
 </div>
@@ -22,7 +24,7 @@ Items whose panels open and close under their heading. In the look of the app's 
 
 The item connects its trigger and its panel: nothing to wire. (Angular Aria's trigger declares its panel a required input, which every template would have to bind; the trigger and panel parts extend Aria's own, so the item sets it.)
 
-Use `class` on the panel itself and `contentClass` on its inner wrapper. For example, `<div scAccordionPanel contentClass="pb-0">` removes the bottom padding while keeping the style’s other content classes.
+What a panel shows goes in a `div scAccordionPanelBody`, inside the template: its padding and text, from the style. Its own element because the panel's height animates (shadcn's inner div): `class="pb-0"` on it removes the padding under the answer.
 
 ## Limitation: panel content
 

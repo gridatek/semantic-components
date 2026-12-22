@@ -113,7 +113,7 @@ export default class AccordionPage {
       'import {',
       '  ScAccordion, ScAccordionItem, ScAccordionHeader,',
       '  ScAccordionTrigger, ScAccordionTriggerIcon,',
-      '  ScAccordionPanel, ScAccordionPanelContent,',
+      '  ScAccordionPanel, ScAccordionPanelContent, ScAccordionPanelBody,',
       "} from '@semantic-components/ui';",
     ].join('\n'),
     markup: [
@@ -126,7 +126,9 @@ export default class AccordionPage {
       '      </button>',
       '    </h3>',
       '    <div scAccordionPanel>',
-      '      <ng-template scAccordionPanelContent>…</ng-template>',
+      '      <ng-template scAccordionPanelContent>',
+      '        <div scAccordionPanelBody>…</div>',
+      '      </ng-template>',
       '    </div>',
       '  </div>',
       '</div>',
@@ -165,7 +167,13 @@ export default class AccordionPage {
       name: 'ScAccordionPanel, ScAccordionPanelContent',
       selector: '[scAccordionPanel], ng-template[scAccordionPanelContent]',
       description:
-        'The panel (role region, named by its trigger) and its content, in a template. Set contentClass on the panel to style the inner wrapper.',
+        'The panel (role region, named by its trigger) and its content, in a template.',
+    },
+    {
+      name: 'ScAccordionPanelBody',
+      selector: 'div[scAccordionPanelBody]',
+      description:
+        'What the panel shows, inside its template: its padding and text.',
     },
   ];
 }

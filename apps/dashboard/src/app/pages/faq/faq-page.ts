@@ -5,6 +5,7 @@ import {
   ScAccordionHeader,
   ScAccordionItem,
   ScAccordionPanel,
+  ScAccordionPanelBody,
   ScAccordionPanelContent,
   ScAccordionTrigger,
   ScAccordionTriggerIcon,
@@ -96,6 +97,7 @@ const TOPICS: readonly {
     ScAccordionHeader,
     ScAccordionItem,
     ScAccordionPanel,
+    ScAccordionPanelBody,
     ScAccordionPanelContent,
     ScAccordionTrigger,
     ScAccordionTriggerIcon,
@@ -158,9 +160,9 @@ const TOPICS: readonly {
                   </button>
                 </h3>
                 <div scAccordionPanel>
-                  <ng-template scAccordionPanelContent>{{
-                    item.a
-                  }}</ng-template>
+                  <ng-template scAccordionPanelContent>
+                    <div scAccordionPanelBody>{{ item.a }}</div>
+                  </ng-template>
                 </div>
               </div>
             }
