@@ -24,7 +24,7 @@ A password input in its box, with a button to show or hide the password — the 
 </div>
 ```
 
-Outside a `scField`, give the input an `id` and use the same value for the label's `for`. The input uses your `id` first, then the field's id, then a generated one.
+Outside a `scField`, give the input an `id` and use the same value for the label's `for`. The input uses your `id` first, then the field's id, then a generated one. In a `scField`, set it on the field (`[id]="'su-pw'"`), not on the input: the field's label points to the field's id.
 
 A new password, with what helps choosing it:
 
