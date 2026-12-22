@@ -11,7 +11,14 @@ export type ScStyleName =
 export type ScAlertVariant = 'default' | 'destructive' | 'success' | 'warning';
 
 export type ScBadgeVariant =
-  'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | 'link';
+  | 'default'
+  | 'secondary'
+  | 'destructive'
+  | 'success'
+  | 'warning'
+  | 'outline'
+  | 'ghost'
+  | 'link';
 
 export type ScButtonVariant =
   'default' | 'outline' | 'secondary' | 'ghost' | 'destructive' | 'link';

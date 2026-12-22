@@ -96,7 +96,7 @@ export default class BadgePage {
   private readonly inputs = [
     {
       name: 'variant',
-      type: "'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | 'link'",
+      type: "'default' | 'secondary' | 'destructive' | 'success' | 'warning' | 'outline' | 'ghost' | 'link'",
       default: "'default'",
       description: 'Its look, from the style.',
     },

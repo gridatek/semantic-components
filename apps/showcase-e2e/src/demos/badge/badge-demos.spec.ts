@@ -23,6 +23,8 @@ test('Variants: each its own look', async ({ page }) => {
     'Default',
     'Secondary',
     'Destructive',
+    'Success',
+    'Warning',
     'Outline',
     'Ghost',
   ]);
@@ -38,7 +40,7 @@ test('Variants: each its own look', async ({ page }) => {
       );
       return new Set(looks).size;
     })
-    .toBe(5);
+    .toBe(7);
 });
 
 test('With Icon: less padding on the icon’s side', async ({ page }) => {

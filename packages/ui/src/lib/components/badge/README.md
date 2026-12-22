@@ -8,6 +8,8 @@ A short label — a status, a count, a tag — in the look of the app's style.
 <span scBadge>Badge</span>
 <span scBadge variant="secondary">Secondary</span>
 <span scBadge variant="destructive">Destructive</span>
+<span scBadge variant="success">Paid</span>
+<span scBadge variant="warning">Past due</span>
 <span scBadge variant="outline">Outline</span>
 ```
 
@@ -22,10 +24,10 @@ One directive, on a `span` or a `div`; on an `a` it is a link, with a hover (`<a
 
 ### ScBadge — `div[scBadge], span[scBadge], a[scBadge]`
 
-| Input     | Type                                                                          | Default     | Description                    |
-| --------- | ----------------------------------------------------------------------------- | ----------- | ------------------------------ |
-| `variant` | `'default'`, `'secondary'`, `'destructive'`, `'outline'`, `'ghost'`, `'link'` | `'default'` | Its look, from the style.      |
-| `class`   | `string`                                                                      | `''`        | Classes merged over the style. |
+| Input     | Type                                                                                                    | Default     | Description                    |
+| --------- | ------------------------------------------------------------------------------------------------------- | ----------- | ------------------------------ |
+| `variant` | `'default'`, `'secondary'`, `'destructive'`, `'success'`, `'warning'`, `'outline'`, `'ghost'`, `'link'` | `'default'` | Its look, from the style.      |
+| `class`   | `string`                                                                                                | `''`        | Classes merged over the style. |
 
 ## Styles
 
