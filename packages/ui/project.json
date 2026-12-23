@@ -21,6 +21,13 @@
         "development": {}
       }
     },
+    "check-first-load": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "options": {
+        "command": "node scripts/check-first-load.mjs"
+      }
+    },
     "lint": {
       "inputs": [
         "default",

@@ -42,6 +42,9 @@ jobs:
       - name: Translations
         run: npx nx affected -t check-i18n
 
+      - name: First load
+        run: npx nx affected -t check-first-load
+
       # The showcase's settings aren't in git: the tests' own
       # (scripts/showcase-config.mjs).
       - name: Create showcase config
