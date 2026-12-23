@@ -44,7 +44,7 @@ A vertical marquee needs a height (`class="h-80"`).
 ## When it waits
 
 - Under the pointer, and with focus in the content (Tab into a link): it waits, and goes on after.
-- `paused` (two-way), with `scMarqueePause`: the way to stop it (WCAG 2.2.2). Focus on the button does not hold it.
+- `paused` (two-way), with `scMarqueePause`: the way to stop it (WCAG 2.2.2). Focus on the button does not hold it. For reduced motion the button is not there: nothing moves.
 - `prefers-reduced-motion`: it does not move — one copy, a row (or column) to scroll; `data-still` on it.
 
 ## Accessibility
