@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ScKbd, ScTypeset } from '@semantic-components/ui';
 import { Anatomy } from '../../../components/anatomy/anatomy';
 import { ComponentBadges } from '../../../components/component-badges/component-badges';
+import { DocCode } from '../../../components/doc-code/doc-code';
 import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
@@ -20,6 +21,7 @@ import { UpdateToastDemoContainer } from './demos/update-toast-demo-container';
     ScKbd,
     PartsTable,
     Anatomy,
+    DocCode,
     ToastUsageDemoContainer,
     TypesToastDemoContainer,
     PromiseToastDemoContainer,
@@ -91,6 +93,13 @@ import { UpdateToastDemoContainer } from './demos/update-toast-demo-container';
         <app-types-toast-demo-container />
         <app-promise-toast-demo-container />
         <app-position-toast-demo-container />
+        <p>
+          Toasts stay 1rem from the window&apos;s edge. Where a bar is fixed
+          there (a phone&apos;s tabs, a header), say how far with
+          <code scTypeset>--sc-toast-offset</code>: from the top for the top
+          positions, from the bottom for the bottom ones.
+        </p>
+        <app-doc-code [code]="offset" language="css" />
         <app-duration-toast-demo-container />
         <app-update-toast-demo-container />
         <app-stacked-toast-demo-container />
@@ -141,6 +150,15 @@ export default class ToastPage {
       "inject(ScToaster).show({ title: '…', description: '…' });",
     ].join('\n'),
   };
+
+  private readonly offset = [
+    "/* styles.css: above a phone's tabs */",
+    '@media (width < 48rem) {',
+    '  :root {',
+    '    --sc-toast-offset: calc(5.5rem + env(safe-area-inset-bottom));',
+    '  }',
+    '}',
+  ].join('\n');
 
   private readonly parts = [
     {
