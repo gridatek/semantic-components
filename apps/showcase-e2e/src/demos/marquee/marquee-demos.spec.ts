@@ -214,6 +214,19 @@ test.describe('Reduced motion', () => {
     await expect(marquee).toHaveCSS('mask-image', 'none');
   });
 
+  test('the focus on it is seen in high contrast mode too: an outline, as no shadow is drawn there', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ forcedColors: 'active' });
+    await page.goto(demo('testimonials'));
+    const marquee = page.locator('[data-slot="marquee"]').first();
+    await expect(page.getByRole('group', { name: 'First row' })).toBeVisible();
+    await expect(marquee).toHaveCSS('outline-style', 'none');
+    await page.keyboard.press('Tab');
+    await expect(marquee).toHaveCSS('outline-style', 'solid');
+    await expect(marquee).toHaveCSS('outline-width', '2px');
+  });
+
   test('in motion again: no longer a tab stop, and it moves', async ({
     page,
   }) => {
