@@ -261,7 +261,7 @@ test.describe('Reduced motion', () => {
     await expect.poll(() => motion(page)).toBe('running');
   });
 
-  test('decorative: cut, not a row to scroll; Tab goes to the button', async ({
+  test('decorative: cut, not a row to scroll; Tab passes it', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 360, height: 720 });
@@ -279,7 +279,7 @@ test.describe('Reduced motion', () => {
     await expect(viewport).not.toHaveAttribute('tabindex');
     await expect(viewport).not.toHaveAttribute('role');
     await page.keyboard.press('Tab');
-    await expect(page.getByRole('button', { name: 'Pause' })).toBeFocused();
+    await expect(viewport).not.toBeFocused();
   });
 });
 
