@@ -196,7 +196,8 @@ export class ScMarquee {
       // The content takes the room; a pause button sits beside it.
       'relative flex gap-2',
       // The focus on what scrolls: its own ring would fade with its edges.
-      'has-[>[data-slot=marquee-viewport]:focus-visible]:ring-[3px] has-[>[data-slot=marquee-viewport]:focus-visible]:ring-ring/50',
+      // High contrast mode draws no ring: `outline-hidden`, an outline there only.
+      'has-[>[data-slot=marquee-viewport]:focus-visible]:outline-hidden has-[>[data-slot=marquee-viewport]:focus-visible]:ring-[3px] has-[>[data-slot=marquee-viewport]:focus-visible]:ring-ring/50',
       this.vertical() ? 'flex-col' : 'items-center',
       this.classInput(),
     ),
