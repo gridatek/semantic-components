@@ -49,6 +49,7 @@ A vertical marquee needs a height (`class="h-80"`).
 
 - Name it: `aria-label`, or `aria-labelledby` with the id of its heading. Still for reduced motion, its content not fitting, what scrolls is a tab stop with that name (`role="group"`): the arrow keys scroll it, the marquee shows the focus ring. In motion, or once all fits, it is no longer one.
 - On a `section`, the name is the region's too. A `div` has no role, so no name of its own: only what scrolls takes it. Without a name, it warns in development.
+- On a `div` with a role of yours, write the role as an attribute (`role="region"`), not a binding: it is read once, as the marquee is created. With `[attr.role]`, the region would have no name.
 - Only decoration, such as the page's title again? `decorative`: screen readers and Tab pass its content, and still, it is cut, not a row to scroll. It needs no name, but still a pause button.
 - Write the pause button's name from `paused()`.
 - Links and buttons in the content stay usable: it waits for them.
