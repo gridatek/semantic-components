@@ -32,3 +32,18 @@ test('Create ticket: the select is invalid once it has been left, as the input',
   await expect(agent).toHaveText('Steve');
   await expect(agent).not.toHaveAttribute('aria-invalid');
 });
+
+test('Create ticket: an agent picked with the mouse, the select not shown invalid meanwhile', async ({
+  page,
+}) => {
+  const agent = page.getByRole('combobox', { name: 'Assign To' });
+  await agent.click();
+  await page.getByRole('option', { name: 'Steve' }).hover();
+  await page.mouse.down();
+  // Pressed, not let go yet: the reader is still choosing.
+  await expect(agent).toBeFocused();
+  await expect(agent).not.toHaveAttribute('aria-invalid');
+  await page.mouse.up();
+  await expect(agent).toHaveText('Steve');
+  await expect(agent).not.toHaveAttribute('aria-invalid');
+});

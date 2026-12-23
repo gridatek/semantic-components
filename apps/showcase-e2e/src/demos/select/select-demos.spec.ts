@@ -85,6 +85,20 @@ test('Keyboard: Enter opens, the arrows move, Enter picks; type-ahead; Escape cl
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
 });
 
+test('Mouse: pressing an option leaves the focus on the trigger', async ({
+  page,
+}) => {
+  await openStill(page, '/demos/select/select-usage-demo');
+  const trigger = page.getByRole('combobox', { name: 'Theme' });
+  await trigger.click();
+  await page.getByRole('option', { name: 'Dark' }).hover();
+  await page.mouse.down();
+  await expect(trigger).toBeFocused();
+  await page.mouse.up();
+  await expect(trigger).toHaveText('Dark');
+  await expect(trigger).toBeFocused();
+});
+
 test('The list opens below, as wide as the trigger: the trigger stays in sight', async ({
   page,
 }) => {
