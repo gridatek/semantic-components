@@ -24,6 +24,8 @@ import { SC_SELECT } from './select-tokens';
     '[animate.enter]': 'styles.popupEnter',
     '[animate.leave]': 'styles.popupLeave',
     '[class]': 'class()',
+    // A press in it leaves the focus on the trigger: not left, not touched.
+    '(mousedown)': '$event.preventDefault()',
     '(scroll)': 'measureScroll()',
   },
 })

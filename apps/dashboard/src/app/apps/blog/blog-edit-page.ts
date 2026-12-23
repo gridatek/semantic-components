@@ -658,6 +658,7 @@ export class BlogEditPage {
   private save(event: Event): void {
     event.preventDefault();
     if (this.postForm().invalid()) {
+      this.postForm().markAsTouched();
       this.toaster.show({
         variant: 'error',
         title: $localize`:@@blog.edit.someFieldsAreMissing:Some fields are missing`,

@@ -112,6 +112,7 @@ export class ScSelect<T = string> implements FormValueControl<T> {
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly required = input(false, { transform: booleanAttribute });
   readonly invalid = input(false, { transform: booleanAttribute });
+  readonly touched = input(false, { transform: booleanAttribute });
   readonly touch = output<void>();
   /**
    * The options' labels, for showing the value before the list has first

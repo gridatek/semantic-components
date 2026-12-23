@@ -69,11 +69,15 @@ The popup opens below the trigger, which stays in sight — above it when there 
 
 Focus stays on the trigger (APG select-only combobox). Enter, Space or the arrow keys open the list; the arrows, Home and End move through it; Enter or Space selects; Escape closes. A letter, open or closed, goes to the first option starting with it (an option's `label`, or its text).
 
+## Signal Forms
+
+`[formField]` on the root: `required` (`aria-required`), invalid once touched (`aria-invalid`), `disabled`, `readonly`. Touched when focus leaves the trigger; choosing in the list doesn't move it. Without a form, `invalid` needs `touched` too. In a `scField`, the label names the trigger and the errors are read with it.
+
 ## API reference
 
 | Part                                                 | Selector                      | Inputs                                                                                                                                                                                                                            |
 | ---------------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ScSelect`                                           | `div[scSelect]`               | `value` (`[formField]` or `[(value)]`; any type — a string, a number, an object; `''` or `null`: none), `items` (`{ value, label }[]`: labels before the list has opened), `disabled`, `readonly`, `required`, `invalid`, `class` |
+| `ScSelect`                                           | `div[scSelect]`               | `value` (`[formField]` or `[(value)]`; any type — a string, a number, an object; `''` or `null`: none), `items` (`{ value, label }[]`: labels before it opens), `disabled`, `readonly`, `required`, `invalid`, `touched`, `class` |
 | `ScSelectTrigger`                                    | `button[scSelectTrigger]`     | `size` (`'default'` 32px, `'sm'` 28px), `id`, `aria-labelledby`, `class`. A native button (`type="button"`). In a field it takes the field's id, label, description and errors.                                                   |
 | `ScSelectValue`                                      | `span[scSelectValue]`         | `placeholder`, `class` — its content, if any, shows the value your way                                                                                                                                                            |
 | `ScSelectIcon`                                       | `svg[scSelectIcon]`           | `class` — flips while the list is open                                                                                                                                                                                            |

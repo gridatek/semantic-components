@@ -34,7 +34,7 @@ import { openOnTypeahead } from './select-typeahead';
     '[attr.aria-describedby]': 'describedBy()',
     '[attr.data-size]': 'size()',
     '[attr.data-placeholder]': '!select.hasValue() || null',
-    '[attr.aria-invalid]': 'select.invalid() || null',
+    '[attr.aria-invalid]': '(select.invalid() && select.touched()) || null',
     '[attr.aria-required]': 'select.required() || null',
     '[class]': 'class()',
     '(focusout)': 'select.touch.emit()',
