@@ -102,6 +102,7 @@ Firefox runs well on Windows against the dev server (`ALL_BROWSERS=1 … --proje
 | A count by rows off by one right after a move                         | `getBoundingClientRect()` includes the transform of an item still gliding                                                                       | Measure layout (`offsetTop`), not transforms                                                                        |
 | A short animation (150 ms) not seen by `expect.poll`                  | The poll's first read comes after it ended, under load; and `getAnimations()` also lists CSS transitions                                        | Watch from the page every frame from before the action (`requestAnimationFrame`), counting only the animation meant |
 | A warning for a broken media file                                     | Firefox reports any media that fails to load                                                                                                    | A demo that fails on purpose: an exception in `console-clean.spec.ts` for that file only                            |
+| "The execution of microtasks on this page was reordered…"             | Firefox 162 warns of any stream whose `start` returns a promise (pdf.js's); fixed since: Mozilla's bug 2093538                                  | Ignored in `console-clean`, on the PDF Viewer's page only, until Playwright's Firefox has the fix                   |
 
 Playwright traps:
 
