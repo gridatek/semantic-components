@@ -71,12 +71,11 @@ import { RtlImageCropperDemoContainer } from './demos/rtl-image-cropper-demo-con
         <p>
           <code scTypeset>[(crop)]</code>
           is
-          <code scTypeset>{{ cropType }}</code
-          >, in the pixels of the image as shown — turned, then mirrored. It is
-          written once the image loads: centred, at four fifths of the largest
-          crop the ratio allows (all the frame in frame mode). Set it to restore
-          a saved one; set it to <code scTypeset>null</code> to start again.
-          Then hand it to
+          <code scTypeset>{{ cropType }}</code>, in the pixels of the image as
+          shown — turned, then mirrored. It is written once the image loads:
+          centred, at four fifths of the largest crop the ratio allows (all the
+          frame in frame mode). Set it to restore a saved one; set it to
+          <code scTypeset>null</code> to start again. Then hand it to
           <code scTypeset>cropImage(src, crop, options)</code>
           for a file.
         </p>

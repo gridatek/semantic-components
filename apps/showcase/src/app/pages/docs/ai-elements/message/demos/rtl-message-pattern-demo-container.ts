@@ -67,8 +67,8 @@ import {
       <div scMessage>
         <div scMessageContent class="gap-2">
           <p>
-            ثبّت مكوّن النافذة، ثم افتحها من زر الترس في رأس الصفحة. ينتقل
-            التركيز إلى النافذة عند فتحها، ويغلقها زر Esc.
+            ثبّت مكوّن النافذة، ثم افتحها من زر الترس في رأس الصفحة. ينتقل التركيز
+            إلى النافذة عند فتحها، ويغلقها زر Esc.
           </p>
           <div scMessageFooter class="px-0">
             <button scButton variant="ghost" size="icon-sm">

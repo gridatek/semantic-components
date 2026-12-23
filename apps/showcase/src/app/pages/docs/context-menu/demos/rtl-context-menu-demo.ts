@@ -64,9 +64,7 @@ import {
           <span class="hidden pointer-fine:inline-block"
             >انقر بزر الماوس الأيمن هنا</span
           >
-          <span class="hidden pointer-coarse:inline-block"
-            >اضغط مطولاً هنا</span
-          >
+          <span class="hidden pointer-coarse:inline-block">اضغط مطولاً هنا</span>
         </div>
         <ng-template scMenuPortal>
           <div scMenu class="w-48">
