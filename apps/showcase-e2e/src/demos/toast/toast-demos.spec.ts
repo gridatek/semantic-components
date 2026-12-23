@@ -1,3 +1,4 @@
+import { openStill } from '../../looks';
 import { type Locator, type Page, expect, test } from '../../test';
 
 const toasts = (page: Page) => page.locator('[data-slot="toast"]');
@@ -10,6 +11,18 @@ const settled = (toast: Locator) =>
         el.getAnimations().map((animation) => animation.finished),
       );
     }
+  });
+
+/** How far it is from each of the window's edges. */
+const distances = (toast: Locator) =>
+  toast.evaluate((el) => {
+    const { top, bottom, left, right } = el.getBoundingClientRect();
+    return {
+      top: Math.round(top),
+      bottom: Math.round(innerHeight - bottom),
+      left: Math.round(left),
+      right: Math.round(document.documentElement.clientWidth - right),
+    };
   });
 
 test.describe('Toast', () => {
@@ -95,6 +108,30 @@ test.describe('Toast positions', () => {
     expect(after?.y).toBeCloseTo(before?.y ?? 0, 0);
     expect(bottom?.y ?? 0).toBeGreaterThan((after?.y ?? 0) + 100);
   });
+
+  for (const edge of ['top', 'bottom'] as const) {
+    test(`at the ${edge}, as far from the edge as the app says: clear of a phone's bar`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await openStill(page, '/demos/toast/position-toast-demo');
+      await page.addStyleTag({
+        content: `@media (width < 48rem) {
+          :root { --sc-toast-offset: calc(5.5rem + env(safe-area-inset-bottom)); }
+        }`,
+      });
+      await page.getByRole('button', { name: `${edge} center` }).click();
+      const toast = toasts(page).filter({ hasText: `${edge}-center` });
+      // Its own edge only: as wide as ever.
+      await expect
+        .poll(() => distances(toast))
+        .toMatchObject({ [edge]: 88, left: 16, right: 16 });
+
+      // Wider, no bar and nothing set: 1rem.
+      await page.setViewportSize({ width: 1024, height: 844 });
+      await expect.poll(() => distances(toast)).toMatchObject({ [edge]: 16 });
+    });
+  }
 });
 
 test.describe('Toast stack', () => {
