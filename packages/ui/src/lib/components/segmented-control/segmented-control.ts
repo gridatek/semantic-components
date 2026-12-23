@@ -72,6 +72,7 @@ export class ScSegmentedControl<
   readonly classInput = input<string>('', { alias: 'class' });
   readonly idInput = input('', { alias: 'id' });
   readonly labelledByInput = input('', { alias: 'aria-labelledby' });
+  readonly ariaDescribedByInput = input('', { alias: 'aria-describedby' });
   /** The checked item's value: two-way, or `[formField]`. `null`: none. */
   readonly value = model<T | null>(null);
   /** Its items in a row, or stacked (the arrows move both ways in each). */
@@ -120,7 +121,10 @@ export class ScSegmentedControl<
       (this.field && !this.ariaLabel ? `${this.field.id()}-label` : null),
   );
   private readonly describedBy = computed(
-    () => this.field?.descriptionIds().join(' ') || null,
+    () =>
+      this.ariaDescribedByInput() ||
+      this.field?.descriptionIds().join(' ') ||
+      null,
   );
 
   private readonly class = computed(() =>

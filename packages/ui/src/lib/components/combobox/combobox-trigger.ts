@@ -30,6 +30,7 @@ import { ScComboboxBase } from './combobox-base';
     '[attr.tabindex]': 'besideInput() ? -1 : null',
     '[attr.aria-haspopup]': 'besideInput() ? null : "dialog"',
     '[attr.aria-expanded]': 'besideInput() ? null : root.open()',
+    '[attr.aria-describedby]': 'describedBy()',
     '[attr.aria-invalid]': '(!besideInput() && root.showInvalid()) || null',
     '[attr.data-placeholder]': 'root.hasValue() ? null : ""',
     '[disabled]': 'root.disabled()',
@@ -49,6 +50,7 @@ export class ScComboboxTrigger {
   readonly variant = input<ScButtonVariants['variant']>();
   /** icon-xs beside the input, default as the field. */
   readonly size = input<ScButtonVariants['size']>();
+  readonly ariaDescribedByInput = input('', { alias: 'aria-describedby' });
 
   /** The input is the field: this is the chevron at its end. */
   private readonly besideInput = computed(() => !!this.root.field());
@@ -58,6 +60,12 @@ export class ScComboboxTrigger {
     !this.besideInput() && this.root.labelId() && this.field
       ? this.field.id()
       : null,
+  );
+  /** Yours; else, as the field, its description and errors. */
+  private readonly describedBy = computed(
+    () =>
+      this.ariaDescribedByInput() ||
+      (this.besideInput() ? null : this.root.descriptionIds()),
   );
 
   private readonly class = computed(() =>
@@ -93,11 +101,7 @@ export class ScComboboxTrigger {
     // field's label and the value it shows — the label alone would leave its
     // text out of its name.
     effect(() => {
-      if (this.besideInput()) return;
-      const description = this.root.descriptionIds();
-      if (description) element.setAttribute('aria-describedby', description);
-      else element.removeAttribute('aria-describedby');
-      if (label || labelledBy) return;
+      if (this.besideInput() || label || labelledBy) return;
       const name = [this.root.labelId(), this.root.valueId()]
         .filter(Boolean)
         .join(' ');

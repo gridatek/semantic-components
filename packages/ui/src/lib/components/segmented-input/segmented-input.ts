@@ -140,6 +140,8 @@ export const SC_SEGMENTED_INPUT_TEMPLATE = `
     '[attr.id]': 'id()',
     '[attr.dir]': 'direction()',
     '[attr.aria-labelledby]': 'labelledBy()',
+    // Its parts', which take the focus: not read a second time on the group.
+    '[attr.aria-describedby]': 'null',
     '[attr.data-disabled]': 'isDisabled() || null',
     '[attr.data-readonly]': 'isReadonly() || null',
     '[attr.data-invalid]': 'showInvalid() || null',
@@ -167,6 +169,7 @@ export abstract class ScSegmentedInput<V> {
   readonly classInput = input<string>('', { alias: 'class' });
   readonly idInput = input('', { alias: 'id' });
   readonly labelledByInput = input('', { alias: 'aria-labelledby' });
+  readonly ariaDescribedByInput = input('', { alias: 'aria-describedby' });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly required = input(false, { transform: booleanAttribute });
@@ -211,8 +214,12 @@ export abstract class ScSegmentedInput<V> {
       this.labelledByInput() ||
       (this.field && !this.ariaLabel ? `${this.field.id()}-label` : null),
   );
+  /** What describes its parts: yours, or its field's description and errors. */
   readonly ɵdescribedBy = computed(
-    () => this.field?.descriptionIds().join(' ') || null,
+    () =>
+      this.ariaDescribedByInput() ||
+      this.field?.descriptionIds().join(' ') ||
+      null,
   );
 
   /** The locale's way: right to left in Arabic — whatever the page's. */

@@ -109,6 +109,7 @@ export class ScTokenInputEditor implements ScTokenInputEditorHost {
   readonly classInput = input<string>('', { alias: 'class' });
   readonly idInput = input('', { alias: 'id' });
   readonly labelledByInput = input('', { alias: 'aria-labelledby' });
+  readonly ariaDescribedByInput = input('', { alias: 'aria-describedby' });
   /** Shown while it is empty. */
   readonly placeholder = input('');
 
@@ -133,7 +134,10 @@ export class ScTokenInputEditor implements ScTokenInputEditorHost {
       (this.field && !this.ariaLabel ? `${this.field.id()}-label` : null),
   );
   private readonly describedBy = computed(
-    () => this.field?.descriptionIds().join(' ') || null,
+    () =>
+      this.ariaDescribedByInput() ||
+      this.field?.descriptionIds().join(' ') ||
+      null,
   );
   private readonly showInvalid = computed(
     () => this.root.invalid() && this.root.touched(),
