@@ -228,6 +228,7 @@ export class TicketCreatePage {
   private create(event: Event): void {
     event.preventDefault();
     if (this.ticketForm().invalid()) {
+      this.ticketForm().markAsTouched();
       this.toaster.show({
         variant: 'error',
         title: $localize`:@@tickets.ticketCreate.someFieldsAreMissing:Some fields are missing`,
