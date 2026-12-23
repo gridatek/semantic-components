@@ -27,56 +27,49 @@ import { ScFrame, ScMarquee, ScMarqueeContent } from '@semantic-components/ui';
   imports: [ScFrame, ScMarquee, ScMarqueeContent],
   template: \`
     <div class="w-full space-y-3">
-      <div
-        scMarquee
-        aria-label="Short content"
-        [speed]="40"
-        scFrame
-        size="sm"
-        class="py-2"
-      >
-        <ng-template scMarqueeContent>
-          @for (word of short; track word) {
-            <span class="text-sm whitespace-nowrap">{{ word }}</span>
-          }
-        </ng-template>
-      </div>
-      <div
-        scMarquee
-        aria-label="Long content"
-        [speed]="40"
-        scFrame
-        size="sm"
-        class="py-2"
-      >
-        <ng-template scMarqueeContent>
-          @for (word of long; track word) {
-            <span class="text-sm whitespace-nowrap">{{ word }}</span>
-          }
-        </ng-template>
-      </div>
+      @for (row of rows; track row.name) {
+        <div
+          scMarquee
+          [attr.aria-label]="row.name"
+          [speed]="40"
+          scFrame
+          size="sm"
+          class="py-2"
+        >
+          <ng-template scMarqueeContent>
+            @for (word of row.words; track word) {
+              <span class="text-sm whitespace-nowrap">{{ word }}</span>
+            }
+          </ng-template>
+        </div>
+      }
     </div>
   \`,
   host: { class: 'flex w-full justify-center' },
   encapsulation: ViewEncapsulation.None,
 })
 export class SpeedMarqueeDemo {
-  private readonly short = ['One', 'Two', 'Three'];
-  private readonly long = [
-    'Alpha',
-    'Bravo',
-    'Charlie',
-    'Delta',
-    'Echo',
-    'Foxtrot',
-    'Golf',
-    'Hotel',
-    'India',
-    'Juliett',
-    'Kilo',
-    'Lima',
-    'Mike',
-    'November',
+  private readonly rows = [
+    { name: 'Short content', words: ['One', 'Two', 'Three'] },
+    {
+      name: 'Long content',
+      words: [
+        'Alpha',
+        'Bravo',
+        'Charlie',
+        'Delta',
+        'Echo',
+        'Foxtrot',
+        'Golf',
+        'Hotel',
+        'India',
+        'Juliett',
+        'Kilo',
+        'Lima',
+        'Mike',
+        'November',
+      ],
+    },
   ];
 }`;
 }
