@@ -1,11 +1,12 @@
-// Checks that a control in an app's first load doesn't bring signal forms
-// with it. Bundlers split code by file: once a lazy page uses `scField`, its
-// file joins the first load if a control there reads anything else from it, or
-// passes by an index that names what it exports (`export { … } from`), which
-// stays in the bundle with all it exports.
+// Checks that a control in an app's first load doesn't bring signal forms with
+// it. Bundlers split code by file: once a lazy page uses `scField`, `field.js`
+// joins the first load if a control there reads anything from it. So it does if
+// the control goes through an index that names an export (`export { … } from`):
+// such an index stays in the bundle, with all it exports.
 //
-// The built library is bundled as in an app, with Angular's esbuild: a shell
-// using every export but those that need signal forms, a page using them all.
+// The built library is bundled as in an app, with Angular's own esbuild: a
+// shell with every export but those that need signal forms, and a page with
+// them all.
 //
 //   npx nx check-first-load ui
 import { createRequire } from 'node:module';
