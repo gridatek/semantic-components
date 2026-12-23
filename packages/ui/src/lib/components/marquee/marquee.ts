@@ -17,6 +17,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { cn } from 'cn';
+import { ɵwarnIfUnnamed } from '../../utils/accessible-name/accessible-name';
 import { ScMarqueeContent } from './marquee-content';
 
 /**
@@ -30,7 +31,8 @@ export type ScMarqueeDirection =
  * Content that scrolls by, endlessly: your `scMarqueeContent` template,
  * written once, repeated to fill. It stops under the pointer, with focus
  * inside, when `paused` (`scMarqueePause`) — and does not move at all
- * for reduced motion: it becomes a row to scroll.
+ * for reduced motion: it becomes a row to scroll, a tab stop with the
+ * marquee's name while its content does not fit (none if `decorative`).
  */
 @Component({
   selector: '[scMarquee]',
@@ -42,8 +44,12 @@ export type ScMarqueeDirection =
       data-slot="marquee-viewport"
       (pointerenter)="hovered.set(true)"
       (pointerleave)="hovered.set(false)"
-      (focusin)="focused.set(true)"
+      (focusin)="focused.set($event.target !== viewport)"
       (focusout)="onFocusOut($event)"
+      [attr.tabindex]="scrolls() ? 0 : null"
+      [attr.role]="scrolls() ? 'group' : null"
+      [attr.aria-label]="(scrolls() && ariaLabelInput()) || null"
+      [attr.aria-labelledby]="(scrolls() && labelledByInput()) || null"
       [class]="viewportClass()"
       [style.mask-image]="mask()"
     >
@@ -59,8 +65,8 @@ export type ScMarqueeDirection =
             data-slot="marquee-copy"
             [class]="flow()"
             [style.gap.px]="gap()"
-            [attr.aria-hidden]="$index > 0 ? 'true' : null"
-            [inert]="$index > 0"
+            [attr.aria-hidden]="decorative() || $index > 0 ? 'true' : null"
+            [inert]="decorative() || $index > 0"
           >
             <ng-container [ngTemplateOutlet]="content()?.template ?? null" />
           </div>
@@ -74,12 +80,27 @@ export type ScMarqueeDirection =
     '[attr.data-direction]': 'direction()',
     '[attr.data-paused]': 'paused() || null',
     '[attr.data-still]': 'still() || null',
+    // A div's name would be ignored, or flagged: only what scrolls has it.
+    '[attr.aria-label]': '(!plain && ariaLabelInput()) || null',
+    '[attr.aria-labelledby]': '(!plain && labelledByInput()) || null',
     '[class]': 'class()',
   },
   encapsulation: ViewEncapsulation.None,
 })
 export class ScMarquee {
+  private readonly element =
+    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  /** A div without a role, not a `section`: it has no name of its own. */
+  private readonly plain =
+    this.element.tagName === 'DIV' && !this.element.hasAttribute('role');
+
   readonly classInput = input<string>('', { alias: 'class' });
+  /**
+   * Its name, also that of the row (or column) to scroll it becomes for
+   * reduced motion: `aria-label`, or the ids of what names it.
+   */
+  readonly ariaLabelInput = input('', { alias: 'aria-label' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
 
   /**
    * Where it moves to: toward the reading start (left, or right in a
@@ -104,8 +125,13 @@ export class ScMarquee {
   readonly paused = model(false);
   /** Its edges fade out. */
   readonly fade = input(false, { transform: booleanAttribute });
+  /**
+   * Only decoration: what it says is said elsewhere. Screen readers and the
+   * keyboard pass its content, and still, it is cut, not a row to scroll.
+   */
+  readonly decorative = input(false, { transform: booleanAttribute });
 
-  /** Under the pointer, or with focus in the content (not the pause button): it waits. */
+  /** Under the pointer, or with focus in the content (not the pause button, nor what scrolls itself): it waits. */
   private readonly hovered = signal(false);
   private readonly focused = signal(false);
   /** Reduced motion: it does not move. */
@@ -124,6 +150,13 @@ export class ScMarquee {
   /** The sizes along its way: what shows, one copy. */
   private readonly viewportSize = signal(0);
   private readonly copySize = signal(0);
+  /** Still, and longer than what shows: rounded, as the browser's own sizes. */
+  private readonly scrolls = computed(
+    () =>
+      this.still() &&
+      !this.decorative() &&
+      Math.round(this.copySize()) > Math.round(this.viewportSize()),
+  );
 
   /** As many copies as fill what shows, and one more to loop. */
   private readonly copies = computed(() => {
@@ -141,10 +174,10 @@ export class ScMarquee {
 
   private readonly viewportClass = computed(() =>
     cn(
-      'flex min-h-0 min-w-0 flex-1',
+      'flex min-h-0 min-w-0 flex-1 outline-none',
       this.vertical() && 'flex-col',
       // Still: a row (or column) to scroll.
-      this.still()
+      this.still() && !this.decorative()
         ? this.vertical()
           ? 'overflow-y-auto'
           : 'overflow-x-auto'
@@ -162,6 +195,8 @@ export class ScMarquee {
     cn(
       // The content takes the room; a pause button sits beside it.
       'relative flex gap-2',
+      // The focus on what scrolls: its own ring would fade with its edges.
+      'has-[>[data-slot=marquee-viewport]:focus-visible]:ring-[3px] has-[>[data-slot=marquee-viewport]:focus-visible]:ring-ring/50',
       this.vertical() ? 'flex-col' : 'items-center',
       this.classInput(),
     ),
@@ -170,6 +205,12 @@ export class ScMarquee {
   private animation: Animation | null = null;
 
   constructor() {
+    ɵwarnIfUnnamed(
+      'scMarquee',
+      () =>
+        this.decorative() ||
+        !!(this.ariaLabelInput() || this.labelledByInput()),
+    );
     // No media queries on the server (its window has none).
     const media = inject(DOCUMENT).defaultView?.matchMedia?.(
       '(prefers-reduced-motion: reduce)',
