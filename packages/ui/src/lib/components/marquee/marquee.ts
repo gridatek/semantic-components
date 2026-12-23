@@ -27,6 +27,9 @@ import { ScMarqueeContent } from './marquee-content';
 export type ScMarqueeDirection =
   'start' | 'end' | 'left' | 'right' | 'up' | 'down';
 
+/** A name given, even none: `undefined` says that the input is not given. */
+const given = (name: string | undefined): string => name ?? '';
+
 /**
  * Content that scrolls by, endlessly: your `scMarqueeContent` template,
  * written once, repeated to fill. It stops under the pointer, with focus
@@ -100,9 +103,13 @@ export class ScMarquee {
    * Its name, also that of the row (or column) to scroll it becomes for
    * reduced motion: `aria-label`, or the ids of what names it.
    */
-  readonly ariaLabelInput = input<string>(undefined, { alias: 'aria-label' });
-  readonly labelledByInput = input<string>(undefined, {
+  readonly ariaLabelInput = input(undefined, {
+    alias: 'aria-label',
+    transform: given,
+  });
+  readonly labelledByInput = input(undefined, {
     alias: 'aria-labelledby',
+    transform: given,
   });
 
   /**
