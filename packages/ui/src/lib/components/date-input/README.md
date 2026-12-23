@@ -14,7 +14,7 @@ After ui-sdk's Date Input, as the [Time Input](../time-input/README.md).
 </div>
 ```
 
-It writes its own parts from the locale (`Intl.DateTimeFormat#formatToParts`): their order and the text between them — so there is nothing to put inside it. In a field, its label names it, its description describes each part, its errors are the field's.
+It writes its own parts from the locale (`Intl.DateTimeFormat#formatToParts`): their order and the text between them — so there is nothing to put inside it. In a field, its label names it, its description — or your `aria-describedby` — describes each part, its errors are the field's.
 
 ## The value
 
@@ -48,7 +48,7 @@ Digits and separators are read from the input events (`beforeinput`), not the ke
 | `unavailable`                                                | `(date: Temporal.PlainDate) => boolean` | `() => false`            |
 | `part`                                                       | `'start' \| 'end'`                      | — (in a picker's range)  |
 | `disabled` / `readonly` / `required` / `invalid` / `touched` | `boolean` (bound by `[formField]`)      | `false`                  |
-| `id` / `aria-labelledby` / `class`                           | `string`                                | the field's              |
+| `id` / `aria-labelledby` / `aria-describedby` / `class`      | `string`                                | the field's              |
 
 | Output  | When                                                            |
 | ------- | --------------------------------------------------------------- |

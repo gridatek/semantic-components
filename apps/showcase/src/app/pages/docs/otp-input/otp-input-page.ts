@@ -89,8 +89,9 @@ import { VerificationOtpInputDemoContainer } from './demos/verification-otp-inpu
             is named by its place, in your words, written once on the root
             (slotLabel=&quot;Character {{ '{' }}index{{ '}' }} of
             {{ '{' }}length{{ '}' }}&quot;) — an input&apos;s own aria-label
-            wins. Clicking the label goes to the first. A description is read
-            with them.
+            wins. Clicking the label goes to the first. The field&apos;s
+            description is read with them, or an input&apos;s own
+            aria-describedby.
           </li>
           <li>
             The first input offers the code from an SMS

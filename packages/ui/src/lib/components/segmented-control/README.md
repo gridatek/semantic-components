@@ -31,6 +31,7 @@ Icon-only items: an `sr-only` name in each.
 - One value, or none (`null`): then Tab enters on the first enabled item, and the indicator has no box.
 - The arrows move and check — both ways in either `orientation`, left and right as the text reads — skipping disabled items, wrapping unless `loop` is off; Home and End to the ends; Space checks the item focused. Read-only: the arrows move focus only.
 - A disabled control: its items disabled; a disabled item: skipped, not focused, not checked.
+- Its field's label names it, its description and errors describe it — or yours: `aria-label` or `aria-labelledby`, `aria-describedby`.
 - The CDK's `FocusKeyManager`, as the Toggle Group.
 
 ## The indicator

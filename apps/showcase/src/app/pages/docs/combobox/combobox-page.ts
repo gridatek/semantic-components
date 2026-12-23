@@ -113,6 +113,8 @@ import { RtlComboboxDemoContainer } from './demos/rtl-combobox-demo-container';
             by the label and the value it shows, the dialog by the label;
             without one, name them (aria-labelledby with the value&apos;s id on
             the trigger: an aria-label alone leaves its text out of its name).
+            Your aria-describedby, on the trigger or the input, replaces the
+            field&apos;s description.
           </li>
           <li>
             Invalid once touched (aria-invalid on the input, or the trigger),

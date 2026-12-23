@@ -35,7 +35,7 @@ As the Date and Time Inputs: digits fill a part and move on; `a` / `p` set AM / 
 | `minDateTime` / `maxDateTime`                                | `Temporal.PlainDateTime`: outside, invalid | —             |
 | `unavailable`                                                | `(date: Temporal.PlainDate) => boolean`    | `() => false` |
 | `disabled` / `readonly` / `required` / `invalid` / `touched` | `boolean` (bound by `[formField]`)         | `false`       |
-| `id` / `aria-labelledby` / `class`                           | `string`                                   | the field's   |
+| `id` / `aria-labelledby` / `aria-describedby` / `class`      | `string`                                   | the field's   |
 
 | Output  | When                                          |
 | ------- | --------------------------------------------- |
@@ -53,7 +53,7 @@ As the Date and Time Inputs: digits fill a part and move on; `a` / `p` set AM / 
 
 ## Accessibility
 
-- `role="group"`, named by the field's label; each part an input with `role="spinbutton"`, named in the locale's words (`Intl.DisplayNames`), with its value, range and text (the month by its name); the text between the parts is hidden.
+- `role="group"`, named by the field's label; each part an input with `role="spinbutton"`, named in the locale's words (`Intl.DisplayNames`), with its value, range and text (the month by its name), and the field's description or your `aria-describedby`; the text between the parts is hidden.
 - Out of range, on an unavailable day, or invalid once left: `aria-invalid` on every part.
 - Its direction is its locale's (right to left in Arabic), the clock's digits left to right; the arrows follow the parts as they show.
 

@@ -67,7 +67,8 @@ interface ScApiRow {
           focuses the trigger without opening the list); outside a field,
           <code scTypeset>aria-labelledby</code> on the trigger with the id of a
           text on the page, or <code scTypeset>aria-label</code> where no text
-          names it. Both name the list too.
+          names it. Both name the list too. A help text beside it is read with
+          the trigger by its <code scTypeset>aria-describedby</code>.
         </p>
         <app-anatomy [imports]="anatomy.imports" [markup]="anatomy.markup" />
       </section>
@@ -207,6 +208,13 @@ export default class SelectPage {
           default: "''",
           description:
             'The ids of the texts that name the trigger and the list. In a field, instead of its label.',
+        },
+        {
+          name: 'aria-describedby',
+          type: 'string',
+          default: "''",
+          description:
+            'The ids of the texts that describe the trigger. In a field, instead of its description and errors.',
         },
         this.classRow,
       ],

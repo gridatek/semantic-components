@@ -14,7 +14,7 @@ After ui-sdk's Time Input and React Aria's TimeField.
 </div>
 ```
 
-It writes its own parts from the locale (`Intl.DateTimeFormat#formatToParts`): their order, the text between them, its clock — so there is nothing to put inside it. In a field, its label names it, its description describes each part, its errors are the field's.
+It writes its own parts from the locale (`Intl.DateTimeFormat#formatToParts`): their order, the text between them, its clock — so there is nothing to put inside it. In a field, its label names it, its description — or your `aria-describedby` — describes each part, its errors are the field's.
 
 ## The value
 
@@ -48,7 +48,7 @@ Digits, letters and separators are read from the input events (`beforeinput`), n
 | `leadingZeros`                                               | `boolean`: the hour always in 2 digits | `false`      |
 | `minTime` / `maxTime`                                        | `Temporal.PlainTime`: outside, invalid | —            |
 | `disabled` / `readonly` / `required` / `invalid` / `touched` | `boolean` (bound by `[formField]`)     | `false`      |
-| `id` / `aria-labelledby` / `class`                           | `string`                               | the field's  |
+| `id` / `aria-labelledby` / `aria-describedby` / `class`      | `string`                               | the field's  |
 
 | Output  | When                                          |
 | ------- | --------------------------------------------- |

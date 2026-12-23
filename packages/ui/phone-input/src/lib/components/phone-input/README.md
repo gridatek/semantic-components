@@ -53,7 +53,7 @@ provideSemanticComponents({}, withPhoneInput({ flagUrl: '/flags/{XX}.svg' }));
 
 ## Accessibility
 
-- The number is named by its field's label; the picker by your text ("Country"), its button reading that and the dial code.
+- The number is named by its field's label, and described by its description and errors or your `aria-describedby`; the picker is named by your text ("Country"), its button reading that and the dial code.
 - The number reads left to right in any language (`dir="ltr"`, aligned to the start of a right-to-left row) — its groups stay in order. Wrap the dial code you show in `dir="ltr"` too.
 - The list is the Combobox's: arrows, type to search, Enter, Escape.
 

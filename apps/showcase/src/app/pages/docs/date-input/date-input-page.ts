@@ -185,7 +185,7 @@ import { UnavailableDateInputDemoContainer } from './demos/unavailable-date-inpu
             A group, named by the field&apos;s label; each part a spin button
             named in the locale&apos;s words (day, month, year), with its value,
             its range and its text — the month by its name; the field&apos;s
-            description is read with it.
+            description, or your aria-describedby, is read with it.
           </li>
           <li>
             Each part is an input: the number pad on a phone, a part to tap.

@@ -35,7 +35,13 @@ import {
   ],
   template: \`
     <div class="grid justify-items-center gap-2">
-      <div scSegmentedControl readonly aria-label="Plan" [(value)]="plan">
+      <div
+        scSegmentedControl
+        readonly
+        aria-label="Plan"
+        aria-describedby="plan-help"
+        [(value)]="plan"
+      >
         <div scSegmentedControlIndicator></div>
         @for (item of plans; track item.value) {
           <button scSegmentedControlItem [value]="item.value">
@@ -43,6 +49,9 @@ import {
           </button>
         }
       </div>
+      <p id="plan-help" class="text-muted-foreground text-sm">
+        Only an admin can change it.
+      </p>
       <p class="text-muted-foreground text-sm" data-testid="picked">
         {{ plan() ?? 'None' }}
       </p>
