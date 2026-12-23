@@ -168,7 +168,7 @@ test.describe('Reduced motion', () => {
 
   test('a column that does not fit: the same, down', async ({ page }) => {
     await page.goto(demo('vertical'));
-    // A section: its name is the region's too.
+    // A section: its name, from its title (`aria-labelledby`), is the region's too.
     await expect(page.getByRole('region', { name: 'Reviews' })).toBeVisible();
     const column = page.getByRole('group', { name: 'Reviews' });
     await expect(column).toHaveAttribute('tabindex', '0');
@@ -183,6 +183,8 @@ test.describe('Reduced motion', () => {
     page,
   }) => {
     await page.goto('/demos/marquee/marquee-usage-demo');
+    // A section too, named by `aria-label`.
+    await expect(page.getByRole('region', { name: 'Our users' })).toBeVisible();
     const row = page.getByRole('group', { name: 'Our users' });
     const viewport = page.locator('[data-slot="marquee-viewport"]');
     await expect(viewport).toHaveCSS('overflow-x', 'auto');

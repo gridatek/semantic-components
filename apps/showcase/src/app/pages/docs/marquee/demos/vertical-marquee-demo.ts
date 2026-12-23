@@ -1,23 +1,32 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { ScFrame, ScMarquee, ScMarqueeContent } from '@semantic-components/ui';
 
-/** A column, going up: give it a height. */
+/** A column, going up: give it a height. Its title names it. */
 @Component({
   selector: 'app-vertical-marquee-demo',
   imports: [ScFrame, ScMarquee, ScMarqueeContent],
   template: `
-    <section scMarquee aria-label="Reviews" direction="up" fade class="h-80">
-      <ng-template scMarqueeContent>
-        @for (quote of quotes; track quote.name) {
-          <figure scFrame class="bg-card w-64 p-4 text-sm">
-            <blockquote>“{{ quote.text }}”</blockquote>
-            <figcaption class="text-muted-foreground mt-2">
-              — {{ quote.name }}
-            </figcaption>
-          </figure>
-        }
-      </ng-template>
-    </section>
+    <div class="space-y-3">
+      <p id="reviews-title" class="text-sm font-medium">Reviews</p>
+      <section
+        scMarquee
+        aria-labelledby="reviews-title"
+        direction="up"
+        fade
+        class="h-80"
+      >
+        <ng-template scMarqueeContent>
+          @for (quote of quotes; track quote.name) {
+            <figure scFrame class="bg-card w-64 p-4 text-sm">
+              <blockquote>“{{ quote.text }}”</blockquote>
+              <figcaption class="text-muted-foreground mt-2">
+                — {{ quote.name }}
+              </figcaption>
+            </figure>
+          }
+        </ng-template>
+      </section>
+    </div>
   `,
   host: { class: 'flex w-full justify-center' },
   encapsulation: ViewEncapsulation.None,
