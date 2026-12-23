@@ -18,13 +18,17 @@ const motion = (page: Page, nth = 0) =>
     .locator('[data-slot="marquee-track"]')
     .nth(nth)
     .evaluate((track) => track.getAnimations()[0]?.playState ?? 'none');
-/** Its speed, in pixels a second: one loop's distance over its duration. */
+/**
+ * Its speed, in pixels a second: one loop's distance over its duration. 0
+ * until it has started.
+ */
 const speed = (page: Page, nth = 0) =>
   page
     .locator('[data-slot="marquee-track"]')
     .nth(nth)
     .evaluate((track) => {
-      const effect = track.getAnimations()[0]?.effect as KeyframeEffect;
+      const effect = track.getAnimations()[0]?.effect as KeyframeEffect | null;
+      if (!effect) return 0;
       const [from, to] = effect
         .getKeyframes()
         .map((frame) =>
@@ -33,13 +37,17 @@ const speed = (page: Page, nth = 0) =>
       return Math.abs(to - from) / (Number(effect.getTiming().duration) / 1000);
     });
 
-/** Which way a track moves: -1 to the left (or up), 1 to the right (or down). */
+/**
+ * Which way a track moves: -1 to the left (or up), 1 to the right (or down). 0
+ * until it has started.
+ */
 const way = (page: Page, nth = 0) =>
   page
     .locator('[data-slot="marquee-track"]')
     .nth(nth)
     .evaluate((track) => {
-      const effect = track.getAnimations()[0]?.effect as KeyframeEffect;
+      const effect = track.getAnimations()[0]?.effect as KeyframeEffect | null;
+      if (!effect) return 0;
       const [from, to] = effect
         .getKeyframes()
         .map((frame) =>
