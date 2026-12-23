@@ -188,6 +188,13 @@ test('Limits: three at most, not empty', async ({ page }) => {
   );
 });
 
+test('Limits: read with the trigger (aria-describedby)', async ({ page }) => {
+  await open(page, 'limits-file-input');
+  await expect(
+    page.getByRole('button', { name: 'Browse files' }),
+  ).toHaveAccessibleDescription('Up to 3 files, 5 MB each');
+});
+
 test('One file: the trigger says replace', async ({ page }) => {
   await open(page, 'one-file-file-input');
   const trigger = page.locator('[data-slot=file-input-trigger]');

@@ -112,12 +112,13 @@ test('Groups: each group named by its label, a line between', async ({
   await expect(page.getByRole('separator')).toBeVisible();
 });
 
-test('In a settings row: the text beside it names the trigger and the list', async ({
+test('In a settings row: the texts beside it name the trigger and the list, and describe the trigger', async ({
   page,
 }) => {
   await openStill(page, demo('settings-row'));
   const trigger = page.getByRole('combobox');
   await expect(trigger).toHaveAccessibleName('Time zone');
+  await expect(trigger).toHaveAccessibleDescription('For dates and reminders.');
   await trigger.click();
   await expect(page.getByRole('listbox')).toHaveAccessibleName('Time zone');
   await page.getByRole('option', { name: 'Tokyo' }).click();

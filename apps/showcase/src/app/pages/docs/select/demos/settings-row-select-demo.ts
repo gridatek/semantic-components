@@ -43,11 +43,17 @@ import { SiCheckIcon, SiChevronDownIcon } from '@semantic-icons/lucide-icons';
     <div scItem variant="outline" class="max-w-md">
       <div scItemBody>
         <div scItemTitle id="settings-time-zone">Time zone</div>
-        <p scItemDescription>For dates and reminders.</p>
+        <p scItemDescription id="settings-time-zone-help">
+          For dates and reminders.
+        </p>
       </div>
       <div scItemActions>
         <div scSelect [(value)]="zone" [items]="zones" class="w-32">
-          <button scSelectTrigger aria-labelledby="settings-time-zone">
+          <button
+            scSelectTrigger
+            aria-labelledby="settings-time-zone"
+            aria-describedby="settings-time-zone-help"
+          >
             <span scSelectValue></span>
             <svg scSelectIcon siChevronDownIcon></svg>
           </button>

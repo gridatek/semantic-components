@@ -43,8 +43,10 @@ import {
     >
       <div scFileInputDropzone>
         <svg siUploadIcon></svg>
-        <p>Up to 3 files, 5 MB each</p>
-        <button scFileInputTrigger size="sm">Browse files</button>
+        <p id="files-limits">Up to 3 files, 5 MB each</p>
+        <button scFileInputTrigger size="sm" aria-describedby="files-limits">
+          Browse files
+        </button>
       </div>
       @if (files.rejections().length) {
         <ul class="text-destructive grid gap-1 text-sm" data-testid="rejected">
