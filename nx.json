@@ -60,7 +60,7 @@
   "release": {
     "projects": ["packages/*"],
     "version": {
-      "preVersionCommand": "npx nx run-many -t build",
+      "preVersionCommand": "npx nx run-many -t build check-node-imports",
       "manifestRootsToUpdate": ["{projectRoot}", "dist/{projectRoot}"],
       "currentVersionResolver": "disk",
       "adjustSemverBumpsForZeroMajorVersion": false
