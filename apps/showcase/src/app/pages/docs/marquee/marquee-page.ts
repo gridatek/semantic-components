@@ -9,6 +9,7 @@ import { ComponentBadges } from '../../../components/component-badges/component-
 import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
+import { DecorativeMarqueeDemoContainer } from './demos/decorative-marquee-demo-container';
 import { MarqueeUsageDemoContainer } from './demos/marquee-usage-demo-container';
 import { RtlMarqueeDemoContainer } from './demos/rtl-marquee-demo-container';
 import { SpeedMarqueeDemoContainer } from './demos/speed-marquee-demo-container';
@@ -30,6 +31,7 @@ import { VerticalMarqueeDemoContainer } from './demos/vertical-marquee-demo-cont
     VerticalMarqueeDemoContainer,
     TickerMarqueeDemoContainer,
     SpeedMarqueeDemoContainer,
+    DecorativeMarqueeDemoContainer,
     RtlMarqueeDemoContainer,
     TocHeading,
     ComponentBadges,
@@ -113,6 +115,7 @@ import { VerticalMarqueeDemoContainer } from './demos/vertical-marquee-demo-cont
         <app-vertical-marquee-demo-container />
         <app-ticker-marquee-demo-container />
         <app-speed-marquee-demo-container />
+        <app-decorative-marquee-demo-container />
         <app-rtl-marquee-demo-container />
       </section>
 

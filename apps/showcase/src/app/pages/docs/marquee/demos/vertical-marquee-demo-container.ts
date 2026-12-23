@@ -26,19 +26,17 @@ import { ScFrame, ScMarquee, ScMarqueeContent } from '@semantic-components/ui';
   selector: 'app-vertical-marquee-demo',
   imports: [ScFrame, ScMarquee, ScMarqueeContent],
   template: \`
-    <section aria-label="Reviews" class="h-80">
-      <div scMarquee direction="up" fade class="h-full">
-        <ng-template scMarqueeContent>
-          @for (quote of quotes; track quote.name) {
-            <figure scFrame class="bg-card w-64 p-4 text-sm">
-              <blockquote>“{{ quote.text }}”</blockquote>
-              <figcaption class="text-muted-foreground mt-2">
-                — {{ quote.name }}
-              </figcaption>
-            </figure>
-          }
-        </ng-template>
-      </div>
+    <section scMarquee aria-label="Reviews" direction="up" fade class="h-80">
+      <ng-template scMarqueeContent>
+        @for (quote of quotes; track quote.name) {
+          <figure scFrame class="bg-card w-64 p-4 text-sm">
+            <blockquote>“{{ quote.text }}”</blockquote>
+            <figcaption class="text-muted-foreground mt-2">
+              — {{ quote.name }}
+            </figcaption>
+          </figure>
+        }
+      </ng-template>
     </section>
   \`,
   host: { class: 'flex w-full justify-center' },

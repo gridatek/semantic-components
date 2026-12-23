@@ -18,7 +18,7 @@ import { ScFrame, ScMarquee, ScMarqueeContent } from '@semantic-components/ui';
       aria-label="العناوين"
       class="bg-primary text-primary-foreground w-full py-2"
     >
-      <div scMarquee [speed]="80" [gap]="24">
+      <div scMarquee aria-label="العناوين" [speed]="80" [gap]="24">
         <ng-template scMarqueeContent>
           @for (headline of headlines; track headline) {
             <span class="text-sm font-medium whitespace-nowrap">{{

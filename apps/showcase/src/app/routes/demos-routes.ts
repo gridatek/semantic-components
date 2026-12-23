@@ -3898,6 +3898,13 @@ export const demosRoutes: Route[] = [
             (m) => m.SpeedMarqueeDemo,
           ),
       },
+      {
+        path: 'decorative-marquee-demo',
+        loadComponent: () =>
+          import('../pages/docs/marquee/demos/decorative-marquee-demo').then(
+            (m) => m.DecorativeMarqueeDemo,
+          ),
+      },
     ],
   },
   {

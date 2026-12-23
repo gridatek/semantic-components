@@ -27,7 +27,7 @@ import { ScFrame, ScMarquee, ScMarqueeContent } from '@semantic-components/ui';
   imports: [ScFrame, ScMarquee, ScMarqueeContent],
   template: \`
     <section aria-label="What people say" class="w-full space-y-4">
-      <div scMarquee fade>
+      <div scMarquee aria-label="First row" fade>
         <ng-template scMarqueeContent>
           @for (quote of quotes; track quote.name) {
             <figure scFrame class="bg-card w-64 p-4 text-sm">
@@ -39,7 +39,7 @@ import { ScFrame, ScMarquee, ScMarqueeContent } from '@semantic-components/ui';
           }
         </ng-template>
       </div>
-      <div scMarquee direction="end" fade>
+      <div scMarquee aria-label="Second row" direction="end" fade>
         <ng-template scMarqueeContent>
           @for (quote of quotes; track quote.name) {
             <figure scFrame class="bg-card w-64 p-4 text-sm">

@@ -1,3 +1,4 @@
+import { focus } from '../../interaction';
 import { type Page, expect, test } from '../../test';
 
 const demo = (name: string) => `/demos/marquee/${name}-marquee-demo`;
@@ -142,4 +143,120 @@ test.describe('Reduced motion', () => {
     // No motion at all.
     expect(await motion(page)).toBe('none');
   });
+
+  test('a row that does not fit: a named tab stop, the arrows scroll it', async ({
+    page,
+  }) => {
+    await page.goto(demo('testimonials'));
+    const first = page.getByRole('group', { name: 'First row' });
+    const second = page.getByRole('group', { name: 'Second row' });
+    await expect(first).toHaveAttribute('tabindex', '0');
+    await expect(second).toHaveAttribute('tabindex', '0');
+    // The name is what scrolls's alone: the marquee is a div, with no role.
+    await expect(page.locator('[data-slot="marquee"][aria-label]')).toHaveCount(
+      0,
+    );
+    await page.keyboard.press('Tab');
+    await expect(first).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(second).toBeFocused();
+    await expect(async () => {
+      await page.keyboard.press('ArrowRight');
+      expect(await second.evaluate((row) => row.scrollLeft)).toBeGreaterThan(0);
+    }).toPass();
+  });
+
+  test('a column that does not fit: the same, down', async ({ page }) => {
+    await page.goto(demo('vertical'));
+    // A section: its name is the region's too.
+    await expect(page.getByRole('region', { name: 'Reviews' })).toBeVisible();
+    const column = page.getByRole('group', { name: 'Reviews' });
+    await expect(column).toHaveAttribute('tabindex', '0');
+    await focus(column);
+    await expect(async () => {
+      await page.keyboard.press('ArrowDown');
+      expect(await column.evaluate((c) => c.scrollTop)).toBeGreaterThan(0);
+    }).toPass();
+  });
+
+  test('a tab stop only while it does not fit: its place changes, then its content', async ({
+    page,
+  }) => {
+    await page.goto('/demos/marquee/marquee-usage-demo');
+    const row = page.getByRole('group', { name: 'Our users' });
+    const viewport = page.locator('[data-slot="marquee-viewport"]');
+    await expect(viewport).toHaveCSS('overflow-x', 'auto');
+    // It fits.
+    await expect(row).toHaveCount(0);
+    await expect(viewport).not.toHaveAttribute('tabindex');
+    await page.setViewportSize({ width: 600, height: 720 });
+    await expect(row).toHaveAttribute('tabindex', '0');
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await expect(row).toHaveCount(0);
+    await expect(viewport).not.toHaveAttribute('tabindex');
+    // The same place, a longer content.
+    await page
+      .getByRole('link', { name: 'Acme' })
+      .evaluate((link) => (link.style.paddingInlineEnd = '1500px'));
+    await expect(row).toHaveAttribute('tabindex', '0');
+  });
+
+  test('the focus on it is seen: the ring is the marquee’s, whose edges do not fade', async ({
+    page,
+  }) => {
+    await page.goto(demo('testimonials'));
+    const marquee = page.locator('[data-slot="marquee"]').first();
+    await expect(page.getByRole('group', { name: 'First row' })).toBeVisible();
+    await expect(marquee).toHaveCSS('box-shadow', 'none');
+    await page.keyboard.press('Tab');
+    // The row fades at its edges: a mask, which would hide its own ring.
+    await expect(marquee).toHaveCSS('box-shadow', /3px/);
+    await expect(marquee).toHaveCSS('mask-image', 'none');
+  });
+
+  test('in motion again: no longer a tab stop, and it moves', async ({
+    page,
+  }) => {
+    await page.goto(demo('testimonials'));
+    await focus(page.getByRole('group', { name: 'First row' }));
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expect(page.getByRole('group')).toHaveCount(0);
+    await expect(
+      page.locator('[data-slot="marquee-viewport"]').first(),
+    ).not.toHaveAttribute('tabindex');
+    await expect.poll(() => motion(page)).toBe('running');
+  });
+
+  test('decorative: cut, not a row to scroll; Tab goes to the button', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 720 });
+    await page.goto(demo('decorative'));
+    const viewport = page.locator('[data-slot="marquee-viewport"]');
+    await expect(page.locator('[data-slot="marquee"]')).toHaveAttribute(
+      'data-still',
+      'true',
+    );
+    // It does not fit, all the same.
+    await expect
+      .poll(() => viewport.evaluate((v) => v.scrollWidth > v.clientWidth))
+      .toBe(true);
+    await expect(viewport).toHaveCSS('overflow-x', 'hidden');
+    await expect(viewport).not.toHaveAttribute('tabindex');
+    await expect(viewport).not.toHaveAttribute('role');
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: 'Pause' })).toBeFocused();
+  });
+});
+
+test('Decorative: every copy out of reach, the first one too', async ({
+  page,
+}) => {
+  await page.goto(demo('decorative'));
+  const copies = page.locator('[data-slot="marquee-copy"]');
+  await expect.poll(() => copies.count()).toBeGreaterThan(1);
+  await expect(copies.and(page.locator('[inert]'))).toHaveCount(
+    await copies.count(),
+  );
+  await expect(copies.first()).toHaveAttribute('aria-hidden', 'true');
 });
