@@ -48,8 +48,8 @@ export type ScMarqueeDirection =
       (focusout)="onFocusOut($event)"
       [attr.tabindex]="scrolls() ? 0 : null"
       [attr.role]="scrolls() ? 'group' : null"
-      [attr.aria-label]="(scrolls() && ariaLabelInput()) || null"
-      [attr.aria-labelledby]="(scrolls() && labelledByInput()) || null"
+      [attr.aria-label]="(scrolls() && label()) || null"
+      [attr.aria-labelledby]="(scrolls() && labelledBy()) || null"
       [class]="viewportClass()"
       [style.mask-image]="mask()"
     >
@@ -81,8 +81,9 @@ export type ScMarqueeDirection =
     '[attr.data-paused]': 'paused() || null',
     '[attr.data-still]': 'still() || null',
     // A div's name would be ignored, or flagged: only what scrolls has it.
-    '[attr.aria-label]': '(!plain && ariaLabelInput()) || null',
-    '[attr.aria-labelledby]': '(!plain && labelledByInput()) || null',
+    '[attr.aria-label]': '(plain && ariaLabelInput() ? null : label()) || null',
+    '[attr.aria-labelledby]':
+      '(plain && labelledByInput() ? null : labelledBy()) || null',
     '[class]': 'class()',
   },
   encapsulation: ViewEncapsulation.None,
@@ -99,8 +100,10 @@ export class ScMarquee {
    * Its name, also that of the row (or column) to scroll it becomes for
    * reduced motion: `aria-label`, or the ids of what names it.
    */
-  readonly ariaLabelInput = input('', { alias: 'aria-label' });
-  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
+  readonly ariaLabelInput = input<string>(undefined, { alias: 'aria-label' });
+  readonly labelledByInput = input<string>(undefined, {
+    alias: 'aria-labelledby',
+  });
 
   /**
    * Where it moves to: toward the reading start (left, or right in a
@@ -208,9 +211,7 @@ export class ScMarquee {
   constructor() {
     ɵwarnIfUnnamed(
       'scMarquee',
-      () =>
-        this.decorative() ||
-        !!(this.ariaLabelInput() || this.labelledByInput()),
+      () => this.decorative() || !!(this.label() || this.labelledBy()),
     );
     // No media queries on the server (its window has none).
     const media = inject(DOCUMENT).defaultView?.matchMedia?.(
@@ -273,6 +274,21 @@ export class ScMarquee {
       this.focused();
       this.hold();
     });
+  }
+
+  /**
+   * Its name. Not given as an input, read from the element: one bound as an
+   * attribute (`[attr.aria-label]`) counts too, and stays there.
+   */
+  private label(): string | null {
+    return this.ariaLabelInput() ?? this.element.getAttribute('aria-label');
+  }
+
+  /** The same, by ids. */
+  private labelledBy(): string | null {
+    return (
+      this.labelledByInput() ?? this.element.getAttribute('aria-labelledby')
+    );
   }
 
   private onFocusOut(event: FocusEvent): void {

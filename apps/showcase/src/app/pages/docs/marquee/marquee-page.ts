@@ -180,14 +180,14 @@ export default class MarqueePage {
     {
       name: 'aria-label',
       type: 'string',
-      default: "''",
+      default: '—',
       description:
         'Its name, and that of the row to scroll it becomes for reduced motion.',
     },
     {
       name: 'aria-labelledby',
       type: 'string',
-      default: "''",
+      default: '—',
       description: 'The same, by the ids of the texts that name it.',
     },
     {
