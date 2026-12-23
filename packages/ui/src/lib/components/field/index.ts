@@ -1,7 +1,10 @@
+// Whole files only (`export *`): an index that names an export stays in the
+// bundle, and every control imports this one. `ScField` would follow them into
+// an app's first load, signal forms with it (scripts/check-first-load.mjs).
 export * from './field';
+export * from './field-context';
 export * from './fieldset';
-export { ScLegend } from './legend';
-export type { ScLegendVariant } from './legend';
+export * from './legend';
 export * from './field-group';
 export * from './field-content-wrapper';
 export * from './field-title';

@@ -16,7 +16,7 @@ import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
 import { ɵwarnIfUnnamed } from '../../utils';
-import { SC_FIELD } from '../field/field';
+import { SC_FIELD } from '../field';
 import {
   type ScSignature,
   type ScSignaturePoint,
