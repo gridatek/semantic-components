@@ -128,7 +128,8 @@ import { RtlPhoneInputDemoContainer } from './demos/rtl-phone-input-demo-contain
         <h2 scTypeset appToc>Accessibility</h2>
         <ul class="list-disc space-y-2 ps-6">
           <li>
-            The number is named by its field&apos;s label; name the picker
+            The number is named by its field&apos;s label and described by its
+            description, or your aria-describedby; name the picker
             (&quot;Country&quot;) — its button reads that and the dial code.
           </li>
           <li>

@@ -193,7 +193,8 @@ import { VirtualFocusListboxDemoContainer } from './demos/virtual-focus-listbox-
           <li>
             A listbox (multiselectable with several), its options saying whether
             they are chosen; named by its field&apos;s label or
-            <code scTypeset>aria-label</code>.
+            <code scTypeset>aria-label</code>, described by its description or
+            <code scTypeset>aria-describedby</code>.
           </li>
           <li>
             One Tab stop: the chosen option (or the first). With

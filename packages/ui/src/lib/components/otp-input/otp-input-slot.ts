@@ -50,6 +50,7 @@ export class ScOtpInputSlot {
   readonly idInput = input('', { alias: 'id' });
   /** Its own name: an exception to the root's `slotLabel`. */
   readonly ariaLabelInput = input('', { alias: 'aria-label' });
+  readonly ariaDescribedByInput = input('', { alias: 'aria-describedby' });
 
   private readonly index = computed(() => this.otp.indexOf(this));
   private readonly first = computed(() => this.index() === 0);
@@ -72,7 +73,10 @@ export class ScOtpInputSlot {
     () => this.idInput() || (this.first() ? this.field?.id() : null) || null,
   );
   private readonly describedBy = computed(
-    () => this.field?.descriptionIds().join(' ') || null,
+    () =>
+      this.ariaDescribedByInput() ||
+      this.field?.descriptionIds().join(' ') ||
+      null,
   );
 
   private readonly class = computed(() =>

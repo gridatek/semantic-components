@@ -48,6 +48,7 @@ export class ScFileInputTrigger {
     inject<ElementRef<HTMLButtonElement>>(ElementRef).nativeElement;
 
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly ariaDescribedByInput = input('', { alias: 'aria-describedby' });
   readonly variant = input<ScButtonVariants['variant']>('outline');
   readonly size = input<ScButtonVariants['size']>('default');
 
@@ -65,8 +66,11 @@ export class ScFileInputTrigger {
     const id = this.id();
     return !this.ariaLabel ? `${id}-label ${id}` : null;
   });
-  private readonly describedBy = computed(() =>
-    this.first() ? this.field?.descriptionIds().join(' ') || null : null,
+  private readonly describedBy = computed(
+    () =>
+      this.ariaDescribedByInput() ||
+      (this.first() && this.field?.descriptionIds().join(' ')) ||
+      null,
   );
 
   private readonly class = computed(() =>

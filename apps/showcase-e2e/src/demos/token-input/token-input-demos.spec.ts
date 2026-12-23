@@ -286,6 +286,13 @@ test('Submit shortcut: Enter a new line, Ctrl + Enter sends', async ({
   await expect(picked(page)).toHaveText('one\ntwo');
 });
 
+test('Submit shortcut: the editor described by the text under it (aria-describedby)', async ({
+  page,
+}) => {
+  await page.goto(demo('submit-shortcut-token-input'));
+  await expect(editor(page)).toHaveAccessibleDescription('Ctrl + Enter sends.');
+});
+
 test('RTL: ← steps over the token forward, as the text reads', async ({
   page,
 }) => {

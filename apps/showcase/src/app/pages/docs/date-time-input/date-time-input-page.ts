@@ -181,7 +181,8 @@ import { RtlDateTimeInputDemoContainer } from './demos/rtl-date-time-input-demo-
             A group, named by the field&apos;s label; each part a spin button
             named in the locale&apos;s words (day, month, year, hour, minute,
             AM/PM), with its value, its range and its text — the month by its
-            name; the field&apos;s description is read with it.
+            name; the field&apos;s description, or your aria-describedby, is
+            read with it.
           </li>
           <li>
             Each part is an input: the number pad on a phone, a part to tap.

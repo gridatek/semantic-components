@@ -19,7 +19,10 @@ test.describe('Select Page', () => {
     await page.goto('/docs/components/select');
     for (const [part, inputs] of [
       ['ScSelect', ['value', 'items', 'disabled', 'class']],
-      ['ScSelectTrigger', ['size', 'aria-labelledby', 'class']],
+      [
+        'ScSelectTrigger',
+        ['size', 'aria-labelledby', 'aria-describedby', 'class'],
+      ],
       ['ScSelectValue', ['placeholder', 'class']],
       ['ScSelectPopup', ['class']],
       ['ScSelectItem', ['value', 'label', 'disabled', 'class']],

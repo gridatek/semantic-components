@@ -74,6 +74,7 @@ export class ScPhoneInputNumber {
 
   readonly idInput = input('', { alias: 'id' });
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly ariaDescribedByInput = input('', { alias: 'aria-describedby' });
   /** Example numbers (libphonenumber-js' examples): the placeholder shows the country's. */
   readonly examples = input<Examples | null>(null);
 
@@ -81,7 +82,10 @@ export class ScPhoneInputNumber {
     () => this.idInput() || this.field?.id() || this.fallbackId,
   );
   private readonly describedBy = computed(
-    () => this.field?.descriptionIds().join(' ') || null,
+    () =>
+      this.ariaDescribedByInput() ||
+      this.field?.descriptionIds().join(' ') ||
+      null,
   );
 
   /** An example number of the country, as it would be shown — or yours. */

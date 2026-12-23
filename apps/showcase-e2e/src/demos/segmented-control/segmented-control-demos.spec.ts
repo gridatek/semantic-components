@@ -210,6 +210,15 @@ test('Read-only: the arrows move focus, nothing checked', async ({ page }) => {
   await expect(picked(page)).toHaveText('pro');
 });
 
+test('Read-only: described by the text under it (aria-describedby)', async ({
+  page,
+}) => {
+  await open(page, 'read-only-segmented-control');
+  await expect(
+    page.getByRole('radiogroup', { name: 'Plan' }),
+  ).toHaveAccessibleDescription('Only an admin can change it.');
+});
+
 test('Form: required; nothing checked, no indicator', async ({ page }) => {
   await open(page, 'form-segmented-control');
   await expect(indicator(page)).toBeHidden();

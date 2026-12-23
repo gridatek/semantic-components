@@ -150,7 +150,8 @@ import { VerticalSegmentedControlDemoContainer } from './demos/vertical-segmente
           <li>
             A radio group of radio buttons (<code scTypeset>aria-checked</code
             >), named by its field&apos;s label or
-            <code scTypeset>aria-label</code>. Icon-only items need
+            <code scTypeset>aria-label</code>, described by its description or
+            <code scTypeset>aria-describedby</code>. Icon-only items need
             <code scTypeset>sr-only</code> text.
           </li>
           <li>The indicator is decorative: hidden from screen readers.</li>

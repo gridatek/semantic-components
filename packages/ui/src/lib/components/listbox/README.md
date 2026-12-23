@@ -16,7 +16,7 @@ div[scListbox][multiple] ([(value)]: T[], in the list's order)    — exportAs s
 └── [scListboxSeparator]               — hidden from screen readers
 ```
 
-The list holds options, groups and separators only: buttons, a search, an empty message go beside it.
+The list holds options, groups and separators only: buttons, a search, an empty message go beside it. Its field's label names it, its description and errors describe it — or yours: `aria-label` or `aria-labelledby`, `aria-describedby`.
 
 ## Usage
 

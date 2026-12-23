@@ -176,7 +176,9 @@ import { ValidationFileInputDemoContainer } from './demos/validation-file-input-
           <li>
             The trigger is the way in, by pointer and keyboard; the dropzone is
             not a control. In a field, the label opens the picker, and names the
-            trigger with its own text.
+            trigger with its own text. Point its
+            <code scTypeset>aria-describedby</code> at what it takes (how many
+            files, how big).
           </li>
           <li>
             The native picker is hidden from the Tab order and from screen

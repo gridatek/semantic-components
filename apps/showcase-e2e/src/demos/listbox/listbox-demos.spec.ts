@@ -133,6 +133,15 @@ test('Deselectable: pressed again, not chosen', async ({ page }) => {
   await expect(picked(page)).toHaveText('None');
 });
 
+test('Deselectable: described by the text under it (aria-describedby)', async ({
+  page,
+}) => {
+  await open(page, 'deselectable-listbox');
+  await expect(list(page)).toHaveAccessibleDescription(
+    'Press the chosen one again to clear it.',
+  );
+});
+
 test('Groups: named groups; a range crosses them', async ({ page }) => {
   await open(page, 'groups-listbox');
   await expect(page.getByRole('group', { name: 'Fruits' })).toBeVisible();

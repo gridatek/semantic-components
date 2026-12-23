@@ -32,7 +32,13 @@ import { SiCheckIcon } from '@semantic-icons/lucide-icons';
   imports: [ScListbox, ScListboxItem, ScListboxItemIndicator, SiCheckIcon],
   template: \`
     <div class="grid w-56 gap-2">
-      <div scListbox deselectable aria-label="Framework" [(value)]="framework">
+      <div
+        scListbox
+        deselectable
+        aria-label="Framework"
+        aria-describedby="framework-help"
+        [(value)]="framework"
+      >
         @for (item of items; track item.value) {
           <div scListboxItem [value]="item.value">
             {{ item.label }}
@@ -40,6 +46,9 @@ import { SiCheckIcon } from '@semantic-icons/lucide-icons';
           </div>
         }
       </div>
+      <p id="framework-help" class="text-muted-foreground text-sm">
+        Press the chosen one again to clear it.
+      </p>
       <p class="text-muted-foreground text-sm" data-testid="picked">
         {{ framework() ?? 'None' }}
       </p>

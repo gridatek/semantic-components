@@ -82,7 +82,7 @@ Methods and state: `insert(content, at?)` (`'caret'`, `'end'` or an offset; retu
 
 ### ScTokenInputEditor — `div[scTokenInputEditor]`
 
-`role="textbox"`, `aria-multiline`; named by its field's label or `aria-label`. Input `placeholder` (shown while empty, `aria-placeholder`). With a Trigger Menu: `aria-autocomplete="list"`, `aria-controls` and `aria-activedescendant` while the list shows. The style's textarea look.
+`role="textbox"`, `aria-multiline`; named by its field's label or `aria-label`, described by its field's description and errors or `aria-describedby`. Input `placeholder` (shown while empty, `aria-placeholder`). With a Trigger Menu: `aria-autocomplete="list"`, `aria-controls` and `aria-activedescendant` while the list shows. The style's textarea look.
 
 ### ScTokenInputToken — `ng-template[scTokenInputToken]`
 

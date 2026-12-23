@@ -170,8 +170,9 @@ import { TokenInputUsageDemoContainer } from './demos/token-input-usage-demo-con
         <ul class="list-disc space-y-2 ps-6">
           <li>
             The editor is a multi-line textbox, named by its field&apos;s label
-            or <code scTypeset>aria-label</code>; spellcheck and input methods
-            work as in any text field.
+            or <code scTypeset>aria-label</code>, described by its description
+            or <code scTypeset>aria-describedby</code>; spellcheck and input
+            methods work as in any text field.
           </li>
           <li>
             A token reads as what its template writes: its label, and its kind

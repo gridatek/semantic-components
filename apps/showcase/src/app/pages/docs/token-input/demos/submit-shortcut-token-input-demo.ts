@@ -22,10 +22,11 @@ import {
         <div
           scTokenInputEditor
           aria-label="Comment"
+          aria-describedby="comment-help"
           placeholder="Write a comment…"
         ></div>
       </div>
-      <p class="text-muted-foreground text-sm">
+      <p id="comment-help" class="text-muted-foreground text-sm">
         <kbd scKbd>Ctrl + Enter</kbd> sends.
       </p>
       @if (sent()) {

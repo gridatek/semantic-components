@@ -49,6 +49,7 @@ export class ScComboboxInput {
   private readonly inChips = !!inject(ScComboboxChips, { optional: true });
 
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly ariaDescribedByInput = input('', { alias: 'aria-describedby' });
 
   private readonly class = computed(() =>
     cn(this.inChips && this.styles.chipsInput, this.classInput()),
@@ -56,6 +57,20 @@ export class ScComboboxInput {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    const field = inject(SC_FIELD, { optional: true });
+    const scInput = inject(ScInput, { optional: true, self: true });
+
+    // Described by you, or by its field: through the scInput on the same
+    // input, or by hand without one (after chips).
+    if (!scInput) {
+      effect((onCleanup) => {
+        const description =
+          this.ariaDescribedByInput() || field?.descriptionIds().join(' ');
+        if (!description) return;
+        this.element.setAttribute('aria-describedby', description);
+        onCleanup(() => this.element.removeAttribute('aria-describedby'));
+      });
+    }
 
     if (this.inPopup) {
       // Always open: the popup it is in is what opens and closes.
@@ -94,7 +109,6 @@ export class ScComboboxInput {
 
     // Invalid, from the root's form field: through the scInput on the same
     // input (it writes aria-invalid), or by hand without one (after chips).
-    const scInput = inject(ScInput, { optional: true, self: true });
     if (scInput) {
       bindInput(scInput.invalid, this.root.invalid);
       bindInput(scInput.touched, this.root.touched);
@@ -104,17 +118,10 @@ export class ScComboboxInput {
     effect(() => this.setAttribute('aria-required', this.root.required()));
 
     // In a field, after the chips (no scInput there): the field's id, for its
-    // label, and its description.
-    const field = inject(SC_FIELD, { optional: true });
+    // label.
     if (field && !scInput) {
       effect(() => {
         this.element.id = field.id();
-        const description = field.descriptionIds().join(' ');
-        if (description) {
-          this.element.setAttribute('aria-describedby', description);
-        } else {
-          this.element.removeAttribute('aria-describedby');
-        }
       });
     }
   }

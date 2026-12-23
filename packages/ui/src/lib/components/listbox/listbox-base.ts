@@ -57,6 +57,7 @@ export abstract class ScListboxBase<T> {
   readonly classInput = input<string>('', { alias: 'class' });
   readonly idInput = input('', { alias: 'id' });
   readonly labelledByInput = input('', { alias: 'aria-labelledby' });
+  readonly ariaDescribedByInput = input('', { alias: 'aria-describedby' });
   /**
    * `automatic`: the arrows, Home, End and typing select (with several, Ctrl
    * adds); `manual`: they only move — Space, Enter or a click selects. One
@@ -100,7 +101,10 @@ export abstract class ScListboxBase<T> {
       (this.field && !this.ariaLabel ? `${this.field.id()}-label` : null),
   );
   private readonly describedBy = computed(
-    () => this.field?.descriptionIds().join(' ') || null,
+    () =>
+      this.ariaDescribedByInput() ||
+      this.field?.descriptionIds().join(' ') ||
+      null,
   );
 
   private readonly class = computed(() =>
