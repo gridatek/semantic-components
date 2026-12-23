@@ -31,23 +31,24 @@ import { ScFrame, ScMarquee, ScMarqueeContent } from '@semantic-components/ui';
   imports: [Dir, ScFrame, ScMarquee, ScMarqueeContent],
   template: \`
     <section
+      scMarquee
       dir="rtl"
       lang="ar"
+      aria-label="العناوين"
+      [speed]="80"
+      [gap]="24"
       scFrame
       size="xs"
-      aria-label="العناوين"
       class="bg-primary text-primary-foreground w-full py-2"
     >
-      <div scMarquee aria-label="العناوين" [speed]="80" [gap]="24">
-        <ng-template scMarqueeContent>
-          @for (headline of headlines; track headline) {
-            <span class="text-sm font-medium whitespace-nowrap">{{
-              headline
-            }}</span>
-            <span aria-hidden="true">•</span>
-          }
-        </ng-template>
-      </div>
+      <ng-template scMarqueeContent>
+        @for (headline of headlines; track headline) {
+          <span class="text-sm font-medium whitespace-nowrap">{{
+            headline
+          }}</span>
+          <span aria-hidden="true">•</span>
+        }
+      </ng-template>
     </section>
   \`,
   providers: [{ provide: LOCALE_ID, useValue: 'ar' }],

@@ -99,12 +99,23 @@ import { VerticalMarqueeDemoContainer } from './demos/vertical-marquee-demo-cont
             (Pause, Play).
           </li>
           <li>
-            With reduced motion it doesn&apos;t move: one copy, a row to scroll
-            (data-still).
+            Screen readers and <kbd scKbd>Tab</kbd> meet your content once.
           </li>
           <li>
-            Screen readers and <kbd scKbd>Tab</kbd> meet your content once; name
-            the region it is in.
+            Name it, with <code scTypeset>aria-label</code> or
+            <code scTypeset>aria-labelledby</code>: on a
+            <code scTypeset>section</code>, it is the region&apos;s name.
+          </li>
+          <li>
+            With reduced motion it doesn&apos;t move: one copy, a row to scroll
+            (data-still). While that row doesn&apos;t fit, it is a tab stop with
+            the marquee&apos;s name, scrolled by the arrow keys.
+          </li>
+          <li>
+            Only decoration, such as the page&apos;s title again:
+            <code scTypeset>decorative</code>. Screen readers and
+            <kbd scKbd>Tab</kbd> pass its content, and with reduced motion it is
+            cut, not a row to scroll.
           </li>
         </ul>
       </section>
@@ -138,11 +149,9 @@ export default class MarqueePage {
     imports:
       "import { ScMarquee, ScMarqueeContent, ScMarqueePause } from '@semantic-components/ui';",
     markup: [
-      '<section aria-label="Our users">',
-      '  <div scMarquee #logos="scMarquee">',
-      '    <ng-template scMarqueeContent>…your content, once…</ng-template>',
-      '    <button scMarqueePause>…Pause or Play, from logos.paused()…</button>',
-      '  </div>',
+      '<section scMarquee #logos="scMarquee" aria-label="Our users">',
+      '  <ng-template scMarqueeContent>…your content, once…</ng-template>',
+      '  <button scMarqueePause>…Pause or Play, from logos.paused()…</button>',
       '</section>',
     ].join('\n'),
   };
@@ -168,6 +177,19 @@ export default class MarqueePage {
   ];
 
   private readonly inputs: ApiInput[] = [
+    {
+      name: 'aria-label',
+      type: 'string',
+      default: "''",
+      description:
+        'Its name, and that of the row to scroll it becomes for reduced motion.',
+    },
+    {
+      name: 'aria-labelledby',
+      type: 'string',
+      default: "''",
+      description: 'The same, by the ids of the texts that name it.',
+    },
     {
       name: 'direction',
       type: "'start' | 'end' | 'left' | 'right' | 'up' | 'down'",
@@ -198,6 +220,13 @@ export default class MarqueePage {
       type: 'boolean',
       default: 'false',
       description: 'Its edges fade out.',
+    },
+    {
+      name: 'decorative',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Only decoration: screen readers and Tab pass its content; still, it is cut, not a row to scroll.',
     },
   ];
 }
