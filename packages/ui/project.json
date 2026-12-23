@@ -30,6 +30,13 @@
           "externalDependencies": ["eslint"]
         }
       ]
+    },
+    "check-node-imports": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "options": {
+        "command": "node scripts/check-node-imports.mjs"
+      }
     }
   }
 }

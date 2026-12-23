@@ -50,6 +50,9 @@ jobs:
       - name: Build
         run: npx nx affected -t build
 
+      - name: Node imports
+        run: npx nx affected -t check-node-imports
+
   # The e2e tests of the client-side apps, a job per group of Playwright
   # projects run side by side (the showcase's suite outgrew one job's 30
   # minutes): demos (two shards), pages, the styles two by two, the phones
