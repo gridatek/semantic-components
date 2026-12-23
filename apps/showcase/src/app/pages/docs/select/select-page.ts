@@ -164,7 +164,7 @@ export default class SelectPage {
       name: 'ScSelect',
       selector: 'div[scSelect]',
       description:
-        'The select: its value, bound with [formField] or [(value)]. It sets the width (its content’s by default, or a class): the trigger fills it, the list matches the trigger. In a field, named by the field’s label.',
+        'The select: its value, bound with [formField] or [(value)]. It sets the width (its content’s by default, or a class): the trigger fills it, the list matches the trigger. In a field, named by the field’s label. Shown invalid once touched: [formField] sets both, or your invalid and touched.',
       inputs: [
         {
           name: 'value',
