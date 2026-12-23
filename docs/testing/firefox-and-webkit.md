@@ -35,7 +35,7 @@ Rebuild after a change to the app; a change to a spec needs no rebuild. Playwrig
 ```sh
 podman run --rm --network host --ipc host --userns keep-id --security-opt label=disable \
   -v $PWD:$PWD -w $PWD/apps/showcase-e2e -e ALL_BROWSERS=1 -e HOME=/tmp \
-  mcr.microsoft.com/playwright:v1.64.1-noble \
+  mcr.microsoft.com/playwright:v1.66.1-noble \
   npx playwright test src/demos/foo/ --project=demos-webkit --workers=2 --retries=0 --reporter=line
 # SSR: add -e SSR=1
 ```
