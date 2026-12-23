@@ -53,7 +53,7 @@ const SIDES = [
     SiChevronsRightIcon,
   ],
   template: `
-    <form [formRoot]="roleForm" class="grid w-full max-w-2xl gap-3">
+    <form [formRoot]="roleForm" class="grid w-full max-w-2xl grid-cols-1 gap-3">
       <p id="role-label" class="text-sm font-medium">
         Permissions for the role
       </p>
