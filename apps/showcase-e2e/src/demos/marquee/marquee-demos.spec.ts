@@ -179,16 +179,22 @@ test.describe('Reduced motion', () => {
     }).toPass();
   });
 
-  test('a name bound as an attribute counts too: what scrolls has it', async ({
+  test('a name bound as an attribute is kept, and what scrolls has it too', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 500, height: 720 });
     await page.goto(demo('speed'));
     // `[attr.aria-label]`, which is not the marquee's input.
     await expect(
+      page.getByRole('region', { name: 'Long content' }),
+    ).toBeVisible();
+    await expect(
       page.getByRole('group', { name: 'Long content' }),
     ).toHaveAttribute('tabindex', '0');
     // The short one fits.
+    await expect(
+      page.getByRole('region', { name: 'Short content' }),
+    ).toBeVisible();
     await expect(page.getByRole('group')).toHaveCount(1);
   });
 

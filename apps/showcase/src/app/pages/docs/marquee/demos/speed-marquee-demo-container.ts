@@ -28,7 +28,7 @@ import { ScFrame, ScMarquee, ScMarqueeContent } from '@semantic-components/ui';
   template: \`
     <div class="w-full space-y-3">
       @for (row of rows; track row.name) {
-        <div
+        <section
           scMarquee
           [attr.aria-label]="row.name"
           [speed]="40"
@@ -41,7 +41,7 @@ import { ScFrame, ScMarquee, ScMarqueeContent } from '@semantic-components/ui';
               <span class="text-sm whitespace-nowrap">{{ word }}</span>
             }
           </ng-template>
-        </div>
+        </section>
       }
     </div>
   \`,
