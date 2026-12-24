@@ -156,6 +156,7 @@ test('In a form: required; marked once closed; booked', async ({ page }) => {
   await page.goto(demo('form'));
   await page.getByRole('button', { name: 'Book' }).click();
   await expect(page.getByRole('alert')).toHaveText('Pick your arrival.');
+  await expect(trigger(page)).toBeFocused();
   await expect(trigger(page)).toHaveAttribute('aria-invalid', 'true');
   await page.getByLabel('Arrival').click();
   await day(page, '2026-10-28').click();

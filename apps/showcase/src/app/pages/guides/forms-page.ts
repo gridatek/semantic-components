@@ -94,8 +94,11 @@ import { TocHeading } from '../../components/toc/toc-heading';
           Bind the form to
           <code scTypeset>&lt;form [formRoot]&gt;</code>
           and give it a submission action: on submit, every field is marked
-          touched, the first invalid control takes the focus, and your action
-          runs only once the form is valid.
+          touched, and your action runs only once the form is valid. Invalid,
+          <code scTypeset>onInvalid</code>
+          runs instead: put the focus on the first field to correct with
+          <code scTypeset>focusBoundControl()</code>, which every control takes
+          — a date picker on its trigger, a code on its first empty digit.
         </p>
         <app-doc-code [code]="submitCode" language="angular-ts" />
       </section>
@@ -141,6 +144,8 @@ readonly profileForm = form(this.profile, (path) => {
   private readonly submitCode = `readonly profileForm = form(this.profile, schema, {
   submission: {
     action: async () => this.api.save(this.profile()),
+    onInvalid: (form) =>
+      form().errorSummary()[0]?.fieldTree().focusBoundControl(),
   },
 });
 

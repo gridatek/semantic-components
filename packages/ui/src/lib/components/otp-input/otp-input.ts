@@ -211,8 +211,14 @@ export class ScOtpInput implements FormValueControl<string> {
     this.value.set(value.slice(0, index) + value.slice(index + 1));
   }
 
-  focusInput(index: number): void {
-    this.inputs()[index]?.focus();
+  focusInput(index: number, options?: FocusOptions): void {
+    this.inputs()[index]?.focus(options);
+  }
+
+  /** Focuses the first empty input, or the last — Signal Forms does, to show an invalid field. */
+  focus(options?: FocusOptions): void {
+    const empty = this.firstEmptyIndex();
+    this.focusInput(empty === -1 ? this.length() - 1 : empty, options);
   }
 
   private onFocusOut(event: FocusEvent): void {

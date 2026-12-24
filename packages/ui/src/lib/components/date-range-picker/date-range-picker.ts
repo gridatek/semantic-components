@@ -46,6 +46,9 @@ import { ScDateRangePickerTrigger } from './date-range-picker-trigger';
 export class ScDateRangePicker
   implements FormValueControl<ScCalendarRange | null>, ScDateInputHost
 {
+  private readonly element =
+    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
   readonly classInput = input<string>('', { alias: 'class' });
   /** The range: `[formField]` or `[(value)]` — `{ from, to }`, or `null`. */
   readonly value = model<ScCalendarRange | null>(null);
@@ -162,6 +165,17 @@ export class ScDateRangePicker
       (!max || Temporal.PlainDate.compare(date, max) <= 0) &&
       !this.unavailable()(date)
     );
+  }
+
+  /**
+   * Focuses the typed date's first part, or the trigger — Signal Forms does,
+   * to show an invalid field.
+   */
+  focus(options?: FocusOptions): void {
+    const typed = this.element.querySelector<HTMLElement>(
+      'input:not(:disabled)',
+    );
+    (typed ?? this.trigger()?.nativeElement)?.focus(options);
   }
 
   private close(): void {

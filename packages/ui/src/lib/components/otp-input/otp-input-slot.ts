@@ -89,8 +89,8 @@ export class ScOtpInputSlot {
     ),
   );
 
-  focus(): void {
-    this.element.focus();
+  focus(options?: FocusOptions): void {
+    this.element.focus(options);
   }
 
   /** In order: focus goes to the first empty input, if it is before this one. */

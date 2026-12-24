@@ -1,6 +1,7 @@
 import {
   DOCUMENT,
   Directive,
+  ElementRef,
   HostAttributeToken,
   booleanAttribute,
   computed,
@@ -76,6 +77,8 @@ const BLACK: ScColorValues = {
 })
 export class ScColorPicker implements FormValueControl<string> {
   private readonly document = inject(DOCUMENT);
+  private readonly element =
+    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly field = ɵregisterFieldControl();
   private readonly ariaLabel = inject(new HostAttributeToken('aria-label'), {
     optional: true,
@@ -168,6 +171,15 @@ export class ScColorPicker implements FormValueControl<string> {
         if (this.value()) this.write();
       });
     });
+  }
+
+  /** Focuses its first control — Signal Forms does, to show an invalid field. */
+  focus(options?: FocusOptions): void {
+    this.element
+      .querySelector<HTMLElement>(
+        '[tabindex="0"], input:not(:disabled), button:not(:disabled, [tabindex="-1"])',
+      )
+      ?.focus(options);
   }
 
   /** A channel's value, in its units. */

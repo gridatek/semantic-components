@@ -6,7 +6,7 @@ A range of days — picked in a calendar (the start, then the end), typed in a [
 
 ```
 div[scDateRangePicker] ([(value)] / [formField], format, minDate, maxDate, unavailable, closeOnPick, confirm, disabled)
-│  hasValue() · draft() · canApply() · days() · nights() · pick(value) · apply() · cancel() · canPick(date)
+│  hasValue() · draft() · canApply() · days() · nights() · pick(value) · apply() · cancel() · canPick(date) · focus()
 └── div[scPopoverProvider]
     ├── button[scInputButton][scDateRangePickerTrigger]  — alone: your button, your icon and the value as written
     │   (or div[scInputGroup] > div[scDateRangeInput] + an icon trigger — typed)
@@ -43,4 +43,4 @@ The same in every picker: each pick moves on to the next part (the start to the 
 
 - The trigger: `aria-haspopup="dialog"`, `aria-expanded`, `aria-invalid` alone; an icon trigger needs an `sr-only` name.
 - The presets are a group you name; the duration is a polite live region.
-- Closing puts focus back on the trigger.
+- Closing puts focus back on the trigger. `focus()` (Signal Forms' `focusBoundControl()`) goes to it too, or to the typed range's first part.

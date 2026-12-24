@@ -34,6 +34,8 @@ The label, description and errors go round the row, in a `scField` — as Base U
 
 Typing moves on, Backspace back, Delete clears; Left and Right move (mirrored right to left — the input's own direction, a `dir="rtl"` section too), Home and End to the ends; focus goes to the first empty input. A pasted or SMS-autofilled code fills them all.
 
+`focus()` — Signal Forms' `focusBoundControl()`, to show an invalid code — goes to the first empty input, or the last once all are filled.
+
 Left out (Base UI): `autoSubmit`, `form` / `name` — native forms; Signal Forms only.
 
 Between chunks, the library's Separator with your icon in it: `<div scSeparator><svg siMinusIcon></svg></div>` (a dot, a slash: yours). Left empty, the OTP input draws it as a short dash (`*:data-[slot=separator]:empty:`). No separator part of its own.

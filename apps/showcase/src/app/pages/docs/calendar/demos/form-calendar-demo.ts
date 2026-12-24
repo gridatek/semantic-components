@@ -74,6 +74,8 @@ export class FormCalendarDemo {
     (s) => required(s.day, { message: 'Pick a day.' }),
     {
       submission: {
+        // To the field to correct.
+        onInvalid: (form) => form().focusBoundControl(),
         action: async () => {
           const day = this.model().day;
           if (day instanceof Temporal.PlainDate)

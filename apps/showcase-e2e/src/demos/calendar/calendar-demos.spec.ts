@@ -199,6 +199,8 @@ test('In a form: required, then booked', async ({ page }) => {
   await page.goto(demo('form'));
   await page.getByRole('button', { name: 'Book' }).click();
   await expect(page.getByRole('alert')).toHaveText('Pick a day.');
+  // Today: the day with the tab stop.
+  await expect(day(page, '2026-10-22')).toBeFocused();
   await expect(page.locator('[data-slot="calendar"]')).toHaveAttribute(
     'data-invalid',
   );

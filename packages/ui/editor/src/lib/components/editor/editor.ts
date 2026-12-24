@@ -185,6 +185,13 @@ export class ScEditor implements FormValueControl<ScEditorValue> {
     return !!editor && this.editable() && command(editor.can().chain()).run();
   }
 
+  /** Focuses the document — Signal Forms does, to show an invalid field. */
+  focus(options?: FocusOptions): void {
+    this.editorInstance()?.commands.focus(null, {
+      scrollIntoView: !options?.preventScroll,
+    });
+  }
+
   /** Runs a command on the document, focused (when it can be edited). */
   run(command: ScEditorChainCommand): void {
     const editor = this.editorInstance();

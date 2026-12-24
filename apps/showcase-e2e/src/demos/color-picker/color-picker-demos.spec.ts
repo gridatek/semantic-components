@@ -168,7 +168,8 @@ test('Form: required, a colour picked, saved', async ({ page }) => {
   await open(page, 'form-color-picker');
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByRole('alert')).toHaveText('Pick a color.');
-  await focus(page.getByRole('slider', { name: 'Color' }));
+  // Its first control has the focus.
+  await expect(page.getByRole('slider', { name: 'Color' })).toBeFocused();
   await press(page, 'End');
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByRole('status')).toHaveText(/^Saved #/);
