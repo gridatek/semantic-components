@@ -129,6 +129,23 @@ test('Speed: short and long content, the same pace', async ({ page }) => {
 test.describe('Reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
+  test('nothing to pause: no pause button, until it moves again', async ({
+    page,
+  }) => {
+    await page.goto('/demos/marquee/marquee-usage-demo');
+    await expect(page.locator('[data-slot="marquee"]')).toHaveAttribute(
+      'data-still',
+      'true',
+    );
+    const button = page.locator('[data-slot="marquee-pause"]');
+    await expect(button).toHaveCount(1);
+    await expect(button).toBeHidden();
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expect(button).toBeVisible();
+    await button.click();
+    await expect.poll(() => motion(page)).toBe('paused');
+  });
+
   test('still: one copy, a row to scroll', async ({ page }) => {
     await page.goto(demo('testimonials'));
     await expect(page.locator('[data-slot="marquee"]').first()).toHaveAttribute(

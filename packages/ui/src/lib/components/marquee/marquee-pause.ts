@@ -8,7 +8,8 @@ import { ScMarquee } from './marquee';
 /**
  * Stops and starts the marquee — the way to pause moving content (WCAG
  * 2.2.2). Put it in the marquee; write its icon and its name from
- * `marquee.paused()` ("Pause" / "Play").
+ * `marquee.paused()` ("Pause" / "Play"). Not there for reduced motion: the
+ * marquee does not move.
  */
 @Directive({
   selector: 'button[scMarqueePause]',
@@ -31,6 +32,8 @@ export class ScMarqueePause {
   private readonly class = computed(() =>
     cn(
       this.buttonStyles({ variant: this.variant(), size: this.size() }),
+      // The marquee stands still: nothing to pause.
+      'motion-reduce:hidden',
       this.classInput(),
     ),
   );

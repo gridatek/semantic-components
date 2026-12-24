@@ -7,7 +7,7 @@ Your content written once and repeated to fill, at a speed in pixels a second, i
 ```
 [scMarquee] (direction: start | end | left | right | up | down · speed — px/s · gap — px · paused — two-way · fade)
 ├── <ng-template scMarqueeContent> — your content, written once
-└── button[scMarqueePause]          — pause / play, beside the content
+└── button[scMarqueePause]          — pause / play, beside the content (not there for reduced motion: nothing moves)
 ```
 
 ## Usage

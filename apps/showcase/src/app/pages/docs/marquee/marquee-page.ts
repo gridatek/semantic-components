@@ -94,7 +94,8 @@ import { VerticalMarqueeDemoContainer } from './demos/vertical-marquee-demo-cont
           <li>
             The pause button stops it (WCAG 2.2.2); write its name from
             <code scTypeset>paused()</code>
-            (Pause, Play).
+            (Pause, Play). With reduced motion it isn&apos;t there: nothing
+            moves.
           </li>
           <li>
             With reduced motion it doesn&apos;t move: one copy, a row to scroll
@@ -160,7 +161,7 @@ export default class MarqueePage {
       name: 'ScMarqueePause',
       selector: 'button[scMarqueePause]',
       description:
-        'Pauses and plays it: the style’s button (outline, icon-sm). Write its icon and name from paused().',
+        'Pauses and plays it: the style’s button (outline, icon-sm). Write its icon and name from paused(). Not there for reduced motion.',
     },
   ];
 
