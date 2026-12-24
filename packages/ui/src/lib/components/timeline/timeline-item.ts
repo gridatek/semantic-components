@@ -26,7 +26,7 @@ export type ScTimelineStatus = 'complete' | 'current' | 'upcoming' | 'failed';
     '[attr.role]': 'timeline.feed() ? "article" : "listitem"',
     '[attr.tabindex]': 'timeline.tabStop() === value() ? 0 : -1',
     '[attr.aria-current]': 'status() === "current" ? "step" : null',
-    '[attr.aria-labelledby]': 'titleId()',
+    '[attr.aria-labelledby]': 'labelledByInput() || titleId()',
     '[attr.aria-describedby]': 'describedBy()',
     '[attr.aria-posinset]': 'timeline.feed() ? index() + 1 : null',
     '[attr.aria-setsize]': 'timeline.feed() ? timeline.entries().length : null',
@@ -51,6 +51,7 @@ export class ScTimelineItem {
   private readonly styles = injectStyle().timeline;
 
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
   /** Names the event for `focus(value)`. */
   readonly value = input(inject(_IdGenerator).getId('sc-timeline-item-'));
   /** Where it is in a process; none for a plain event. */

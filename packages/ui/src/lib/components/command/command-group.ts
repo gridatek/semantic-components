@@ -12,7 +12,7 @@ import { ScCommand } from './command';
   host: {
     'data-slot': 'command-group',
     role: 'group',
-    '[attr.aria-labelledby]': 'labelId()',
+    '[attr.aria-labelledby]': 'labelledByInput() || labelId()',
     '[attr.hidden]': 'shown() ? null : ""',
     '[class]': 'class()',
   },
@@ -22,6 +22,7 @@ export class ScCommandGroup {
   private readonly command = inject(ScCommand);
 
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
 
   /** Its label's id. */
   readonly labelId = signal<string | null>(null);

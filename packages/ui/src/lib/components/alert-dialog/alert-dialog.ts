@@ -17,7 +17,7 @@ import { ScAlertDialogProvider } from './alert-dialog-provider';
   host: {
     role: 'alertdialog',
     'aria-modal': 'true',
-    '[attr.aria-labelledby]': 'titleId',
+    '[attr.aria-labelledby]': 'labelledByInput() || titleId',
     '[attr.aria-describedby]': 'descriptionId',
     '[attr.data-size]': 'size()',
     '[attr.dir]': 'direction',
@@ -37,6 +37,7 @@ export class ScAlertDialog {
   private readonly direction = this.alertDialogProvider.direction();
   private readonly lang = this.alertDialogProvider.lang();
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
   readonly size = input<'default' | 'sm'>('default');
 
   private readonly dialogId = inject(_IdGenerator).getId('sc-alert-dialog-');

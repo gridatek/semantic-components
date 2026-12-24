@@ -62,7 +62,8 @@ import { StepsProgressDemoContainer } from './demos/steps-progress-demo-containe
         <ul class="list-disc space-y-2 ps-6">
           <li>
             A progressbar (role=&quot;progressbar&quot;, aria-valuenow, -min,
-            -max), named by its label — or aria-label without one.
+            -max), named by its label. Without one, by a text beside it
+            (aria-labelledby with its id) or aria-label.
           </li>
           <li>
             The value as text is read too (aria-valuetext): &quot;3 of 5

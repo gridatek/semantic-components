@@ -38,7 +38,7 @@ import { ScNativeDialogProvider } from './native-dialog-provider';
     </div>
   `,
   host: {
-    '[attr.aria-labelledby]': 'titleId',
+    '[attr.aria-labelledby]': 'labelledByInput() || titleId',
     '[attr.aria-describedby]': 'descriptionId',
     // The browser's dialog box undone: the whole screen, transparent, no
     // backdrop of its own; the panel centred, the screen scrolling past it.
@@ -59,6 +59,7 @@ export class ScNativeDialog {
   private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
 
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
 
   private readonly dialogId = inject(_IdGenerator).getId('sc-native-dialog-');
   readonly titleId = `${this.dialogId}-title`;

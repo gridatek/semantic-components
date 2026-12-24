@@ -52,7 +52,7 @@ In the class they are `minInput` / `maxInput` (written `[min]` / `[max]`, as `cl
 ## Accessibility
 
 - Each thumb is a native range: Tab; the arrows by `step`, Page Up / Page Down by more, Home / End to the ends.
-- The consumer names each thumb (`aria-label`); in a field, the group is named by its label and each thumb is described by its description.
+- The consumer names each thumb (`aria-label`); in a field, the group is named by its label (or by your `aria-labelledby`) and each thumb is described by its description.
 - `format` reads the values out (`aria-valuetext`: "€200"). Invalid once touched (`aria-invalid` on both thumbs).
 
 ## Style

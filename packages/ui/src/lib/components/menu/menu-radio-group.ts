@@ -9,12 +9,13 @@ import { SC_MENU_GROUP } from './menu-context';
   providers: [{ provide: SC_MENU_GROUP, useExisting: ScMenuRadioGroup }],
   host: {
     role: 'group',
-    '[attr.aria-labelledby]': 'labelId()',
+    '[attr.aria-labelledby]': 'labelledByInput() || labelId()',
     '[class]': 'class()',
   },
 })
 export class ScMenuRadioGroup {
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
   /** The chosen item's value; `[(value)]`. */
   readonly value = model<string | null>(null);
   readonly labelId = signal<string | null>(null);

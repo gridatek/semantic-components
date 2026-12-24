@@ -33,7 +33,7 @@ const SETTLE =
     role: 'dialog',
     '[attr.aria-modal]': 'drawer.modal() === true ? "true" : null',
     '[id]': 'drawer.id',
-    '[attr.aria-labelledby]': 'drawer.titleId()',
+    '[attr.aria-labelledby]': 'labelledByInput() || drawer.titleId()',
     '[attr.aria-describedby]': 'drawer.descriptionId()',
     '[attr.data-swipe-direction]': 'drawer.physicalDirection()',
     '[attr.data-swipe-axis]': 'drawer.axis()',
@@ -63,6 +63,7 @@ export class ScDrawer {
   private readonly direction = this.drawer.direction();
   private readonly lang = this.drawer.lang();
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
 
   /** How far it has been dragged towards its edge (px; negative: away). */
   private readonly offset = signal(0);

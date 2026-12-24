@@ -21,7 +21,7 @@ import { ScDialogProvider } from './dialog-provider';
   host: {
     role: 'dialog',
     'aria-modal': 'true',
-    '[attr.aria-labelledby]': 'titleId',
+    '[attr.aria-labelledby]': 'labelledByInput() || titleId',
     '[attr.aria-describedby]': 'descriptionId',
     '[class]': 'class()',
     '[attr.dir]': 'direction',
@@ -39,6 +39,7 @@ export class ScDialog {
   private readonly direction = this.dialogProvider.direction();
   private readonly lang = this.dialogProvider.lang();
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
 
   private readonly dialogId = inject(_IdGenerator).getId('sc-dialog-');
 
