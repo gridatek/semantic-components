@@ -51,7 +51,7 @@ Common words for demos — use them as they fit:
 | Name · Email · Password · Phone    | الاسم · البريد الإلكتروني · كلمة المرور · الهاتف |
 | Notifications · Messages · Account | الإشعارات · الرسائل · الحساب                     |
 | Submit · Continue · Back · Done    | إرسال · متابعة · رجوع · تم                       |
-| Yes · No · OK                      | نعم · لا · حسنًا                                 |
-| Today · Yesterday · Tomorrow       | اليوم · أمس · غدًا                               |
+| Yes · No · OK                      | نعم · لا · حسنًا                                  |
+| Today · Yesterday · Tomorrow       | اليوم · أمس · غدًا                                |
 | A sentence                         | يمكنك تغيير هذه الإعدادات في أي وقت.             |
 | A description                      | سيتم إرسال رسالة تأكيد إلى بريدك الإلكتروني.     |

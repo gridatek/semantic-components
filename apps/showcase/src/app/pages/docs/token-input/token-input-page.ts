@@ -89,10 +89,10 @@ import { TokenInputUsageDemoContainer } from './demos/token-input-usage-demo-con
         <p>
           Text and tokens in order:
           <code scTypeset>(string | ScToken)[]</code>, a token
-          <code scTypeset>{{ tokenShape }}</code
-          >. As text — to copy, paste or send — each token is written by the
-          codec, by default <code scTypeset>{{ defaultCodec }}</code
-          >; <code scTypeset>tokenInputToText</code>,
+          <code scTypeset>{{ tokenShape }}</code>. As text — to copy, paste or
+          send — each token is written by the codec, by default
+          <code scTypeset>{{ defaultCodec }}</code>;
+          <code scTypeset>tokenInputToText</code>,
           <code scTypeset>tokenInputFromText</code> and
           <code scTypeset>tokenInputToLabel</code> turn a value into text and
           back. In a form, the value is the array: an empty one is not
