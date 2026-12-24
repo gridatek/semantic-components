@@ -17,7 +17,7 @@ The GitHub Actions workflow at `.github/workflows/publish.yml` handles the full 
 1. Go to **Actions** > **Publish to npm** > **Run workflow**
 2. The workflow will:
    - Install dependencies
-   - Build all libraries
+   - Build all libraries, and check that Node can load them
    - Bump all libraries to the next **minor** version
    - Publish all libraries to npm
    - Commit and push the version bump with a git tag
@@ -54,6 +54,17 @@ Push the version commit and tag:
 ```bash
 git push --follow-tags
 ```
+
+## How `@semantic-components/ui` Is Built
+
+It keeps one module per source file (`@nx/angular:ng-packagr-lite`), not one per entry point as `@nx/angular:package` would write. Bundlers split code by file, so what only lazy pages use stays with those pages. Built the other way, a small app's first load went from 430 kB to 534 kB.
+
+The relative imports have no extension, as in the sources. Bundlers complete them, but Node doesn't, and `ng test` loads npm packages with Node. So two targets follow the build:
+
+- `add-import-extensions` completes them in `dist/packages/ui`.
+- `check-node-imports` runs it, then loads every entry point in Node. CI runs it, and so does a release before it bumps the versions.
+
+`nx build ui` alone doesn't complete them: publish with `nx release`.
 
 ## Cross-Library Dependencies
 
