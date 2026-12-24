@@ -34,8 +34,7 @@ import { PackageManagerInstall } from '../package-manager-install/package-manage
   template: `
     <p class="text-muted-foreground">
       It has its own entry point,
-      <code scTypeset>{{ path() }}</code
-      >, built on
+      <code scTypeset>{{ path() }}</code>, built on
       <a
         [href]="href()"
         target="_blank"

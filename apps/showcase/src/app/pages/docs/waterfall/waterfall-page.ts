@@ -79,8 +79,8 @@ import { ZoomWaterfallDemoContainer } from './demos/zoom-waterfall-demo-containe
       <section class="space-y-4">
         <h2 scTypeset appToc>Spans and time</h2>
         <p>
-          A span is <code scTypeset>{{ itemShape }}</code
-          >, in milliseconds on a shared clock. Its bar is a share of the
+          A span is <code scTypeset>{{ itemShape }}</code>, in milliseconds on a
+          shared clock. Its bar is a share of the
           <code scTypeset>range</code>
           (by default, the first start to the last end) —
           <code scTypeset>--sc-waterfall-start</code>,

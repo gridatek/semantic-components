@@ -88,8 +88,8 @@ import { TriggerMenuUsageDemoContainer } from './demos/trigger-menu-usage-demo-c
         <h2 scTypeset appToc>Triggers</h2>
         <p>
           Each trigger is
-          <code scTypeset>{{ triggerShape }}</code
-          >. It opens after a space, a token or a line&apos;s start — or, with
+          <code scTypeset>{{ triggerShape }}</code>. It opens after a space, a
+          token or a line&apos;s start — or, with
           <code scTypeset>boundary: 'start'</code>, only at the start of a line.
           What follows it, up to a space, is the query: it filters the items by
           label and keywords, or is given to a loader. With an empty part, the

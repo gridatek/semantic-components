@@ -87,6 +87,16 @@ test.describe('Console clean', () => {
         // load. That file only — another media failure still counts.
         if (m.text().includes('Media resource data:video/mp4;base64,AAAA '))
           return;
+        // Firefox 162 warns of any stream whose `start` returns a promise, as
+        // pdf.js's do: nothing is wrong in the page. Fixed since (Mozilla's bug
+        // 2093538): this goes once Playwright's Firefox has the fix.
+        if (
+          path === '/docs/components/pdf-viewer' &&
+          m
+            .text()
+            .includes('The execution of microtasks on this page was reordered')
+        )
+          return;
         if (m.type() === 'warning' || m.type() === 'error')
           messages.push(`${m.type()}: ${m.text().split('\n')[0]}`);
       });
