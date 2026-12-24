@@ -1,11 +1,9 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { ScLink } from '@semantic-components/ui';
-import {
-  SiDribbbleIcon,
-  SiFacebookIcon,
-  SiGitHubIcon,
-  SiXIcon,
-} from '@semantic-icons/simple-icons';
+import { SiDribbbleIcon } from '@semantic-icons/simple-icons/dribbble-icon';
+import { SiFacebookIcon } from '@semantic-icons/simple-icons/facebook-icon';
+import { SiGitHubIcon } from '@semantic-icons/simple-icons/git-hub-icon';
+import { SiXIcon } from '@semantic-icons/simple-icons/x-icon';
 
 /**
  * The profile's links to its social networks. Apart from the page: X's icon

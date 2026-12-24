@@ -30,7 +30,7 @@ import {
   SiSearchIcon,
   SiXIcon,
 } from '@semantic-icons/lucide-icons';
-import { SiGitHubIcon } from '@semantic-icons/simple-icons';
+import { SiGitHubIcon } from '@semantic-icons/simple-icons/git-hub-icon';
 import { cn } from 'cn';
 import { docsPath } from '../../data/components';
 import { CommandPaletteService } from '../../services/command-palette-service';

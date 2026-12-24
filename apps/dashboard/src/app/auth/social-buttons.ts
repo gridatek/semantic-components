@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation, input } from '@angular/core';
 import { ScButton, ScSeparator } from '@semantic-components/ui';
 import { SiGlobeIcon } from '@semantic-icons/lucide-icons';
-import { SiGitHubIcon } from '@semantic-icons/simple-icons';
+import { SiGitHubIcon } from '@semantic-icons/simple-icons/git-hub-icon';
 
 /** Sign in with Google or GitHub, then "or". */
 @Component({
