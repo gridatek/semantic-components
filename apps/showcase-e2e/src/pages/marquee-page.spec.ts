@@ -15,6 +15,17 @@ test.describe('Marquee Page', () => {
     await expectNoA11yViolations(page);
   });
 
+  test('no axe violations with reduced motion: rows and columns to scroll', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/docs/components/marquee');
+    await expect(
+      page.locator('[data-slot="marquee"][data-still]').first(),
+    ).toBeVisible();
+    await expectNoA11yViolations(page);
+  });
+
   test('API reference: every part and the inputs', async ({ page }) => {
     await page.goto('/docs/components/marquee');
     await expect(

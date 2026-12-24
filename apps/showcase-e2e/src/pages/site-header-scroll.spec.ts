@@ -1,5 +1,5 @@
 import { expectNoA11yViolations } from '../axe';
-import { type Page, expect, test } from '../test';
+import { type Locator, type Page, expect, test } from '../test';
 
 // Headless Chromium hides scrollbars (Playwright's --hide-scrollbars): drawn
 // here, the page's takes room, and the bar would shift if that room went.
@@ -12,6 +12,15 @@ async function starsAnswered(page: Page) {
   );
 }
 
+/**
+ * The button at its size, before a click or a measure: the browser's build can
+ * draw the page before its styles, and the button then grows. A click waits
+ * for that by trying again, and from its fourth try Playwright scrolls the
+ * page a little.
+ */
+const settled = (button: Locator) =>
+  expect.poll(() => button.evaluate((b) => b.getAnimations().length)).toBe(0);
+
 test('the mobile menu over the page: the page behind does not scroll, its scrollbar gone, nothing shifts', async ({
   page,
 }) => {
@@ -22,6 +31,7 @@ test('the mobile menu over the page: the page behind does not scroll, its scroll
   // The page drawn: long enough to scroll.
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   const toggle = page.getByRole('button', { name: 'Open menu' });
+  await settled(toggle);
   const before = await toggle.boundingBox();
 
   await toggle.click();
@@ -57,7 +67,9 @@ test("the mobile menu lists the docs' pages, as the sidebar does, and scrolls in
   await page.setViewportSize({ width: 390, height: 700 });
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await page.getByRole('button', { name: 'Open menu' }).click();
+  const toggle = page.getByRole('button', { name: 'Open menu' });
+  await settled(toggle);
+  await toggle.click();
   const menu = page.locator('[data-slot=header-menu]');
   // The sidebar's groups, each a list named by its label.
   for (const group of ['Overview', 'Guides', 'Components', 'AI Elements'])

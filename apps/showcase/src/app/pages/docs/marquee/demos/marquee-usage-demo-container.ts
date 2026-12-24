@@ -41,30 +41,35 @@ import { SiPauseIcon, SiPlayIcon } from '@semantic-icons/lucide-icons';
     SiPlayIcon,
   ],
   template: \`
-    <section aria-label="Our users" class="w-full">
-      <div scMarquee #logos="scMarquee" fade [gap]="48">
-        <ng-template scMarqueeContent>
-          @for (brand of brands; track brand) {
-            <a
-              scLink
-              routerLink="."
-              [fragment]="brand"
-              class="text-muted-foreground hover:text-foreground text-xl font-semibold whitespace-nowrap no-underline"
-            >
-              {{ brand }}
-            </a>
-          }
-        </ng-template>
-        <button scMarqueePause>
-          @if (logos.paused()) {
-            <svg siPlayIcon></svg>
-            <span class="sr-only">Play</span>
-          } @else {
-            <svg siPauseIcon></svg>
-            <span class="sr-only">Pause</span>
-          }
-        </button>
-      </div>
+    <section
+      scMarquee
+      #logos="scMarquee"
+      aria-label="Our users"
+      fade
+      [gap]="48"
+      class="w-full"
+    >
+      <ng-template scMarqueeContent>
+        @for (brand of brands; track brand) {
+          <a
+            scLink
+            routerLink="."
+            [fragment]="brand"
+            class="text-muted-foreground hover:text-foreground text-xl font-semibold whitespace-nowrap no-underline"
+          >
+            {{ brand }}
+          </a>
+        }
+      </ng-template>
+      <button scMarqueePause>
+        @if (logos.paused()) {
+          <svg siPlayIcon></svg>
+          <span class="sr-only">Play</span>
+        } @else {
+          <svg siPauseIcon></svg>
+          <span class="sr-only">Pause</span>
+        }
+      </button>
     </section>
   \`,
   host: { class: 'flex w-full justify-center' },

@@ -1,3 +1,4 @@
+import { focus } from '../../interaction';
 import { type Page, expect, test } from '../../test';
 
 const demo = (name: string) => `/demos/marquee/${name}-marquee-demo`;
@@ -17,13 +18,17 @@ const motion = (page: Page, nth = 0) =>
     .locator('[data-slot="marquee-track"]')
     .nth(nth)
     .evaluate((track) => track.getAnimations()[0]?.playState ?? 'none');
-/** Its speed, in pixels a second: one loop's distance over its duration. */
+/**
+ * Its speed, in pixels a second: one loop's distance over its duration. 0
+ * until it has started.
+ */
 const speed = (page: Page, nth = 0) =>
   page
     .locator('[data-slot="marquee-track"]')
     .nth(nth)
     .evaluate((track) => {
-      const effect = track.getAnimations()[0]?.effect as KeyframeEffect;
+      const effect = track.getAnimations()[0]?.effect as KeyframeEffect | null;
+      if (!effect) return 0;
       const [from, to] = effect
         .getKeyframes()
         .map((frame) =>
@@ -32,13 +37,17 @@ const speed = (page: Page, nth = 0) =>
       return Math.abs(to - from) / (Number(effect.getTiming().duration) / 1000);
     });
 
-/** Which way a track moves: -1 to the left (or up), 1 to the right (or down). */
+/**
+ * Which way a track moves: -1 to the left (or up), 1 to the right (or down). 0
+ * until it has started.
+ */
 const way = (page: Page, nth = 0) =>
   page
     .locator('[data-slot="marquee-track"]')
     .nth(nth)
     .evaluate((track) => {
-      const effect = track.getAnimations()[0]?.effect as KeyframeEffect;
+      const effect = track.getAnimations()[0]?.effect as KeyframeEffect | null;
+      if (!effect) return 0;
       const [from, to] = effect
         .getKeyframes()
         .map((frame) =>
@@ -159,4 +168,154 @@ test.describe('Reduced motion', () => {
     // No motion at all.
     expect(await motion(page)).toBe('none');
   });
+
+  test('a row that does not fit: a named tab stop, the arrows scroll it', async ({
+    page,
+  }) => {
+    await page.goto(demo('testimonials'));
+    const first = page.getByRole('group', { name: 'First row' });
+    const second = page.getByRole('group', { name: 'Second row' });
+    await expect(first).toHaveAttribute('tabindex', '0');
+    await expect(second).toHaveAttribute('tabindex', '0');
+    // The name is what scrolls's alone: the marquee is a div, with no role.
+    await expect(page.locator('[data-slot="marquee"][aria-label]')).toHaveCount(
+      0,
+    );
+    await page.keyboard.press('Tab');
+    await expect(first).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(second).toBeFocused();
+    await expect(async () => {
+      await page.keyboard.press('ArrowRight');
+      expect(await second.evaluate((row) => row.scrollLeft)).toBeGreaterThan(0);
+    }).toPass();
+  });
+
+  test('a column that does not fit: the same, down', async ({ page }) => {
+    await page.goto(demo('vertical'));
+    // A section: its name, from its title (`aria-labelledby`), is the region's too.
+    await expect(page.getByRole('region', { name: 'Reviews' })).toBeVisible();
+    const column = page.getByRole('group', { name: 'Reviews' });
+    await expect(column).toHaveAttribute('tabindex', '0');
+    await focus(column);
+    await expect(async () => {
+      await page.keyboard.press('ArrowDown');
+      expect(await column.evaluate((c) => c.scrollTop)).toBeGreaterThan(0);
+    }).toPass();
+  });
+
+  test('a name bound as an attribute is kept, and what scrolls has it too', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 500, height: 720 });
+    await page.goto(demo('speed'));
+    // `[attr.aria-label]`, which is not the marquee's input.
+    await expect(
+      page.getByRole('region', { name: 'Long content' }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('group', { name: 'Long content' }),
+    ).toHaveAttribute('tabindex', '0');
+    // The short one fits.
+    await expect(
+      page.getByRole('region', { name: 'Short content' }),
+    ).toBeVisible();
+    await expect(page.getByRole('group')).toHaveCount(1);
+  });
+
+  test('a tab stop only while it does not fit: its place changes, then its content', async ({
+    page,
+  }) => {
+    await page.goto('/demos/marquee/marquee-usage-demo');
+    // A section too, named by `aria-label`.
+    await expect(page.getByRole('region', { name: 'Our users' })).toBeVisible();
+    const row = page.getByRole('group', { name: 'Our users' });
+    const viewport = page.locator('[data-slot="marquee-viewport"]');
+    await expect(viewport).toHaveCSS('overflow-x', 'auto');
+    // It fits.
+    await expect(row).toHaveCount(0);
+    await expect(viewport).not.toHaveAttribute('tabindex');
+    await page.setViewportSize({ width: 600, height: 720 });
+    await expect(row).toHaveAttribute('tabindex', '0');
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await expect(row).toHaveCount(0);
+    await expect(viewport).not.toHaveAttribute('tabindex');
+    // The same place, a longer content.
+    await page
+      .getByRole('link', { name: 'Acme' })
+      .evaluate((link) => (link.style.paddingInlineEnd = '1500px'));
+    await expect(row).toHaveAttribute('tabindex', '0');
+  });
+
+  test('the focus on it is seen: the ring is the marquee’s, whose edges do not fade', async ({
+    page,
+  }) => {
+    await page.goto(demo('testimonials'));
+    const marquee = page.locator('[data-slot="marquee"]').first();
+    await expect(page.getByRole('group', { name: 'First row' })).toBeVisible();
+    await expect(marquee).toHaveCSS('box-shadow', 'none');
+    await page.keyboard.press('Tab');
+    // The row fades at its edges: a mask, which would hide its own ring.
+    await expect(marquee).toHaveCSS('box-shadow', /3px/);
+    await expect(marquee).toHaveCSS('mask-image', 'none');
+  });
+
+  test('the focus on it is seen in high contrast mode too: an outline, as no shadow is drawn there', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ forcedColors: 'active' });
+    await page.goto(demo('testimonials'));
+    const marquee = page.locator('[data-slot="marquee"]').first();
+    await expect(page.getByRole('group', { name: 'First row' })).toBeVisible();
+    await expect(marquee).toHaveCSS('outline-style', 'none');
+    await page.keyboard.press('Tab');
+    await expect(marquee).toHaveCSS('outline-style', 'solid');
+    await expect(marquee).toHaveCSS('outline-width', '2px');
+  });
+
+  test('in motion again: no longer a tab stop, and it moves', async ({
+    page,
+  }) => {
+    await page.goto(demo('testimonials'));
+    await focus(page.getByRole('group', { name: 'First row' }));
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expect(page.getByRole('group')).toHaveCount(0);
+    await expect(
+      page.locator('[data-slot="marquee-viewport"]').first(),
+    ).not.toHaveAttribute('tabindex');
+    await expect.poll(() => motion(page)).toBe('running');
+  });
+
+  test('decorative: cut, not a row to scroll; Tab passes it', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 720 });
+    await page.goto(demo('decorative'));
+    const viewport = page.locator('[data-slot="marquee-viewport"]');
+    await expect(page.locator('[data-slot="marquee"]')).toHaveAttribute(
+      'data-still',
+      'true',
+    );
+    // It does not fit, all the same.
+    await expect
+      .poll(() => viewport.evaluate((v) => v.scrollWidth > v.clientWidth))
+      .toBe(true);
+    await expect(viewport).toHaveCSS('overflow-x', 'hidden');
+    await expect(viewport).not.toHaveAttribute('tabindex');
+    await expect(viewport).not.toHaveAttribute('role');
+    await page.keyboard.press('Tab');
+    await expect(viewport).not.toBeFocused();
+  });
+});
+
+test('Decorative: every copy out of reach, the first one too', async ({
+  page,
+}) => {
+  await page.goto(demo('decorative'));
+  const copies = page.locator('[data-slot="marquee-copy"]');
+  await expect.poll(() => copies.count()).toBeGreaterThan(1);
+  await expect(copies.and(page.locator('[inert]'))).toHaveCount(
+    await copies.count(),
+  );
+  await expect(copies.first()).toHaveAttribute('aria-hidden', 'true');
 });

@@ -13,9 +13,10 @@ import {
  * It looks once, when the app is stable after the part's first render: a
  * field's label and its control are tied a change detection later (the
  * control's id reaches the label's `for`), so looking right after the first
- * render warned about labelled controls. Internal.
+ * render warned about labelled controls. `isNamed`: for a part that knows
+ * better than its element (its name goes on an element inside it). Internal.
  */
-export function ɵwarnIfUnnamed(part: string): void {
+export function ɵwarnIfUnnamed(part: string, isNamed?: () => boolean): void {
   if (typeof ngDevMode === 'undefined' || !ngDevMode) return;
   const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   const app = inject(ApplicationRef);
@@ -27,13 +28,14 @@ export function ɵwarnIfUnnamed(part: string): void {
       const labels = (element as HTMLElement & { labels?: NodeList | null })
         .labels;
       const named =
-        !!element.getAttribute('aria-label')?.trim() ||
-        element.hasAttribute('aria-labelledby') ||
-        !!labels?.length ||
-        !!element.getAttribute('title')?.trim() ||
-        !!element.textContent?.trim() ||
-        // A named image or element inside names it too.
-        !!element.querySelector('img[alt]:not([alt=""]), [aria-label]');
+        isNamed?.() ??
+        (!!element.getAttribute('aria-label')?.trim() ||
+          element.hasAttribute('aria-labelledby') ||
+          !!labels?.length ||
+          !!element.getAttribute('title')?.trim() ||
+          !!element.textContent?.trim() ||
+          // A named image or element inside names it too.
+          !!element.querySelector('img[alt]:not([alt=""]), [aria-label]'));
       if (!named) {
         console.warn(
           `${part} has no name: give it aria-label or aria-labelledby.`,
