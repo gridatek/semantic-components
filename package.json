@@ -76,6 +76,7 @@
     "@angular-devkit/schematics": "22.3.2",
     "@angular/build": "22.3.2",
     "@angular/compiler-cli": "22.3.4",
+    "@angular/language-service": "22.3.4",
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@nx/angular": "24.1.1",
