@@ -104,6 +104,11 @@ test('Rename: an open item stays open while its trigger is swapped for an input,
 test('Rename: another item opened meanwhile closes it — one at a time', async ({
   page,
 }) => {
+  // Angular warns when a part that is gone is written to: the old trigger.
+  const warnings: string[] = [];
+  page.on('console', (message) => {
+    if (message.text().includes('NG0953')) warnings.push(message.text());
+  });
   await page.goto(demo('rename'));
   await trigger(page, 'Rename Kick-off').click();
   await expect(page.getByRole('textbox', { name: 'Name' })).toBeFocused();
@@ -117,6 +122,7 @@ test('Rename: another item opened meanwhile closes it — one at a time', async 
     'true',
   );
   await expect(shown(page)).toHaveText([/Two rounds/]);
+  expect(warnings).toEqual([]);
 });
 
 test('Keyboard: Enter toggles; the arrows move between the triggers', async ({

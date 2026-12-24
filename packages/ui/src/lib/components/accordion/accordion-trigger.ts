@@ -1,5 +1,5 @@
 import { AccordionPanel, AccordionTrigger } from '@angular/aria/accordion';
-import { Directive, computed, inject, input } from '@angular/core';
+import { DestroyRef, Directive, computed, inject, input } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
 import { SC_ACCORDION_ITEM } from './accordion-item-context';
@@ -41,6 +41,8 @@ export class ScAccordionTrigger extends AccordionTrigger {
 
   constructor() {
     super();
-    inject(SC_ACCORDION_ITEM).registerTrigger(this);
+    const item = inject(SC_ACCORDION_ITEM);
+    item.registerTrigger(this);
+    inject(DestroyRef).onDestroy(() => item.unregisterTrigger(this));
   }
 }

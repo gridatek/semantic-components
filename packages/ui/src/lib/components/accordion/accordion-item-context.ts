@@ -6,6 +6,7 @@ export interface ScAccordionItemContext {
   /** Open: its panel shows, its trigger there or not. */
   readonly open: Signal<boolean>;
   registerTrigger(trigger: AccordionTrigger): void;
+  unregisterTrigger(trigger: AccordionTrigger): void;
   registerPanel(panel: AccordionPanel): void;
 }
 

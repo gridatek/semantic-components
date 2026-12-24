@@ -97,6 +97,13 @@ export class ScAccordionItem implements ScAccordionItemContext {
     this.connect();
   }
 
+  /** Gone (its block closed): no longer written to. */
+  unregisterTrigger(trigger: AccordionTrigger): void {
+    this.trigger.update((current) =>
+      current === trigger ? undefined : current,
+    );
+  }
+
   registerPanel(panel: AccordionPanel): void {
     this.panel.set(panel);
     this.connect();
