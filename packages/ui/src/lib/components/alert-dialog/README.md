@@ -24,7 +24,7 @@ A modal dialog that asks for an answer before going on — to confirm, to cancel
 
 ## Anatomy
 
-Every part is a directive on your element. The dialog is in a template, rendered while it is open, over a backdrop; it is an `alertdialog`, named by its title and described by its description. Cancel and the action close it; do the work on the action's `(click)`, or follow `[(open)]`.
+Every part is a directive on your element. The dialog is in a template, rendered while it is open, over a backdrop; it is an `alertdialog`, named by its title (or yours: `aria-labelledby`) and described by its description. Cancel and the action close it; do the work on the action's `(click)`, or follow `[(open)]`.
 
 ```html
 <div scAlertDialogProvider [(open)]="open">

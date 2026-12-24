@@ -7,12 +7,13 @@ import { cn } from 'cn';
   host: {
     'data-slot': 'listbox-group',
     role: 'group',
-    '[attr.aria-labelledby]': 'labelId()',
+    '[attr.aria-labelledby]': 'labelledByInput() || labelId()',
     '[class]': 'class()',
   },
 })
 export class ScListboxGroup {
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
 
   /** Its label's id (`scListboxGroupLabel`). */
   readonly labelId = signal<string | null>(null);

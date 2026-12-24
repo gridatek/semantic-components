@@ -55,7 +55,7 @@ const BLACK: ScColorValues = {
  * value is a CSS colour — any goes in — written in `format` (by default as
  * its `space` writes it); a `[formField]`. `space` decides the channels the
  * parts edit (HSV, HSL, sRGB, OKLCH); `gamut` the colours it holds. A group:
- * name it (its field's label, or `aria-label`). `#picker="scColorPicker"`:
+ * name it (its field's label, `aria-labelledby` or `aria-label`). `#picker="scColorPicker"`:
  * `channel()`, `set()`, `setColor()`, `css()`, `pickFromScreen()`.
  */
 @Directive({
@@ -82,6 +82,7 @@ export class ScColorPicker implements FormValueControl<string> {
   });
 
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
   /** The colour, as CSS: two-way, or `[formField]`. Empty: none. */
   readonly value = model('');
   /** The channels the parts edit. */
@@ -117,8 +118,10 @@ export class ScColorPicker implements FormValueControl<string> {
     () => this.format() ?? SC_COLOR_SPACE_FORMAT[this.space()],
   );
 
-  private readonly labelledBy = computed(() =>
-    this.field && !this.ariaLabel ? `${this.field.id()}-label` : null,
+  private readonly labelledBy = computed(
+    () =>
+      this.labelledByInput() ||
+      (this.field && !this.ariaLabel ? `${this.field.id()}-label` : null),
   );
   private readonly class = computed(() => cn('block', this.classInput()));
 

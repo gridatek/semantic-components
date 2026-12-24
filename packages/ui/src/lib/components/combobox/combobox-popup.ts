@@ -41,7 +41,7 @@ import { ScComboboxListTemplate } from './combobox-list-template';
     '[attr.role]': 'withSearch() ? "dialog" : null',
     '[attr.aria-label]': 'withSearch() ? label() : null',
     '[attr.aria-labelledby]':
-      'withSearch() && !label() ? root.labelId() : null',
+      'labelledByInput() || (withSearch() && !label() ? root.labelId() : null)',
     '[attr.data-side]': 'root.side()',
     '[attr.data-empty]': 'root.rendered().length ? null : ""',
     '[animate.enter]': 'styles.popupEnter',
@@ -60,6 +60,7 @@ export class ScComboboxPopup {
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
   /** Its name as a dialog: its trigger's `aria-label`, or its field's label, when not given. */
   readonly ariaLabel = input<string | null>(null, { alias: 'aria-label' });
 

@@ -28,7 +28,7 @@ Indeterminate: leave `value` out (or `null`).
 A spinner that shows how far it is — a download: `spin` turns the arc while loading, the value still known (your text says it, screen readers hear it). Done, the full ring; with motion reduced, the arc to the value.
 
 ```html
-<div scProgress [value]="received()" aria-label="Downloading report.pdf" class="size-20">
+<div scProgress [value]="received()" aria-labelledby="file" class="size-20">
   <svg scProgressCircle [spin]="downloading()"></svg>
   <span scProgressValueText>{{ received() / 100 | percent }}</span>
 </div>
@@ -39,7 +39,7 @@ A spinner that shows how far it is — a download: `spin` turns the arc while lo
 | Part                    | What it does                                                                                                                                                                                                                                                                                                                           |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `div[scProgress]`       | `value` (`null`: indeterminate), `min` (0), `max` (100). `role="progressbar"`, `aria-valuemin/max/now` (no `now` while indeterminate), `data-state` (`indeterminate`, `loading`, `complete`). A bar's row (label, value text, track); a circle's box (`size-16` unless you size it). `exportAs: 'scProgress'`: `fraction()`, `state()` |
-| `[scProgressLabel]`     | Your label: the progress's name (`aria-labelledby`). Without one, give the progress an `aria-label`                                                                                                                                                                                                                                    |
+| `[scProgressLabel]`     | Your label: the progress's name (`aria-labelledby`). Without one, give the progress an `aria-labelledby` (a text beside it) or an `aria-label`                                                                                                                                                                                         |
 | `[scProgressValueText]` | Your value text: the progress's `aria-valuetext`. At the end of a bar's line; in a circle's middle                                                                                                                                                                                                                                     |
 | `div[scProgressTrack]`  | The bar's track                                                                                                                                                                                                                                                                                                                        |
 | `div[scProgressRange]`  | The bar's filled part, from the start of the line (the right in right-to-left); indeterminate, a segment sliding across                                                                                                                                                                                                                |
@@ -47,7 +47,7 @@ A spinner that shows how far it is — a download: `spin` turns the arc while lo
 
 ## Accessibility
 
-- Name every progress: a `scProgressLabel`, or `aria-label`.
+- Name every progress: a `scProgressLabel`, the id of a text beside it (`aria-labelledby`), or `aria-label`.
 - Your value text is read as its value — "3 of 5 steps" rather than a bare 60%.
 - The indeterminate animations stop when the user prefers reduced motion: the bar's segment rests in the middle, the circle's arc still.
 - The circle is drawn, not read (`aria-hidden`): the progress says it all.

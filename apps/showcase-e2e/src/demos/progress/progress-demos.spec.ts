@@ -124,7 +124,7 @@ test('Download: the ring turns while the percentage climbs', async ({
 }) => {
   await page.goto(demo('download'));
   const progress = page.getByRole('progressbar', {
-    name: 'Downloading report.pdf',
+    name: 'report.pdf',
   });
   const ring = progress.locator('svg');
   await expect(progress).toHaveAttribute('aria-valuetext', '0%');
@@ -148,7 +148,7 @@ test('Download: with motion reduced, the arc to the value', async ({
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(demo('download'));
   const progress = page.getByRole('progressbar', {
-    name: 'Downloading report.pdf',
+    name: 'report.pdf',
   });
   await page.getByRole('button', { name: 'Download' }).click();
   await expect

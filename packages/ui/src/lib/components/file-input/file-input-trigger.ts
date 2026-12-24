@@ -48,6 +48,7 @@ export class ScFileInputTrigger {
     inject<ElementRef<HTMLButtonElement>>(ElementRef).nativeElement;
 
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
   readonly ariaDescribedByInput = input('', { alias: 'aria-describedby' });
   readonly variant = input<ScButtonVariants['variant']>('outline');
   readonly size = input<ScButtonVariants['size']>('default');
@@ -62,6 +63,7 @@ export class ScFileInputTrigger {
     this.first() ? (this.field?.id() ?? this.ownId) : this.ownId,
   );
   private readonly labelledBy = computed(() => {
+    if (this.labelledByInput()) return this.labelledByInput();
     if (!this.first()) return null;
     const id = this.id();
     return !this.ariaLabel ? `${id}-label ${id}` : null;

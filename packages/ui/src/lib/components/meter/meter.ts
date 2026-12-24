@@ -20,7 +20,7 @@ export interface ScMeterValueLabelDetails {
  * A measurement within a known range — storage used, a quota, a score — a
  * bar filled to it (`role="meter"`). For a task getting done, a Progress. It
  * shows your value: no output, no busy state. Name it (`scMeterLabel`, or
- * `aria-label`). The value written as a percent of the range, or as `format`
+ * `aria-labelledby`, `aria-label`). The value written as a percent of the range, or as `format`
  * says, in the app's language (`LOCALE_ID`).
  */
 @Directive({
@@ -33,7 +33,7 @@ export interface ScMeterValueLabelDetails {
     '[attr.aria-valuemax]': 'max()',
     '[attr.aria-valuenow]': 'clamped()',
     '[attr.aria-valuetext]': 'valueText()',
-    '[attr.aria-labelledby]': 'labelId()',
+    '[attr.aria-labelledby]': 'labelledByInput() || labelId()',
     '[style.--sc-meter-value]': 'percent() + "%"',
     '[class]': 'class()',
   },
@@ -43,6 +43,7 @@ export class ScMeter {
   private readonly displayLocale = injectDisplayLocale();
 
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
   /** The reading. */
   readonly value = input.required<number>();
   readonly min = input(0);
