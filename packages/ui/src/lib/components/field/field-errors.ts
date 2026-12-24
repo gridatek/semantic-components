@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
-import { SC_FIELD } from './field';
+import { SC_FIELD } from './field-context';
 
 @Component({
   selector: '[scFieldErrors]',

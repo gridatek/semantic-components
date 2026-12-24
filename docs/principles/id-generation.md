@@ -144,7 +144,7 @@ Or override at the control level for full manual control:
 ## The SC_FIELD Token
 
 ```typescript
-// field.ts
+// field-context.ts
 export interface ScFieldContext {
   id: () => string;
 }
@@ -155,6 +155,8 @@ export const SC_FIELD = new InjectionToken<ScFieldContext>('SC_FIELD');
 A minimal interface with a single `id` method. Any field component that provides `SC_FIELD` automatically connects to `ScLabel`.
 
 Each field also provides its own specific token (e.g. `SC_PASSWORD`, `SC_NUMBER_GROUP`) for domain-specific children that need more than just `id`.
+
+Every control reads it, so it has a file of its own. Bundlers split code by file: beside `ScField`, a control in an app's first load would bring the field there, and signal forms with it, once a lazy page uses one. The field's index exports whole files (`export *`) for the same reason: an index that names an export stays in the bundle with all it exports. `npx nx check-first-load ui` checks it, in CI too.
 
 ## Implementing for New Field Components
 

@@ -1,24 +1,24 @@
 import { _IdGenerator } from '@angular/cdk/a11y';
 import {
-  DestroyRef,
   Directive,
   ElementRef,
-  InjectionToken,
-  Signal,
-  WritableSignal,
   computed,
   contentChild,
-  effect,
   inject,
   input,
   signal,
-  untracked,
 } from '@angular/core';
 import { FormField } from '@angular/forms/signals';
 import { type VariantProps, cva } from 'class-variance-authority';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
 import { ScFieldContentWrapper } from './field-content-wrapper';
+import {
+  SC_FIELD,
+  SC_FIELD_CHOICE,
+  type ScFieldContext,
+  type ScFieldCustomControl,
+} from './field-context';
 
 const fieldVariants = cva('', {
   variants: {
@@ -36,69 +36,6 @@ const fieldVariants = cva('', {
 });
 
 export type ScFieldVariants = VariantProps<typeof fieldVariants>;
-
-export interface ScFieldContext {
-  id: () => string;
-  descriptionIds: WritableSignal<string[]>;
-  formField: Signal<FormField<unknown> | undefined>;
-  /**
-   * The control that registered itself here (a Number Group): for a part of
-   * the field outside it — the scrub area around the label — to reach it.
-   */
-  control: WritableSignal<unknown>;
-  /**
-   * A custom control named by the field's label (`aria-labelledby`): a
-   * group, a listbox, a slider, a trigger. The label's `for` is its
-   * `labelFor` (a native element in it: a trigger button, a date's first
-   * part), or none; a click on the label focuses it.
-   */
-  customControl: WritableSignal<ScFieldCustomControl | null>;
-}
-
-/** A field's custom control (see `ScFieldContext.customControl`). */
-export interface ScFieldCustomControl {
-  element: HTMLElement;
-  /** The id of the native element the label's `for` points to, if any. */
-  labelFor: () => string | null;
-}
-
-export const SC_FIELD = new InjectionToken<ScFieldContext>('SC_FIELD');
-
-/**
- * Called in a custom control's constructor: in a field, registers its element
- * as the field's custom control — named by the field's label, which, clicked,
- * focuses it. `labelFor`: the id of a native element in it for the label's
- * `for` (a trigger button, a date's first part) — none for a group or a
- * listbox, which a `for` can't reach. `when`: only while it holds (a
- * combobox trigger beside an input, a date input that is a range's end, are
- * not the ones named). Returns the field.
- */
-export function ɵregisterFieldControl(
-  options: { when?: () => boolean; labelFor?: () => string | null } = {},
-): ScFieldContext | null {
-  const field = inject(SC_FIELD, { optional: true });
-  if (!field) return null;
-  const control: ScFieldCustomControl = {
-    element: inject<ElementRef<HTMLElement>>(ElementRef).nativeElement,
-    labelFor: options.labelFor ?? (() => null),
-  };
-  const release = () => {
-    if (untracked(field.customControl) === control)
-      field.customControl.set(null);
-  };
-  const when = options.when;
-  if (when)
-    effect(() => (when() ? field.customControl.set(control) : release()));
-  else field.customControl.set(control);
-  inject(DestroyRef).onDestroy(release);
-  return field;
-}
-
-/**
- * A checkbox, a radio or a switch: a horizontal field around one lays itself
- * out as a grid (the control at the start or the end, the text beside it).
- */
-export const SC_FIELD_CHOICE = new InjectionToken<unknown>('SC_FIELD_CHOICE');
 
 @Directive({
   selector: 'div[scField], label[scField]',
