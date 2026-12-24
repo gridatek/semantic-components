@@ -77,8 +77,12 @@ test('scrolled away while the page still starts: not pulled back to the section,
   // The mouse on the page's header: over a demo, its own list would scroll.
   await p.mouse.move(700, 28);
   await p.mouse.wheel(0, 300);
-  await p.mouse.wheel(0, -30_000);
-  await expect.poll(scrollY).toBe(0);
+  // To the top, however many turns it takes: Firefox on Linux goes no further
+  // than about a page a turn.
+  await expect(async () => {
+    await p.mouse.wheel(0, -30_000);
+    expect(await scrollY()).toBe(0);
+  }).toPass();
 
   await settled;
   await p.waitForLoadState('networkidle');
