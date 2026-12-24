@@ -1,6 +1,7 @@
 // Checks that Node can load the built packages, every entry point of them:
 // `ng test` leaves npm packages to Node. Angular's compiler is loaded first,
-// as the tests do: a library is published partly compiled.
+// as the tests do: a library is published partly compiled. Without Temporal,
+// which not every Node has: an app that shows no date never needs it.
 //
 //   npx nx check-node-imports ui
 import { readFileSync } from 'node:fs';
@@ -30,6 +31,7 @@ registerHooks({
 });
 
 await import('@angular/compiler');
+delete globalThis.Temporal;
 
 const entries = packages.flatMap(({ name, exports }) =>
   Object.keys(exports)
