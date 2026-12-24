@@ -88,6 +88,7 @@ const BREAKPOINT: Record<ScHeaderExpand, string> = {
         data-slot="header-menu"
         [id]="menuId"
         [class]="panelClass()"
+        [style.--sc-header-bottom]="bottom()"
         [animate.enter]="panelEnter()"
         [animate.leave]="panelLeave()"
       >
@@ -135,9 +136,9 @@ export class ScHeader implements ScNavigationMenuLinkHost {
 
   /**
    * The panel, under the bar. Over the page, as shadcn's: the bar's width and
-   * padding; all of the page below the bar (the window's height less the
-   * bar's, which is `100%` here), scrolling if its content is taller;
-   * see-through and blurred.
+   * padding; all of the page below the bar, down to the window's end
+   * (`bottom`; the bar's height, `100%` here, until it is measured),
+   * scrolling if its content is taller; see-through and blurred.
    */
   private readonly panelClass = computed(() =>
     cn(
@@ -145,7 +146,7 @@ export class ScHeader implements ScNavigationMenuLinkHost {
       // Pushing: a little room under the bar.
       !this.covers() && 'pt-2',
       this.covers() &&
-        'bg-background/90 backdrop-blur absolute inset-x-0 top-full px-4 md:px-6 h-[calc(100dvh-100%)] overflow-y-auto overscroll-contain',
+        'bg-background/90 backdrop-blur absolute inset-x-0 top-full px-4 md:px-6 h-[calc(100dvh-var(--sc-header-bottom,100%))] overflow-y-auto overscroll-contain',
       HIDDEN[this.expand()],
     ),
   );
@@ -161,6 +162,9 @@ export class ScHeader implements ScNavigationMenuLinkHost {
       ? 'animate-out fade-out-0 zoom-out-95 duration-100 motion-reduce:animate-none'
       : 'animate-out fade-out-0 slide-out-to-top-1 duration-200 motion-reduce:animate-none',
   );
+
+  /** Where the bar ends in the window, whatever stands above it: the menu over the page starts there. */
+  private readonly bottom = signal<string | null>(null);
 
   private readonly scrolledAway = signal(false);
   private readonly hidden = computed(
@@ -217,7 +221,19 @@ export class ScHeader implements ScNavigationMenuLinkHost {
         const now = parseFloat(window.getComputedStyle(root)[side]) || 0;
         root.style[side] = `${now + lost}px`;
       }
+      // The page stays put: where the bar ends changes only with the window,
+      // or as the bar slides back in.
+      const measure = () => {
+        const { top } = element.getBoundingClientRect();
+        const { clientTop, clientHeight } = element;
+        this.bottom.set(`${top + clientTop + clientHeight}px`);
+      };
+      measure();
+      window?.addEventListener('resize', measure);
+      element.addEventListener('transitionend', measure);
       onCleanup(() => {
+        window?.removeEventListener('resize', measure);
+        element.removeEventListener('transitionend', measure);
         root.style.overflow = overflow;
         root.style.scrollbarGutter = scrollbarGutter;
         root.style[side] = padding;

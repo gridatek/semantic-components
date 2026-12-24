@@ -176,7 +176,7 @@ export default class HeaderPage {
       name: 'ScHeaderMobileMenu',
       selector: 'ng-template[scHeaderMobileMenu]',
       description:
-        "The menu's content — a named nav with its links (scNavigationMenuLink: the Navigation Menu's link, with its states; following one closes the menu), any actions — rendered by the header while open, in its panel: over the page below the bar, see-through and blurred, opening at once, fading out in 100ms — or, with the header's mobileMenu set to 'push', pushing the page down. No class: the template has no element; style the content you put in it.",
+        "The menu's content — a named nav with its links (scNavigationMenuLink: the Navigation Menu's link, with its states; following one closes the menu), any actions — rendered by the header while open, in its panel: over the page below the bar, down to the window's end whatever stands above the bar, see-through and blurred, opening at once, fading out in 100ms — or, with the header's mobileMenu set to 'push', pushing the page down. No class: the template has no element; style the content you put in it.",
     },
   ];
 }
