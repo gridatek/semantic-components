@@ -54,7 +54,7 @@ import {
   SiMinusIcon,
   SiPlusIcon,
   SiShoppingCartIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
 } from '@semantic-icons/lucide-icons';
 import { thumbOf } from '../../data/products';
 import { PageHeader } from '../../layout/page-header';
@@ -110,7 +110,7 @@ import { CartStore } from './shop-store';
     SiMinusIcon,
     SiPlusIcon,
     SiShoppingCartIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
     PageHeader,
   ],
   template: `
@@ -309,7 +309,7 @@ import { CartStore } from './shop-store';
                           size="icon-sm"
                           (click)="cart.setQuantity(line.product.id, 0)"
                         >
-                          <svg siTrash2Icon></svg>
+                          <svg siTrashIcon></svg>
                           <span
                             i18n="@@ecommerce.checkout.remove"
                             class="sr-only"

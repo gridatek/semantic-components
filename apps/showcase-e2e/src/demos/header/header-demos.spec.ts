@@ -206,6 +206,59 @@ test.describe('narrow', () => {
     await expect(menu(page)).toHaveCount(0);
   });
 
+  test('Mobile Menu: something above the bar, it still ends with the window', async ({
+    page,
+  }) => {
+    // A short window: the menu is longer than its place.
+    await page.setViewportSize({ width: 375, height: 260 });
+    await page.goto(demo('mobile'));
+    await expect(toggle(page)).toBeVisible();
+    await page.evaluate(() => {
+      const announcement = document.createElement('div');
+      announcement.id = 'announcement';
+      announcement.style.height = '40px';
+      document.body.prepend(announcement);
+    });
+    await toggle(page).click();
+    const edges = async () => {
+      const box = (await menu(page).boundingBox())!;
+      return [box.y, box.y + box.height].map(Math.round);
+    };
+    await expect.poll(edges).toEqual([96, 260]);
+    // Its end is reached: the page is locked, only the menu scrolls.
+    const last = menu(page).getByRole('link', { name: 'Get started' });
+    await menu(page).evaluate((el) => el.scrollTo(0, el.scrollHeight));
+    await expect(last).toBeInViewport({ ratio: 1 });
+
+    // Another window size, the announcement on two lines: from there on.
+    await page.evaluate(() => {
+      document.getElementById('announcement')!.style.height = '60px';
+    });
+    await page.setViewportSize({ width: 360, height: 300 });
+    await expect.poll(edges).toEqual([116, 300]);
+  });
+
+  test('Mobile Menu: opened while the bar is slid away, it ends with the window', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 600 });
+    await page.goto(demo('sticky'));
+    await expect(toggle(page)).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await expect(page.locator('[data-slot=header]')).toHaveAttribute(
+      'data-hidden',
+    );
+    // By keyboard: its toggle is still there.
+    await toggle(page).focus();
+    await page.keyboard.press('Enter');
+    await expect
+      .poll(async () => {
+        const box = (await menu(page).boundingBox())!;
+        return [box.y, box.y + box.height].map(Math.round);
+      })
+      .toEqual([56, 600]);
+  });
+
   test('Mobile Menu: closing, it fades out in 100ms, then leaves the page', async ({
     page,
   }) => {

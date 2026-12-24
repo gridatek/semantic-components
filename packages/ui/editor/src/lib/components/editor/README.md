@@ -43,11 +43,11 @@ import { ScToggle, ScToolbar, ScToolbarWidget, ScToolbarWidgetGroup } from '@sem
 import { ScEditor, ScEditorCommand, ScEditorContent, provideEditor } from '@semantic-components/ui/editor';
 import { withMarkdown } from '@semantic-components/ui/editor/markdown';
 import { withScripts } from '@semantic-components/ui/editor/scripts';
-import { SiBoldIcon, SiSubscriptIcon, SiSuperscriptIcon } from '@semantic-icons/lucide-icons';
+import { SiLetterBIcon, SiSubscriptIcon, SiSuperscriptIcon } from '@semantic-icons/lucide-icons';
 
 @Component({
   selector: 'app-note-editor',
-  imports: [FormField, ScEditor, ScEditorCommand, ScEditorContent, ScToggle, ScToolbar, ScToolbarWidget, ScToolbarWidgetGroup, SiBoldIcon, SiSubscriptIcon, SiSuperscriptIcon],
+  imports: [FormField, ScEditor, ScEditorCommand, ScEditorContent, ScToggle, ScToolbar, ScToolbarWidget, ScToolbarWidgetGroup, SiLetterBIcon, SiSubscriptIcon, SiSuperscriptIcon],
   // The features of the editors in this component.
   providers: [provideEditor(withScripts(), withMarkdown())],
   template: `
@@ -55,7 +55,7 @@ import { SiBoldIcon, SiSubscriptIcon, SiSuperscriptIcon } from '@semantic-icons/
       <div scToolbar aria-label="Formatting">
         <div scToolbarWidgetGroup>
           <button scToolbarWidget scToggle scEditorCommand="bold">
-            <svg siBoldIcon></svg>
+            <svg siLetterBIcon></svg>
             <span class="sr-only">Bold</span>
           </button>
           <button scToolbarWidget scToggle scEditorCommand="superscript">
@@ -126,7 +126,7 @@ A lazy route (`loadComponent`) does the same for a page with an editor.
   <div scToolbar aria-label="Formatting">
     <div scToolbarWidgetGroup>
       <button scToolbarWidget scToggle scEditorCommand="bold">
-        <svg siBoldIcon></svg>
+        <svg siLetterBIcon></svg>
         <span class="sr-only">Bold</span>
       </button>
       <button scToolbarWidget scToggle scEditorCommand="italic">
@@ -210,7 +210,7 @@ Their group is the Toolbar's `scToolbarWidgetGroup`, without a `value`: it group
 
 - **Inputs**: `format` (see [Formats](#formats)); `characterLimit` (see [Character limit](#character-limit)).
 - **State**: `isActive(name, attributes?)` — a mark or node at the selection (`'bold'`, `'link'`, `'heading', { level: 2 }`…); `editable()`.
-- **Commands**: `run((chain) => chain.toggleBold())` — any Tiptap command, on the focused document; `can((chain) => chain.undo())`.
+- **Commands**: `run((chain) => chain.toggleBold())` — any Tiptap command, on the focused document; `can((chain) => chain.undo())`; `focus()` — Signal Forms' `focusBoundControl()` too — on the document.
 - **For your own parts**: `editorInstance()`, the Tiptap editor; `contentVersion()`, which moves on with every change — read it in a `computed` that reads the document.
 
 `run`, `can` and `editorInstance()` hand you Tiptap's own objects: they are the way out to anything the parts don't do, not the editor's API — what they give follows Tiptap.

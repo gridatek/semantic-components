@@ -25,9 +25,9 @@ import {
   withImages,
 } from '@semantic-components/ui/editor/images';
 import {
-  SiBoldIcon,
   SiImagePlusIcon,
   SiItalicIcon,
+  SiLetterBIcon,
   SiXIcon,
 } from '@semantic-icons/lucide-icons';
 
@@ -55,7 +55,7 @@ import {
     ScProgress,
     ScProgressRange,
     ScProgressTrack,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiImagePlusIcon,
     SiItalicIcon,
     SiXIcon,
@@ -72,7 +72,7 @@ import {
         <div scToolbar aria-label="Formatting" class="w-full flex-wrap">
           <div scToolbarWidgetGroup>
             <button scToolbarWidget scToggle scEditorCommand="bold">
-              <svg siBoldIcon></svg>
+              <svg siLetterBIcon></svg>
               <span class="sr-only">Bold</span>
             </button>
             <button scToolbarWidget scToggle scEditorCommand="italic">

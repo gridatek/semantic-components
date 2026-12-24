@@ -50,7 +50,7 @@ A panel at the edge of the screen that a swipe dismisses — or moves between it
 
 ## Keyboard and screen readers
 
-- A dialog, named by its title and described by its description (when it has them).
+- A dialog, named by its title and described by its description (when it has them). Without a title, name it: `aria-labelledby` or `aria-label`.
 - Modal (the default): a backdrop, focus held, the page still. `'trap-focus'`: focus held, the page usable. `false`: neither — focus still moves in and back.
 - Escape closes the front drawer; a press outside too, unless `disablePointerDismissal`. Closing gives focus back to the trigger.
 - Swiping is for the pointer: from the keyboard, Escape or its close button; a handle on a button steps through the snap points.

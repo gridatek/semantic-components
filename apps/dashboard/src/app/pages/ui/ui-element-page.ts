@@ -88,7 +88,7 @@ import {
   SiMailIcon,
   SiPlusIcon,
   SiSaveIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
 } from '@semantic-icons/lucide-icons';
 import { PEOPLE } from '../../data/people';
 import { PageHeader } from '../../layout/page-header';
@@ -196,7 +196,7 @@ const TITLES: Record<string, string> = {
     SiMailIcon,
     SiPlusIcon,
     SiSaveIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
     PageHeader,
   ],
   template: `
@@ -270,7 +270,7 @@ const TITLES: Record<string, string> = {
                 ><span i18n="@@ui.element.add" class="sr-only">Add</span>
               </button>
               <button scButton variant="destructive" size="icon">
-                <svg siTrash2Icon></svg
+                <svg siTrashIcon></svg
                 ><span i18n="@@ui.element.delete" class="sr-only">Delete</span>
               </button>
             </div>

@@ -105,3 +105,32 @@ test('RTL: the placeholders, then the months as written (01 … 12), the picked 
   await page.getByRole('option', { name: '03' }).click();
   await expect(month).toHaveText('03');
 });
+
+test('Conditional control: a control in a block has its label and its errors, no error in the console', async ({
+  page,
+}) => {
+  await page.goto(demo('conditional'));
+  const country = page.getByRole('combobox', { name: 'Country' });
+  const state = page.getByRole('combobox', { name: 'State or region' });
+  await expect(state).toBeVisible();
+  await expect(state).toHaveAccessibleDescription('');
+  await state.focus();
+  await country.focus();
+  await expect(state).toHaveAccessibleDescription(
+    'Enter your state or region.',
+  );
+
+  // Another control in its place: the same label, errors of its own.
+  await country.selectOption('Morocco');
+  const region = page.getByRole('textbox', { name: 'State or region' });
+  await expect(region).toBeVisible();
+  await expect(state).toHaveCount(0);
+  await expect(region).toHaveAccessibleDescription('');
+  await region.focus();
+  await country.focus();
+  await expect(region).toHaveAccessibleDescription(
+    'Enter your state or region.',
+  );
+  await region.fill('Souss-Massa');
+  await expect(region).toHaveAccessibleDescription('');
+});

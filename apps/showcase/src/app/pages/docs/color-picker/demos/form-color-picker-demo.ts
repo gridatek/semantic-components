@@ -61,6 +61,8 @@ export class FormColorPickerDemo {
     },
     {
       submission: {
+        // To the field to correct.
+        onInvalid: (form) => form().focusBoundControl(),
         action: async () => this.saved.set(`Saved ${this.model().color}.`),
       },
     },

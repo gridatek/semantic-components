@@ -22,7 +22,7 @@ div[scMeter] ([value], min, max, format, valueLabel)  — exportAs scMeter: text
 </div>
 ```
 
-Without a label, name it with `aria-label`.
+Without a label, name it with `aria-labelledby` (the id of a text beside it) or `aria-label`.
 
 ## The value
 

@@ -148,9 +148,10 @@ export class ScComboboxInput {
       return;
     }
     if (!this.root.multiple) return;
-    if (this.element.selectionStart !== 0 || this.element.selectionEnd !== 0) {
-      return;
-    }
+    // At the start of the text only. An email input tells no caret (null):
+    // empty, it is at the start; with a text, the keys stay the browser's.
+    const { value, selectionStart, selectionEnd } = this.element;
+    if (value && (selectionStart !== 0 || selectionEnd !== 0)) return;
     const selected = this.root.selected();
     if (event.key === 'Backspace' && selected.length) {
       // Nothing left to delete: the last chip goes.

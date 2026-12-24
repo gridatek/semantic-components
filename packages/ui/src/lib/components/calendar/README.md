@@ -50,7 +50,7 @@ The header shows the heading itself — a button that zooms out. Write your own 
 | `multiple`         | `Temporal.PlainDate[]` — each day picked or unpicked                               |
 | `range`            | `{ from, to }` — a preview runs to the pointer; picked before `from`, the two swap |
 
-Empty, it is `null` (Signal Forms' empty: `required` works). A `[formField]`: `disabled`, `invalid`, `touched` come from the form, and it is touched when focus leaves it.
+Empty, it is `null` (Signal Forms' empty: `required` works). A `[formField]`: `disabled`, `invalid`, `touched` come from the form, and it is touched when focus leaves it. `focus()` (Signal Forms' `focusBoundControl()`) goes to the day with the tab stop.
 
 ## Where it opens
 

@@ -169,3 +169,18 @@ test('RTL: in a right-to-left section, ArrowLeft goes to the next input', async 
     page.getByRole('textbox', { name: 'الحرف 2 من 6' }),
   ).toBeFocused();
 });
+
+test('In a form: verified too soon, the focus goes to the first digit missing', async ({
+  page,
+}) => {
+  await page.goto(demo('form'));
+  const verify = page.getByRole('button', { name: 'Verify' });
+  await verify.click();
+  await expect(page.getByRole('alert')).toHaveText('Enter the code.');
+  await expect(input(page, 1)).toBeFocused();
+  await page.keyboard.type('12');
+  await expect(input(page, 3)).toBeFocused();
+  await verify.click();
+  await expect(page.getByRole('alert')).toHaveText('Enter all 6 digits.');
+  await expect(input(page, 3)).toBeFocused();
+});

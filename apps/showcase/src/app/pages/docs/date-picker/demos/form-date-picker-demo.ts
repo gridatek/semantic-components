@@ -117,6 +117,8 @@ export class FormDatePickerDemo {
     (s) => required(s.arrival, { message: 'Pick your arrival.' }),
     {
       submission: {
+        // To the field to correct.
+        onInvalid: (form) => form().focusBoundControl(),
         action: async () => {
           const day = this.model().arrival;
           if (day instanceof Temporal.PlainDate) {

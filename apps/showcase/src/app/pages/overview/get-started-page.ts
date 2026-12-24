@@ -170,7 +170,8 @@ import { ButtonUsageDemoContainer } from '../docs/button/demos/button-usage-demo
           >
             Temporal API</a
           >. Until every browser has it (Safari doesn't yet), add a polyfill to
-          your app: it fills in the global only where it's missing.
+          your app: it fills in the global only where it's missing. Without a
+          date component, you don't need it.
         </p>
         <app-package-manager-install packages="temporal-polyfill" />
         <p>
@@ -179,6 +180,13 @@ import { ButtonUsageDemoContainer } from '../docs/button/demos/button-usage-demo
           (<code scTypeset>angular.json</code>):
           <code scTypeset>"polyfills": ["temporal-polyfill/global"]</code>. Once
           all browsers ship Temporal, remove both — your code stays as it is.
+        </p>
+        <p>
+          That list is for the browser only. If a Node without Temporal renders
+          your pages, on a server or ahead of time, import the polyfill in
+          <code scTypeset>main.server.ts</code>
+          too, first:
+          <code scTypeset>import 'temporal-polyfill/global';</code>
         </p>
       </section>
 

@@ -138,6 +138,34 @@ test('Multiple: picking adds and removes, the list stays open; chips by keyboard
   await expect(input).toBeFocused();
 });
 
+test('Multiple, an email input: its chips by keyboard too, while it is empty', async ({
+  page,
+}) => {
+  await page.goto(demo('multiple'));
+  const input = page.getByRole('combobox', { name: 'Frameworks' });
+  // The browser tells no caret there.
+  await input.evaluate((el: HTMLInputElement) => (el.type = 'email'));
+  await input.focus();
+  // With a text, the keys stay the input's.
+  await page.keyboard.type('ab');
+  await page.keyboard.press('ArrowLeft');
+  await expect(input).toBeFocused();
+  await page.keyboard.press('Backspace');
+  await expect(input).toHaveValue('b');
+  await expect(chips(page)).toHaveText([/Next\.js/]);
+  await page.keyboard.press('Delete');
+  await expect(input).toHaveValue('');
+
+  // Empty: towards the chips, and back.
+  await page.keyboard.press('ArrowLeft');
+  await expect(
+    page.getByRole('button', { name: 'Remove Next.js' }),
+  ).toBeFocused();
+  await input.focus();
+  await page.keyboard.press('Backspace');
+  await expect(chips(page)).toHaveCount(0);
+});
+
 test('Multiple: a press on a chip or its remove button keeps the input focused and the list open', async ({
   page,
 }) => {

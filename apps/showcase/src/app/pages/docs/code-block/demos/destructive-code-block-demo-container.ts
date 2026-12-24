@@ -29,7 +29,7 @@ import {
 } from '@semantic-components/ui/code-block';
 import {
   SiCheckIcon,
-  SiCircleAlertIcon,
+  SiCircleExclamationPointIcon,
   SiCopyIcon,
 } from '@semantic-icons/lucide-icons';
 
@@ -45,12 +45,14 @@ import {
     ScCodeBlockContent,
     SiCheckIcon,
     SiCopyIcon,
-    SiCircleAlertIcon,
+    SiCircleExclamationPointIcon,
   ],
   template: \`
     <div scCodeBlock variant="destructive">
       <div scCodeBlockHeader>
-        <div scCodeBlockTitle><svg siCircleAlertIcon></svg>Error</div>
+        <div scCodeBlockTitle>
+          <svg siCircleExclamationPointIcon></svg>Error
+        </div>
         <div scCodeBlockActions>
           <button [scCodeBlockCopy]="error" #copy="scCodeBlockCopy">
             @if (copy.copied()) {

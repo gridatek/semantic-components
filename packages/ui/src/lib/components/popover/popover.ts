@@ -15,7 +15,7 @@ import { ScPopoverProvider } from './popover-provider';
     'data-slot': 'popover',
     role: 'dialog',
     '[id]': 'popover.id',
-    '[attr.aria-labelledby]': 'popover.titleId()',
+    '[attr.aria-labelledby]': 'labelledByInput() || popover.titleId()',
     '[attr.aria-describedby]': 'popover.descriptionId()',
     '[attr.data-side]': 'popover.placedSide()',
     '[class]': 'class()',
@@ -29,6 +29,7 @@ export class ScPopover {
   private readonly styles = injectStyle().popover;
   private readonly popover = inject(ScPopoverProvider);
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
 
   private readonly class = computed(() =>
     cn(this.styles.popup, this.classInput()),

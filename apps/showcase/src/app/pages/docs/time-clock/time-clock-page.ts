@@ -204,7 +204,7 @@ export default class TimeClockPage {
       name: 'ScTimeClock',
       selector: 'div[scTimeClock]',
       description:
-        'The root: the value and the view. exportAs scTimeClock: views(), names(), text(), partText(view), period(), setHour/Minute/Second(), setPeriod(), moveOn().',
+        'The root: the value and the view. exportAs scTimeClock: views(), names(), text(), partText(view), period(), setHour/Minute/Second(), setPeriod(), moveOn(), focus().',
     },
     {
       name: 'ScTimeClockHeader',

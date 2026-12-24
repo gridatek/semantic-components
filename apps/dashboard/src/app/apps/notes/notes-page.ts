@@ -36,7 +36,7 @@ import {
 import {
   SiPlusIcon,
   SiSearchIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
   SiXIcon,
 } from '@semantic-icons/lucide-icons';
 import { Swatch } from '../../components/swatch';
@@ -75,7 +75,7 @@ import { NotesStore } from '../../shared/stores';
     ScTextarea,
     SiPlusIcon,
     SiSearchIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
     SiXIcon,
     Swatch,
     PageHeader,
@@ -219,7 +219,7 @@ import { NotesStore } from '../../shared/stores';
                 size="sm"
                 (click)="remove(note.id)"
               >
-                <svg siTrash2Icon></svg>
+                <svg siTrashIcon></svg>
                 <ng-container i18n="@@notes.delete">Delete</ng-container>
               </button>
             </div>

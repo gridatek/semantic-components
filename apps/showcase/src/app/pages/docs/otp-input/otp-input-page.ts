@@ -85,10 +85,12 @@ import { VerificationOtpInputDemoContainer } from './demos/verification-otp-inpu
             order.
           </li>
           <li>
-            The inputs are a group named by the field&apos;s label; each input
-            is named by its place, in your words, written once on the root
-            (slotLabel=&quot;Character {{ '{' }}index{{ '}' }} of
-            {{ '{' }}length{{ '}' }}&quot;) — an input&apos;s own aria-label
+            The inputs are a group named by the field&apos;s label, or by your
+            aria-labelledby; each input is named by its place, in your words,
+            written once on the root (slotLabel=&quot;Character {{ '{' }}index{{
+              '}'
+            }}
+            of {{ '{' }}length{{ '}' }}&quot;) — an input&apos;s own aria-label
             wins. Clicking the label goes to the first. The field&apos;s
             description is read with them, or an input&apos;s own
             aria-describedby.

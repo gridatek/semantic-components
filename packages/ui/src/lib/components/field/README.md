@@ -300,7 +300,7 @@ The `ScFieldErrors` component automatically handles:
 - **Single error**: Displays the error message directly
 - **Multiple errors**: Displays as a `<ul>` list with disc markers
 
-Errors are automatically read from the parent `ScField`'s `FormField` directive when the field is touched and invalid.
+Errors are automatically read from the parent `ScField`'s `FormField` directive when the field is touched and invalid. The control can stand in a block (`@if`, `@switch`…) and give its place to another: a select for one country, an input for the others, with the same label and errors.
 
 ## Accessibility
 

@@ -7,7 +7,7 @@ import { injectStyle } from '../../config/style';
   selector: 'div[scSelectGroup]',
   host: {
     role: 'group',
-    '[attr.aria-labelledby]': 'labelId()',
+    '[attr.aria-labelledby]': 'labelledByInput() || labelId()',
     '[class]': 'class()',
   },
 })
@@ -15,6 +15,7 @@ export class ScSelectGroup {
   private readonly styles = injectStyle().select;
 
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
   /** Set by its label. */
   readonly labelId = signal<string | null>(null);
 

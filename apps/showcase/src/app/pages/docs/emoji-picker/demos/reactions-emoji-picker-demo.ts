@@ -22,9 +22,9 @@ import {
   ScEmojiPickerViewport,
 } from '@semantic-components/ui/emoji-picker';
 import {
+  SiFaceSlightlySmilingPlusIcon,
   SiLoaderCircleIcon,
   SiSearchIcon,
-  SiSmilePlusIcon,
 } from '@semantic-icons/lucide-icons';
 
 interface Reaction extends ScEmoji {
@@ -59,7 +59,7 @@ interface Reaction extends ScEmoji {
     ScEmojiPickerList,
     SiSearchIcon,
     SiLoaderCircleIcon,
-    SiSmilePlusIcon,
+    SiFaceSlightlySmilingPlusIcon,
   ],
   template: `
     <article scFrame class="w-full max-w-md space-y-3 p-4">
@@ -102,7 +102,7 @@ interface Reaction extends ScEmoji {
         }
         <div scPopoverProvider>
           <button scButton variant="ghost" size="icon-sm" scPopoverTrigger>
-            <svg siSmilePlusIcon></svg>
+            <svg siFaceSlightlySmilingPlusIcon></svg>
             <span class="sr-only">More reactions</span>
           </button>
           <ng-template scPopoverPortal>

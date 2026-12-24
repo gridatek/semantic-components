@@ -56,6 +56,8 @@ Drag or click the hand; let go, and the dial moves on to the next view (`granula
 | ------- | --------------------------------------------- |
 | `touch` | Focus left it (Signal Forms marks it touched) |
 
+`focus()` (Signal Forms' `focusBoundControl()`) goes to the dial.
+
 ### ScTimeClockHeader — `div[scTimeClockHeader]`
 
 The time as the locale writes it, left to right in any page — each part a button for its view (`aria-pressed` while shown, named by `Intl.DisplayNames`); in 12 hours, AM and PM (the locale's words), a period with no hour that can be picked disabled.

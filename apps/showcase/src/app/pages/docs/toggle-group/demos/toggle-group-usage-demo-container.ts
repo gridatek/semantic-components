@@ -17,8 +17,8 @@ export class ToggleGroupUsageDemoContainer {
   private readonly code = `import { Component, ViewEncapsulation, signal } from '@angular/core';
 import { ScToggleGroup, ScToggleGroupItem } from '@semantic-components/ui';
 import {
-  SiBoldIcon,
   SiItalicIcon,
+  SiLetterBIcon,
   SiUnderlineIcon,
 } from '@semantic-icons/lucide-icons';
 
@@ -28,7 +28,7 @@ import {
   imports: [
     ScToggleGroup,
     ScToggleGroupItem,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiItalicIcon,
     SiUnderlineIcon,
   ],
@@ -41,7 +41,7 @@ import {
       [(value)]="formatting"
     >
       <button scToggleGroupItem value="bold">
-        <svg siBoldIcon></svg>
+        <svg siLetterBIcon></svg>
         <span class="sr-only">Bold</span>
       </button>
       <button scToggleGroupItem value="italic">

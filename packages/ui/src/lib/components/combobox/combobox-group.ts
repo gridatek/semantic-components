@@ -7,12 +7,13 @@ import { cn } from 'cn';
   host: {
     'data-slot': 'combobox-group',
     role: 'group',
-    '[attr.aria-labelledby]': 'labelId()',
+    '[attr.aria-labelledby]': 'labelledByInput() || labelId()',
     '[class]': 'class()',
   },
 })
 export class ScComboboxGroup {
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
   /** Set by its label. */
   readonly labelId = signal<string | null>(null);
 

@@ -15,7 +15,7 @@ import {
   ScEditorContent,
   type ScEditorContentLayout,
 } from '@semantic-components/ui/editor';
-import { SiBoldIcon, SiItalicIcon } from '@semantic-icons/lucide-icons';
+import { SiItalicIcon, SiLetterBIcon } from '@semantic-icons/lucide-icons';
 
 const LETTER = `<h2>A letter</h2>
 <p>The page layout sets the text in a centred column of readable width, with page margins, as a document. The default layout pads it edge to edge, for a field or a comment box.</p>
@@ -38,7 +38,7 @@ const LAYOUTS: ScEditorContentLayout[] = ['default', 'page'];
     ScEditorContent,
     ScToggleGroup,
     ScToggleGroupItem,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiItalicIcon,
   ],
   template: `
@@ -59,7 +59,7 @@ const LAYOUTS: ScEditorContentLayout[] = ['default', 'page'];
         <div scToolbar aria-label="Formatting" class="w-full flex-wrap">
           <div scToolbarWidgetGroup>
             <button scToolbarWidget scToggle scEditorCommand="bold">
-              <svg siBoldIcon></svg>
+              <svg siLetterBIcon></svg>
               <span class="sr-only">Bold</span>
             </button>
             <button scToolbarWidget scToggle scEditorCommand="italic">

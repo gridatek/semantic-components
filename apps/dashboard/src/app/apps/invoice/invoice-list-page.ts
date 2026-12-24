@@ -31,7 +31,7 @@ import {
   SiPencilIcon,
   SiPlusIcon,
   SiSearchIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
 } from '@semantic-icons/lucide-icons';
 import {
   AppStatCard,
@@ -78,7 +78,7 @@ import {
     SiPencilIcon,
     SiPlusIcon,
     SiSearchIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
     PageHeader,
   ],
   template: `
@@ -220,7 +220,7 @@ import {
                         size="icon-sm"
                         (click)="remove(invoice)"
                       >
-                        <svg siTrash2Icon></svg>
+                        <svg siTrashIcon></svg>
                         <span i18n="@@invoice.list.delete" class="sr-only"
                           >Delete {{ invoice.id }}</span
                         >

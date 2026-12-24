@@ -98,7 +98,6 @@ import {
 } from '@semantic-components/ui/editor/tables';
 import {
   SiBanIcon,
-  SiBoldIcon,
   SiCaseSensitiveIcon,
   SiChevronDownIcon,
   SiChevronUpIcon,
@@ -109,10 +108,12 @@ import {
   SiHeading2Icon,
   SiHeading3Icon,
   SiHeading4Icon,
-  SiHeadingIcon,
   SiHighlighterIcon,
   SiImagePlusIcon,
   SiItalicIcon,
+  SiLetterBIcon,
+  SiLetterHIcon,
+  SiLinkBrokenIcon,
   SiLinkIcon,
   SiListIcon,
   SiListOrderedIcon,
@@ -133,7 +134,6 @@ import {
   SiTextQuoteIcon,
   SiUnderlineIcon,
   SiUndoIcon,
-  SiUnlinkIcon,
   SiWholeWordIcon,
   SiXIcon,
 } from '@semantic-icons/lucide-icons';
@@ -232,7 +232,7 @@ editor.run((chain) =&gt; chain.toggleBold());</code></pre>
     ScEditorReplaceAll,
     ScEditorSearchClose,
     SiBanIcon,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiCaseSensitiveIcon,
     SiChevronDownIcon,
     SiChevronUpIcon,
@@ -243,7 +243,7 @@ editor.run((chain) =&gt; chain.toggleBold());</code></pre>
     SiHeading2Icon,
     SiHeading3Icon,
     SiHeading4Icon,
-    SiHeadingIcon,
+    SiLetterHIcon,
     SiHighlighterIcon,
     SiImagePlusIcon,
     SiItalicIcon,
@@ -267,7 +267,7 @@ editor.run((chain) =&gt; chain.toggleBold());</code></pre>
     SiTextQuoteIcon,
     SiUnderlineIcon,
     SiUndoIcon,
-    SiUnlinkIcon,
+    SiLinkBrokenIcon,
     SiWholeWordIcon,
     SiXIcon,
   ],
@@ -326,7 +326,7 @@ editor.run((chain) =&gt; chain.toggleBold());</code></pre>
                     <svg siListTodoIcon></svg>
                   }
                   @default {
-                    <svg siHeadingIcon></svg>
+                    <svg siLetterHIcon></svg>
                   }
                 }
                 <span class="sr-only"
@@ -390,7 +390,7 @@ editor.run((chain) =&gt; chain.toggleBold());</code></pre>
 
           <div scToolbarWidgetGroup>
             <button scToolbarWidget scToggle scEditorCommand="bold">
-              <svg siBoldIcon></svg>
+              <svg siLetterBIcon></svg>
               <span class="sr-only">Bold</span>
             </button>
             <button scToolbarWidget scToggle scEditorCommand="italic">
@@ -494,7 +494,7 @@ editor.run((chain) =&gt; chain.toggleBold());</code></pre>
                         type="button"
                         (click)="removeLink(link)"
                       >
-                        <svg siUnlinkIcon></svg>
+                        <svg siLinkBrokenIcon></svg>
                         Remove
                       </button>
                     </div>

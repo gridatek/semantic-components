@@ -34,10 +34,10 @@ import {
   withSearch,
 } from '@semantic-components/ui/editor/search';
 import {
-  SiBoldIcon,
   SiChevronDownIcon,
   SiChevronUpIcon,
   SiItalicIcon,
+  SiLetterBIcon,
   SiSearchIcon,
   SiXIcon,
 } from '@semantic-icons/lucide-icons';
@@ -76,7 +76,7 @@ const DRAFT = `<p>The colour of the sky changes with the hour: the colour of daw
     ScEditorSearchPrevious,
     ScEditorSearchResults,
     ScInput,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiChevronDownIcon,
     SiChevronUpIcon,
     SiItalicIcon,
@@ -89,7 +89,7 @@ const DRAFT = `<p>The colour of the sky changes with the hour: the colour of daw
         <div scToolbar aria-label="Formatting" class="w-full flex-wrap">
           <div scToolbarWidgetGroup>
             <button scToolbarWidget scToggle scEditorCommand="bold">
-              <svg siBoldIcon></svg>
+              <svg siLetterBIcon></svg>
               <span class="sr-only">Bold</span>
             </button>
             <button scToolbarWidget scToggle scEditorCommand="italic">

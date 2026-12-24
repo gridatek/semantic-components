@@ -432,15 +432,14 @@ export class ScCalendar implements FormValueControl<ScCalendarValue> {
 
   /** Focus on the focused cell, once drawn — in whichever view. */
   focusCell(): void {
-    afterNextRender(
-      () =>
-        this.host
-          .querySelector<HTMLElement>(
-            '[data-slot^="calendar-cell"][tabindex="0"]',
-          )
-          ?.focus(),
-      { injector: this.injector },
-    );
+    afterNextRender(() => this.focus(), { injector: this.injector });
+  }
+
+  /** Focuses the cell with the tab stop — Signal Forms does, to show an invalid field. */
+  focus(options?: FocusOptions): void {
+    this.host
+      .querySelector<HTMLElement>('[data-slot^="calendar-cell"][tabindex="0"]')
+      ?.focus(options);
   }
 
   /** The days' keys: arrows, Home, End, PageUp, PageDown; Enter or Space picks. */

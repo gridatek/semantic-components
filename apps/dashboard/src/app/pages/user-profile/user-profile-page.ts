@@ -21,18 +21,11 @@ import {
   ScFieldGroup,
   ScInput,
   ScLabel,
-  ScLink,
   ScToaster,
 } from '@semantic-components/ui';
-import {
-  SiDribbbleIcon,
-  SiFacebookIcon,
-  SiGithubIcon,
-  SiPencilIcon,
-  SiTwitterIcon,
-  SiXIcon,
-} from '@semantic-icons/lucide-icons';
+import { SiPencilIcon, SiXIcon } from '@semantic-icons/lucide-icons';
 import { PageHeader } from '../../layout/page-header';
+import { SocialLinks } from './social-links';
 
 interface Personal {
   firstName: string;
@@ -75,14 +68,10 @@ interface Address {
     ScFieldGroup,
     ScInput,
     ScLabel,
-    ScLink,
-    SiDribbbleIcon,
-    SiFacebookIcon,
-    SiGithubIcon,
     SiPencilIcon,
-    SiTwitterIcon,
     SiXIcon,
     PageHeader,
+    SocialLinks,
   ],
   template: `
     <app-page-header
@@ -108,41 +97,7 @@ interface Address {
               {{ personal().position }} · {{ address().location }}
             </p>
           </div>
-          <ul
-            i18n-aria-label="@@userProfile.socialProfiles"
-            class="flex items-center gap-2"
-            aria-label="Social profiles"
-          >
-            @for (link of socials; track link.label) {
-              <li>
-                <a
-                  scLink
-                  variant="outline"
-                  size="icon"
-                  class="rounded-full"
-                  [href]="link.href"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  @switch (link.label) {
-                    @case ('Facebook') {
-                      <svg siFacebookIcon></svg>
-                    }
-                    @case ('X') {
-                      <svg siTwitterIcon></svg>
-                    }
-                    @case ('GitHub') {
-                      <svg siGithubIcon></svg>
-                    }
-                    @case ('Dribbble') {
-                      <svg siDribbbleIcon></svg>
-                    }
-                  }
-                  <span class="sr-only">{{ link.label }}</span>
-                </a>
-              </li>
-            }
-          </ul>
+          <app-social-links />
         </div>
       </div>
     </div>
@@ -377,22 +332,6 @@ export class UserProfilePage {
     zip: '30303',
     taxNo: 'GA45273910',
   });
-
-  private readonly socials = [
-    {
-      label: $localize`:@@userProfile.facebook:Facebook`,
-      href: 'https://www.facebook.com/wrappixel',
-    },
-    { label: 'X', href: 'https://x.com' },
-    {
-      label: $localize`:@@userProfile.github:GitHub`,
-      href: 'https://github.com/gridatek/semantic-components',
-    },
-    {
-      label: $localize`:@@userProfile.dribbble:Dribbble`,
-      href: 'https://dribbble.com/wrappixel',
-    },
-  ];
 
   private readonly editingPersonal = signal(false);
   private readonly editingAddress = signal(false);

@@ -20,6 +20,7 @@ import {
 } from '@semantic-components/ui/emoji-picker';
 import {
   SiClockIcon,
+  SiFaceSlightlySmilingIcon,
   SiFlagIcon,
   SiHandIcon,
   SiHeartIcon,
@@ -29,7 +30,6 @@ import {
   SiPizzaIcon,
   SiPlaneIcon,
   SiSearchIcon,
-  SiSmileIcon,
   SiVolleyballIcon,
 } from '@semantic-icons/lucide-icons';
 
@@ -58,7 +58,7 @@ import {
     ScEmojiPickerSkinTone,
     ScSpinner,
     SiClockIcon,
-    SiSmileIcon,
+    SiFaceSlightlySmilingIcon,
     SiHandIcon,
     SiPawPrintIcon,
     SiPizzaIcon,
@@ -89,7 +89,7 @@ import {
                   <svg siClockIcon></svg>
                 }
                 @case ('smileys-emotion') {
-                  <svg siSmileIcon></svg>
+                  <svg siFaceSlightlySmilingIcon></svg>
                 }
                 @case ('people-body') {
                   <svg siHandIcon></svg>

@@ -32,8 +32,8 @@ import {
   ScToggleGroupItem,
 } from '@semantic-components/ui';
 import {
-  SiFlipHorizontal2Icon,
-  SiFlipVertical2Icon,
+  SiCaretsToAxisDashedHorizontalIcon,
+  SiCaretsToAxisDashedVerticalIcon,
 } from '@semantic-icons/lucide-icons';
 
 /**
@@ -53,8 +53,8 @@ import {
     ScImageCropperFlip,
     ScToggleGroup,
     ScToggleGroupItem,
-    SiFlipHorizontal2Icon,
-    SiFlipVertical2Icon,
+    SiCaretsToAxisDashedVerticalIcon,
+    SiCaretsToAxisDashedHorizontalIcon,
   ],
   template: \`
     <div
@@ -98,11 +98,11 @@ import {
           <button scToggleGroupItem value="wide">Wide</button>
         </div>
         <button scImageCropperFlip>
-          <svg siFlipHorizontal2Icon></svg>
+          <svg siCaretsToAxisDashedVerticalIcon></svg>
           <span class="sr-only">Flip</span>
         </button>
         <button scImageCropperFlip direction="vertical">
-          <svg siFlipVertical2Icon></svg>
+          <svg siCaretsToAxisDashedHorizontalIcon></svg>
           <span class="sr-only">Flip vertically</span>
         </button>
       </div>

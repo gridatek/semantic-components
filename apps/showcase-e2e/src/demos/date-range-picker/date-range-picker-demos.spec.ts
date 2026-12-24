@@ -140,6 +140,7 @@ test('In a form: a whole range required; booked', async ({ page }) => {
   await expect(page.getByRole('alert')).toHaveText(
     'Pick your arrival and departure.',
   );
+  await expect(trigger(page)).toBeFocused();
   await expect(trigger(page)).toHaveAttribute('aria-invalid', 'true');
   await page.getByLabel('Stay').click();
   await day(page, '2026-10-28').click();

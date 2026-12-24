@@ -29,7 +29,7 @@ import {
 import {
   SiChevronDownIcon,
   SiPlusIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
 } from '@semantic-icons/lucide-icons';
 import { PageHeader } from '../../layout/page-header';
 import { injectFormats } from '../../shared/formats';
@@ -65,7 +65,7 @@ const blank = (): Member => ({ name: '', email: '', role: 'Editor' });
     ScNativeSelectOption,
     SiChevronDownIcon,
     SiPlusIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
     PageHeader,
   ],
   template: `
@@ -148,7 +148,7 @@ const blank = (): Member => ({ name: '', email: '', role: 'Editor' });
                 [disabled]="model().members.length === 1"
                 (click)="remove(i)"
               >
-                <svg siTrash2Icon></svg>
+                <svg siTrashIcon></svg>
                 <span i18n="@@forms.formRepeater.removePerson" class="sr-only"
                   >Remove person {{ f.count(i + 1) }}</span
                 >

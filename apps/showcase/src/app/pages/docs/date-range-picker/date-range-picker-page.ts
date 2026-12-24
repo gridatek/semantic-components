@@ -183,7 +183,7 @@ export default class DateRangePickerPage {
       name: 'ScDateRangePicker',
       selector: 'div[scDateRangePicker]',
       description:
-        'The root: { from, to }. exportAs scDateRangePicker: hasValue(), draft(), canApply(), days(), nights(), pick(value), apply(), cancel(), canPick(date).',
+        'The root: { from, to }. exportAs scDateRangePicker: hasValue(), draft(), canApply(), days(), nights(), pick(value), apply(), cancel(), canPick(date), focus().',
     },
     {
       name: 'ScDateRangePickerTrigger',

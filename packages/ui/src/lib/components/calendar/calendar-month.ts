@@ -24,9 +24,6 @@ interface ScCalendarDay {
   readonly blank: boolean;
 }
 
-/** A reference Monday: the week's days, named from it. */
-const MONDAY = Temporal.PlainDate.from('2024-01-01');
-
 /**
  * One month's days, as a grid — internal: the calendar draws one for each
  * month shown. Headers name the days in full for screen readers; each day
@@ -162,8 +159,11 @@ export class ScCalendarMonth {
   private readonly weekdays = computed(() => {
     const locale = this.locale();
     const start = this.calendar.weekStart();
+    // Any Monday, to name the days from. Made here, not as the module loads:
+    // an app without a date component never needs Temporal.
+    const monday = Temporal.PlainDate.from('2024-01-01');
     const days = Array.from({ length: 7 }, (_, i) =>
-      MONDAY.add({ days: (start - 1 + i) % 7 }),
+      monday.add({ days: (start - 1 + i) % 7 }),
     );
     const name = (weekday: 'narrow' | 'short' | 'long') =>
       days.map((day) => day.toLocaleString(locale, { weekday }));

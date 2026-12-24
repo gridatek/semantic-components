@@ -34,7 +34,7 @@ import {
   SiCalendarIcon,
   SiChevronDownIcon,
   SiPlusIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
   SiXIcon,
 } from '@semantic-icons/lucide-icons';
 import { PEOPLE, type Person } from '../../data/people';
@@ -176,7 +176,7 @@ const BOARD: ScSortableGroupValue<Task> = {
     SiCalendarIcon,
     SiChevronDownIcon,
     SiPlusIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
     SiXIcon,
     PageHeader,
   ],
@@ -258,7 +258,7 @@ const BOARD: ScSortableGroupValue<Task> = {
                     class="ms-auto shrink-0"
                     (click)="remove(column.id, task)"
                   >
-                    <svg siTrash2Icon></svg>
+                    <svg siTrashIcon></svg>
                     <span i18n="@@kanban.delete" class="sr-only"
                       >Delete {{ task.title }}</span
                     >

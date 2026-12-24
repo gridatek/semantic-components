@@ -27,14 +27,14 @@ import {
       <div
         scProgress
         [value]="received()"
-        aria-label="Downloading report.pdf"
+        aria-labelledby="download-file"
         class="size-20"
       >
         <svg scProgressCircle [spin]="downloading()"></svg>
         <span scProgressValueText>{{ received() / 100 | percent }}</span>
       </div>
       <div class="flex flex-col gap-2">
-        <span class="text-sm font-medium">report.pdf</span>
+        <span id="download-file" class="text-sm font-medium">report.pdf</span>
         <button
           scButton
           size="sm"

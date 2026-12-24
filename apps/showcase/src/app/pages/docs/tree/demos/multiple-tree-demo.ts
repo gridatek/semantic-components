@@ -14,7 +14,7 @@ import {
   SiChevronRightIcon,
   SiFolderIcon,
   SiInboxIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
 } from '@semantic-icons/lucide-icons';
 
 interface Folder {
@@ -62,7 +62,7 @@ const FOLDERS: Folder[] = [
     SiChevronRightIcon,
     SiFolderIcon,
     SiInboxIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
   ],
   template: `
     <div class="flex flex-col items-center gap-3">
@@ -100,7 +100,7 @@ const FOLDERS: Folder[] = [
                 <svg siArchiveIcon></svg>
               }
               @case ('trash') {
-                <svg siTrash2Icon></svg>
+                <svg siTrashIcon></svg>
               }
               @default {
                 <svg siFolderIcon></svg>

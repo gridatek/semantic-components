@@ -81,7 +81,8 @@ import { ValueLabelMeterDemoContainer } from './demos/value-label-meter-demo-con
           <li>
             A <code scTypeset>meter</code>: its range, its value and the value
             written (<code scTypeset>aria-valuetext</code>); named by its label,
-            or <code scTypeset>aria-label</code>.
+            <code scTypeset>aria-labelledby</code> or
+            <code scTypeset>aria-label</code>.
           </li>
           <li>
             The value shown is hidden from screen readers — the meter reads it.

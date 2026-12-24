@@ -15,7 +15,7 @@ import { ScSheetProvider } from './sheet-provider';
     role: 'dialog',
     'aria-modal': 'true',
     '[id]': 'sheet.id',
-    '[attr.aria-labelledby]': 'sheet.titleId()',
+    '[attr.aria-labelledby]': 'labelledByInput() || sheet.titleId()',
     '[attr.aria-describedby]': 'sheet.descriptionId()',
     '[attr.data-side]': 'sheet.physicalSide()',
     '[attr.dir]': 'direction',
@@ -33,6 +33,7 @@ export class ScSheet {
   private readonly direction = this.sheet.direction();
   private readonly lang = this.sheet.lang();
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
 
   private readonly class = computed(() =>
     cn(this.styles.content, this.styles.close, this.classInput()),

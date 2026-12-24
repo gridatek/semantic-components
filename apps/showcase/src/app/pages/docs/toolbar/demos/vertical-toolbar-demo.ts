@@ -6,8 +6,8 @@ import {
   ScToolbarWidgetGroup,
 } from '@semantic-components/ui';
 import {
-  SiBoldIcon,
   SiItalicIcon,
+  SiLetterBIcon,
   SiUnderlineIcon,
 } from '@semantic-icons/lucide-icons';
 
@@ -19,7 +19,7 @@ import {
     ScToolbar,
     ScToolbarWidget,
     ScToolbarWidgetGroup,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiItalicIcon,
     SiUnderlineIcon,
   ],
@@ -33,7 +33,7 @@ import {
         [(value)]="marks"
       >
         <button scToolbarWidget scToggle size="sm" value="bold">
-          <svg siBoldIcon></svg>
+          <svg siLetterBIcon></svg>
           <span class="sr-only">Bold</span>
         </button>
         <button scToolbarWidget scToggle size="sm" value="italic">

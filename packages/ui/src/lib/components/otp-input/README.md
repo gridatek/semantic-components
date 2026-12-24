@@ -34,10 +34,12 @@ The label, description and errors go round the row, in a `scField` — as Base U
 
 Typing moves on, Backspace back, Delete clears; Left and Right move (mirrored right to left — the input's own direction, a `dir="rtl"` section too), Home and End to the ends; focus goes to the first empty input. A pasted or SMS-autofilled code fills them all.
 
+`focus()` — Signal Forms' `focusBoundControl()`, to show an invalid code — goes to the first empty input, or the last once all are filled.
+
 Left out (Base UI): `autoSubmit`, `form` / `name` — native forms; Signal Forms only.
 
 Between chunks, the library's Separator with your icon in it: `<div scSeparator><svg siMinusIcon></svg></div>` (a dot, a slash: yours). Left empty, the OTP input draws it as a short dash (`*:data-[slot=separator]:empty:`). No separator part of its own.
 
 ## Names
 
-The root is a group named by the field's label (`aria-labelledby`). Each input is named by its place, in your words, written once on the root: `slotLabel="Character {index} of {length}"` (`{index}` from 1) — one string to translate, never the numbers. An input's own `aria-label` wins, for an exception; so does its own `aria-describedby`, over the field's description and errors. There is no default wording: without either, an input warns in dev mode (unnamed). Clicking the label goes to the first input (it takes the field's id).
+The root is a group named by the field's label, or by your `aria-labelledby`. Each input is named by its place, in your words, written once on the root: `slotLabel="Character {index} of {length}"` (`{index}` from 1) — one string to translate, never the numbers. An input's own `aria-label` wins, for an exception; so does its own `aria-describedby`, over the field's description and errors. There is no default wording: without either, an input warns in dev mode (unnamed). Clicking the label goes to the first input (it takes the field's id).

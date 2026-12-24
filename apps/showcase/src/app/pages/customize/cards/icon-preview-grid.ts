@@ -6,7 +6,7 @@ import {
   SiCheckIcon,
   SiChevronDownIcon,
   SiChevronRightIcon,
-  SiCircleAlertIcon,
+  SiCircleExclamationPointIcon,
   SiCopyIcon,
   SiEllipsisIcon,
   SiLoaderCircleIcon,
@@ -31,7 +31,7 @@ import {
     SiCheckIcon,
     SiChevronDownIcon,
     SiChevronRightIcon,
-    SiCircleAlertIcon,
+    SiCircleExclamationPointIcon,
     SiCopyIcon,
     SiEllipsisIcon,
     SiLoaderCircleIcon,
@@ -50,7 +50,9 @@ import {
           class="grid grid-cols-8 place-items-center gap-4 *:flex *:size-8 *:items-center *:justify-center *:[&_svg]:size-4"
         >
           <span scFrame size="sm"><svg siCopyIcon></svg></span>
-          <span scFrame size="sm"><svg siCircleAlertIcon></svg></span>
+          <span scFrame size="sm"
+            ><svg siCircleExclamationPointIcon></svg
+          ></span>
           <span scFrame size="sm"><svg siTrashIcon></svg></span>
           <span scFrame size="sm"><svg siShareIcon></svg></span>
           <span scFrame size="sm"><svg siShoppingBagIcon></svg></span>

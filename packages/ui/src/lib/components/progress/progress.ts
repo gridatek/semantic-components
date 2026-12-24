@@ -34,7 +34,7 @@ const valueAttribute = (value: unknown): number | null =>
     '[attr.aria-valuemin]': 'min()',
     '[attr.aria-valuemax]': 'max()',
     '[attr.aria-valuenow]': 'indeterminate() ? null : value()',
-    '[attr.aria-labelledby]': 'labelId()',
+    '[attr.aria-labelledby]': 'labelledByInput() || labelId()',
     '[attr.data-state]': 'state()',
     '[attr.data-shape]': 'shape()',
     '[class]': 'class()',
@@ -44,6 +44,7 @@ export class ScProgress {
   readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
   /** How far the task is; `null` while not known. */
   readonly value = input<number | null, unknown>(null, {
     transform: valueAttribute,

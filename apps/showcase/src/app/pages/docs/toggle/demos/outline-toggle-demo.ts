@@ -1,11 +1,11 @@
 import { Component, ViewEncapsulation, signal } from '@angular/core';
 import { ScToggle } from '@semantic-components/ui';
-import { SiBoldIcon, SiItalicIcon } from '@semantic-icons/lucide-icons';
+import { SiItalicIcon, SiLetterBIcon } from '@semantic-icons/lucide-icons';
 
 /** variant="outline": a border round it. */
 @Component({
   selector: 'app-outline-toggle-demo',
-  imports: [ScToggle, SiBoldIcon, SiItalicIcon],
+  imports: [ScToggle, SiLetterBIcon, SiItalicIcon],
   template: `
     <div class="flex flex-wrap items-center gap-2">
       <button scToggle variant="outline" [(pressed)]="italic">
@@ -13,7 +13,7 @@ import { SiBoldIcon, SiItalicIcon } from '@semantic-icons/lucide-icons';
         Italic
       </button>
       <button scToggle variant="outline" [(pressed)]="bold">
-        <svg siBoldIcon></svg>
+        <svg siLetterBIcon></svg>
         Bold
       </button>
     </div>

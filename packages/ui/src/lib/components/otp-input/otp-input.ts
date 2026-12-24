@@ -61,7 +61,8 @@ const accepted: Record<ScOtpInputValidationType, (char: string) => string> = {
     'data-slot': 'otp-input',
     role: 'group',
     // Named by the label of the field it is in (`<field id>-label`).
-    '[attr.aria-labelledby]': 'field ? field.id() + "-label" : null',
+    '[attr.aria-labelledby]':
+      'labelledByInput() || (field ? field.id() + "-label" : null)',
     '[attr.data-complete]': 'complete() ? "" : null',
     '[attr.data-filled]': 'value() ? "" : null',
     '[attr.data-focused]': 'focused() ? "" : null',
@@ -120,6 +121,7 @@ export class ScOtpInput implements FormValueControl<string> {
     this.value().length >= this.length() ? -1 : this.value().length,
   );
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
   private readonly class = computed(() =>
     cn(
       'flex w-fit items-center has-disabled:opacity-50',
@@ -209,8 +211,14 @@ export class ScOtpInput implements FormValueControl<string> {
     this.value.set(value.slice(0, index) + value.slice(index + 1));
   }
 
-  focusInput(index: number): void {
-    this.inputs()[index]?.focus();
+  focusInput(index: number, options?: FocusOptions): void {
+    this.inputs()[index]?.focus(options);
+  }
+
+  /** Focuses the first empty input, or the last — Signal Forms does, to show an invalid field. */
+  focus(options?: FocusOptions): void {
+    const empty = this.firstEmptyIndex();
+    this.focusInput(empty === -1 ? this.length() - 1 : empty, options);
   }
 
   private onFocusOut(event: FocusEvent): void {

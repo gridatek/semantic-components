@@ -31,7 +31,7 @@ import {
 import {
   SiPlusIcon,
   SiSearchIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
 } from '@semantic-icons/lucide-icons';
 import { TICKET_STATUSES, type TicketStatus } from '../../data/tickets';
 import { PageHeader } from '../../layout/page-header';
@@ -67,7 +67,7 @@ type Filter = 'All' | TicketStatus;
     ScTableRow,
     SiPlusIcon,
     SiSearchIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
     PageHeader,
   ],
   template: `
@@ -183,7 +183,7 @@ type Filter = 'All' | TicketStatus;
                       size="icon-sm"
                       (click)="remove(ticket.id)"
                     >
-                      <svg siTrash2Icon></svg>
+                      <svg siTrashIcon></svg>
                       <span i18n="@@tickets.deleteTicket" class="sr-only"
                         >Delete ticket {{ ticket.id }}</span
                       >

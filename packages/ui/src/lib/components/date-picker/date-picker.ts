@@ -46,6 +46,9 @@ import { ScDatePickerTrigger } from './date-picker-trigger';
 export class ScDatePicker
   implements FormValueControl<ScCalendarValue>, ScDateInputHost
 {
+  private readonly element =
+    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
   readonly classInput = input<string>('', { alias: 'class' });
 
   readonly value = model<ScCalendarValue>(null);
@@ -161,6 +164,17 @@ export class ScDatePicker
       (!max || Temporal.PlainDate.compare(date, max) <= 0) &&
       !this.unavailable()(date)
     );
+  }
+
+  /**
+   * Focuses the typed date's first part, or the trigger — Signal Forms does,
+   * to show an invalid field.
+   */
+  focus(options?: FocusOptions): void {
+    const typed = this.element.querySelector<HTMLElement>(
+      'input:not(:disabled)',
+    );
+    (typed ?? this.trigger()?.nativeElement)?.focus(options);
   }
 
   private close(): void {
