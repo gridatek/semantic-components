@@ -172,8 +172,15 @@ export class ScToastStack {
   );
 
   private columnClass(position: ScToastPosition): string {
-    // shadcn's: the screen's width on a phone, max-w-sm (and its p-4) above.
-    return cn('absolute flex w-full p-4 sm:max-w-104', POSITIONS[position]);
+    return cn(
+      // shadcn's: the screen's width on a phone, max-w-sm (and its p-4) above.
+      'absolute flex w-full p-4 sm:max-w-104',
+      // From its own edge, as far as the app says: clear of a bar there.
+      position.startsWith('top')
+        ? 'pt-(--sc-toast-offset,1rem)'
+        : 'pb-(--sc-toast-offset,1rem)',
+      POSITIONS[position],
+    );
   }
 
   /** Hovered or focused, the column spreads out and its timers pause. */

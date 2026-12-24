@@ -52,7 +52,10 @@ export type ScToasterLayout = 'stacked' | 'list';
 
 /** The toaster's settings, in `provideSemanticComponents({ toaster })`. */
 export interface ScToasterConfig {
-  /** Where toasts show when `show` gives no `position`. Default `bottom-end`. */
+  /**
+   * Where toasts show when `show` gives no `position`. Default `bottom-end`.
+   * How far from the window's edge is a CSS variable: `--sc-toast-offset`.
+   */
   position?: ScToastPosition;
   /** How long a toast stays, in ms, when `show` gives no `duration`; 0 keeps it. Default 5000. */
   duration?: number;

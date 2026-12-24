@@ -180,6 +180,17 @@ The toasts are one stack for the whole app, following the page's direction (`<ht
 this.toaster.show({ position: 'top-center', description: 'Copied.' });
 ```
 
+Toasts stay 1rem from the window's edge. Where a bar is fixed there (a phone's tabs, a header), say how far with `--sc-toast-offset`: from the top for the `top-*` positions, from the bottom for the `bottom-*` ones. It is a CSS variable, so the breakpoint and the safe area are yours to write:
+
+```css
+/* styles.css: above a phone's tabs */
+@media (width < 48rem) {
+  :root {
+    --sc-toast-offset: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}
+```
+
 ## Accessibility
 
 - The stack is one stable polite live region (`aria-live="polite"`): each new toast is announced as it appears, without interrupting.
@@ -192,4 +203,4 @@ this.toaster.show({ position: 'top-center', description: 'Copied.' });
 
 shadcn's Toast: `border bg-popover text-popover-foreground shadow-lg`, its corners the style's (`toast.toast`: `rounded-2xl`, `rounded-md` in mira, none in lyra and sera); the stack's focus ring takes them too (`toast.list`). Its variant colours its title, description and icon, the Alert's way (`success`, `warning`, `error`; not `info`, its icon is enough), not its buttons — not shadcn's, which colours only the error icon. A row (`p-4 gap-3`): your icon, the text column (`flex min-w-0 flex-1 flex-col gap-1`, yours), the action, the close. The stack as shadcn's: `max-w-sm` (the screen's width on a phone), each toast behind showing 12px and 10% smaller, 12px apart when spread out.
 
-Not shadcn's: the six positions (shadcn's bottom end only), the `hotkey` (Base UI's F6), and the enter and leave animations (Angular's `animate.enter` / `animate.leave` with tw-animate).
+Not shadcn's: the six positions (shadcn's bottom end only), `--sc-toast-offset`, the `hotkey` (Base UI's F6), and the enter and leave animations (Angular's `animate.enter` / `animate.leave` with tw-animate).
