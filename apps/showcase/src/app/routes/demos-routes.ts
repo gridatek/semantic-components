@@ -423,6 +423,13 @@ export const demosRoutes: Route[] = [
           ),
       },
       {
+        path: 'rename-accordion-demo',
+        loadComponent: () =>
+          import('../pages/docs/accordion/demos/rename-accordion-demo').then(
+            (m) => m.RenameAccordionDemo,
+          ),
+      },
+      {
         path: 'disabled-accordion-demo',
         loadComponent: () =>
           import('../pages/docs/accordion/demos/disabled-accordion-demo').then(

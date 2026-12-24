@@ -80,7 +80,9 @@ export class ScAccordionItem implements ScAccordionItemContext {
           expanded
             ? open.includes(value)
               ? open
-              : [...open, value]
+              : this.accordion.multiple()
+                ? [...open, value]
+                : [value]
             : open.filter((v) => v !== value),
         ),
       );
@@ -88,6 +90,9 @@ export class ScAccordionItem implements ScAccordionItemContext {
   }
 
   registerTrigger(trigger: AccordionTrigger): void {
+    // One created later (in a block, or swapped out and back): as the item is,
+    // or it would write itself closed.
+    trigger.expanded.set(untracked(this.open));
     this.trigger.set(trigger);
     this.connect();
   }

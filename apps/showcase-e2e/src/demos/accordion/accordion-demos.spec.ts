@@ -57,6 +57,68 @@ test('One at a time: opening an item closes the other; a second click closes it'
   await expect(shown(page)).toHaveCount(0);
 });
 
+test('Rename: an open item stays open while its trigger is swapped for an input, and back', async ({
+  page,
+}) => {
+  await page.goto(demo('rename'));
+  const region = page.locator('[scAccordionPanel]').first();
+  const panel = page.getByText('Agree on the goals');
+  await expect(trigger(page, /^Kick-off/)).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
+  await expect(panel).toBeVisible();
+
+  await trigger(page, 'Rename Kick-off').click();
+  const name = page.getByRole('textbox', { name: 'Name' });
+  await expect(name).toBeFocused();
+  await expect(trigger(page, /^Kick-off/)).toHaveCount(0);
+  await expect(region).not.toHaveAttribute('inert');
+  await expect(panel).toBeVisible();
+  await name.fill('Start');
+  await name.press('Enter');
+  await expect(trigger(page, 'Rename Start')).toBeFocused();
+  await expect(trigger(page, /^Start/)).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
+  await expect(panel).toBeVisible();
+
+  // The new trigger works as the first one.
+  await trigger(page, /^Start/).click();
+  await expect(trigger(page, /^Start/)).toHaveAttribute(
+    'aria-expanded',
+    'false',
+  );
+  await expect(panel).toBeHidden();
+  // A closed one stays closed.
+  await trigger(page, 'Rename Design').click();
+  await name.press('Escape');
+  await expect(trigger(page, /^Design/)).toHaveAttribute(
+    'aria-expanded',
+    'false',
+  );
+  await expect(shown(page)).toHaveCount(0);
+});
+
+test('Rename: another item opened meanwhile closes it — one at a time', async ({
+  page,
+}) => {
+  await page.goto(demo('rename'));
+  await trigger(page, 'Rename Kick-off').click();
+  await expect(page.getByRole('textbox', { name: 'Name' })).toBeFocused();
+  await trigger(page, /^Design/).click();
+  await expect(trigger(page, /^Kick-off/)).toHaveAttribute(
+    'aria-expanded',
+    'false',
+  );
+  await expect(trigger(page, /^Design/)).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
+  await expect(shown(page)).toHaveText([/Two rounds/]);
+});
+
 test('Keyboard: Enter toggles; the arrows move between the triggers', async ({
   page,
 }) => {
