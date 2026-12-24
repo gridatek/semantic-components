@@ -8,7 +8,7 @@ import {
   ScItemMedia,
   ScItemTitle,
 } from '@semantic-components/ui';
-import { SiShieldAlertIcon } from '@semantic-icons/lucide-icons';
+import { SiShieldExclamationPointIcon } from '@semantic-icons/lucide-icons';
 
 /** scItemMedia variant="icon": your icon at the item’s start. */
 @Component({
@@ -21,12 +21,14 @@ import { SiShieldAlertIcon } from '@semantic-icons/lucide-icons';
     ScItemDescription,
     ScItemMedia,
     ScItemTitle,
-    SiShieldAlertIcon,
+    SiShieldExclamationPointIcon,
   ],
   template: `
     <div class="flex w-full max-w-lg flex-col gap-6">
       <div scItem variant="outline">
-        <div scItemMedia variant="icon"><svg siShieldAlertIcon></svg></div>
+        <div scItemMedia variant="icon">
+          <svg siShieldExclamationPointIcon></svg>
+        </div>
         <div scItemBody>
           <div scItemTitle>Security Alert</div>
           <p scItemDescription>New login detected from unknown device.</p>

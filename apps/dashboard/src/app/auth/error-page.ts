@@ -8,7 +8,7 @@ import {
   ScEmptyTitle,
   ScLink,
 } from '@semantic-components/ui';
-import { SiCircleAlertIcon } from '@semantic-icons/lucide-icons';
+import { SiCircleExclamationPointIcon } from '@semantic-icons/lucide-icons';
 
 /** The 404 page. */
 @Component({
@@ -21,12 +21,14 @@ import { SiCircleAlertIcon } from '@semantic-icons/lucide-icons';
     ScEmptyMedia,
     ScEmptyTitle,
     ScLink,
-    SiCircleAlertIcon,
+    SiCircleExclamationPointIcon,
   ],
   template: `
     <div scEmpty class="bg-background max-w-md border">
       <div scEmptyHeader>
-        <div scEmptyMedia variant="icon"><svg siCircleAlertIcon></svg></div>
+        <div scEmptyMedia variant="icon">
+          <svg siCircleExclamationPointIcon></svg>
+        </div>
         <h1 class="text-6xl font-semibold tracking-tight tabular-nums">404</h1>
         <h2 i18n="@@auth.error.opps" scEmptyTitle>Opps!!!</h2>
         <div i18n="@@auth.error.thisPageYouAreLooking" scEmptyDescription>

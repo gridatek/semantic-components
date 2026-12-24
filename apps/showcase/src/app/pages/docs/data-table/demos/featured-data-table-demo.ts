@@ -83,7 +83,7 @@ import {
   SiCopyIcon,
   SiEllipsisIcon,
   SiEyeIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
 } from '@semantic-icons/lucide-icons';
 
 interface User {
@@ -299,7 +299,7 @@ const SAMPLE_DATA: User[] = [
     SiCopyIcon,
     SiEllipsisIcon,
     SiEyeIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
     ScField,
     ScDataTableContainer,
     ScDataTable,
@@ -458,7 +458,7 @@ const SAMPLE_DATA: User[] = [
                                   value="delete"
                                   class="text-destructive"
                                 >
-                                  <svg siTrash2Icon></svg>
+                                  <svg siTrashIcon></svg>
                                   Delete user
                                 </div>
                               </ng-template>

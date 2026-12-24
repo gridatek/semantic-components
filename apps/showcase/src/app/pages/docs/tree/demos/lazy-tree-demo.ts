@@ -10,7 +10,7 @@ import {
 } from '@semantic-components/ui';
 import {
   SiChevronRightIcon,
-  SiCircleAlertIcon,
+  SiCircleExclamationPointIcon,
   SiLoaderCircleIcon,
   SiTableIcon,
 } from '@semantic-icons/lucide-icons';
@@ -35,7 +35,7 @@ const COLUMNS: Record<string, string[]> = {
     ScTreeItemIndicator,
     ScTreeItemLabel,
     SiChevronRightIcon,
-    SiCircleAlertIcon,
+    SiCircleExclamationPointIcon,
     SiLoaderCircleIcon,
     SiTableIcon,
   ],
@@ -66,7 +66,10 @@ const COLUMNS: Record<string, string[]> = {
                 <svg siTableIcon></svg>
                 {{ table }}
                 @if (failed().includes(table)) {
-                  <svg siCircleAlertIcon class="text-destructive ms-auto"></svg>
+                  <svg
+                    siCircleExclamationPointIcon
+                    class="text-destructive ms-auto"
+                  ></svg>
                   <span class="sr-only">(failed to load)</span>
                 }
               </div>

@@ -20,7 +20,7 @@ import {
   ScEditorContent,
   ScEditorCount,
 } from '@semantic-components/ui/editor';
-import { SiBoldIcon, SiItalicIcon } from '@semantic-icons/lucide-icons';
+import { SiItalicIcon, SiLetterBIcon } from '@semantic-icons/lucide-icons';
 
 interface PostModel {
   body: string;
@@ -53,7 +53,7 @@ interface PostModel {
     ScEditorContent,
     ScEditorCharCount,
     ScEditorCount,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiItalicIcon,
   ],
   template: `
@@ -68,7 +68,7 @@ interface PostModel {
           <div scToolbar aria-label="Formatting" class="w-full flex-wrap">
             <div scToolbarWidgetGroup>
               <button scToolbarWidget scToggle scEditorCommand="bold">
-                <svg siBoldIcon></svg>
+                <svg siLetterBIcon></svg>
                 <span class="sr-only">Bold</span>
               </button>
               <button scToolbarWidget scToggle scEditorCommand="italic">

@@ -43,11 +43,11 @@ import { ScToggle, ScToolbar, ScToolbarWidget, ScToolbarWidgetGroup } from '@sem
 import { ScEditor, ScEditorCommand, ScEditorContent, provideEditor } from '@semantic-components/ui/editor';
 import { withMarkdown } from '@semantic-components/ui/editor/markdown';
 import { withScripts } from '@semantic-components/ui/editor/scripts';
-import { SiBoldIcon, SiSubscriptIcon, SiSuperscriptIcon } from '@semantic-icons/lucide-icons';
+import { SiLetterBIcon, SiSubscriptIcon, SiSuperscriptIcon } from '@semantic-icons/lucide-icons';
 
 @Component({
   selector: 'app-note-editor',
-  imports: [FormField, ScEditor, ScEditorCommand, ScEditorContent, ScToggle, ScToolbar, ScToolbarWidget, ScToolbarWidgetGroup, SiBoldIcon, SiSubscriptIcon, SiSuperscriptIcon],
+  imports: [FormField, ScEditor, ScEditorCommand, ScEditorContent, ScToggle, ScToolbar, ScToolbarWidget, ScToolbarWidgetGroup, SiLetterBIcon, SiSubscriptIcon, SiSuperscriptIcon],
   // The features of the editors in this component.
   providers: [provideEditor(withScripts(), withMarkdown())],
   template: `
@@ -55,7 +55,7 @@ import { SiBoldIcon, SiSubscriptIcon, SiSuperscriptIcon } from '@semantic-icons/
       <div scToolbar aria-label="Formatting">
         <div scToolbarWidgetGroup>
           <button scToolbarWidget scToggle scEditorCommand="bold">
-            <svg siBoldIcon></svg>
+            <svg siLetterBIcon></svg>
             <span class="sr-only">Bold</span>
           </button>
           <button scToolbarWidget scToggle scEditorCommand="superscript">
@@ -126,7 +126,7 @@ A lazy route (`loadComponent`) does the same for a page with an editor.
   <div scToolbar aria-label="Formatting">
     <div scToolbarWidgetGroup>
       <button scToolbarWidget scToggle scEditorCommand="bold">
-        <svg siBoldIcon></svg>
+        <svg siLetterBIcon></svg>
         <span class="sr-only">Bold</span>
       </button>
       <button scToolbarWidget scToggle scEditorCommand="italic">

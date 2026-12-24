@@ -4,14 +4,19 @@ import {
   ScAlertDescription,
   ScAlertTitle,
 } from '@semantic-components/ui';
-import { SiCircleAlertIcon } from '@semantic-icons/lucide-icons';
+import { SiCircleExclamationPointIcon } from '@semantic-icons/lucide-icons';
 
 @Component({
   selector: 'app-destructive-alert-demo',
-  imports: [ScAlert, ScAlertDescription, ScAlertTitle, SiCircleAlertIcon],
+  imports: [
+    ScAlert,
+    ScAlertDescription,
+    ScAlertTitle,
+    SiCircleExclamationPointIcon,
+  ],
   template: `
     <div scAlert variant="destructive" class="max-w-md">
-      <svg siCircleAlertIcon></svg>
+      <svg siCircleExclamationPointIcon></svg>
       <div scAlertTitle>Payment failed</div>
       <div scAlertDescription>
         Your payment could not be processed. Please check your payment method

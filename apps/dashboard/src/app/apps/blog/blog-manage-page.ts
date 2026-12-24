@@ -48,7 +48,7 @@ import {
   SiEyeIcon,
   SiPencilIcon,
   SiPlusIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
 } from '@semantic-icons/lucide-icons';
 import type { BlogPost } from '../../data/blog';
 import { PageHeader } from '../../layout/page-header';
@@ -117,7 +117,7 @@ const columns = columnHelper.columns([
     SiEyeIcon,
     SiPencilIcon,
     SiPlusIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
     PageHeader,
     ScDataTableContainer,
     ScDataTable,
@@ -261,7 +261,7 @@ const columns = columnHelper.columns([
                       size="icon-sm"
                       (click)="remove(row.original)"
                     >
-                      <svg siTrash2Icon></svg>
+                      <svg siTrashIcon></svg>
                       <span i18n="@@blog.manage.delete" class="sr-only"
                         >Delete {{ row.original.title }}</span
                       >

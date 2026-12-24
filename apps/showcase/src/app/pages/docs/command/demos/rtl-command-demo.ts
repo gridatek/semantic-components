@@ -18,9 +18,9 @@ import {
   SiCalculatorIcon,
   SiCalendarIcon,
   SiCreditCardIcon,
+  SiFaceSlightlySmilingIcon,
   SiSearchIcon,
   SiSettingsIcon,
-  SiSmileIcon,
   SiUserIcon,
 } from '@semantic-icons/lucide-icons';
 
@@ -46,7 +46,7 @@ import {
     SiCreditCardIcon,
     SiSearchIcon,
     SiSettingsIcon,
-    SiSmileIcon,
+    SiFaceSlightlySmilingIcon,
     SiUserIcon,
   ],
   template: `
@@ -69,7 +69,7 @@ import {
               <span>التقويم</span>
             </div>
             <div scCommandItem>
-              <svg siSmileIcon></svg>
+              <svg siFaceSlightlySmilingIcon></svg>
               <span>البحث عن رمز تعبيري</span>
             </div>
             <div scCommandItem disabled>

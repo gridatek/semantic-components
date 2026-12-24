@@ -37,7 +37,7 @@ import {
 import {
   SiChevronDownIcon,
   SiPlusIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
 } from '@semantic-icons/lucide-icons';
 import { PageHeader } from '../../layout/page-header';
 import { injectFormats } from '../../shared/formats';
@@ -88,7 +88,7 @@ interface Draft {
     ScTextarea,
     SiChevronDownIcon,
     SiPlusIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
     PageHeader,
   ],
   template: `
@@ -190,7 +190,7 @@ interface Draft {
                 [disabled]="draft().lines.length === 1"
                 (click)="removeLine(i)"
               >
-                <svg siTrash2Icon></svg>
+                <svg siTrashIcon></svg>
                 <span i18n="@@invoice.edit.removeItem" class="sr-only"
                   >Remove item {{ f.count(i + 1) }}</span
                 >

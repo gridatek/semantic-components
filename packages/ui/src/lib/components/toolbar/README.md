@@ -7,7 +7,7 @@ A row of controls of any kind — buttons, toggles, selects, links, an input —
 ```html
 <div scToolbar aria-label="Formatting">
   <div scToolbarWidgetGroup multiple [(value)]="marks" aria-label="Marks">
-    <button scToolbarWidget scToggle value="bold"><svg siBoldIcon></svg><span class="sr-only">Bold</span></button>
+    <button scToolbarWidget scToggle value="bold"><svg siLetterBIcon></svg><span class="sr-only">Bold</span></button>
     <button scToolbarWidget scToggle value="italic"><svg siItalicIcon></svg><span class="sr-only">Italic</span></button>
   </div>
   <div scToolbarSeparator></div>

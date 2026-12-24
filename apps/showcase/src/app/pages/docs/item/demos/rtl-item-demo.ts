@@ -13,7 +13,7 @@ import {
 import {
   SiBadgeCheckIcon,
   SiChevronLeftIcon,
-  SiShieldAlertIcon,
+  SiShieldExclamationPointIcon,
 } from '@semantic-icons/lucide-icons';
 
 /** In a right-to-left page: the media on the right, the actions on the left. */
@@ -29,14 +29,16 @@ import {
     ScItemDescription,
     ScItemMedia,
     ScItemTitle,
-    SiShieldAlertIcon,
+    SiShieldExclamationPointIcon,
     SiBadgeCheckIcon,
     SiChevronLeftIcon,
   ],
   template: `
     <div dir="rtl" lang="ar" class="flex w-full max-w-md flex-col gap-6">
       <div scItem variant="outline">
-        <div scItemMedia variant="icon"><svg siShieldAlertIcon></svg></div>
+        <div scItemMedia variant="icon">
+          <svg siShieldExclamationPointIcon></svg>
+        </div>
         <div scItemBody>
           <div scItemTitle>تنبيه أمني</div>
           <p scItemDescription>تم رصد تسجيل دخول من جهاز غير معروف.</p>

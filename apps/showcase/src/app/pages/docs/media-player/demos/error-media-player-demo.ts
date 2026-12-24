@@ -9,7 +9,7 @@ import {
   ScMediaPlayerTime,
 } from '@semantic-components/ui';
 import {
-  SiCircleAlertIcon,
+  SiCircleExclamationPointIcon,
   SiPauseIcon,
   SiPlayIcon,
 } from '@semantic-icons/lucide-icons';
@@ -25,7 +25,7 @@ import {
     ScMediaPlayerPlay,
     ScMediaPlayerSeek,
     ScMediaPlayerTime,
-    SiCircleAlertIcon,
+    SiCircleExclamationPointIcon,
     SiPauseIcon,
     SiPlayIcon,
   ],
@@ -42,7 +42,7 @@ import {
           role="alert"
           class="absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 bg-black/80 p-4 text-center"
         >
-          <svg siCircleAlertIcon class="size-8"></svg>
+          <svg siCircleExclamationPointIcon class="size-8"></svg>
           <p class="text-sm">This video could not be played.</p>
           <button
             scButton

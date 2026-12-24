@@ -191,7 +191,7 @@ import {
   SiChevronUpIcon,
   SiChevronsDownUpIcon,
   SiChevronsUpDownIcon,
-  SiCircleAlertIcon,
+  SiCircleExclamationPointIcon,
   SiCirclePlayIcon,
   SiClipboardPasteIcon,
   SiCopyIcon,
@@ -219,7 +219,7 @@ import {
   SiSearchIcon,
   SiSignatureIcon,
   SiSlidersHorizontalIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
   SiTypeIcon,
   SiZoomInIcon,
   SiZoomOutIcon,
@@ -408,7 +408,7 @@ const INK_COLORS = [
     SiChevronUpIcon,
     SiChevronsDownUpIcon,
     SiChevronsUpDownIcon,
-    SiCircleAlertIcon,
+    SiCircleExclamationPointIcon,
     SiCirclePlayIcon,
     SiClipboardPasteIcon,
     SiCopyIcon,
@@ -436,7 +436,7 @@ const INK_COLORS = [
     SiSearchIcon,
     SiSignatureIcon,
     SiSlidersHorizontalIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
     SiTypeIcon,
     SiZoomInIcon,
     SiZoomOutIcon,
@@ -1180,7 +1180,7 @@ const INK_COLORS = [
                         </div>
                         <div scTooltipProvider>
                           <button scPdfViewerDeletePages scTooltipTrigger>
-                            <svg siTrash2Icon></svg>
+                            <svg siTrashIcon></svg>
                             <span class="sr-only">Delete</span>
                           </button>
                           <ng-template scTooltipPortal>
@@ -1482,7 +1482,7 @@ const INK_COLORS = [
             <div scEmpty scPdfViewerError>
               <div scEmptyHeader>
                 <div scEmptyMedia variant="icon">
-                  <svg siCircleAlertIcon></svg>
+                  <svg siCircleExclamationPointIcon></svg>
                 </div>
                 <div scEmptyTitle>Couldn't load the document</div>
                 <div scEmptyDescription>
@@ -1609,7 +1609,7 @@ const INK_COLORS = [
                 <span class="sr-only">Comment</span>
               </button>
               <button scPdfViewerAnnotationDelete>
-                <svg siTrash2Icon></svg>
+                <svg siTrashIcon></svg>
                 <span class="sr-only">Delete</span>
               </button>
             </ng-template>

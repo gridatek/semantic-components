@@ -6,7 +6,7 @@ Toggles sharing one value: the pressed items' values, an array (Base UI's Toggle
 
 ```html
 <div scToggleGroup variant="outline" multiple aria-label="Text formatting" [(value)]="formatting">
-  <button scToggleGroupItem value="bold"><svg siBoldIcon></svg><span class="sr-only">Bold</span></button>
+  <button scToggleGroupItem value="bold"><svg siLetterBIcon></svg><span class="sr-only">Bold</span></button>
   <button scToggleGroupItem value="italic"><svg siItalicIcon></svg><span class="sr-only">Italic</span></button>
 </div>
 ```

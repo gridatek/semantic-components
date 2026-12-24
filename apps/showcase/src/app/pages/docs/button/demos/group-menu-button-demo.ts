@@ -16,7 +16,7 @@ import {
   SiCopyIcon,
   SiShareIcon,
   SiTrashIcon,
-  SiTriangleAlertIcon,
+  SiTriangleExclamationPointIcon,
   SiUserRoundXIcon,
   SiVolumeOffIcon,
 } from '@semantic-icons/lucide-icons';
@@ -38,7 +38,7 @@ import {
     SiCopyIcon,
     SiShareIcon,
     SiTrashIcon,
-    SiTriangleAlertIcon,
+    SiTriangleExclamationPointIcon,
     SiUserRoundXIcon,
     SiVolumeOffIcon,
   ],
@@ -63,7 +63,7 @@ import {
               Mark as Read
             </div>
             <div scMenuItem value="Report Conversation">
-              <svg siTriangleAlertIcon></svg>
+              <svg siTriangleExclamationPointIcon></svg>
               Report Conversation
             </div>
             <div scMenuItem value="Block User">

@@ -6,7 +6,7 @@ import {
 } from '@semantic-components/ui';
 import {
   SiCircleCheckIcon,
-  SiTriangleAlertIcon,
+  SiTriangleExclamationPointIcon,
 } from '@semantic-icons/lucide-icons';
 
 /** Success and warning: the toast's colours, on the title, description and icon. */
@@ -17,7 +17,7 @@ import {
     ScAlertDescription,
     ScAlertTitle,
     SiCircleCheckIcon,
-    SiTriangleAlertIcon,
+    SiTriangleExclamationPointIcon,
   ],
   template: `
     <div class="flex w-full max-w-md flex-col gap-4">
@@ -29,7 +29,7 @@ import {
         </div>
       </div>
       <div scAlert variant="warning">
-        <svg siTriangleAlertIcon></svg>
+        <svg siTriangleExclamationPointIcon></svg>
         <div scAlertTitle>Storage almost full</div>
         <div scAlertDescription>
           You have used 90% of your storage. Remove files or upgrade your plan.

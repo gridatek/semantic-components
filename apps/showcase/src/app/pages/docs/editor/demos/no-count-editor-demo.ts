@@ -16,8 +16,8 @@ import {
   withNoTrailingNode,
 } from '@semantic-components/ui/editor';
 import {
-  SiBoldIcon,
   SiItalicIcon,
+  SiLetterBIcon,
   SiListIcon,
   SiListOrderedIcon,
   SiUnderlineIcon,
@@ -37,7 +37,7 @@ import {
     ScEditor,
     ScEditorContent,
     ScEditorCommand,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiItalicIcon,
     SiUnderlineIcon,
     SiListIcon,
@@ -49,7 +49,7 @@ import {
         <div scToolbar aria-label="Formatting" class="w-full flex-wrap">
           <div scToolbarWidgetGroup>
             <button scToolbarWidget scToggle scEditorCommand="bold">
-              <svg siBoldIcon></svg>
+              <svg siLetterBIcon></svg>
               <span class="sr-only">Bold</span>
             </button>
             <button scToolbarWidget scToggle scEditorCommand="italic">

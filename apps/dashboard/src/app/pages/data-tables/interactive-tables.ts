@@ -64,7 +64,7 @@ import {
   SiChevronRightIcon,
   SiColumns3Icon,
   SiGripVerticalIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
 } from '@semantic-icons/lucide-icons';
 import { STAFF, type StaffMember } from '../../data/staff';
 import { PageHeader } from '../../layout/page-header';
@@ -109,7 +109,7 @@ const selectHelper = createColumnHelper<typeof selectFeatures, StaffMember>();
     ScField,
     ScDataTableSelectAll,
     ScDataTableSelectRow,
-    SiTrash2Icon,
+    SiTrashIcon,
     ScDataTableContainer,
     ScDataTable,
     ScDataTableHeader,
@@ -210,7 +210,7 @@ const selectHelper = createColumnHelper<typeof selectFeatures, StaffMember>();
             [disabled]="!table.getSelectedRowModel().rows.length"
             (click)="removeSelected()"
           >
-            <svg siTrash2Icon></svg>
+            <svg siTrashIcon></svg>
             <ng-container i18n="@@dataTables.interactiveTables.removeSelected"
               >Remove selected</ng-container
             >

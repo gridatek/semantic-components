@@ -1,11 +1,12 @@
 import { Component, ViewEncapsulation, input } from '@angular/core';
 import { ScButton, ScSeparator } from '@semantic-components/ui';
-import { SiGithubIcon, SiGlobeIcon } from '@semantic-icons/lucide-icons';
+import { SiGlobeIcon } from '@semantic-icons/lucide-icons';
+import { SiGitHubIcon } from '@semantic-icons/simple-icons';
 
 /** Sign in with Google or GitHub, then "or". */
 @Component({
   selector: 'app-social-buttons',
-  imports: [ScButton, ScSeparator, SiGithubIcon, SiGlobeIcon],
+  imports: [ScButton, ScSeparator, SiGitHubIcon, SiGlobeIcon],
   template: `
     <div class="grid grid-cols-2 gap-3">
       <button scButton variant="outline" type="button">
@@ -13,7 +14,7 @@ import { SiGithubIcon, SiGlobeIcon } from '@semantic-icons/lucide-icons';
         <ng-container i18n="@@auth.socialButtons.google">Google</ng-container>
       </button>
       <button scButton variant="outline" type="button">
-        <svg siGithubIcon></svg>
+        <svg siGitHubIcon fill="currentColor"></svg>
         <ng-container i18n="@@auth.socialButtons.github">GitHub</ng-container>
       </button>
     </div>

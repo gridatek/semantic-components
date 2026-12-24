@@ -29,6 +29,7 @@ import {
   SiCreditCardIcon,
   SiDatabaseIcon,
   SiDownloadIcon,
+  SiEighthNotesIcon,
   SiEyeIcon,
   SiFileIcon,
   SiFlagIcon,
@@ -48,7 +49,6 @@ import {
   SiMessageSquareIcon,
   SiMicIcon,
   SiMoonIcon,
-  SiMusicIcon,
   SiPackageIcon,
   SiPencilIcon,
   SiPhoneIcon,
@@ -63,7 +63,7 @@ import {
   SiStarIcon,
   SiSunIcon,
   SiTagIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
   SiTrendingUpIcon,
   SiTruckIcon,
   SiUploadIcon,
@@ -101,6 +101,7 @@ const NAMES = [
   'credit-card',
   'database',
   'download',
+  'eighth-notes',
   'eye',
   'file',
   'flag',
@@ -120,7 +121,6 @@ const NAMES = [
   'message-square',
   'mic',
   'moon',
-  'music',
   'package',
   'pencil',
   'phone',
@@ -199,7 +199,7 @@ const NAMES = [
     SiMessageSquareIcon,
     SiMicIcon,
     SiMoonIcon,
-    SiMusicIcon,
+    SiEighthNotesIcon,
     SiPackageIcon,
     SiPencilIcon,
     SiPhoneIcon,
@@ -213,7 +213,7 @@ const NAMES = [
     SiStarIcon,
     SiSunIcon,
     SiTagIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
     SiTrendingUpIcon,
     SiTruckIcon,
     SiUploadIcon,
@@ -416,6 +416,14 @@ const NAMES = [
           </figcaption>
         </figure>
       </li>
+      <li [hidden]="!matches('eighth-notes')">
+        <figure scFrame size="sm" class="flex flex-col items-center gap-2 p-4">
+          <svg siEighthNotesIcon></svg>
+          <figcaption class="text-muted-foreground text-xs">
+            eighth-notes
+          </figcaption>
+        </figure>
+      </li>
       <li [hidden]="!matches('eye')">
         <figure scFrame size="sm" class="flex flex-col items-center gap-2 p-4">
           <svg siEyeIcon></svg>
@@ -532,12 +540,6 @@ const NAMES = [
           <figcaption class="text-muted-foreground text-xs">moon</figcaption>
         </figure>
       </li>
-      <li [hidden]="!matches('music')">
-        <figure scFrame size="sm" class="flex flex-col items-center gap-2 p-4">
-          <svg siMusicIcon></svg>
-          <figcaption class="text-muted-foreground text-xs">music</figcaption>
-        </figure>
-      </li>
       <li [hidden]="!matches('package')">
         <figure scFrame size="sm" class="flex flex-col items-center gap-2 p-4">
           <svg siPackageIcon></svg>
@@ -622,7 +624,7 @@ const NAMES = [
       </li>
       <li [hidden]="!matches('trash-2')">
         <figure scFrame size="sm" class="flex flex-col items-center gap-2 p-4">
-          <svg siTrash2Icon></svg>
+          <svg siTrashIcon></svg>
           <figcaption class="text-muted-foreground text-xs">trash-2</figcaption>
         </figure>
       </li>

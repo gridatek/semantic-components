@@ -21,8 +21,8 @@ import {
 } from '@semantic-components/ui/editor';
 import { withMarkdown } from '@semantic-components/ui/editor/markdown';
 import {
-  SiBoldIcon,
   SiItalicIcon,
+  SiLetterBIcon,
   SiListIcon,
   SiListTodoIcon,
 } from '@semantic-icons/lucide-icons';
@@ -93,7 +93,7 @@ const SAMPLES: Record<ScEditorFormat, ScEditorValue> = {
     ScEditorView,
     ScToggleGroup,
     ScToggleGroupItem,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiItalicIcon,
     SiListIcon,
     SiListTodoIcon,
@@ -130,7 +130,7 @@ const SAMPLES: Record<ScEditorFormat, ScEditorValue> = {
           <div scToolbar aria-label="Formatting" class="w-full flex-wrap">
             <div scToolbarWidgetGroup>
               <button scToolbarWidget scToggle scEditorCommand="bold">
-                <svg siBoldIcon></svg>
+                <svg siLetterBIcon></svg>
                 <span class="sr-only">Bold</span>
               </button>
               <button scToolbarWidget scToggle scEditorCommand="italic">
