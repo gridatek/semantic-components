@@ -234,7 +234,7 @@ export default class ColorPickerPage {
       name: 'ScColorPicker',
       selector: '[scColorPicker]',
       description:
-        'The colour: value, space, format, gamut; (valueCommit). exportAs: channel(), set(), setColor(), css(), pickFromScreen().',
+        'The colour: value, space, format, gamut; (valueCommit). exportAs: channel(), set(), setColor(), css(), pickFromScreen(), focus().',
     },
     {
       name: 'ScColorPickerArea',

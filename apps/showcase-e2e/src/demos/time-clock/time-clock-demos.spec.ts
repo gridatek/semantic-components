@@ -145,6 +145,7 @@ test('In a form: required; booked', async ({ page }) => {
   await page.goto(demo('form'));
   await page.getByRole('button', { name: 'Book a call' }).click();
   await expect(page.getByRole('alert')).toHaveText('Pick a time.');
+  await expect(dial(page)).toBeFocused();
   await clickNumber(page, 4);
   await clickNumber(page, 30);
   await page.getByRole('button', { name: 'Book a call' }).click();

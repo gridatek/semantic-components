@@ -127,6 +127,8 @@ export class FormDateRangePickerDemo {
       ),
     {
       submission: {
+        // To the field to correct.
+        onInvalid: (form) => form().focusBoundControl(),
         action: async () => {
           const stay = this.model().stay;
           if (stay?.from && stay.to) {

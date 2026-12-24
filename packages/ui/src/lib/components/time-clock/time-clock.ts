@@ -168,6 +168,13 @@ export class ScTimeClock implements FormValueControl<Temporal.PlainTime | null> 
     cn('inline-flex flex-col items-center gap-3', this.classInput()),
   );
 
+  /** Focuses the dial, its tab stop — Signal Forms does, to show an invalid field. */
+  focus(options?: FocusOptions): void {
+    this.host
+      .querySelector<HTMLElement>('[data-slot="time-clock-dial"]')
+      ?.focus(options);
+  }
+
   /** Minutes, or seconds, between the ones that can be picked. */
   stepOf(view: 'minutes' | 'seconds'): number {
     const step = Math.round(

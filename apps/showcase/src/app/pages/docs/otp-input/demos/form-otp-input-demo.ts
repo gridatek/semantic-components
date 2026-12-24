@@ -111,6 +111,9 @@ export class FormOtpInputDemo {
   });
 
   private verify(): void {
-    this.otpForm.code().markAsTouched();
+    const code = this.otpForm.code();
+    code.markAsTouched();
+    // To the first digit missing.
+    if (code.invalid()) code.focusBoundControl();
   }
 }

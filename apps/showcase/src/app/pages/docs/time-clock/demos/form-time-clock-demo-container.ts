@@ -73,6 +73,8 @@ export class FormTimeClockDemo {
     (s) => required(s.at, { message: 'Pick a time.' }),
     {
       submission: {
+        // To the field to correct.
+        onInvalid: (form) => form().focusBoundControl(),
         action: async () =>
           this.booked.set(
             this.model().at?.toString({ smallestUnit: 'minute' }) ?? '',

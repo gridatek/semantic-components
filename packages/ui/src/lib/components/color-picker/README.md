@@ -6,7 +6,7 @@ A colour, picked on an area, sliders, fields, presets or the screen — in HSV, 
 
 ```
 [scColorPicker] (value, space, format, gamut, disabled, readonly; (valueCommit))  — role group
-│  values() · channel() · set() · commit() · setColor() · parse() · css() · pickFromScreen()
+│  values() · channel() · set() · commit() · setColor() · parse() · css() · pickFromScreen() · focus()
 ├── div[scColorPickerArea] (x, y)          — two channels: a slider; CSS or a canvas
 ├── input[scColorPickerSlider]="'hue'"     — one channel on a native range; orientation
 ├── input[scColorPickerInput]              — any CSS colour, on Enter or when left
@@ -55,6 +55,7 @@ Area: ← → `x`, ↑ ↓ `y`, Shift ten steps, Page Up / Down `y` a tenth, Hom
 
 - A group: name it (its field's label, or `aria-label`). Name the area, each slider, each input, the presets and each preset ("Rose").
 - The area reads its two values ("76 %, 96 %"), a slider its value ("120°"), in the app's language — no channel names of ours; your words in `aria-valuetext`.
+- `focus()` (Signal Forms' `focusBoundControl()`) goes to its first control.
 - The swatch is decorative: say the colour in text where it matters.
 
 ## CSS variables

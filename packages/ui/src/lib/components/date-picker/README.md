@@ -119,6 +119,7 @@ The same in every picker: each pick moves on to the next part — a day: one pic
 | `apply()`       | The draft kept, closed                                                                           |
 | `cancel()`      | Closed, the draft dropped                                                                        |
 | `canPick(date)` | Within `minDate` / `maxDate`, not `unavailable`                                                  |
+| `focus()`       | Focus on the trigger, or the typed date's first part (Signal Forms' `focusBoundControl()`)       |
 
 ### ScDatePickerTrigger — `button[scDatePickerTrigger]`
 

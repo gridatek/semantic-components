@@ -67,6 +67,14 @@ export class ScToolbarWidgetGroup<T = unknown>
     }
   }
 
+  /** Focuses the pressed toggle, or the first widget — Signal Forms does, to show an invalid field. */
+  focus(options?: FocusOptions): void {
+    const widget = (selector: string) =>
+      this.element.querySelector<HTMLElement>(`${selector}:not(:disabled)`);
+    // Every widget has a tabindex (Angular Aria's).
+    (widget('[aria-pressed="true"]') ?? widget('[tabindex]'))?.focus(options);
+  }
+
   constructor() {
     bindInput(inject(ToolbarWidgetGroup).disabled, this.disabled);
   }
