@@ -3050,6 +3050,13 @@ export const demosRoutes: Route[] = [
           ),
       },
       {
+        path: 'conditional-field-demo',
+        loadComponent: () =>
+          import('../pages/docs/field/demos/conditional-field-demo').then(
+            (m) => m.ConditionalFieldDemo,
+          ),
+      },
+      {
         path: 'error-field-demo',
         loadComponent: () =>
           import('../pages/docs/field/demos/error-field-demo').then(

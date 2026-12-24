@@ -7,6 +7,7 @@ import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { CheckboxFieldDemoContainer } from './demos/checkbox-field-demo-container';
 import { ChoiceCardFieldDemoContainer } from './demos/choice-card-field-demo-container';
+import { ConditionalFieldDemoContainer } from './demos/conditional-field-demo-container';
 import { ErrorFieldDemoContainer } from './demos/error-field-demo-container';
 import { FieldUsageDemoContainer } from './demos/field-usage-demo-container';
 import { FieldsetFieldDemoContainer } from './demos/fieldset-field-demo-container';
@@ -40,6 +41,7 @@ import { TextareaFieldDemoContainer } from './demos/textarea-field-demo-containe
     GroupFieldDemoContainer,
     ResponsiveFieldDemoContainer,
     ErrorFieldDemoContainer,
+    ConditionalFieldDemoContainer,
     SeparatorFieldDemoContainer,
     RtlFieldDemoContainer,
     TocHeading,
@@ -108,6 +110,7 @@ import { TextareaFieldDemoContainer } from './demos/textarea-field-demo-containe
         <app-group-field-demo-container />
         <app-responsive-field-demo-container />
         <app-error-field-demo-container />
+        <app-conditional-field-demo-container />
         <app-separator-field-demo-container />
         <app-rtl-field-demo-container />
       </section>

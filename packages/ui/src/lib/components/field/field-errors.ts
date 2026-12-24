@@ -3,8 +3,8 @@ import {
   Component,
   DestroyRef,
   ViewEncapsulation,
+  afterRenderEffect,
   computed,
-  effect,
   inject,
   input,
 } from '@angular/core';
@@ -61,17 +61,16 @@ export class ScFieldErrors {
   });
 
   constructor() {
-    effect(() => {
+    // Once rendered: a control in a block (@if…) is found before its
+    // formField is set, and reading it then throws.
+    afterRenderEffect(() => {
       const id = this.id();
       const hasErrors = this.errors().length > 0;
 
-      if (hasErrors) {
-        this.field?.descriptionIds.update((ids) =>
-          ids.includes(id) ? ids : [...ids, id],
-        );
-      } else {
-        this.field?.descriptionIds.update((ids) => ids.filter((i) => i !== id));
-      }
+      this.field?.descriptionIds.update((ids) => {
+        if (ids.includes(id) === hasErrors) return ids;
+        return hasErrors ? [...ids, id] : ids.filter((i) => i !== id);
+      });
     });
 
     inject(DestroyRef).onDestroy(() => {
