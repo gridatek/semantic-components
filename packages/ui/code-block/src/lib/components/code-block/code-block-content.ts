@@ -33,6 +33,11 @@ export type { ScCodeBlockLineVariant } from '@semantic-components/styles';
   template: `<code data-slot="code-block-code" [class]="codeClass">@for (line of lines(); track $index) {<span data-slot="code-block-line" [attr.data-variant]="variants()[$index]" [class]="lineClass(variants()[$index])"><span data-slot="code-block-line-content" class="min-w-0">@for (token of line; track $index) {<span [style]="token.style" [class]="tokenClass">{{ token.content }}</span>} @empty {{{ newline }}}</span></span>}</code>`,
   host: {
     'data-slot': 'code-block-content',
+    // Drawn anew in the browser, not hydrated: the server's lines are cut in
+    // colored tokens, the browser's first ones are not. Hydration would keep
+    // the tokens left over beside them, the code twice, until the app is
+    // stable: as long as its slowest request.
+    ngSkipHydration: 'true',
     dir: 'ltr',
     tabindex: '0',
     '[attr.data-wrap]': 'wrap() || null',
@@ -102,8 +107,7 @@ export class ScCodeBlockContent {
   constructor() {
     // Highlighted when the highlighter answers; the last request wins. The
     // server waits for it (a pending task), so its HTML has the colors. Not
-    // the browser: Angular removes what is left of the server's code once
-    // the app is stable, so until then it would show twice.
+    // the browser: it would hold back all that waits for a stable app.
     const pendingTasks = isPlatformServer(inject(PLATFORM_ID))
       ? inject(PendingTasks)
       : null;

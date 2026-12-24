@@ -28,13 +28,13 @@ test.describe('Code Block Page', () => {
     ]);
   });
 
-  test('the code reads the same as the page starts: never twice while its highlighter loads', async ({
+  test('the code reads the same as the page starts: never twice while the app settles', async ({
     page,
   }) => {
-    // The scripts, slowed: the highlighter comes a while after the page (the
-    // server's, in the ssr job, which has the code already).
-    await page.route(/\.js(\?|$)/, async (route) => {
-      await new Promise((resolve) => setTimeout(resolve, 200));
+    // The app isn't stable until its data comes: late here. In the ssr job, what
+    // is left of the server's HTML goes only then.
+    await page.route('**/components.json', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
       await route.continue().catch(() => undefined);
     });
     // Frame by frame, the first block's text.
