@@ -31,6 +31,7 @@ test.describe('Code Block Page', () => {
   test('the code reads the same as the page starts: never twice while the app settles', async ({
     page,
   }) => {
+    test.slow();
     // The app isn't stable until its data comes: late here. In the ssr job, what
     // is left of the server's HTML goes only then.
     await page.route('**/components.json', async (route) => {
@@ -52,7 +53,10 @@ test.describe('Code Block Page', () => {
     });
     await page.goto('/docs/components/code-block');
     const code = page.locator('pre[data-slot="code-block-content"]').first();
-    await expect(code.locator('[style*="--shiki-light"]')).not.toHaveCount(0);
+    // Every block of the page is coloured at once: 5 to 7 s in WebKit on CI.
+    await expect(code.locator('[style*="--shiki-light"]')).not.toHaveCount(0, {
+      timeout: 30_000,
+    });
     await expect(code).toBeVisible();
     expect(
       await page.evaluate(
