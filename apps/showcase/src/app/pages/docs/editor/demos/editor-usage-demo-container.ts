@@ -30,8 +30,8 @@ import {
   ScEditorContent,
 } from '@semantic-components/ui/editor';
 import {
-  SiBoldIcon,
   SiItalicIcon,
+  SiLetterBIcon,
   SiUnderlineIcon,
   SiUndoIcon,
 } from '@semantic-icons/lucide-icons';
@@ -49,7 +49,7 @@ import {
     ScEditor,
     ScEditorContent,
     ScEditorCommand,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiItalicIcon,
     SiUnderlineIcon,
     SiUndoIcon,
@@ -63,7 +63,7 @@ import {
       <div scToolbar aria-label="Formatting">
         <div scToolbarWidgetGroup aria-label="Marks">
           <button scToolbarWidget scToggle scEditorCommand="bold">
-            <svg siBoldIcon></svg>
+            <svg siLetterBIcon></svg>
             <span class="sr-only">Bold</span>
           </button>
           <button scToolbarWidget scToggle scEditorCommand="italic">

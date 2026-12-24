@@ -21,7 +21,7 @@ import {
 } from '@semantic-components/ui';
 import {
   SiArrowRightIcon,
-  SiCircleAlertIcon,
+  SiCircleExclamationPointIcon,
   SiLockKeyholeIcon,
 } from '@semantic-icons/lucide-icons';
 
@@ -48,7 +48,7 @@ import {
     ScItemTitle,
     ScLabel,
     SiArrowRightIcon,
-    SiCircleAlertIcon,
+    SiCircleExclamationPointIcon,
     SiLockKeyholeIcon,
   ],
   template: `
@@ -90,7 +90,7 @@ import {
           class="w-full"
         >
           <div scItemMedia variant="icon">
-            <svg siCircleAlertIcon class="text-destructive"></svg>
+            <svg siCircleExclamationPointIcon class="text-destructive"></svg>
           </div>
           <div scItemBody>
             <div scItemTitle>Danger Zone</div>

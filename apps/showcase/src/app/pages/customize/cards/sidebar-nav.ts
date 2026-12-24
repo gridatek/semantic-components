@@ -17,7 +17,7 @@ import {
   SiArrowLeftRightIcon,
   SiBellIcon,
   SiBookOpenIcon,
-  SiBuilding2Icon,
+  SiBuildingComplexIcon,
   SiChartPieIcon,
   SiCircleQuestionMarkIcon,
   SiCreditCardIcon,
@@ -57,7 +57,7 @@ interface ScNavGroup {
     SiArrowLeftRightIcon,
     SiBellIcon,
     SiBookOpenIcon,
-    SiBuilding2Icon,
+    SiBuildingComplexIcon,
     SiChartPieIcon,
     SiCircleQuestionMarkIcon,
     SiCreditCardIcon,
@@ -104,7 +104,7 @@ interface ScNavGroup {
                                   <svg siTrendingUpIcon></svg>
                                 }
                                 @case ('accounts') {
-                                  <svg siBuilding2Icon></svg>
+                                  <svg siBuildingComplexIcon></svg>
                                 }
                                 @case ('spending') {
                                   <svg siChartPieIcon></svg>

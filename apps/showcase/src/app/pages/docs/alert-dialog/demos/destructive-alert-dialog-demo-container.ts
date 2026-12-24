@@ -33,7 +33,7 @@ import {
   ScAlertDialogTrigger,
   ScButton,
 } from '@semantic-components/ui';
-import { SiTrash2Icon } from '@semantic-icons/lucide-icons';
+import { SiTrashIcon } from '@semantic-icons/lucide-icons';
 
 /** A destructive action: its button and media in the destructive color. */
 @Component({
@@ -51,7 +51,7 @@ import { SiTrash2Icon } from '@semantic-icons/lucide-icons';
     ScAlertDialogTitle,
     ScAlertDialogTrigger,
     ScButton,
-    SiTrash2Icon,
+    SiTrashIcon,
   ],
   template: \`
     <div scAlertDialogProvider>
@@ -65,7 +65,7 @@ import { SiTrash2Icon } from '@semantic-icons/lucide-icons';
               scAlertDialogMedia
               class="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive"
             >
-              <svg siTrash2Icon></svg>
+              <svg siTrashIcon></svg>
             </div>
             <h2 scAlertDialogTitle>Delete chat?</h2>
             <p scAlertDialogDescription>

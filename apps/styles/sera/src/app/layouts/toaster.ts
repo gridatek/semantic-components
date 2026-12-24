@@ -13,7 +13,7 @@ import {
   SiInfoIcon,
   SiLoaderCircleIcon,
   SiOctagonXIcon,
-  SiTriangleAlertIcon,
+  SiTriangleExclamationPointIcon,
   SiXIcon,
 } from '@semantic-icons/lucide-icons';
 
@@ -35,7 +35,7 @@ import {
     SiInfoIcon,
     SiLoaderCircleIcon,
     SiOctagonXIcon,
-    SiTriangleAlertIcon,
+    SiTriangleExclamationPointIcon,
     SiXIcon,
   ],
   template: `
@@ -49,7 +49,7 @@ import {
             <span scToastIcon><svg siInfoIcon></svg></span>
           }
           @case ('warning') {
-            <span scToastIcon><svg siTriangleAlertIcon></svg></span>
+            <span scToastIcon><svg siTriangleExclamationPointIcon></svg></span>
           }
           @case ('error') {
             <span scToastIcon><svg siOctagonXIcon></svg></span>

@@ -14,9 +14,9 @@ import {
 } from '@semantic-components/ui/editor';
 import { ScEditorBubbleMenu } from '@semantic-components/ui/editor/bubble-menu';
 import {
-  SiBoldIcon,
   SiCodeIcon,
   SiItalicIcon,
+  SiLetterBIcon,
   SiStrikethroughIcon,
   SiUnderlineIcon,
 } from '@semantic-icons/lucide-icons';
@@ -41,7 +41,7 @@ const COMMENT =
     ScEditorCommand,
     ScEditorBubbleMenu,
     ScEditorContent,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiCodeIcon,
     SiItalicIcon,
     SiStrikethroughIcon,
@@ -58,7 +58,7 @@ const COMMENT =
         >
           <div scToolbarWidgetGroup>
             <button scToolbarWidget scToggle scEditorCommand="bold">
-              <svg siBoldIcon></svg>
+              <svg siLetterBIcon></svg>
               <span class="sr-only">Bold</span>
             </button>
             <button scToolbarWidget scToggle scEditorCommand="italic">

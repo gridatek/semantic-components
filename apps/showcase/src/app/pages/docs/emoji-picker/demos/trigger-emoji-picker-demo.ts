@@ -23,9 +23,9 @@ import {
   ScEmojiPickerViewport,
 } from '@semantic-components/ui/emoji-picker';
 import {
+  SiFaceSlightlySmilingPlusIcon,
   SiLoaderCircleIcon,
   SiSearchIcon,
-  SiSmilePlusIcon,
 } from '@semantic-icons/lucide-icons';
 
 /** In a popover: the search field takes focus, a pick closes it. */
@@ -52,7 +52,7 @@ import {
     ScEmojiPickerSkinTone,
     SiSearchIcon,
     SiLoaderCircleIcon,
-    SiSmilePlusIcon,
+    SiFaceSlightlySmilingPlusIcon,
   ],
   template: `
     <div scPopoverProvider>
@@ -61,7 +61,7 @@ import {
           <span aria-hidden="true">{{ emoji.emoji }}</span>
           <span class="sr-only">{{ emoji.label }}</span>
         } @else {
-          <svg siSmilePlusIcon></svg>
+          <svg siFaceSlightlySmilingPlusIcon></svg>
         }
         Status
       </button>

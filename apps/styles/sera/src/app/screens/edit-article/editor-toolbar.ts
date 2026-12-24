@@ -29,7 +29,6 @@ import {
 } from '@semantic-components/ui/editor';
 import { ScEditorImage } from '@semantic-components/ui/editor/images';
 import {
-  SiBoldIcon,
   SiChevronDownIcon,
   SiCodeXmlIcon,
   SiHeading1Icon,
@@ -37,6 +36,8 @@ import {
   SiHeading3Icon,
   SiImageIcon,
   SiItalicIcon,
+  SiLetterBIcon,
+  SiLinkBrokenIcon,
   SiLinkIcon,
   SiListIcon,
   SiListOrderedIcon,
@@ -48,7 +49,6 @@ import {
   SiTypeIcon,
   SiUnderlineIcon,
   SiUndoIcon,
-  SiUnlinkIcon,
 } from '@semantic-icons/lucide-icons';
 
 /** The block menu's labels; another block (a quote, code) reads as text. */
@@ -93,7 +93,7 @@ const BLOCK_LABEL: Partial<Record<ScEditorBlockType, string>> = {
     ScToolbarSeparator,
     ScToolbarWidget,
     ScToolbarWidgetGroup,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiChevronDownIcon,
     SiCodeXmlIcon,
     SiHeading1Icon,
@@ -112,7 +112,7 @@ const BLOCK_LABEL: Partial<Record<ScEditorBlockType, string>> = {
     SiTypeIcon,
     SiUnderlineIcon,
     SiUndoIcon,
-    SiUnlinkIcon,
+    SiLinkBrokenIcon,
   ],
   template: `
     <div
@@ -167,7 +167,7 @@ const BLOCK_LABEL: Partial<Record<ScEditorBlockType, string>> = {
           scEditorCommand="bold"
           class="size-8 min-w-8 px-0"
         >
-          <svg siBoldIcon></svg><span class="sr-only">Bold</span>
+          <svg siLetterBIcon></svg><span class="sr-only">Bold</span>
         </button>
         <button
           scToolbarWidget
@@ -272,7 +272,7 @@ const BLOCK_LABEL: Partial<Record<ScEditorBlockType, string>> = {
                   class="self-start"
                   (click)="removeLink(link)"
                 >
-                  <svg siUnlinkIcon data-icon="inline-start"></svg>
+                  <svg siLinkBrokenIcon data-icon="inline-start"></svg>
                   Remove link
                 </button>
               }

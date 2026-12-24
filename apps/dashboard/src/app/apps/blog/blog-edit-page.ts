@@ -74,13 +74,13 @@ import {
   ScEditorContent,
 } from '@semantic-components/ui/editor';
 import {
-  SiBoldIcon,
   SiCalendarIcon,
   SiCheckIcon,
   SiChevronDownIcon,
   SiChevronLeftIcon,
   SiChevronRightIcon,
   SiItalicIcon,
+  SiLetterBIcon,
   SiListIcon,
   SiListOrderedIcon,
   SiQuoteIcon,
@@ -166,7 +166,7 @@ const EMPTY_BODY = '<p></p>';
     ScEditor,
     ScEditorCommand,
     ScEditorContent,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiCalendarIcon,
     SiCheckIcon,
     SiChevronDownIcon,
@@ -239,7 +239,7 @@ const EMPTY_BODY = '<p></p>';
                 >
                   <div scToolbarWidgetGroup>
                     <button scToolbarWidget scToggle scEditorCommand="bold">
-                      <svg siBoldIcon></svg
+                      <svg siLetterBIcon></svg
                       ><span i18n="@@blog.edit.bold" class="sr-only">Bold</span>
                     </button>
                     <button scToolbarWidget scToggle scEditorCommand="italic">

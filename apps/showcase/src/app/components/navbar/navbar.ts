@@ -26,11 +26,11 @@ import {
 } from '@semantic-components/ui';
 import {
   SiChevronDownIcon,
-  SiGithubIcon,
   SiMenuIcon,
   SiSearchIcon,
   SiXIcon,
 } from '@semantic-icons/lucide-icons';
+import { SiGitHubIcon } from '@semantic-icons/simple-icons/git-hub-icon';
 import { cn } from 'cn';
 import { docsPath } from '../../data/components';
 import { CommandPaletteService } from '../../services/command-palette-service';
@@ -62,7 +62,7 @@ import { ThemeMenu } from '../theme-menu/theme-menu';
     ScNavigationMenuLink,
     ScNavigationMenuList,
     ScNavigationMenuTrigger,
-    SiGithubIcon,
+    SiGitHubIcon,
     SiSearchIcon,
     SiMenuIcon,
     SiXIcon,
@@ -218,7 +218,7 @@ import { ThemeMenu } from '../theme-menu/theme-menu';
           rel="noopener noreferrer"
           class="md:w-auto md:gap-1 md:px-2.5"
         >
-          <svg siGithubIcon></svg>
+          <svg siGitHubIcon fill="currentColor"></svg>
           <span class="sr-only">GitHub</span>
           @if (starCount()) {
             <span

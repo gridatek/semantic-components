@@ -18,7 +18,7 @@ import {
   ScTableHeaderCell,
   ScTableRow,
 } from '@semantic-components/ui';
-import { SiPencilIcon, SiTrash2Icon } from '@semantic-icons/lucide-icons';
+import { SiPencilIcon, SiTrashIcon } from '@semantic-icons/lucide-icons';
 import { PROJECT_ROWS, type Priority } from '../../data/tables';
 import { PageHeader } from '../../layout/page-header';
 import { initials, injectFormats } from '../../shared/formats';
@@ -49,7 +49,7 @@ type Kind = 'basic' | 'hover' | 'striped' | 'checkbox';
     ScTableHeaderCell,
     ScTableRow,
     SiPencilIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
     PageHeader,
     EmployeesTable,
   ],
@@ -157,7 +157,7 @@ type Kind = 'basic' | 'hover' | 'striped' | 'checkbox';
                           >
                         </button>
                         <button scButton variant="ghost" size="icon-sm">
-                          <svg siTrash2Icon></svg>
+                          <svg siTrashIcon></svg>
                           <span i18n="@@tables.delete" class="sr-only"
                             >Delete {{ row.name }}</span
                           >

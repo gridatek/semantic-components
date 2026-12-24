@@ -35,7 +35,7 @@ import {
   SiPencilIcon,
   SiPlusIcon,
   SiSearchIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
 } from '@semantic-icons/lucide-icons';
 import { PRODUCT_CATEGORIES, type Product, thumbOf } from '../../data/products';
 import { PageHeader } from '../../layout/page-header';
@@ -73,7 +73,7 @@ import { ProductStore } from './shop-store';
     SiPencilIcon,
     SiPlusIcon,
     SiSearchIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
     PageHeader,
   ],
   template: `
@@ -136,7 +136,7 @@ import { ProductStore } from './shop-store';
               class="ms-auto"
               (click)="removeSelected()"
             >
-              <svg siTrash2Icon></svg>
+              <svg siTrashIcon></svg>
               <ng-container i18n="@@ecommerce.productList.delete"
                 >Delete {{ selected().size }}</ng-container
               >
@@ -265,7 +265,7 @@ import { ProductStore } from './shop-store';
                         size="icon-sm"
                         (click)="remove(product)"
                       >
-                        <svg siTrash2Icon></svg>
+                        <svg siTrashIcon></svg>
                         <span
                           i18n="@@ecommerce.productList.delete2"
                           class="sr-only"

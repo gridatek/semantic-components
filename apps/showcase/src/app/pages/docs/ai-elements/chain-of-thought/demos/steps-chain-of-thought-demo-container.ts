@@ -33,8 +33,8 @@ import {
 } from '@semantic-components/ui';
 import {
   SiArrowUpRightIcon,
-  SiCircleAlertIcon,
   SiCircleCheckIcon,
+  SiCircleExclamationPointIcon,
   SiLoaderCircleIcon,
 } from '@semantic-icons/lucide-icons';
 
@@ -53,7 +53,7 @@ import {
     ScTraceLine,
     ScTraceTitle,
     SiArrowUpRightIcon,
-    SiCircleAlertIcon,
+    SiCircleExclamationPointIcon,
     SiCircleCheckIcon,
     SiLoaderCircleIcon,
   ],
@@ -62,7 +62,7 @@ import {
       <div scCollapsible scTraceCollapsible [open]="true">
         <button scCollapsibleTrigger scTraceCollapsibleTrigger>
           <span scTraceLine status="error">
-            <span scTraceIcon><svg siCircleAlertIcon></svg></span>
+            <span scTraceIcon><svg siCircleExclamationPointIcon></svg></span>
             <span scTraceTitle>Researched in 4 steps, 1 failed</span>
           </span>
         </button>
@@ -97,7 +97,9 @@ import {
                 </span>
               </a>
               <span scTraceLine status="error">
-                <span scTraceIcon><svg siCircleAlertIcon></svg></span>
+                <span scTraceIcon
+                  ><svg siCircleExclamationPointIcon></svg
+                ></span>
                 <span scTraceTitle>Failed to search for deploy hooks</span>
               </span>
             </div>

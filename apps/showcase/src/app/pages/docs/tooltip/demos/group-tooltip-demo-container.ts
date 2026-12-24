@@ -29,8 +29,8 @@ import {
   ScTooltipTrigger,
 } from '@semantic-components/ui';
 import {
-  SiBoldIcon,
   SiItalicIcon,
+  SiLetterBIcon,
   SiUnderlineIcon,
 } from '@semantic-icons/lucide-icons';
 
@@ -45,7 +45,7 @@ import {
     ScTooltipPortal,
     ScTooltipProvider,
     ScTooltipTrigger,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiItalicIcon,
     SiUnderlineIcon,
   ],
@@ -58,7 +58,7 @@ import {
     >
       <div scTooltipProvider>
         <button scButton scTooltipTrigger variant="ghost" size="icon">
-          <svg siBoldIcon></svg>
+          <svg siLetterBIcon></svg>
           <span class="sr-only">Bold</span>
         </button>
         <ng-template scTooltipPortal>

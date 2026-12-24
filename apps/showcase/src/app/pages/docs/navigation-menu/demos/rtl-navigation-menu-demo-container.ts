@@ -32,9 +32,9 @@ import {
 } from '@semantic-components/ui';
 import {
   SiChevronDownIcon,
-  SiCircleAlertIcon,
   SiCircleCheckIcon,
   SiCircleDashedIcon,
+  SiCircleExclamationPointIcon,
 } from '@semantic-icons/lucide-icons';
 
 /** In a right-to-left page: the items from the right, ← and → mirrored, the panels lined up at their trigger's start (its right). */
@@ -52,7 +52,7 @@ import {
     ScNavigationMenuTrigger,
     ScNavigationMenuTriggerIcon,
     SiChevronDownIcon,
-    SiCircleAlertIcon,
+    SiCircleExclamationPointIcon,
     SiCircleCheckIcon,
     SiCircleDashedIcon,
   ],
@@ -119,7 +119,7 @@ import {
               <ul class="grid w-[200px]">
                 <li>
                   <a scNavigationMenuLink routerLink="." fragment="backlog">
-                    <svg siCircleAlertIcon></svg>
+                    <svg siCircleExclamationPointIcon></svg>
                     قائمة الانتظار
                   </a>
                   <a scNavigationMenuLink routerLink="." fragment="to-do">

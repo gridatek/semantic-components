@@ -7,11 +7,12 @@ import {
   SiChartBarIcon,
   SiChartLineIcon,
   SiChartPieIcon,
-  SiCircleAlertIcon,
+  SiCircleExclamationPointIcon,
   SiCircleQuestionMarkIcon,
   SiCircleUserRoundIcon,
   SiComponentIcon,
   SiContactIcon,
+  SiFaceSlightlySmilingIcon,
   SiFileTextIcon,
   SiGraduationCapIcon,
   SiHeartPulseIcon,
@@ -31,7 +32,6 @@ import {
   SiShieldCheckIcon,
   SiShoppingBagIcon,
   SiShoppingCartIcon,
-  SiSmileIcon,
   SiSparklesIcon,
   SiTable2Icon,
   SiTableIcon,
@@ -53,7 +53,7 @@ import type { NavIcon } from './nav';
     SiChartBarIcon,
     SiChartLineIcon,
     SiChartPieIcon,
-    SiCircleAlertIcon,
+    SiCircleExclamationPointIcon,
     SiCircleQuestionMarkIcon,
     SiCircleUserRoundIcon,
     SiComponentIcon,
@@ -77,7 +77,7 @@ import type { NavIcon } from './nav';
     SiShieldCheckIcon,
     SiShoppingBagIcon,
     SiShoppingCartIcon,
-    SiSmileIcon,
+    SiFaceSlightlySmilingIcon,
     SiSparklesIcon,
     SiTableIcon,
     SiTable2Icon,
@@ -188,10 +188,10 @@ import type { NavIcon } from './nav';
         <svg siChartBarIcon></svg>
       }
       @case ('icons') {
-        <svg siSmileIcon></svg>
+        <svg siFaceSlightlySmilingIcon></svg>
       }
       @case ('error') {
-        <svg siCircleAlertIcon></svg>
+        <svg siCircleExclamationPointIcon></svg>
       }
       @case ('maintenance') {
         <svg siWrenchIcon></svg>

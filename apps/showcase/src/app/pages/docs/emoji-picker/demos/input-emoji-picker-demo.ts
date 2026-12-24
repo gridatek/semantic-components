@@ -24,9 +24,9 @@ import {
   ScEmojiPickerViewport,
 } from '@semantic-components/ui/emoji-picker';
 import {
+  SiFaceSlightlySmilingIcon,
   SiLoaderCircleIcon,
   SiSearchIcon,
-  SiSmileIcon,
 } from '@semantic-icons/lucide-icons';
 
 /**
@@ -56,7 +56,7 @@ import {
     ScEmojiPickerError,
     ScEmojiPickerAnnouncer,
     ScEmojiPickerList,
-    SiSmileIcon,
+    SiFaceSlightlySmilingIcon,
     SiSearchIcon,
     SiLoaderCircleIcon,
   ],
@@ -73,7 +73,7 @@ import {
           />
           <div scInputGroupAddon side="inline-end">
             <button scButton variant="ghost" size="icon-xs" scPopoverTrigger>
-              <svg siSmileIcon></svg>
+              <svg siFaceSlightlySmilingIcon></svg>
               <span class="sr-only">Insert an emoji</span>
             </button>
           </div>

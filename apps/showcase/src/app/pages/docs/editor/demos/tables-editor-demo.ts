@@ -26,9 +26,9 @@ import {
   withTables,
 } from '@semantic-components/ui/editor/tables';
 import {
-  SiBoldIcon,
   SiChevronDownIcon,
   SiItalicIcon,
+  SiLetterBIcon,
   SiTable2Icon,
 } from '@semantic-icons/lucide-icons';
 
@@ -61,7 +61,7 @@ const PLANS = `<p>Our plans:</p>
     ScMenuPortal,
     ScMenuProvider,
     ScMenuTrigger,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiChevronDownIcon,
     SiItalicIcon,
     SiTable2Icon,
@@ -72,7 +72,7 @@ const PLANS = `<p>Our plans:</p>
         <div scToolbar aria-label="Formatting" class="w-full flex-wrap">
           <div scToolbarWidgetGroup>
             <button scToolbarWidget scToggle scEditorCommand="bold">
-              <svg siBoldIcon></svg>
+              <svg siLetterBIcon></svg>
               <span class="sr-only">Bold</span>
             </button>
             <button scToolbarWidget scToggle scEditorCommand="italic">

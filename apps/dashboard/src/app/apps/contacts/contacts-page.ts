@@ -49,7 +49,7 @@ import {
   SiPlusIcon,
   SiSearchIcon,
   SiStarIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
   SiXIcon,
 } from '@semantic-icons/lucide-icons';
 import { PEOPLE, type Person } from '../../data/people';
@@ -120,7 +120,7 @@ const EMPTY: ContactDraft = {
     SiPlusIcon,
     SiSearchIcon,
     SiStarIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
     SiXIcon,
     PageHeader,
   ],
@@ -261,7 +261,7 @@ const EMPTY: ContactDraft = {
                 size="icon"
                 (click)="remove(contact)"
               >
-                <svg siTrash2Icon></svg>
+                <svg siTrashIcon></svg>
                 <span i18n="@@contacts.delete" class="sr-only">Delete</span>
               </button>
             </div>

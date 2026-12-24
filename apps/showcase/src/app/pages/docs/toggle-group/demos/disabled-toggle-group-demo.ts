@@ -1,8 +1,8 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { ScToggleGroup, ScToggleGroupItem } from '@semantic-components/ui';
 import {
-  SiBoldIcon,
   SiItalicIcon,
+  SiLetterBIcon,
   SiUnderlineIcon,
 } from '@semantic-icons/lucide-icons';
 
@@ -12,14 +12,14 @@ import {
   imports: [
     ScToggleGroup,
     ScToggleGroupItem,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiItalicIcon,
     SiUnderlineIcon,
   ],
   template: `
     <div scToggleGroup disabled aria-label="Text formatting">
       <button scToggleGroupItem value="bold">
-        <svg siBoldIcon></svg>
+        <svg siLetterBIcon></svg>
         <span class="sr-only">Bold</span>
       </button>
       <button scToggleGroupItem value="italic">

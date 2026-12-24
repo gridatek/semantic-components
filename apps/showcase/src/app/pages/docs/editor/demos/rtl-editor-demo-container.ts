@@ -35,8 +35,8 @@ import {
   ScEditorContent,
 } from '@semantic-components/ui/editor';
 import {
-  SiBoldIcon,
   SiItalicIcon,
+  SiLetterBIcon,
   SiListIcon,
   SiListOrderedIcon,
   SiUnderlineIcon,
@@ -58,7 +58,7 @@ import {
     ScEditor,
     ScEditorCommand,
     ScEditorContent,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiItalicIcon,
     SiListIcon,
     SiListOrderedIcon,
@@ -75,7 +75,7 @@ import {
         <div scToolbar aria-label="التنسيق" class="w-full flex-wrap">
           <div scToolbarWidgetGroup>
             <button scToolbarWidget scToggle scEditorCommand="bold">
-              <svg siBoldIcon></svg>
+              <svg siLetterBIcon></svg>
               <span class="sr-only">عريض</span>
             </button>
             <button scToolbarWidget scToggle scEditorCommand="italic">

@@ -39,8 +39,8 @@ import {
   cropImage,
 } from '@semantic-components/ui';
 import {
+  SiCaretsToAxisDashedVerticalIcon,
   SiChevronDownIcon,
-  SiFlipHorizontal2Icon,
   SiRotateCwIcon,
 } from '@semantic-icons/lucide-icons';
 
@@ -68,7 +68,7 @@ import {
     ScNativeSelectOption,
     SiChevronDownIcon,
     SiRotateCwIcon,
-    SiFlipHorizontal2Icon,
+    SiCaretsToAxisDashedVerticalIcon,
   ],
   template: \`
     <div
@@ -120,7 +120,7 @@ import {
           <span class="sr-only">Rotate</span>
         </button>
         <button scImageCropperFlip>
-          <svg siFlipHorizontal2Icon></svg>
+          <svg siCaretsToAxisDashedVerticalIcon></svg>
           <span class="sr-only">Flip</span>
         </button>
         <button scButton class="ms-auto" (click)="save()">Crop</button>

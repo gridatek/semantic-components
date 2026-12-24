@@ -32,9 +32,9 @@ import {
 } from '@semantic-components/ui';
 import {
   SiChevronDownIcon,
-  SiCircleAlertIcon,
   SiCircleCheckIcon,
   SiCircleDashedIcon,
+  SiCircleExclamationPointIcon,
 } from '@semantic-icons/lucide-icons';
 
 /** The open item both ways, [(value)]: its value, or null. */
@@ -52,7 +52,7 @@ import {
     ScNavigationMenuTrigger,
     ScNavigationMenuTriggerIcon,
     SiChevronDownIcon,
-    SiCircleAlertIcon,
+    SiCircleExclamationPointIcon,
     SiCircleCheckIcon,
     SiCircleDashedIcon,
   ],
@@ -139,7 +139,7 @@ import {
               <ul class="grid w-[200px]">
                 <li>
                   <a scNavigationMenuLink routerLink="." fragment="backlog">
-                    <svg siCircleAlertIcon></svg>
+                    <svg siCircleExclamationPointIcon></svg>
                     Backlog
                   </a>
                   <a scNavigationMenuLink routerLink="." fragment="to-do">

@@ -39,9 +39,9 @@ import { withHighlight } from '@semantic-components/ui/editor/highlight';
 import { withImages } from '@semantic-components/ui/editor/images';
 import { withScripts } from '@semantic-components/ui/editor/scripts';
 import {
-  SiBoldIcon,
   SiCodeXmlIcon,
   SiItalicIcon,
+  SiLetterBIcon,
   SiListIcon,
   SiListTodoIcon,
   SiTextQuoteIcon,
@@ -67,7 +67,7 @@ import {
     ScEditorCommand,
     ScEditorContent,
     ScEditorView,
-    SiBoldIcon,
+    SiLetterBIcon,
     SiCodeXmlIcon,
     SiItalicIcon,
     SiListIcon,
@@ -80,7 +80,7 @@ import {
         <div scToolbar aria-label="Formatting" class="w-full flex-wrap">
           <div scToolbarWidgetGroup>
             <button scToolbarWidget scToggle scEditorCommand="bold">
-              <svg siBoldIcon></svg>
+              <svg siLetterBIcon></svg>
               <span class="sr-only">Bold</span>
             </button>
             <button scToolbarWidget scToggle scEditorCommand="italic">

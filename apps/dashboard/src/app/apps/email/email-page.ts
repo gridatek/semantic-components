@@ -45,9 +45,9 @@ import {
   SiReplyIcon,
   SiSearchIcon,
   SiSendIcon,
-  SiShieldAlertIcon,
+  SiShieldExclamationPointIcon,
   SiStarIcon,
-  SiTrash2Icon,
+  SiTrashIcon,
   SiXIcon,
 } from '@semantic-icons/lucide-icons';
 import { ME, PEOPLE, type Person } from '../../data/people';
@@ -225,9 +225,9 @@ const FOLDERS: readonly { value: Folder | 'starred'; label: string }[] = [
     SiReplyIcon,
     SiSearchIcon,
     SiSendIcon,
-    SiShieldAlertIcon,
+    SiShieldExclamationPointIcon,
     SiStarIcon,
-    SiTrash2Icon,
+    SiTrashIcon,
     SiXIcon,
     PageHeader,
   ],
@@ -274,10 +274,10 @@ const FOLDERS: readonly { value: Folder | 'starred'; label: string }[] = [
                   <svg siFileIcon></svg>
                 }
                 @case ('spam') {
-                  <svg siShieldAlertIcon></svg>
+                  <svg siShieldExclamationPointIcon></svg>
                 }
                 @case ('trash') {
-                  <svg siTrash2Icon></svg>
+                  <svg siTrashIcon></svg>
                 }
               }
               {{ item.label }}
@@ -416,7 +416,7 @@ const FOLDERS: readonly { value: Folder | 'starred'; label: string }[] = [
               class="ms-auto"
               (click)="remove(mail)"
             >
-              <svg siTrash2Icon></svg>
+              <svg siTrashIcon></svg>
               <span class="sr-only">{{
                 mail.folder === 'trash' ? t.deleteForever : t.delete
               }}</span>

@@ -33,9 +33,9 @@ import {
   SiCalculatorIcon,
   SiCalendarIcon,
   SiCreditCardIcon,
+  SiFaceSlightlySmilingIcon,
   SiSearchIcon,
   SiSettingsIcon,
-  SiSmileIcon,
   SiUserIcon,
 } from '@semantic-icons/lucide-icons';
 
@@ -60,7 +60,7 @@ import {
     SiCreditCardIcon,
     SiSearchIcon,
     SiSettingsIcon,
-    SiSmileIcon,
+    SiFaceSlightlySmilingIcon,
     SiUserIcon,
   ],
   template: \`
@@ -83,7 +83,7 @@ import {
               <span>Calendar</span>
             </div>
             <div scCommandItem (select)="ran('Search Emoji')">
-              <svg siSmileIcon></svg>
+              <svg siFaceSlightlySmilingIcon></svg>
               <span>Search Emoji</span>
             </div>
             <div scCommandItem disabled (select)="ran('Calculator')">
