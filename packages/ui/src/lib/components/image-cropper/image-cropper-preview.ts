@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { cn } from 'cn';
 import type { ScImageCropperSize } from './image-cropper-geometry';
+import { innerSize } from './image-cropper-measure';
 
 /**
  * A live preview of the crop: size it (`size-24`, `rounded-full`…) and put
@@ -38,11 +39,8 @@ export class ScImageCropperPreview {
   constructor() {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const observer = new ResizeObserver(() =>
-        this.size.set({
-          width: this.element.clientWidth,
-          height: this.element.clientHeight,
-        }),
+      const observer = new ResizeObserver(([entry]) =>
+        this.size.set(innerSize(entry)),
       );
       observer.observe(this.element);
       destroyRef.onDestroy(() => observer.disconnect());

@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { cn } from 'cn';
 import { ScImageCropper } from './image-cropper';
+import { innerSize } from './image-cropper-measure';
 
 /**
  * The area the image shows in: give it a size (`h-80`…). In frame mode,
@@ -54,11 +55,8 @@ export class ScImageCropperViewport {
     // Its size places the image: measured in the browser.
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const observer = new ResizeObserver(() =>
-        this.cropper.ɵviewportSize.set({
-          width: this.element.clientWidth,
-          height: this.element.clientHeight,
-        }),
+      const observer = new ResizeObserver(([entry]) =>
+        this.cropper.ɵviewportSize.set(innerSize(entry)),
       );
       observer.observe(this.element);
       destroyRef.onDestroy(() => observer.disconnect());
