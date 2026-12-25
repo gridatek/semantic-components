@@ -279,7 +279,7 @@ export default class FileInputPage {
       name: 'ScFileInputDropzone',
       selector: '[scFileInputDropzone]',
       description:
-        'Takes drops (here, or the whole page) and pastes. data-dragging, with data-drag-accept or data-drag-reject; neither where only the drop tells (an uncommon ending in accept, a file with no type).',
+        'Takes drops (here, or the whole page) and pastes. data-dragging, with data-drag-accept or data-drag-reject; neither where only the drop tells (a folder, a file with no type, an uncommon ending or type).',
     },
     {
       name: 'ScFileInputList',

@@ -60,15 +60,17 @@ export function scFileAccepted(
 
 /**
  * The same for a file being dragged: its type is known, not its name. An
- * extension is told by the types it goes by; `null` where only the drop
- * tells — an extension not in the list, a file whose type the browser
- * doesn't know.
+ * extension is told by the types it goes by. `null` where only the drop
+ * tells — `false` only when it is sure: the browser then doesn't let the
+ * file be dropped.
  */
 export function ɵdraggedTypeAccepted(
   draggedType: string,
   accept: readonly string[],
 ): boolean | null {
   if (!accept.length) return true;
+  // A folder, or a file the system has no type for.
+  if (!draggedType) return null;
   const type = draggedType.toLowerCase();
   const answers = accept.map((entry) =>
     entry.startsWith('.')
@@ -84,12 +86,24 @@ const ofType = (type: string, entry: string) =>
   entry.endsWith('/*') ? type.startsWith(entry.slice(0, -1)) : type === entry;
 
 function hasExtension(type: string, extension: string): boolean | null {
-  if (!type) return null;
   const known = TYPES[extension];
-  if (known) return known.includes(type);
-  // `image/heic`: a type named as its extension.
-  return type.split('/')[1]?.split('+')[0] === extension ? true : null;
+  if (!known) {
+    // `image/heic`: a type named as its extension.
+    return type.split('/')[1]?.split('+')[0] === extension ? true : null;
+  }
+  if (known.includes(type)) return true;
+  if (SHARED[extension]?.includes(type)) return null;
+  // Another extension's: not this one. Nobody's here: a system's own name.
+  return Object.values(TYPES).some((types) => types?.includes(type))
+    ? false
+    : null;
 }
+
+/** Another extension's type that some systems give this one too. */
+const SHARED: Partial<Record<string, readonly string[]>> = {
+  // Windows, once Excel is installed.
+  csv: ['application/vnd.ms-excel'],
+};
 
 /** The types common extensions go by: more than one where systems differ. */
 const TYPES: Partial<Record<string, readonly string[]>> = {
@@ -105,8 +119,8 @@ const TYPES: Partial<Record<string, readonly string[]>> = {
   pptx: [
     'application/vnd.openxmlformats-officedocument.presentationml.presentation',
   ],
-  // Text (Windows gives a CSV Excel's type, once Excel is installed)
-  csv: ['text/csv', 'application/vnd.ms-excel'],
+  // Text
+  csv: ['text/csv'],
   txt: ['text/plain'],
   md: ['text/markdown'],
   htm: ['text/html'],

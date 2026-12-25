@@ -29,9 +29,8 @@ test('an ending taken by its type, even where the two differ', () => {
     ['.mov', 'video/quicktime'],
     ['.txt', 'text/plain'],
     ['.md', 'text/markdown'],
-    // Windows' own names, some with Excel installed.
     ['.csv', 'text/csv'],
-    ['.csv', 'application/vnd.ms-excel'],
+    // Windows' own name.
     ['.zip', 'application/x-zip-compressed'],
   ])
     expect(ɵdraggedTypeAccepted(type, [ending]), `${ending} ${type}`).toBe(
@@ -39,16 +38,25 @@ test('an ending taken by its type, even where the two differ', () => {
     );
 });
 
+// Refused, the browser doesn't let it be dropped at all.
 test('refused only when it is sure', () => {
   expect(ɵdraggedTypeAccepted('image/png', ['.pdf', '.docx'])).toBe(false);
   expect(ɵdraggedTypeAccepted('text/plain', ['image/*', '.pdf'])).toBe(false);
   expect(ɵdraggedTypeAccepted('text/plain', ['text/csv'])).toBe(false);
-  // An ending nobody told us about, or a file with no type: the drop tells.
+  // An ending nobody told us about: the drop tells.
   expect(ɵdraggedTypeAccepted('application/x-sketch', ['.sketch'])).toBe(null);
   expect(ɵdraggedTypeAccepted('image/png', ['.pdf', '.sketch'])).toBe(null);
+  // A type nobody told us about: systems have names of their own.
+  expect(ɵdraggedTypeAccepted('application/wps-office.docx', ['.docx'])).toBe(
+    null,
+  );
+  expect(ɵdraggedTypeAccepted('text/x-markdown', ['.md'])).toBe(null);
+  // Excel's type: a CSV has it too on Windows, once Excel is installed.
+  expect(ɵdraggedTypeAccepted('application/vnd.ms-excel', ['.csv'])).toBe(null);
+  // No type: a file the system doesn't know, or a folder, read once dropped.
   expect(ɵdraggedTypeAccepted('', ['.md'])).toBe(null);
-  // …but a type asked for, a file with none doesn't have.
-  expect(ɵdraggedTypeAccepted('', ['image/*'])).toBe(false);
+  expect(ɵdraggedTypeAccepted('', ['image/*'])).toBe(null);
+  expect(ɵdraggedTypeAccepted('', ['image/png'])).toBe(null);
   // Another entry takes it: sure again.
   expect(ɵdraggedTypeAccepted('image/png', ['.sketch', 'image/*'])).toBe(true);
   expect(ɵdraggedTypeAccepted('image/heic', ['.heic'])).toBe(true);
