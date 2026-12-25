@@ -57,6 +57,28 @@ test('One at a time: opening an item closes the other; a second click closes it'
   await expect(shown(page)).toHaveCount(0);
 });
 
+test('Saved on change: nothing saved on load, then once for each change', async ({
+  page,
+}) => {
+  await page.goto(demo('save'));
+  const saves = page.getByText(/^Saves:/);
+  await expect(trigger(page, 'Returns')).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
+  await expect(saves).toHaveText('Saves: 0');
+  // In place of the open one: an item after it, then one before it.
+  await trigger(page, 'Warranty').click();
+  await expect(shown(page)).toHaveText([/Two years/]);
+  await expect(saves).toHaveText('Saves: 1');
+  await trigger(page, 'Delivery').click();
+  await expect(shown(page)).toHaveText([/Two to four days/]);
+  await expect(saves).toHaveText('Saves: 2');
+  await trigger(page, 'Delivery').click();
+  await expect(shown(page)).toHaveCount(0);
+  await expect(saves).toHaveText('Saves: 3');
+});
+
 test('Rename: an open item stays open while its trigger is swapped for an input, and back', async ({
   page,
 }) => {
@@ -125,6 +147,26 @@ test('Rename: another item opened meanwhile closes it — one at a time', async 
   expect(warnings).toEqual([]);
 });
 
+test("Rename: a closed item's trigger, gone and back, changes nothing", async ({
+  page,
+}) => {
+  await page.goto(demo('rename'));
+  const byHand = page.getByText(/^Opened or closed by hand:/);
+  await expect(byHand).toHaveText('Opened or closed by hand: 0');
+  await trigger(page, 'Rename Design').click();
+  const name = page.getByRole('textbox', { name: 'Name' });
+  await expect(name).toBeFocused();
+  await name.press('Escape');
+  await expect(trigger(page, /^Design/)).toHaveAttribute(
+    'aria-expanded',
+    'false',
+  );
+  // Then opened, by the new trigger: the first change, and the only one.
+  await trigger(page, /^Design/).click();
+  await expect(shown(page)).toHaveText([/Two rounds/]);
+  await expect(byHand).toHaveText('Opened or closed by hand: 1');
+});
+
 test('Keyboard: Enter toggles; the arrows move between the triggers', async ({
   page,
 }) => {
@@ -160,6 +202,22 @@ test('Multiple: several open at once', async ({ page }) => {
     'true',
   );
   await expect(shown(page)).toHaveCount(2);
+});
+
+test('Multiple: a value set by the app is no change; a click is one', async ({
+  page,
+}) => {
+  await page.goto(demo('multiple'));
+  const byHand = page.getByText(/^Opened or closed by hand:/);
+  await trigger(page, 'Expand all').click();
+  await expect(shown(page)).toHaveCount(3);
+  await expect(byHand).toHaveText('Opened or closed by hand: 0');
+  await trigger(page, /Billing/).click();
+  await expect(shown(page)).toHaveCount(2);
+  await expect(byHand).toHaveText('Opened or closed by hand: 1');
+  await trigger(page, 'Collapse all').click();
+  await expect(shown(page)).toHaveCount(0);
+  await expect(byHand).toHaveText('Opened or closed by hand: 1');
 });
 
 test('Disabled: reached by the keyboard, not opened', async ({ page }) => {

@@ -1,6 +1,7 @@
 import type { AccordionPanel, AccordionTrigger } from '@angular/aria/accordion';
 import { _IdGenerator } from '@angular/cdk/a11y';
 import {
+  DestroyRef,
   Directive,
   booleanAttribute,
   computed,
@@ -52,6 +53,8 @@ export class ScAccordionItem implements ScAccordionItemContext {
 
   /** Open: its value is in the accordion's. */
   readonly open = computed(() => this.accordion.value().includes(this.value()));
+  /** Its trigger's own state: ahead of `open` until the accordion's value follows. */
+  readonly ɵexpanded = computed(() => !!this.trigger()?.expanded());
 
   private readonly class = computed(() =>
     cn(this.styles.item, this.classInput()),
@@ -74,19 +77,11 @@ export class ScAccordionItem implements ScAccordionItemContext {
       const trigger = this.trigger();
       if (!trigger) return;
       const expanded = trigger.expanded();
-      const value = untracked(this.value);
-      untracked(() =>
-        this.accordion.value.update((open) =>
-          expanded
-            ? open.includes(value)
-              ? open
-              : this.accordion.multiple()
-                ? [...open, value]
-                : [value]
-            : open.filter((v) => v !== value),
-        ),
-      );
+      untracked(() => this.accordion.ɵfollow(this, expanded));
     });
+
+    const items = this.accordion.ɵitems.add(this);
+    inject(DestroyRef).onDestroy(() => items.delete(this));
   }
 
   registerTrigger(trigger: AccordionTrigger): void {

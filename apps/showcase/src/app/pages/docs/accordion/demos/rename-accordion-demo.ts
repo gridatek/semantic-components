@@ -44,46 +44,51 @@ interface Step {
     SiPencilIcon,
   ],
   template: `
-    <div scAccordion [(value)]="open" class="max-w-lg">
-      @for (step of steps(); track step.id) {
-        <div scAccordionItem [value]="step.id">
-          <div class="flex items-center gap-2">
-            <h3 scAccordionHeader class="flex-1">
-              @if (renaming() === step.id) {
-                <input
-                  scInput
-                  aria-label="Name"
-                  #name
-                  [value]="step.name"
-                  (keydown.enter)="$event.preventDefault(); edit.focus()"
-                  (keydown.escape)="renaming.set(null); edit.focus()"
-                  (blur)="rename(step.id, name.value)"
-                />
-              } @else {
-                <button scAccordionTrigger>
-                  {{ step.name }}
-                  <svg siChevronDownIcon scAccordionTriggerIcon></svg>
-                </button>
-              }
-            </h3>
-            <button
-              scButton
-              variant="ghost"
-              size="icon-sm"
-              #edit
-              (click)="renaming.set(step.id)"
-            >
-              <svg siPencilIcon></svg>
-              <span class="sr-only">Rename {{ step.name }}</span>
-            </button>
+    <div class="w-full max-w-lg space-y-4">
+      <div scAccordion [(value)]="open" (valueChange)="count()">
+        @for (step of steps(); track step.id) {
+          <div scAccordionItem [value]="step.id">
+            <div class="flex items-center gap-2">
+              <h3 scAccordionHeader class="flex-1">
+                @if (renaming() === step.id) {
+                  <input
+                    scInput
+                    aria-label="Name"
+                    #name
+                    [value]="step.name"
+                    (keydown.enter)="$event.preventDefault(); edit.focus()"
+                    (keydown.escape)="renaming.set(null); edit.focus()"
+                    (blur)="rename(step.id, name.value)"
+                  />
+                } @else {
+                  <button scAccordionTrigger>
+                    {{ step.name }}
+                    <svg siChevronDownIcon scAccordionTriggerIcon></svg>
+                  </button>
+                }
+              </h3>
+              <button
+                scButton
+                variant="ghost"
+                size="icon-sm"
+                #edit
+                (click)="renaming.set(step.id)"
+              >
+                <svg siPencilIcon></svg>
+                <span class="sr-only">Rename {{ step.name }}</span>
+              </button>
+            </div>
+            <div scAccordionPanel>
+              <ng-template scAccordionPanelContent>
+                <div scAccordionPanelBody>{{ step.text }}</div>
+              </ng-template>
+            </div>
           </div>
-          <div scAccordionPanel>
-            <ng-template scAccordionPanelContent>
-              <div scAccordionPanelBody>{{ step.text }}</div>
-            </ng-template>
-          </div>
-        </div>
-      }
+        }
+      </div>
+      <p class="text-muted-foreground text-sm">
+        Opened or closed by hand: {{ changes() }}
+      </p>
     </div>
   `,
   host: { class: 'flex w-full justify-center' },
@@ -91,6 +96,8 @@ interface Step {
 })
 export class RenameAccordionDemo {
   private readonly open = signal<readonly string[]>(['kickoff']);
+  /** Renaming is none. */
+  private readonly changes = signal(0);
   /** The step whose name is being edited. */
   private readonly renaming = signal<string | null>(null);
 
@@ -116,6 +123,10 @@ export class RenameAccordionDemo {
 
   constructor() {
     effect(() => this.input()?.nativeElement.select());
+  }
+
+  private count(): void {
+    this.changes.update((changes) => changes + 1);
   }
 
   /** The focus left the input: its name is kept, unless it was cancelled. */

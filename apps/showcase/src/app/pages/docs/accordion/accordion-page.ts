@@ -13,6 +13,7 @@ import { DisabledAccordionDemoContainer } from './demos/disabled-accordion-demo-
 import { MultipleAccordionDemoContainer } from './demos/multiple-accordion-demo-container';
 import { RenameAccordionDemoContainer } from './demos/rename-accordion-demo-container';
 import { RtlAccordionDemoContainer } from './demos/rtl-accordion-demo-container';
+import { SaveAccordionDemoContainer } from './demos/save-accordion-demo-container';
 
 @Component({
   selector: 'app-accordion-page',
@@ -28,6 +29,7 @@ import { RtlAccordionDemoContainer } from './demos/rtl-accordion-demo-container'
     BordersAccordionDemoContainer,
     CardAccordionDemoContainer,
     RenameAccordionDemoContainer,
+    SaveAccordionDemoContainer,
     RtlAccordionDemoContainer,
     TocHeading,
     ComponentBadges,
@@ -93,6 +95,7 @@ import { RtlAccordionDemoContainer } from './demos/rtl-accordion-demo-container'
         <app-disabled-accordion-demo-container />
         <app-borders-accordion-demo-container />
         <app-card-accordion-demo-container />
+        <app-save-accordion-demo-container />
         <app-rename-accordion-demo-container />
         <app-rtl-accordion-demo-container />
       </section>
@@ -143,7 +146,7 @@ export default class AccordionPage {
       name: 'ScAccordion',
       selector: '[scAccordion]',
       description:
-        '[(value)], the open items’ values; multiple (several open at once); disabled.',
+        '[(value)], the open items’ values; (valueChange), once for each change, nothing on load; multiple (several open at once); disabled.',
     },
     {
       name: 'ScAccordionItem',
