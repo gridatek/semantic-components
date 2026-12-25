@@ -107,7 +107,6 @@ export class ScSortable<T = unknown> {
         announce: ({ type, item, position, count }) =>
           this.announce()?.({ type, item, position, count }) ?? '',
         disabled: () => this.disabled(),
-        scroller: this.element,
       });
 
   /** The item being moved. */
@@ -142,7 +141,9 @@ export class ScSortable<T = unknown> {
       this.orientation() === 'vertical' && 'flex flex-col',
       this.orientation() === 'horizontal' && 'flex overflow-x-auto p-1',
       this.orientation() === 'grid' && 'grid',
-      this.dragging() && 'cursor-grabbing select-none',
+      // The page holds still as items change places: the browser would scroll
+      // to keep the one above in sight (scroll anchoring).
+      this.dragging() && 'cursor-grabbing select-none [overflow-anchor:none]',
       // In a group: a place to drop, all its height, lit while an item is over.
       this.group && cn('min-h-24 p-1 transition-colors', this.corners),
       this.isOver() && 'bg-accent/60',

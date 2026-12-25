@@ -1,11 +1,9 @@
 import {
   Directive,
-  ElementRef,
   booleanAttribute,
   computed,
   contentChildren,
   forwardRef,
-  inject,
   input,
   model,
 } from '@angular/core';
@@ -79,7 +77,6 @@ export class ScSortableGroup<T = unknown> {
     announce: ({ container, ...event }) =>
       this.announce()({ ...event, list: container }),
     disabled: () => this.disabled(),
-    scroller: inject<ElementRef<HTMLElement>>(ElementRef).nativeElement,
   });
 
   /** The item being moved. */
@@ -92,7 +89,10 @@ export class ScSortableGroup<T = unknown> {
   readonly over = this.sortable.over.asReadonly();
 
   private readonly class = computed(() =>
-    cn(this.dragging() && 'cursor-grabbing select-none', this.classInput()),
+    cn(
+      this.dragging() && 'cursor-grabbing select-none [overflow-anchor:none]',
+      this.classInput(),
+    ),
   );
 
   /** A list's items, as shown: while an item is moved, the moving order. */

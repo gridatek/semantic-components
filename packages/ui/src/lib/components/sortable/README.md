@@ -63,7 +63,7 @@ readonly announce = ({ type, item, position, count }: ScSortableAnnouncement<Ite
 ## Pointer
 
 - Mouse and pen: a press that moves a few pixels drags. Touch: a press held a moment, then moved (a quick swipe scrolls).
-- The item follows the pointer; the others make room, gliding to their new places (150ms ease-out, as dnd-kit; measured where they settle, not where they glide from). Dropped, the item shows it a moment (700ms, Atlassian's flash: `data-dropped`). Neither under reduced motion. Near the list's edges, it scrolls. Escape cancels.
+- The item follows the pointer; the others make room, gliding to their new places (150ms ease-out, as dnd-kit; measured where they settle, not where they glide from). Dropped, the item shows it a moment (700ms, Atlassian's flash: `data-dropped`). Neither under reduced motion. Near an edge of what scrolls — the list, a box round it, the page — that scrolls, as far as the lists go; scrolled another way (the wheel), the item stays under the pointer. Escape cancels.
 - A press on the item's buttons, links or fields is theirs. With a handle, only the handle drags.
 
 ## Keyboard
