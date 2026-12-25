@@ -15,6 +15,7 @@ import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
 import { injectDisplayLocale } from '../../utils';
 import { ɵwarnIfUnnamed } from '../../utils/accessible-name/accessible-name';
+import { ɵmediaTimeFormat } from './media-player-time-format';
 
 /** What the player plays: from its `scMediaPlayerMedia` element. */
 export type ScMediaPlayerKind = 'video' | 'audio';
@@ -152,12 +153,8 @@ export class ScMediaPlayer {
   );
 
   private idleTimer: ReturnType<typeof setTimeout> | undefined;
-  private readonly durationFormat = computed(
-    () =>
-      new Intl.DurationFormat(this.displayLocale(), {
-        style: 'digital',
-        hoursDisplay: 'auto',
-      }),
+  private readonly timeFormat = computed(() =>
+    ɵmediaTimeFormat(this.displayLocale()),
   );
 
   constructor() {
@@ -312,12 +309,7 @@ export class ScMediaPlayer {
 
   /** A time, written in the app's language: "1:05", "1:02:05". */
   formatTime(seconds: number): string {
-    const total = Math.max(0, Math.floor(seconds || 0));
-    return this.durationFormat().format({
-      hours: Math.floor(total / 3600),
-      minutes: Math.floor((total % 3600) / 60),
-      seconds: total % 60,
-    });
+    return this.timeFormat()(seconds);
   }
 
   /** The chapter at `seconds`, if any. */
