@@ -11,7 +11,7 @@ import {
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
 import { ScFileInput } from './file-input';
-import { scDroppedFiles, scFileAccepted } from './file-input-files';
+import { scDroppedFiles, ɵdraggedTypeAccepted } from './file-input-files';
 
 /**
  * Where files are dropped — this zone, or the whole page
@@ -19,15 +19,16 @@ import { scDroppedFiles, scFileAccepted } from './file-input-files';
  * it, by default: put the trigger or a textarea in it). Not a control, not a
  * Tab stop: its trigger is the way in. `data-dragging` while files are over
  * it, with `data-drag-accept` or `data-drag-reject` (their types, their
- * count); text, and drags that start in the page, are left alone.
+ * count) — neither where only the drop tells; text, and drags that start in
+ * the page, are left alone.
  */
 @Directive({
   selector: '[scFileInputDropzone]',
   host: {
     'data-slot': 'file-input-dropzone',
     '[attr.data-dragging]': 'dragging() || null',
-    '[attr.data-drag-accept]': 'dragging() && fits() ? "" : null',
-    '[attr.data-drag-reject]': 'dragging() && !fits() ? "" : null',
+    '[attr.data-drag-accept]': 'dragging() && fits() === true ? "" : null',
+    '[attr.data-drag-reject]': 'dragging() && fits() === false ? "" : null',
     '[attr.data-disabled]': 'root.disabled() || null',
     '[attr.data-invalid]': 'root.showInvalid() || null',
     '[class]': 'class()',
@@ -55,8 +56,8 @@ export class ScFileInputDropzone {
 
   /** Files are dragged over it. */
   private readonly dragging = signal(false);
-  /** The files dragged would all be taken. */
-  private readonly fits = signal(true);
+  /** The files dragged would all be taken; `null`: only the drop tells. */
+  private readonly fits = signal<boolean | null>(true);
   /** A drag started in the page: not files to take. */
   private inPage = false;
 
@@ -127,12 +128,16 @@ export class ScFileInputDropzone {
       (item) => item.kind === 'file',
     );
     const accept = this.root.acceptList();
+    const taken = items.map((item) => ɵdraggedTypeAccepted(item.type, accept));
     this.fits.set(
-      items.length <= this.root.room() &&
-        items.every((item) => scFileAccepted({ type: item.type }, accept)),
+      items.length > this.root.room() || taken.includes(false)
+        ? false
+        : taken.includes(null)
+          ? null
+          : true,
     );
     if (event.dataTransfer)
-      event.dataTransfer.dropEffect = this.fits() ? 'copy' : 'none';
+      event.dataTransfer.dropEffect = this.fits() === false ? 'none' : 'copy';
     this.dragging.set(true);
   }
 

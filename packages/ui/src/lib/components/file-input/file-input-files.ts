@@ -47,34 +47,103 @@ export function fileRelativePath(file: File): string {
 
 /** Of a type in `accept`: an extension (by its name), `type/*`, or a type. */
 export function scFileAccepted(
-  file: { readonly name?: string; readonly type: string },
+  file: { readonly name: string; readonly type: string },
   accept: readonly string[],
 ): boolean {
   if (!accept.length) return true;
-  const name = (file.name ?? '').toLowerCase();
+  const name = file.name.toLowerCase();
   const type = file.type.toLowerCase();
   return accept.some((entry) =>
-    entry.startsWith('.')
-      ? file.name === undefined
-        ? // While dragging, no name yet: the extension as the type says it.
-          !type || typeOf(entry.slice(1)) === subtype(type)
-        : name.endsWith(entry)
-      : entry.endsWith('/*')
-        ? type.startsWith(entry.slice(0, -1))
-        : type === entry,
+    entry.startsWith('.') ? name.endsWith(entry) : ofType(type, entry),
   );
 }
 
-/** An extension's MIME subtype, where they differ. */
-const SUBTYPES: Record<string, string> = {
-  jpg: 'jpeg',
-  txt: 'plain',
-  htm: 'html',
-  md: 'markdown',
+/**
+ * The same for a file being dragged: its type is known, not its name. An
+ * extension is told by the types it goes by. `null` where only the drop
+ * tells — `false` only when it is sure: the browser then doesn't let the
+ * file be dropped.
+ */
+export function ɵdraggedTypeAccepted(
+  draggedType: string,
+  accept: readonly string[],
+): boolean | null {
+  if (!accept.length) return true;
+  // A folder, or a file the system has no type for.
+  if (!draggedType) return null;
+  const type = draggedType.toLowerCase();
+  const answers = accept.map((entry) =>
+    entry.startsWith('.')
+      ? hasExtension(type, entry.slice(1))
+      : ofType(type, entry),
+  );
+  if (answers.includes(true)) return true;
+  return answers.includes(null) ? null : false;
+}
+
+/** `type/*`, or a type. */
+const ofType = (type: string, entry: string) =>
+  entry.endsWith('/*') ? type.startsWith(entry.slice(0, -1)) : type === entry;
+
+function hasExtension(type: string, extension: string): boolean | null {
+  const known = TYPES[extension];
+  if (!known) {
+    // `image/heic`: a type named as its extension.
+    return type.split('/')[1]?.split('+')[0] === extension ? true : null;
+  }
+  if (known.includes(type)) return true;
+  if (SHARED[extension]?.includes(type)) return null;
+  // Another extension's: not this one. Nobody's here: a system's own name.
+  return Object.values(TYPES).some((types) => types?.includes(type))
+    ? false
+    : null;
+}
+
+/** Another extension's type that some systems give this one too. */
+const SHARED: Partial<Record<string, readonly string[]>> = {
+  // Windows, once Excel is installed.
+  csv: ['application/vnd.ms-excel'],
 };
-const typeOf = (extension: string) => SUBTYPES[extension] ?? extension;
-/** `application/pdf` → `pdf`, `image/svg+xml` → `svg`. */
-const subtype = (type: string) => type.split('/')[1]?.split('+')[0] ?? '';
+
+/** The types common extensions go by: more than one where systems differ. */
+const TYPES: Partial<Record<string, readonly string[]>> = {
+  // Documents
+  pdf: ['application/pdf'],
+  doc: ['application/msword'],
+  docx: [
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  ],
+  xls: ['application/vnd.ms-excel'],
+  xlsx: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'],
+  ppt: ['application/vnd.ms-powerpoint'],
+  pptx: [
+    'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  ],
+  // Text
+  csv: ['text/csv'],
+  txt: ['text/plain'],
+  md: ['text/markdown'],
+  htm: ['text/html'],
+  html: ['text/html'],
+  json: ['application/json'],
+  xml: ['application/xml', 'text/xml'],
+  // Images
+  jpg: ['image/jpeg'],
+  jpeg: ['image/jpeg'],
+  png: ['image/png'],
+  gif: ['image/gif'],
+  webp: ['image/webp'],
+  svg: ['image/svg+xml'],
+  tif: ['image/tiff'],
+  tiff: ['image/tiff'],
+  // Sound and video
+  mp3: ['audio/mpeg', 'audio/mp3'],
+  wav: ['audio/wav', 'audio/x-wav'],
+  mp4: ['video/mp4'],
+  mov: ['video/quicktime'],
+  // Archives
+  zip: ['application/zip', 'application/x-zip-compressed'],
+};
 
 /** `accept` as a list: `'image/*, .pdf'` or `['image/*', '.pdf']`. */
 export function scAcceptList(accept: string | readonly string[]): string[] {

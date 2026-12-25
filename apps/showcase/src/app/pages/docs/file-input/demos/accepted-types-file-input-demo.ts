@@ -11,7 +11,7 @@ import {
 } from '@semantic-components/ui';
 import { SiFileIcon, SiImageIcon, SiXIcon } from '@semantic-icons/lucide-icons';
 
-/** accept: images and PDFs — a list, MIME types, wildcards or extensions. The others are kept out, said in rejections() with every reason. */
+/** accept: images, PDFs and Word files — a list, MIME types, wildcards or extensions. The others are kept out, said in rejections() with every reason. */
 @Component({
   selector: 'app-accepted-types-file-input-demo',
   imports: [
@@ -37,7 +37,7 @@ import { SiFileIcon, SiImageIcon, SiXIcon } from '@semantic-icons/lucide-icons';
     >
       <div scFileInputDropzone>
         <svg siImageIcon></svg>
-        <p>Images or PDFs</p>
+        <p>Images, PDFs or Word files</p>
         <button scFileInputTrigger size="sm">Browse files</button>
       </div>
       @if (files.rejections().length) {
@@ -66,7 +66,7 @@ import { SiFileIcon, SiImageIcon, SiXIcon } from '@semantic-icons/lucide-icons';
   encapsulation: ViewEncapsulation.None,
 })
 export class AcceptedTypesFileInputDemo {
-  private readonly accept = ['image/*', '.pdf'];
+  private readonly accept = ['image/*', '.pdf', '.docx'];
 
   /** Each reason, in your words. */
   private why(reasons: readonly string[]): string {

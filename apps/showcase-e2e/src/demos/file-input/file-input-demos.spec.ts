@@ -171,6 +171,23 @@ test.describe('Accepted types', () => {
     });
     await expect(zone).toHaveAttribute('data-drag-reject');
   });
+
+  test('dragging: an ending by its type; not known, neither', async ({
+    page,
+  }) => {
+    const zone = page.locator('[data-slot=file-input-dropzone]');
+    const word =
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+    await drop(zone, [{ name: 'cv.docx', type: word }], { release: false });
+    await expect(zone).toHaveAttribute('data-drag-accept');
+    // No type (the system doesn't know Word): taken once its name is.
+    await drop(zone, [{ name: 'cv.docx', type: '' }], { release: false });
+    await expect(zone).not.toHaveAttribute('data-drag-accept');
+    await expect(zone).not.toHaveAttribute('data-drag-reject');
+    await expect(zone).toHaveAttribute('data-dragging');
+    await drop(zone, [{ name: 'cv.docx', type: '' }]);
+    await expect(items(page)).toHaveText([/cv\.docx/]);
+  });
 });
 
 test('Limits: three at most, not empty', async ({ page }) => {
