@@ -10,7 +10,6 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
 import { ScButton, ScFrame } from '@semantic-components/ui';
 import {
   ScCodeBlock,
@@ -25,6 +24,7 @@ import {
   SiCopyIcon,
 } from '@semantic-icons/lucide-icons';
 import { ConfigService } from '../../services/config-service';
+import { DemoFrame } from '../demo-frame/demo-frame';
 import { DevOnly } from '../dev-only/dev-only';
 
 /**
@@ -36,6 +36,7 @@ import { DevOnly } from '../dev-only/dev-only';
   selector: 'app-usage-code',
   imports: [
     ScFrame,
+    DemoFrame,
     DevOnly,
     NgTemplateOutlet,
     ScButton,
@@ -95,7 +96,7 @@ import { DevOnly } from '../dev-only/dev-only';
         <app-dev-only>
           <iframe
             scFrame
-            [src]="frameSrc()"
+            [appDemoFrame]="url"
             [title]="demoTitle()"
             loading="lazy"
             class="h-[32rem] w-full"
@@ -130,9 +131,4 @@ export class UsageCode {
   readonly demoUrl = input<string | undefined>(undefined);
   /** The iframe's name. */
   readonly demoTitle = input('Demo');
-  private readonly sanitizer = inject(DomSanitizer);
-  private readonly frameSrc = computed(() =>
-    // Same-origin route of this showcase, never user input.
-    this.sanitizer.bypassSecurityTrustResourceUrl(this.demoUrl() ?? ''),
-  );
 }

@@ -36,6 +36,27 @@ test('Pie: a slice per browser; the pointer names it', async ({ page }) => {
   );
 });
 
+test('Its tooltip lets the pointer through: over a slice, it stays open', async ({
+  page,
+}) => {
+  await page.goto(demo('pie'));
+  const slices = page.locator('[data-slot=chart-pie] path');
+  await expect(slices).toHaveCount(5);
+  // By the keyboard: it stays, wherever the pointer is.
+  await page.getByRole('group', { name: 'Visitors by browser' }).focus();
+  await expect(tooltip(page)).toContainText('Chrome');
+  await expect
+    .poll(() =>
+      tooltip(page).evaluate((element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        const there = document.elementFromPoint(x + width / 2, y + height / 2);
+        if (!there) return 'off screen';
+        return there.closest('.cdk-overlay-container') ? 'tooltip' : 'page';
+      }),
+    )
+    .toBe('page');
+});
+
 test('Donut: its total in the center; the keyboard moves through the slices', async ({
   page,
 }) => {

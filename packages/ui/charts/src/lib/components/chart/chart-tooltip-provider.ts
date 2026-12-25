@@ -42,7 +42,9 @@ const FINGER = 40;
  * overlay while a category is active — beside the pointer, or, with the
  * keyboard, beside the item reached; flipped and kept in the window where
  * there is no room. Recharts' place by default: right of the pointer, 10px
- * along and down. It holds the tooltip's state — `active()`, `label()`,
+ * along and down. The pointer goes through it (over the CDK's own rule, which
+ * takes it): under the pointer, it would close and open again without end. It
+ * holds the tooltip's state — `active()`, `label()`,
  * `payload()`.
  */
 @Component({
@@ -60,7 +62,7 @@ const FINGER = 40;
         [cdkConnectedOverlayPush]="true"
         [cdkConnectedOverlayScrollStrategy]="scrollStrategy"
         [cdkConnectedOverlayDisableClose]="true"
-        cdkConnectedOverlayPanelClass="pointer-events-none"
+        cdkConnectedOverlayPanelClass="pointer-events-none!"
         (positionChange)="onPositionChange($event)"
         (detach)="onDetach()"
       >
