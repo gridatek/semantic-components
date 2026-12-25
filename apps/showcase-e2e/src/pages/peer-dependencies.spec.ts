@@ -30,8 +30,14 @@ for (const library of ['packages/ui', 'packages/styles'])
     expect(names.map((n) => [n, peerDependencies[n]])).toEqual(expected);
   });
 
-test('the styles ask for Tailwind: their classes are its own', () => {
-  expect(manifest('packages/styles').peerDependencies).toHaveProperty(
-    'tailwindcss',
-  );
+// The plugin makes the CSS, with a Tailwind of its own: a new `tailwindcss`
+// beside an old plugin changes nothing. Optional: another tool may do it.
+test('the styles ask for Tailwind, and for as new a plugin', () => {
+  expect(manifest('packages/styles')).toMatchObject({
+    peerDependencies: {
+      tailwindcss: expect.any(String),
+      '@tailwindcss/postcss': expect.any(String),
+    },
+    peerDependenciesMeta: { '@tailwindcss/postcss': { optional: true } },
+  });
 });

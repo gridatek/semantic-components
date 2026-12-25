@@ -13,8 +13,14 @@
     "directory": "packages/styles"
   },
   "peerDependencies": {
+    "@tailwindcss/postcss": ">=4.3.5",
     "class-variance-authority": ">=0.7.1",
     "tailwindcss": ">=4.3.5"
+  },
+  "peerDependenciesMeta": {
+    "@tailwindcss/postcss": {
+      "optional": true
+    }
   },
   "sideEffects": false,
   "exports": {
