@@ -57,6 +57,28 @@ test('One at a time: opening an item closes the other; a second click closes it'
   await expect(shown(page)).toHaveCount(0);
 });
 
+test('Saved on change: nothing saved on load, then once for each change', async ({
+  page,
+}) => {
+  await page.goto(demo('save'));
+  const saves = page.getByText(/^Saves:/);
+  await expect(trigger(page, 'Returns')).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
+  await expect(saves).toHaveText('Saves: 0');
+  // In place of the open one: an item after it, then one before it.
+  await trigger(page, 'Warranty').click();
+  await expect(shown(page)).toHaveText([/Two years/]);
+  await expect(saves).toHaveText('Saves: 1');
+  await trigger(page, 'Delivery').click();
+  await expect(shown(page)).toHaveText([/Two to four days/]);
+  await expect(saves).toHaveText('Saves: 2');
+  await trigger(page, 'Delivery').click();
+  await expect(shown(page)).toHaveCount(0);
+  await expect(saves).toHaveText('Saves: 3');
+});
+
 test('Rename: an open item stays open while its trigger is swapped for an input, and back', async ({
   page,
 }) => {
