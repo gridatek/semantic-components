@@ -318,11 +318,13 @@ test.describe('Longer than the window, frame by frame', () => {
     await pointer('pointermove', 150);
     await expect(moving).toHaveAttribute('data-dragging');
     const recorded = await record(moving);
-    await pointer('pointermove', 1200);
+    // 300 px below the window: not yet at the end of the list.
+    await pointer('pointermove', 600);
     await expect(page.locator('[data-slot="sortable-item"]').last()).toHaveText(
       'Customer support',
     );
-    await pointer('pointerup', 1200);
+    await settled(() => page.evaluate(() => window.scrollY));
+    await pointer('pointerup', 600);
     // 48 px from the edge, by four: 12 px a frame at most.
     const by = steps(await recorded.jsonValue());
     expect(Math.max(...by)).toBeGreaterThan(0);
