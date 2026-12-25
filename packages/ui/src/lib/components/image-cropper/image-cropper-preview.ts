@@ -38,10 +38,11 @@ export class ScImageCropperPreview {
   constructor() {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const observer = new ResizeObserver(() =>
+      // Fractions of a pixel too, as the viewport.
+      const observer = new ResizeObserver(([{ contentRect }]) =>
         this.size.set({
-          width: this.element.clientWidth,
-          height: this.element.clientHeight,
+          width: contentRect.width,
+          height: contentRect.height,
         }),
       );
       observer.observe(this.element);

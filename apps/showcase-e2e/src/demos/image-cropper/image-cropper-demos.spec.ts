@@ -350,3 +350,49 @@ test.describe('Circle: a round crop moved over the image', () => {
       .toEqual([256, 0, 255]);
   });
 });
+
+test.describe('A size that is not a whole number of pixels', () => {
+  test('a photo of the same ratio fills the viewport, to its edges', async ({
+    page,
+  }) => {
+    await page.goto('/demos/image-cropper/image-cropper-usage-demo');
+    await expectCrop(selection(page), '960 by 640 pixels, at 120, 80');
+    const image = page.getByAltText('Mountains at dawn');
+    // 203.33 px high, and no border: the image's own ratio.
+    await image.evaluate((element) => {
+      const viewport = element.parentElement as HTMLElement;
+      viewport.style.cssText =
+        'border: 0; width: 305px; height: auto; aspect-ratio: 3 / 2';
+    });
+    /** The widest gap between the image's edges and the viewport's. */
+    const gap = () =>
+      image.evaluate((element) => {
+        const viewport = element.parentElement as HTMLElement;
+        const inner = element.getBoundingClientRect();
+        const outer = viewport.getBoundingClientRect();
+        return Math.max(
+          Math.abs(inner.left - outer.left),
+          Math.abs(inner.top - outer.top),
+          Math.abs(inner.right - outer.right),
+          Math.abs(inner.bottom - outer.bottom),
+        );
+      });
+    await expect.poll(gap).toBeLessThan(0.1);
+  });
+
+  test('the crop fills its preview', async ({ page }) => {
+    await page.goto('/demos/image-cropper/frame-image-cropper-demo');
+    const image = page.getByAltText('Your avatar, as cropped');
+    await expect(image).toBeVisible();
+    await image.evaluate((element) => {
+      const preview = element.parentElement as HTMLElement;
+      preview.style.cssText = 'width: 50.4px; height: 50.4px';
+    });
+    // A crop of 640 px of the image's 1200, in 50.4: 94.5 for the whole.
+    await expect
+      .poll(() =>
+        image.evaluate((element) => element.getBoundingClientRect().width),
+      )
+      .toBeCloseTo(94.5, 1);
+  });
+});

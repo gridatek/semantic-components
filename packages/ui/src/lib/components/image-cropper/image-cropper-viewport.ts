@@ -51,13 +51,14 @@ export class ScImageCropperViewport {
 
   constructor() {
     this.cropper.ɵviewport.set(this.element);
-    // Its size places the image: measured in the browser.
+    // Its size places the image: measured in the browser, fractions of a
+    // pixel too (clientWidth is rounded: a hairline beside the image).
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const observer = new ResizeObserver(() =>
+      const observer = new ResizeObserver(([{ contentRect }]) =>
         this.cropper.ɵviewportSize.set({
-          width: this.element.clientWidth,
-          height: this.element.clientHeight,
+          width: contentRect.width,
+          height: contentRect.height,
         }),
       );
       observer.observe(this.element);
