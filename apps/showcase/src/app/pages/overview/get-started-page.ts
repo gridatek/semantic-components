@@ -64,8 +64,9 @@ import { ButtonUsageDemoContainer } from '../docs/button/demos/button-usage-demo
       <section class="space-y-4">
         <h2 scTypeset appToc>2. Set up Tailwind CSS</h2>
         <p>
-          Tailwind CSS v4 is required. Follow these steps if not already
-          installed:
+          The latest Tailwind CSS v4 is required: an older one leaves out the
+          classes it doesn't know, without a word. Follow these steps if not
+          already installed:
         </p>
 
         <div class="space-y-4 pl-4">
