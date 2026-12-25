@@ -35,7 +35,7 @@ test.describe('Usage', () => {
     page,
   }) => {
     await expect(page.getByRole('button', { name: 'Play' })).toHaveCount(1);
-    await expect(player(page).locator('> time')).toHaveText(/0?0:52/);
+    await expect(player(page).locator('> time')).toHaveText('0:52');
     await expect(page.getByRole('slider', { name: 'Seek' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Fullscreen' })).toHaveCount(
       0,
@@ -194,14 +194,14 @@ test.describe('Usage', () => {
   }) => {
     await start(page);
     const seek = page.getByRole('slider', { name: 'Seek' });
-    await expect(seek).toHaveAttribute('aria-valuetext', /^0?0:00$/);
+    await expect(seek).toHaveAttribute('aria-valuetext', '0:00');
     await seek.focus();
     // From where it stopped: played, then paused, it may have run half a
     // second (Firefox on CI) — still 0:00.
     const before = await time(page);
     await page.keyboard.press('ArrowRight');
     await expect.poll(() => time(page)).toBeCloseTo(before + 5, 0);
-    await expect(seek).toHaveAttribute('aria-valuetext', /^0?0:05$/);
+    await expect(seek).toHaveAttribute('aria-valuetext', '0:05');
     const box = await seek.boundingBox();
     await page.mouse.move(
       (box?.x ?? 0) + (box?.width ?? 0) * 0.5,

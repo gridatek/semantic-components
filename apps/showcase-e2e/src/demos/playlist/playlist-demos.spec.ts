@@ -136,11 +136,11 @@ test('the waveform: read from the file, a slider over the time', async ({
 }) => {
   const waveform = page.getByRole('slider', { name: 'Seek' });
   await expect(waveform).not.toHaveAttribute('data-loading');
-  await expect(waveform).toHaveAttribute('aria-valuetext', /^0?0:00$/);
+  await expect(waveform).toHaveAttribute('aria-valuetext', '0:00');
   await focus(waveform);
   await press(page, 'ArrowRight');
   await expect.poll(() => time(page)).toBeCloseTo(5, 0);
-  await expect(waveform).toHaveAttribute('aria-valuetext', /^0?0:05$/);
+  await expect(waveform).toHaveAttribute('aria-valuetext', '0:05');
   const box = await waveform.boundingBox();
   await page.mouse.click(
     (box?.x ?? 0) + (box?.width ?? 0) * 0.5,
