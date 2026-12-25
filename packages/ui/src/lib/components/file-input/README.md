@@ -57,7 +57,7 @@ A trigger alone is an upload button; the dropzone and the list are optional.
 ## Dropping and pasting
 
 - `target="document"`: a drop anywhere on the page (a drop on another zone stays there) — style it as an overlay shown with `data-dragging`.
-- While files are dragged over: `data-dragging`, and `data-drag-accept` or `data-drag-reject` (their types against `accept`, their count against what's left). Text, and drags that start in the page, are left alone.
+- While files are dragged over: `data-dragging`, and `data-drag-accept` or `data-drag-reject` (their types against `accept`, their count against what's left). Their names aren't known yet: neither, where only the drop tells (an ending in `accept` that isn't a common one, a file with no type). Text, and drags that start in the page, are left alone.
 - Pasted files are added: in the dropzone (`pasteTarget` `'self'`, by default), the whole page (`'document'`), an element of yours (a message's textarea), or nowhere (`null`). Pasted text is left to the field.
 - Folders dropped are read through (up to 1,000 files, system files left out); `fileRelativePath(file)` gives a file's path in it. `directory` picks a folder.
 - `capture`: the camera on a phone (`'environment'`, `'user'`).
