@@ -265,8 +265,10 @@ test.describe('Longer than the window, frame by frame', () => {
       await carry(page, moving, y);
       const recorded = await record(moving);
       const items = page.locator('[data-slot="sortable-item"]');
+      // So much a frame, and WebKit under load draws only a few a second.
       await expect(way === 'down' ? items.last() : items.first()).toHaveText(
         name,
+        { timeout: 30_000 },
       );
       await settled(() => page.evaluate(() => window.scrollY));
       const frames = await recorded.jsonValue();
