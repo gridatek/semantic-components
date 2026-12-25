@@ -61,7 +61,7 @@ test('Saved on change: nothing saved on load, then once for each change', async 
   page,
 }) => {
   await page.goto(demo('save'));
-  const saves = page.getByText(/^Saves:/);
+  const saves = page.getByText('Saves:');
   await expect(trigger(page, 'Returns')).toHaveAttribute(
     'aria-expanded',
     'true',
