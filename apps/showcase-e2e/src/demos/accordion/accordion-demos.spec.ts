@@ -151,7 +151,7 @@ test("Rename: a closed item's trigger, gone and back, changes nothing", async ({
   page,
 }) => {
   await page.goto(demo('rename'));
-  const byHand = page.getByText(/^Opened or closed by hand:/);
+  const byHand = page.getByText('Opened or closed by hand:');
   await expect(byHand).toHaveText('Opened or closed by hand: 0');
   await trigger(page, 'Rename Design').click();
   const name = page.getByRole('textbox', { name: 'Name' });
@@ -208,7 +208,7 @@ test('Multiple: a value set by the app is no change; a click is one', async ({
   page,
 }) => {
   await page.goto(demo('multiple'));
-  const byHand = page.getByText(/^Opened or closed by hand:/);
+  const byHand = page.getByText('Opened or closed by hand:');
   await trigger(page, 'Expand all').click();
   await expect(shown(page)).toHaveCount(3);
   await expect(byHand).toHaveText('Opened or closed by hand: 0');
