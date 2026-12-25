@@ -226,10 +226,10 @@ export class ScSortableEngine<T> {
       this.preview.set(
         place(this.arrangement(), press.item, target.container, target.index),
       );
+      // Once it has moved there; until then (a frame, maybe), from where it is.
       afterNextRender(() => this.follow(), { injector: this.injector });
-    } else {
-      this.follow();
     }
+    this.follow();
   }
 
   /** The dragged item, where the pointer holds it. */
@@ -558,8 +558,9 @@ function place<T>(
 }
 
 /**
- * How fast to scroll one way, from how near the pointer is to an edge: 0 away
- * from both, and where none of the boxes goes on past it.
+ * How fast to scroll one way, from how near the pointer is to an edge: no
+ * faster past it; 0 away from both, and where none of the boxes goes on past
+ * it.
  */
 function speed(
   at: number,
@@ -571,11 +572,11 @@ function speed(
   const before = edges[start] + EDGE - at;
   if (before > 0)
     return boxes().some((box) => box[start] < edges[start])
-      ? -Math.ceil(before / 4)
+      ? -Math.ceil(Math.min(before, EDGE) / 4)
       : 0;
   const after = at - edges[end] + EDGE;
   return after > 0 && boxes().some((box) => box[end] > edges[end])
-    ? Math.ceil(after / 4)
+    ? Math.ceil(Math.min(after, EDGE) / 4)
     : 0;
 }
 

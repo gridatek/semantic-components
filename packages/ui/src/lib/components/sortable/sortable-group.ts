@@ -89,7 +89,10 @@ export class ScSortableGroup<T = unknown> {
   readonly over = this.sortable.over.asReadonly();
 
   private readonly class = computed(() =>
-    cn(this.dragging() && 'cursor-grabbing select-none', this.classInput()),
+    cn(
+      this.dragging() && 'cursor-grabbing select-none [overflow-anchor:none]',
+      this.classInput(),
+    ),
   );
 
   /** A list's items, as shown: while an item is moved, the moving order. */
