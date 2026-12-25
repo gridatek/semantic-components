@@ -64,8 +64,10 @@ import { ButtonUsageDemoContainer } from '../docs/button/demos/button-usage-demo
       <section class="space-y-4">
         <h2 scTypeset appToc>2. Set up Tailwind CSS</h2>
         <p>
-          Tailwind CSS v4 is required. Follow these steps if not already
-          installed:
+          The latest Tailwind CSS v4 is required, and its PostCSS plugin as new:
+          the plugin makes the CSS with a Tailwind of its own, and an older one
+          leaves out the classes it doesn't know, without a word. Already
+          installed? Run the command of step 2.1 all the same: it updates both.
         </p>
 
         <div class="space-y-4 pl-4">
@@ -79,7 +81,7 @@ import { ButtonUsageDemoContainer } from '../docs/button/demos/button-usage-demo
               dependencies:
             </p>
             <app-package-manager-install
-              packages="tailwindcss @tailwindcss/postcss postcss"
+              packages="tailwindcss@latest @tailwindcss/postcss@latest postcss"
             />
           </div>
 

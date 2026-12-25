@@ -10,6 +10,8 @@ export default [
         'error',
         {
           ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs,ts,cts,mts}'],
+          // Used by its classes, in the styles' strings: nothing to import.
+          ignoredDependencies: ['tailwindcss', '@tailwindcss/postcss'],
         },
       ],
     },

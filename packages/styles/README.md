@@ -27,6 +27,11 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
+The classes are Tailwind CSS's, and `@tailwindcss/postcss` makes the CSS, with a
+Tailwind of its own. Both are peer dependencies, for the app to have them as new
+as the classes need: update them together. An older one leaves out the classes it
+doesn't know, without a word.
+
 Tailwind skips `node_modules`: add your style's file as a source in
 `styles.css` — that one file only, so Tailwind scans one style:
 
