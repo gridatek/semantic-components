@@ -11,6 +11,7 @@ import { BordersAccordionDemoContainer } from './demos/borders-accordion-demo-co
 import { CardAccordionDemoContainer } from './demos/card-accordion-demo-container';
 import { DisabledAccordionDemoContainer } from './demos/disabled-accordion-demo-container';
 import { MultipleAccordionDemoContainer } from './demos/multiple-accordion-demo-container';
+import { RenameAccordionDemoContainer } from './demos/rename-accordion-demo-container';
 import { RtlAccordionDemoContainer } from './demos/rtl-accordion-demo-container';
 
 @Component({
@@ -26,6 +27,7 @@ import { RtlAccordionDemoContainer } from './demos/rtl-accordion-demo-container'
     DisabledAccordionDemoContainer,
     BordersAccordionDemoContainer,
     CardAccordionDemoContainer,
+    RenameAccordionDemoContainer,
     RtlAccordionDemoContainer,
     TocHeading,
     ComponentBadges,
@@ -91,6 +93,7 @@ import { RtlAccordionDemoContainer } from './demos/rtl-accordion-demo-container'
         <app-disabled-accordion-demo-container />
         <app-borders-accordion-demo-container />
         <app-card-accordion-demo-container />
+        <app-rename-accordion-demo-container />
         <app-rtl-accordion-demo-container />
       </section>
 

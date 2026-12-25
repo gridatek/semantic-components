@@ -23,6 +23,11 @@ import { SC_ACCORDION_ITEM } from './accordion-item-context';
 export class ScAccordionPanel extends AccordionPanel {
   private readonly styles = injectStyle().accordion;
 
+  private readonly item = inject(SC_ACCORDION_ITEM);
+
+  /** As its item, not its trigger: kept while the trigger is away (a title being renamed). */
+  override readonly visible = this.item.open;
+
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly class = computed(() =>
@@ -39,6 +44,6 @@ export class ScAccordionPanel extends AccordionPanel {
     // Kept once created: the close animates the content, not an empty box.
     // (Aria's, from the panel's host directive; published as private.)
     inject(DeferredContentAware).preserveContent.set(true);
-    inject(SC_ACCORDION_ITEM).registerPanel(this);
+    this.item.registerPanel(this);
   }
 }
