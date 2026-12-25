@@ -1,11 +1,9 @@
 import {
   Directive,
-  ElementRef,
   booleanAttribute,
   computed,
   contentChildren,
   forwardRef,
-  inject,
   input,
   model,
 } from '@angular/core';
@@ -79,7 +77,6 @@ export class ScSortableGroup<T = unknown> {
     announce: ({ container, ...event }) =>
       this.announce()({ ...event, list: container }),
     disabled: () => this.disabled(),
-    scroller: inject<ElementRef<HTMLElement>>(ElementRef).nativeElement,
   });
 
   /** The item being moved. */

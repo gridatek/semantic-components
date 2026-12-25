@@ -71,9 +71,9 @@ import { SortableUsageDemoContainer } from './demos/sortable-usage-demo-containe
           <li>
             Mouse and pen: a press that moves a few pixels drags; touch: a press
             held a moment, then moved (a quick swipe scrolls). The item follows
-            the pointer; near the list&apos;s edges, it scrolls. A press on the
-            item&apos;s buttons, links or fields is theirs; with a handle, only
-            the handle drags.
+            the pointer; near an edge of the list, of a box round it or of the
+            window, that scrolls. A press on the item&apos;s buttons, links or
+            fields is theirs; with a handle, only the handle drags.
           </li>
           <li>
             The others make room, gliding to their new places (150ms, as

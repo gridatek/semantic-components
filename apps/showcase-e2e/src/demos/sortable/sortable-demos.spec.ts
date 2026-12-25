@@ -142,6 +142,104 @@ test.describe('Basic', () => {
   });
 });
 
+/** Pressed near its start, and carried to a height of the window. */
+async function carry(page: Page, moving: Locator, y: number): Promise<void> {
+  const from = await box(moving);
+  await page.mouse.move(from.x + 8, from.y + 8);
+  await page.mouse.down();
+  await page.mouse.move(from.x + 8, from.y + 20, { steps: 3 });
+  await page.mouse.move(from.x + 8, y, { steps: 4 });
+  await expect(moving).toHaveAttribute('data-dragging');
+}
+
+/** Where a scroll has come to rest: the same twice, a moment apart. */
+async function settled(read: () => Promise<number>): Promise<void> {
+  let last = NaN;
+  await expect
+    .poll(
+      async () => {
+        const now = await read();
+        const same = now === last;
+        last = now;
+        return same;
+      },
+      { intervals: [250] },
+    )
+    .toBe(true);
+}
+
+test.describe('Longer than the window', () => {
+  const last = (page: Page) =>
+    page.locator('[data-slot="sortable-item"]').last();
+  const scrolled = (page: Page) => page.evaluate(() => window.scrollY);
+
+  test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 480, height: 160 });
+    await page.goto(demo('basic'));
+    // More page below the list, for the scroll to stop by itself.
+    await page.addStyleTag({ content: 'body { padding-bottom: 1000px }' });
+    await expect(item(page, 'Documentation')).not.toBeInViewport();
+  });
+
+  test("held at the window's edge: the page scrolls, as far as the list goes", async ({
+    page,
+  }) => {
+    await carry(page, item(page, 'Customer support'), 156);
+    await expect(last(page)).toHaveText('Customer support');
+    await settled(() => scrolled(page));
+    expect(await scrolled(page)).toBeGreaterThan(0);
+    await expect(item(page, 'Documentation')).toBeInViewport();
+    await page.mouse.up();
+    await expect(order(page, 'basic')).toHaveText(
+      'Performance, Accessibility, New features, Documentation, Customer support',
+    );
+
+    // Back up, the same way.
+    await carry(page, item(page, 'Customer support'), 4);
+    await expect(
+      page.locator('[data-slot="sortable-item"]').first(),
+    ).toHaveText('Customer support');
+    await page.mouse.up();
+    await expect(order(page, 'basic')).toHaveText(
+      'Customer support, Performance, Accessibility, New features, Documentation',
+    );
+  });
+
+  test('the page scrolled during a drag: the item stays under the pointer', async ({
+    page,
+  }) => {
+    const moving = item(page, 'Performance');
+    await carry(page, moving, 80);
+    const { y } = await box(moving);
+    await page.evaluate(() => window.scrollBy(0, 40));
+    await expect.poll(() => scrolled(page)).toBe(40);
+    await expect
+      .poll(async () => Math.abs((await box(moving)).y - y))
+      .toBeLessThan(1);
+    await page.mouse.up();
+  });
+});
+
+test('A list with its own scrollbar: scrolled to its end, no further', async ({
+  page,
+}) => {
+  await page.goto(demo('basic'));
+  const list = page.getByRole('list', { name: 'Priorities' });
+  await list.evaluate((element) => {
+    element.style.height = '150px';
+    element.style.overflowY = 'auto';
+  });
+  const { y, height } = await box(list);
+  await carry(page, item(page, 'Customer support'), y + height - 4);
+  await expect(page.locator('[data-slot="sortable-item"]').last()).toHaveText(
+    'Customer support',
+  );
+  await settled(() => list.evaluate((element) => element.scrollTop));
+  const end = await box(item(page, 'Documentation'));
+  expect(end.y + end.height).toBeGreaterThan(y);
+  await page.mouse.up();
+});
+
 test('Handle: only the grip drags; the checkbox stays a checkbox', async ({
   page,
 }) => {

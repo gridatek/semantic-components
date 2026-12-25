@@ -107,7 +107,6 @@ export class ScSortable<T = unknown> {
         announce: ({ type, item, position, count }) =>
           this.announce()?.({ type, item, position, count }) ?? '',
         disabled: () => this.disabled(),
-        scroller: this.element,
       });
 
   /** The item being moved. */

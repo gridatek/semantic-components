@@ -50,8 +50,13 @@ export interface ScSortableEngineOptions<T> {
   items(): readonly ScSortableEngineItemRef<T>[];
   announce(event: ScSortableEngineAnnouncement<T>): string;
   disabled(): boolean;
-  /** What scrolls around the containers, besides each container itself. */
-  scroller: HTMLElement;
+}
+
+/** What scrolls round an item, and which ways. */
+interface ScSortableEngineScroller {
+  readonly element: Element;
+  readonly across: boolean;
+  readonly down: boolean;
 }
 
 /** How far a mouse or pen moves before a press becomes a drag. */
@@ -188,6 +193,11 @@ export class ScSortableEngine<T> {
     this.endDrag();
   };
 
+  /** Something scrolled under the pointer (the wheel, the page): placed again. */
+  private readonly onScroll = (): void => {
+    if (this.dragging()) this.update();
+  };
+
   private startDrag(): void {
     const press = this.press;
     if (!press) return;
@@ -199,6 +209,7 @@ export class ScSortableEngine<T> {
     this.document.addEventListener('touchmove', this.holdStill, {
       passive: false,
     });
+    this.document.addEventListener('scroll', this.onScroll, true);
     this.update();
     this.scroll();
   }
@@ -277,37 +288,52 @@ export class ScSortableEngine<T> {
     return { container: id, index: index < 0 ? others.length : index };
   }
 
-  /** Near an edge of what scrolls, or of the container under it: scrolled. */
+  /**
+   * Near an edge of what scrolls — the container it is over, a box round it,
+   * the page — that is scrolled: each way, by the innermost that still can.
+   * No further than the items, or the containers, go: the page may be much
+   * longer, and an item held past the end makes its list seem longer.
+   */
   private scroll(): void {
     if (!this.dragging()) return;
     const { x, y } = this.pointer;
-    let moved = false;
-    const edge = (element: HTMLElement) => {
-      const rect = element.getBoundingClientRect();
-      const speed = (at: number, start: number, end: number) =>
-        at < start + EDGE
-          ? -Math.ceil((start + EDGE - at) / 4)
-          : at > end - EDGE
-            ? Math.ceil((at - end + EDGE) / 4)
-            : 0;
-      const across = element.scrollWidth > element.clientWidth;
-      const down = element.scrollHeight > element.clientHeight;
-      const sx = across ? speed(x, rect.left, rect.right) : 0;
-      const sy = down ? speed(y, rect.top, rect.bottom) : 0;
-      if (!sx && !sy) return;
-      const [left, top] = [element.scrollLeft, element.scrollTop];
-      element.scrollBy(sx, sy);
-      moved ||= element.scrollLeft !== left || element.scrollTop !== top;
-    };
-    edge(this.options.scroller);
-    const container = this.options
-      .containers()
-      .find((c) => c.id() === this.over());
-    if (container && container.element !== this.options.scroller) {
-      edge(container.element);
+    const over = this.options.containers().find((c) => c.id() === this.over());
+    let across = false;
+    let down = false;
+    for (const scroller of over ? scrollers(over.element) : []) {
+      const { element } = scroller;
+      const edges = visibleBox(element);
+      const boxes = () =>
+        element === over?.element ? this.itemBoxes(over) : this.listBoxes();
+      const { scrollLeft, scrollTop } = element;
+      element.scrollBy({
+        left:
+          scroller.across && !across
+            ? speed(x, edges, 'left', 'right', boxes)
+            : 0,
+        top:
+          scroller.down && !down ? speed(y, edges, 'top', 'bottom', boxes) : 0,
+        behavior: 'instant',
+      });
+      across ||= element.scrollLeft !== scrollLeft;
+      down ||= element.scrollTop !== scrollTop;
     }
-    if (moved) this.update();
+    if (across || down) this.update();
     this.frame = requestAnimationFrame(() => this.scroll());
+  }
+
+  private listBoxes(): DOMRect[] {
+    return this.options
+      .containers()
+      .map((container) => container.element.getBoundingClientRect());
+  }
+
+  /** Where a container's items are laid out, the dragged one's place too. */
+  private itemBoxes(container: ScSortableEngineContainerRef): DOMRect[] {
+    return this.options
+      .items()
+      .filter((ref) => ref.containerId() === container.id())
+      .map((ref) => settled(ref.element));
   }
 
   private endDrag(): void {
@@ -337,6 +363,7 @@ export class ScSortableEngine<T> {
     view?.removeEventListener('pointercancel', this.onPointerCancel);
     view?.removeEventListener('keydown', this.onEscape, true);
     this.document.removeEventListener('touchmove', this.holdStill);
+    this.document.removeEventListener('scroll', this.onScroll, true);
   }
 
   /** The click that ends a drag is not a click on the item. */
@@ -530,11 +557,80 @@ function place<T>(
   return next;
 }
 
-/** An element's box without its transform: where it is laid out, not where an animation shows it. */
+/**
+ * How fast to scroll one way, from how near the pointer is to an edge: 0 away
+ * from both, and where none of the boxes goes on past it.
+ */
+function speed(
+  at: number,
+  edges: DOMRect,
+  start: 'left' | 'top',
+  end: 'right' | 'bottom',
+  boxes: () => DOMRect[],
+): number {
+  const before = edges[start] + EDGE - at;
+  if (before > 0)
+    return boxes().some((box) => box[start] < edges[start])
+      ? -Math.ceil(before / 4)
+      : 0;
+  const after = at - edges[end] + EDGE;
+  return after > 0 && boxes().some((box) => box[end] > edges[end])
+    ? Math.ceil(after / 4)
+    : 0;
+}
+
+/** What scrolls round `element`: itself first, the page last. */
+function scrollers(element: HTMLElement): ScSortableEngineScroller[] {
+  const { body, documentElement, scrollingElement } = element.ownerDocument;
+  // The page scrolls as html says, or body where html says nothing.
+  const page =
+    getComputedStyle(documentElement).overflowY === 'visible'
+      ? body
+      : documentElement;
+  const found: ScSortableEngineScroller[] = [];
+  for (
+    let node: HTMLElement | null = element;
+    node && node !== page;
+    node = node.parentElement
+  ) {
+    const { overflowX, overflowY, position } = getComputedStyle(node);
+    const across = /auto|scroll/.test(overflowX);
+    const down = /auto|scroll/.test(overflowY);
+    if (across || down) found.push({ element: node, across, down });
+    // Fixed to the window (a dialog): the page behind doesn't move it.
+    if (position === 'fixed') return found;
+  }
+  if (scrollingElement) {
+    const { overflowX, overflowY } = getComputedStyle(page);
+    found.push({
+      element: scrollingElement,
+      across: !/hidden|clip/.test(overflowX),
+      down: !/hidden|clip/.test(overflowY),
+    });
+  }
+  return found;
+}
+
+/** Where a scroller is seen: its box, or the window for the page. */
+function visibleBox(element: Element): DOMRect {
+  const { documentElement, scrollingElement } = element.ownerDocument;
+  return element === scrollingElement
+    ? new DOMRect(
+        0,
+        0,
+        documentElement.clientWidth,
+        documentElement.clientHeight,
+      )
+    : element.getBoundingClientRect();
+}
+
+/** An element's box without its transform and translate: where it is laid out, not where an animation, or the pointer, shows it. */
 function settled(element: HTMLElement): DOMRect {
   const rect = element.getBoundingClientRect();
-  const transform = getComputedStyle(element).transform;
-  if (!transform || transform === 'none') return rect;
-  const { e, f } = new DOMMatrixReadOnly(transform);
-  return new DOMRect(rect.x - e, rect.y - f, rect.width, rect.height);
+  const { transform, translate } = getComputedStyle(element);
+  const { e, f } = new DOMMatrixReadOnly(
+    transform && transform !== 'none' ? transform : undefined,
+  );
+  const [x = 0, y = 0] = translate.split(' ').map((by) => parseFloat(by) || 0);
+  return new DOMRect(rect.x - e - x, rect.y - f - y, rect.width, rect.height);
 }
