@@ -9,6 +9,11 @@ export async function expectNoA11yViolations(
   page: Page,
   { dark = false }: { dark?: boolean } = {},
 ) {
+  // No transition until axe is done: a PDF Viewer's button, enabled as its
+  // document landed, was read on its way out of the disabled look.
+  const still = await page.addStyleTag({
+    content: '*, *::before, *::after { transition: none !important; }',
+  });
   if (dark) {
     await page.emulateMedia({ colorScheme: 'dark' });
     // A heavy page (the Editor's) under CI load takes seconds to react.
@@ -61,6 +66,7 @@ export async function expectNoA11yViolations(
     // a page — its main beside the docs page's. Not in production.
     .exclude('app-usage-code app-dev-only iframe')
     .analyze();
+  await still.evaluate((style: Element) => style.remove());
   // Label in name, on a tree item named by a label (the org chart's card):
   // axe counts as visible text the item's children — tree items of their
   // own, named apart — and what is aria-hidden (an avatar's initials). The

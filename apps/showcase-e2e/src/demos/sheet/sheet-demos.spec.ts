@@ -6,6 +6,10 @@ import { expect, test } from '../../test';
 const demo = (name: string) => `/demos/sheet/${name}-sheet-demo`;
 const sheet = (page: Page) => page.getByRole('dialog');
 
+/** Gone, once it has slid away: WebKit under load may draw no frame for 8 s. */
+const expectClosed = (page: Page) =>
+  expect(sheet(page)).toHaveCount(0, { timeout: 30_000 });
+
 let errors: string[];
 
 test.beforeEach(({ page }) => {
@@ -28,7 +32,7 @@ test('Usage: a modal dialog, named and described; focus in, then back', async ({
   // Focus inside: its first field.
   await expect(s.getByRole('textbox').first()).toBeFocused();
   await press(page, 'Escape');
-  await expect(sheet(page)).toHaveCount(0);
+  await expectClosed(page);
   await expect(trigger).toBeFocused();
 });
 
@@ -44,7 +48,7 @@ test('The ✕ in its corner; Close in the footer closes it too', async ({
   const [panel, close] = [await box(s), await box(x)];
   expect(panel.x + panel.width - (close.x + close.width)).toBeLessThan(24);
   await s.getByRole('button', { name: 'Close', exact: true }).last().click();
-  await expect(sheet(page)).toHaveCount(0);
+  await expectClosed(page);
 });
 
 test('Side: at the edge asked for, sliding in from it', async ({ page }) => {
@@ -55,18 +59,21 @@ test('Side: at the edge asked for, sliding in from it', async ({ page }) => {
     const s = sheet(page);
     await expect(s).toHaveAttribute('data-side', side);
     await expect
-      .poll(async () => {
-        const b = await box(s);
-        return {
-          right: Math.round(viewport.width - (b.x + b.width)),
-          left: Math.round(b.x),
-          top: Math.round(b.y),
-          bottom: Math.round(viewport.height - (b.y + b.height)),
-        }[side];
-      })
+      .poll(
+        async () => {
+          const b = await box(s);
+          return {
+            right: Math.round(viewport.width - (b.x + b.width)),
+            left: Math.round(b.x),
+            top: Math.round(b.y),
+            bottom: Math.round(viewport.height - (b.y + b.height)),
+          }[side];
+        },
+        { timeout: 30_000 },
+      )
       .toBe(0);
     await press(page, 'Escape');
-    await expect(sheet(page)).toHaveCount(0);
+    await expectClosed(page);
   }
 });
 
@@ -79,7 +86,7 @@ test('Closing animates out: the panel stays while it slides away', async ({
   await expect(sheet(page)).toHaveCSS('opacity', '1');
   await press(page, 'Escape');
   await expect(page.locator('[scSheet].animate-out')).toHaveCount(1);
-  await expect(sheet(page)).toHaveCount(0);
+  await expectClosed(page);
 });
 
 test('No close button: a press on the backdrop closes it', async ({ page }) => {
@@ -89,7 +96,7 @@ test('No close button: a press on the backdrop closes it', async ({ page }) => {
   await expect(sheet(page).getByRole('button')).toHaveCount(0);
   await expect(sheet(page)).toHaveCSS('opacity', '1');
   await page.mouse.click(5, 300);
-  await expect(sheet(page)).toHaveCount(0);
+  await expectClosed(page);
 });
 
 test('RTL: inline-start is the right; its text right to left', async ({

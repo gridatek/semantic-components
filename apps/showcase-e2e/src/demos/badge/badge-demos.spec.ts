@@ -46,13 +46,18 @@ test('Variants: each its own look', async ({ page }) => {
 test('With Icon: less padding on the icon’s side', async ({ page }) => {
   await page.goto(demo('icon'));
   const verified = page.locator('[scBadge]', { hasText: 'Verified' });
-  const start = parseFloat(
-    await verified.evaluate((el) => getComputedStyle(el).paddingInlineStart),
-  );
-  const end = parseFloat(
-    await verified.evaluate((el) => getComputedStyle(el).paddingInlineEnd),
-  );
-  expect(start).toBeLessThan(end);
+  // Polled: under load the padding was read before the styles had landed.
+  await expect
+    .poll(() =>
+      verified.evaluate((el) => {
+        const style = getComputedStyle(el);
+        return (
+          parseFloat(style.paddingInlineEnd) -
+          parseFloat(style.paddingInlineStart)
+        );
+      }),
+    )
+    .toBeGreaterThan(0);
 });
 
 test('With Spinner: the spinner a named status, turning', async ({ page }) => {
