@@ -143,14 +143,17 @@ test.describe('Usage', () => {
     const mark = indicator(page);
     await expect(mark).toBeVisible();
     await expect(mark).toHaveAttribute('data-activation-direction', 'none');
+    // A frame asked for each time: headless WebKit may draw none for a width
+    // set by a script, and measures nothing again until it does.
     const right = () =>
-      mark.evaluate((el) =>
-        Math.round(
+      mark.evaluate(async (el) => {
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        return Math.round(
           parseFloat(
             el.style.getPropertyValue('--sc-segmented-control-indicator-right'),
           ),
-        ),
-      );
+        );
+      });
     const start = await right();
     for (const extra of [1, 2, 3, 4]) {
       await page.locator('[scSegmentedControl]').evaluate((el, width) => {
