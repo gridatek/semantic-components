@@ -1,4 +1,5 @@
 import { collectErrors } from '../../interaction';
+import { openStill } from '../../looks';
 import { expect, test } from '../../test';
 
 let errors: string[];
@@ -19,7 +20,7 @@ for (const route of [
     page,
   }) => {
     await page.setViewportSize({ width: 360, height: 780 });
-    await page.goto(route);
+    await openStill(page, route);
     // The docs' frame on a phone: 40px a side (their margin and its padding).
     await page.addStyleTag({
       content: 'app-root { padding-inline: 40px !important; }',
@@ -32,7 +33,8 @@ for (const route of [
       (c?.x ?? 0) + (c?.width ?? 0) + 0.5,
     );
     // The model's and the effort's names whole: no text wider than its box
-    // (no ellipsis).
+    // (no ellipsis). Only what is drawn counts: a label hidden for screen
+    // readers may reach past the edge.
     const cut = await page
       .locator('[scInputGroupAddon] button[aria-haspopup]')
       .evaluateAll((buttons) =>
@@ -46,12 +48,22 @@ for (const route of [
                 ),
             )
             .filter((e) => {
-              const range = document.createRange();
-              range.selectNodeContents(e);
-              return (
-                range.getBoundingClientRect().width >
-                e.getBoundingClientRect().width + 0.5
-              );
+              const drawn = [...e.childNodes]
+                .filter(
+                  (n) =>
+                    !(n instanceof Element) ||
+                    getComputedStyle(n).position !== 'absolute',
+                )
+                .map((n) => {
+                  const range = document.createRange();
+                  range.selectNode(n);
+                  return range.getBoundingClientRect();
+                })
+                .filter((rect) => rect.width > 0);
+              const width =
+                Math.max(...drawn.map((rect) => rect.right)) -
+                Math.min(...drawn.map((rect) => rect.left));
+              return width > e.getBoundingClientRect().width + 0.5;
             })
             .map((e) => e.textContent?.trim()),
         ),
