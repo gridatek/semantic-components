@@ -32,7 +32,7 @@
     "pdfjs-dist": ">=6.5.438",
     "emojibase": ">=18.0.0",
     "emojibase-data": ">=18.0.0",
-    "@tanstack/angular-table": ">=9.3.7",
+    "@tanstack/angular-table": ">=9.3.8",
     "@tanstack/virtual-core": ">=3.22.2",
     "@tiptap/core": ">=3.35.3",
     "@tiptap/extension-bubble-menu": ">=3.35.3",
