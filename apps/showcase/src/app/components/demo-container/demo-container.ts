@@ -11,7 +11,6 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
 import { ScButton, ScFrame } from '@semantic-components/ui';
 import {
   ScCodeBlock,
@@ -27,11 +26,13 @@ import {
   SiExternalLinkIcon,
 } from '@semantic-icons/lucide-icons';
 import { ConfigService } from '../../services/config-service';
+import { DemoFrame } from '../demo-frame/demo-frame';
 import { TocHeading } from '../toc/toc-heading';
 
 @Component({
   selector: 'app-demo-container',
   imports: [
+    DemoFrame,
     ScButton,
     ScCodeBlockFooter,
     SiChevronDownIcon,
@@ -90,7 +91,7 @@ import { TocHeading } from '../toc/toc-heading';
                 [style.width.px]="frameWidth()"
                 [style.height.px]="frameHeight() / frameScale()"
                 [style.transform]="'scale(' + frameScale() + ')'"
-                [src]="frameSrc()"
+                [appDemoFrame]="demoUrl()"
                 [title]="title() + ' demo'"
                 loading="lazy"
               ></iframe>
@@ -191,11 +192,6 @@ export class DemoContainer {
    */
   readonly framed = input(false, { transform: booleanAttribute });
 
-  private readonly sanitizer = inject(DomSanitizer);
-  private readonly frameSrc = computed(() =>
-    // Same-origin route of this showcase, never user input.
-    this.sanitizer.bypassSecurityTrustResourceUrl(this.demoUrl()),
-  );
   /** Viewport width a framed demo is laid out at (default: above the md breakpoint). */
   readonly frameWidth = input(1024);
   /** Visible height of a framed demo, in px. */

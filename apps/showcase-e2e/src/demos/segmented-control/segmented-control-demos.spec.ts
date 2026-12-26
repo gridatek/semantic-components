@@ -156,8 +156,9 @@ test.describe('Usage', () => {
       await page.locator('[scSegmentedControl]').evaluate((el, width) => {
         el.style.width = `${width}px`;
       }, 300 + extra);
-      // Measured again: the control is wider on its right.
-      await expect.poll(right).toBe(start + extra);
+      // Measured again, with the next frame (seconds away in WebKit under
+      // load): the control is wider on its right.
+      await expect.poll(right, { timeout: 30_000 }).toBe(start + extra);
       await expect(mark).toHaveAttribute('data-activation-direction', 'none');
     }
   });

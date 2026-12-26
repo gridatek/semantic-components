@@ -36,6 +36,19 @@ test('Pie: a slice per browser; the pointer names it', async ({ page }) => {
   );
 });
 
+test('Its tooltip lets the pointer through: over a slice, it stays open', async ({
+  page,
+}) => {
+  await page.goto(demo('pie'));
+  await expect(page.locator('[data-slot=chart-pie] path')).toHaveCount(5);
+  await page.getByRole('group', { name: 'Visitors by browser' }).focus();
+  await expect(tooltip(page)).toContainText('Chrome');
+  // Its overlay's box, as large as it: the CDK's own rule gives it the pointer.
+  await expect(
+    page.locator('.cdk-overlay-pane', { has: tooltip(page) }),
+  ).toHaveCSS('pointer-events', 'none');
+});
+
 test('Donut: its total in the center; the keyboard moves through the slices', async ({
   page,
 }) => {
