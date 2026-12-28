@@ -18,11 +18,27 @@ The GitHub Actions workflow at `.github/workflows/publish.yml` handles the full 
 2. The workflow will:
    - Install dependencies
    - Build all libraries, and check that Node can load them
+   - Name what is unreleased in the [changelog](#changelog) after that version
    - Bump all libraries to the next **minor** version
    - Publish all libraries to npm
-   - Commit and push the version bump with a git tag
+   - Commit and push the version bump and the changelog with a git tag
+
+## Changelog
+
+[CHANGELOG.md](../../CHANGELOG.md) is written by hand, in the PR that makes the change, under **Unreleased**: a line for each change that those who use the library see, in **Added**, **Changed**, **Removed** or **Fixed** (in this order, only those needed). In plain words, what it does for them, with the names they write in `code`. Tests, refactors, CI, the docs and dependency updates aren't in it.
+
+A release gives the list its version and date. With nothing listed, it says "Maintenance only."
+
+The website's Changelog page shows the file.
 
 ## Manual Release (Local)
+
+Name the release in the changelog first, with the same bump, and stage it: `nx release` commits it with the versions.
+
+```bash
+node scripts/release-changelog.mjs minor
+git add CHANGELOG.md
+```
 
 ### First Release
 

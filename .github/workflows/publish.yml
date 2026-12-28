@@ -33,7 +33,13 @@ jobs:
       - name: Install dependencies
         run: npm i
 
-      - name: Version, changelog, and publish
+      # Staged: nx release commits it with the versions.
+      - name: Name the release in the changelog
+        run: |
+          node scripts/release-changelog.mjs minor
+          git add CHANGELOG.md
+
+      - name: Version and publish
         run: npx nx release minor --yes
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
