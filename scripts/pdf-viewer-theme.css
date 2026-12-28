@@ -36,8 +36,8 @@
 }
 
 /*
- * Search matches in the theme's colours, as the editor's: its first highlight,
- * paler, and --sc-search-current. pdf.js draws them over the text, so the
+ * Search matches in the theme's highlights, as the editor's: the first, paler,
+ * and the last for the current one. pdf.js draws them over the text, so the
  * viewer gives them as tints, which leave the letters readable (searchTints in
  * pdf-viewer-colors.ts). In forced colours, pdf.js's.
  */

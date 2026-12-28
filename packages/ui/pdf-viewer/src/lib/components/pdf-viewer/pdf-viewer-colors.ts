@@ -4,9 +4,8 @@ import type { ScPdfPageColors } from './pdf-viewer-types';
 /*
  * The viewer's colours are CSS variables, in your theme as every colour of
  * it: their value on `:root`, their dark one under `.dark` — the five
- * highlight colours (`--sc-highlight-1` to `-5`, the editor's too), the
- * current search match's (`--sc-search-current`, the editor's too) and the
- * ink of text and drawings (`--sc-ink-1` to `-5`, for signatures too).
+ * highlight colours (`--sc-highlight-1` to `-5`, the editor's too; search
+ * matches take the first and the last) and the ink of text and drawings (`--sc-ink-1` to `-5`, for signatures too).
  *
  * In the editor they only colour the screen. Here they're written into the
  * PDF file, so a colour has two sides (ɵresolveColor):
@@ -22,7 +21,10 @@ import type { ScPdfPageColors } from './pdf-viewer-types';
  * colour saved. Their `.dark` values only colour your swatches.
  */
 
-/** The highlight colours, as pdf.js names them (its colour picker's names). */
+/**
+ * The highlight colours, as pdf.js names them (its colour picker's names): its
+ * last, `red`, is orange in the theme.
+ */
 const HIGHLIGHT_NAMES = ['yellow', 'green', 'blue', 'pink', 'red'];
 
 /** The highlight colours' variables. */
@@ -126,8 +128,8 @@ function tint(hex: string, page: ScPdfPageColors, strength: number): string {
 }
 
 /**
- * The search matches' colours, as tints: the first highlight, paler, and the
- * current match's. As the highlights: their `:root` value on white pages,
+ * The search matches' colours, as tints: the first highlight, paler, and the last
+ * for the current one. As the highlights: their `:root` value on white pages,
  * whatever the mode, the one shown now on dark pages.
  */
 export function searchTints(
@@ -149,7 +151,7 @@ export function searchTints(
   };
   return {
     match: tinted(HIGHLIGHT_COLORS[0], 0.25),
-    current: tinted('var(--sc-search-current)', 0.4),
+    current: tinted(HIGHLIGHT_COLORS[4], 0.4),
   };
 }
 

@@ -83,8 +83,7 @@ import { PdfViewerUsageDemoContainer } from './demos/pdf-viewer-usage-demo-conta
           of it — light on <code scTypeset>:root</code>, dark under
           <code scTypeset>.dark</code>:
           <code scTypeset>--sc-highlight-1</code> to
-          <code scTypeset>-5</code> and
-          <code scTypeset>--sc-search-current</code> (the Editor&apos;s too),
+          <code scTypeset>-5</code> (the Editor&apos;s too),
           <code scTypeset>--sc-ink-1</code> to <code scTypeset>-5</code> (the
           Signature Pad&apos;s too),
           <code scTypeset>--sc-pdf-viewer-page</code> and

@@ -278,7 +278,7 @@ Their group is the Toolbar's `scToolbarWidgetGroup`, without a `value`: it group
 </div>
 ```
 
-A popover keeps the selection — still shown while it has focus — so the link or colour goes where it was. Your theme has five highlight colours, for light and dark, the PDF Viewer's too: `var(--sc-highlight-1)` to `var(--sc-highlight-5)` (yellow, green, blue, pink, red); any CSS colour works. The document keeps the name, not the colour: it follows the theme it is shown in.
+A popover keeps the selection — still shown while it has focus — so the link or colour goes where it was. Your theme has five highlight colours, for light and dark, the PDF Viewer's too: `var(--sc-highlight-1)` to `var(--sc-highlight-5)` (yellow, green, blue, pink, orange; search matches take the first, lighter, and the last for the current one); any CSS colour works. The document keeps the name, not the colour: it follows the theme it is shown in.
 
 ## Images
 
@@ -472,8 +472,7 @@ The editor's styles are your style's `editor.css`: the placeholder, task lists �
   --sc-highlight-2: oklch(0.896 0.169 162.965);
   --sc-highlight-3: oklch(0.8831 0.1026 211.128);
   --sc-highlight-4: oklch(0.895 0.068 345.997);
-  --sc-highlight-5: oklch(0.678 0.211 19.899);
-  --sc-search-current: oklch(0.85 0.14 65);
+  --sc-highlight-5: oklch(0.85 0.14 65);
 }
 
 .dark {
@@ -481,8 +480,7 @@ The editor's styles are your style's `editor.css`: the placeholder, task lists �
   --sc-highlight-2: oklch(0.45 0.09 162.965);
   --sc-highlight-3: oklch(0.45 0.08 211.128);
   --sc-highlight-4: oklch(0.45 0.09 345.997);
-  --sc-highlight-5: oklch(0.45 0.12 19.899);
-  --sc-search-current: oklch(0.52 0.13 55);
+  --sc-highlight-5: oklch(0.52 0.13 55);
 }
 ```
 

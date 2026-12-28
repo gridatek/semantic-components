@@ -1,15 +1,14 @@
 /**
  * The theme's colours written into files (a PDF, an exported signature), when
- * the theme doesn't define them: pdf.js's highlight colours, orange for the
- * current search match, and black, red, blue, green, purple for the ink.
+ * the theme doesn't define them: pdf.js's yellow, green, blue and pink with
+ * orange for the highlights, and black, red, blue, green, purple for the ink.
  */
 const DEFAULT_COLORS: Record<string, string> = {
   '--sc-highlight-1': 'oklch(0.978 0.125 108.512)',
   '--sc-highlight-2': 'oklch(0.896 0.169 162.965)',
   '--sc-highlight-3': 'oklch(0.8831 0.1026 211.128)',
   '--sc-highlight-4': 'oklch(0.895 0.068 345.997)',
-  '--sc-highlight-5': 'oklch(0.678 0.211 19.899)',
-  '--sc-search-current': 'oklch(0.85 0.14 65)',
+  '--sc-highlight-5': 'oklch(0.85 0.14 65)',
   '--sc-ink-1': 'oklch(0 0 0)',
   '--sc-ink-2': 'oklch(0.586 0.222 17.585)',
   '--sc-ink-3': 'oklch(0.546 0.215 262.881)',

@@ -112,16 +112,15 @@
      at 90% opacity. */
   --sc-success: oklch(0.49 0.14 150);
   --sc-warning: oklch(0.52 0.15 49);
-  /* Highlights, in the editor and in PDFs: pdf.js's yellow, green, blue, pink,
-     red. The first marks search matches too, --sc-search-current the current
+  /* Highlights, in the editor and in PDFs: pdf.js's yellow, green, blue and
+     pink, then orange. The first marks search matches too, the last the current
      one. A PDF always saves the values here, on :root, whatever the mode (the
      viewer reads them from the stylesheet); the .dark ones only show. */
   --sc-highlight-1: oklch(0.978 0.125 108.512);
   --sc-highlight-2: oklch(0.896 0.169 162.965);
   --sc-highlight-3: oklch(0.8831 0.1026 211.128);
   --sc-highlight-4: oklch(0.895 0.068 345.997);
-  --sc-highlight-5: oklch(0.678 0.211 19.899);
-  --sc-search-current: oklch(0.85 0.14 65);
+  --sc-highlight-5: oklch(0.85 0.14 65);
   /* Ink, for text and drawings in PDFs and for signatures: black, red, blue,
      green, purple. Saved as the highlights are. */
   --sc-ink-1: oklch(0 0 0);
@@ -181,8 +180,7 @@
   --sc-highlight-2: oklch(0.45 0.09 162.965);
   --sc-highlight-3: oklch(0.45 0.08 211.128);
   --sc-highlight-4: oklch(0.45 0.09 345.997);
-  --sc-highlight-5: oklch(0.45 0.12 19.899);
-  --sc-search-current: oklch(0.52 0.13 55);
+  --sc-highlight-5: oklch(0.52 0.13 55);
   --sc-ink-1: oklch(0.985 0 0);
   --sc-ink-2: oklch(0.704 0.191 22.216);
   --sc-ink-3: oklch(0.707 0.165 254.624);

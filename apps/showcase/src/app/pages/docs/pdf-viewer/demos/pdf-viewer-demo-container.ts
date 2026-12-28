@@ -233,7 +233,7 @@ const HIGHLIGHT_COLORS = [
   { name: 'Green', value: 'var(--sc-highlight-2)' },
   { name: 'Blue', value: 'var(--sc-highlight-3)' },
   { name: 'Pink', value: 'var(--sc-highlight-4)' },
-  { name: 'Red', value: 'var(--sc-highlight-5)' },
+  { name: 'Orange', value: 'var(--sc-highlight-5)' },
 ];
 
 /** The swatches offered for text and drawings: the theme's. */

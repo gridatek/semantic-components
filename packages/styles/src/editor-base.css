@@ -308,9 +308,9 @@
 
 /*
  * Search matches, in the style's inline corners (its inline code's), in the
- * theme's colours (--sc-highlight-1, lighter; --sc-search-current: your
- * styles.css). The current one: its own colour and an underline — not colour
- * alone — in a shade of it towards the text.
+ * theme's highlights (your styles.css): the first one, lighter. The current
+ * match: the last one and an underline — not colour alone — in a shade of it
+ * towards the text.
  */
 [data-slot='editor-document'] .find-and-replace-result {
   border-radius: var(--sc-typeset-radius-inline);
@@ -318,7 +318,7 @@
 }
 
 [data-slot='editor-document'] .find-and-replace-result-current {
-  background-color: var(--sc-search-current);
+  background-color: var(--sc-highlight-5);
   box-shadow: inset 0 -2px 0
-    color-mix(in oklch, var(--sc-search-current), var(--foreground) 50%);
+    color-mix(in oklch, var(--sc-highlight-5), var(--foreground) 50%);
 }

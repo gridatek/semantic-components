@@ -796,7 +796,7 @@ export class FullFeaturedEditorDemo {
     { label: 'Green', value: 'var(--sc-highlight-2)' },
     { label: 'Blue', value: 'var(--sc-highlight-3)' },
     { label: 'Pink', value: 'var(--sc-highlight-4)' },
-    { label: 'Red', value: 'var(--sc-highlight-5)' },
+    { label: 'Orange', value: 'var(--sc-highlight-5)' },
   ];
 
   /**
