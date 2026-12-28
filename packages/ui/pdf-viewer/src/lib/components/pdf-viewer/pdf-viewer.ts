@@ -756,7 +756,7 @@ export class ScPdfViewer {
   /**
    * Colours are CSS colours — the theme's variables: `var(--sc-highlight-1)`
    * to `-5` for highlights (pdf.js's yellow, green, blue, pink, red),
-   * `var(--sc-ink-1)` to `-4` for text and drawings. pdf.js gets
+   * `var(--sc-ink-1)` to `-5` for text and drawings. pdf.js gets
    * them as real colours, and writes them into the PDF: the variable's
    * `:root` value, whatever the mode; its `.dark` value shows on dark pages
    * only (see pdf-viewer-colors.ts).

@@ -95,6 +95,14 @@ test('Pen: the strokes take the colour and width chosen', async ({ page }) => {
   // The theme's ink, and it has one: a variable nobody defines is black.
   await expect(ink(pad(page))).toHaveAttribute('fill', 'var(--sc-ink-3)');
   await expect(ink(pad(page))).not.toHaveCSS('fill', 'rgb(0, 0, 0)');
+
+  await page.getByRole('button', { name: 'Purple' }).click();
+  await sign(page, pad(page), 30);
+  await expect(ink(pad(page)).last()).toHaveAttribute(
+    'fill',
+    'var(--sc-ink-5)',
+  );
+  await expect(ink(pad(page)).last()).not.toHaveCSS('fill', 'rgb(0, 0, 0)');
 });
 
 test('Export: a trimmed PNG and an SVG, downloaded', async ({ page }) => {
@@ -132,28 +140,28 @@ for (const { mode, root } of [
     await sign(page, pad(page));
     await expect(ink(pad(page))).toHaveAttribute('fill', 'var(--sc-ink-3)');
 
-    // --sc-ink-3 on :root, as a file has it: no theme there to read.
-    const blue = [37, 99, 235];
-    const near = (color: number[]) =>
-      color.length === 3 && color.every((c, i) => Math.abs(c - blue[i]) <= 3);
-
     await page.getByRole('button', { name: 'PNG' }).click();
     const preview = page.getByRole('img', {
       name: 'The signature, as exported',
     });
     await expect
-      .poll(async () => near(await preview.evaluate(solidPixel)))
+      .poll(async () => isInk3(await preview.evaluate(solidPixel)))
       .toBe(true);
 
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'SVG' }).click();
     const svg = await readFile(await (await download).path(), 'utf8');
     const [, hex = ''] = /fill="#([0-9a-f]{6})"/i.exec(svg) ?? [];
-    expect(near((hex.match(/../g) ?? []).map((c) => parseInt(c, 16)))).toBe(
+    expect(isInk3((hex.match(/../g) ?? []).map((c) => parseInt(c, 16)))).toBe(
       true,
     );
   });
 }
+
+/** --sc-ink-3 on :root, as a file has it: no theme there to read. */
+const isInk3 = (color: number[]) =>
+  color.length === 3 &&
+  [37, 99, 235].every((c, i) => Math.abs(c - color[i]) <= 3);
 
 /** The first pixel of an image that isn't see-through: [r, g, b]. */
 function solidPixel(img: HTMLImageElement): number[] {

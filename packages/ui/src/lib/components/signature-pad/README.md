@@ -28,7 +28,7 @@ Through `#pad="scSignaturePad"`: `empty()`, `canUndo()`, `undo()` (the last stro
 
 ## Pen colours
 
-`penColor` is any CSS colour. The theme's ink — black, red, blue, green, the PDF Viewer's too — reads in dark mode: `penColor="var(--sc-ink-3)"`. Define it in your `styles.css`:
+`penColor` is any CSS colour. The theme's ink — black, red, blue, green, purple, the PDF Viewer's too — reads in dark mode: `penColor="var(--sc-ink-3)"`. Define it in your `styles.css`:
 
 ```css
 :root {
@@ -36,12 +36,14 @@ Through `#pad="scSignaturePad"`: `empty()`, `canUndo()`, `undo()` (the last stro
   --sc-ink-2: oklch(0.586 0.222 17.585);
   --sc-ink-3: oklch(0.546 0.215 262.881);
   --sc-ink-4: oklch(0.627 0.17 149.214);
+  --sc-ink-5: oklch(0.558 0.252 302.321);
 }
 .dark {
   --sc-ink-1: oklch(0.985 0 0);
   --sc-ink-2: oklch(0.704 0.191 22.216);
   --sc-ink-3: oklch(0.707 0.165 254.624);
   --sc-ink-4: oklch(0.792 0.209 151.711);
+  --sc-ink-5: oklch(0.714 0.18 305.504);
 }
 ```
 

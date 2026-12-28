@@ -59,5 +59,12 @@ for (const file of THEMES) {
     const light = own(':root');
     expect(light).not.toEqual([]);
     expect(own('.dark')).toEqual(light);
+    // The numbered colours (highlight, ink, confetti) are five each.
+    const numbered = light.flatMap((name) => /^(.+)-\d$/.exec(name)?.[1] ?? []);
+    expect(light.filter((name) => /-\d$/.test(name))).toEqual(
+      [...new Set(numbered)].flatMap((set) =>
+        [1, 2, 3, 4, 5].map((n) => `${set}-${n}`),
+      ),
+    );
   });
 }

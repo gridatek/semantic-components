@@ -73,6 +73,7 @@ export class PenSignaturePadDemo {
     { name: 'Red', value: 'var(--sc-ink-2)' },
     { name: 'Blue', value: 'var(--sc-ink-3)' },
     { name: 'Green', value: 'var(--sc-ink-4)' },
+    { name: 'Purple', value: 'var(--sc-ink-5)' },
   ];
 
   private readonly color = signal(['var(--sc-ink-1)']);

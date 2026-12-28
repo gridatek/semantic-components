@@ -89,7 +89,7 @@ import { TypeSignaturePadDemoContainer } from './demos/type-signature-pad-demo-c
           <code scTypeset>penColor</code> is any CSS colour: the text&apos;s by
           default (<code scTypeset>currentColor</code>), or the theme&apos;s
           ink, <code scTypeset>var(--sc-ink-1)</code> to
-          <code scTypeset>-4</code> — black, red, blue, green, the PDF
+          <code scTypeset>-5</code> — black, red, blue, green, purple, the PDF
           Viewer&apos;s too, defined in your
           <code scTypeset>styles.css</code> with a light and a dark value. Both
           read in dark mode.

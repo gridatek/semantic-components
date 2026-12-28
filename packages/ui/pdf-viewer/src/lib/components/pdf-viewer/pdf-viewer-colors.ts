@@ -6,7 +6,7 @@ import type { ScPdfPageColors } from './pdf-viewer-types';
  * it: their value on `:root`, their dark one under `.dark` — the five
  * highlight colours (`--sc-highlight-1` to `-5`, the editor's too), the
  * current search match's (`--sc-search-current`, the editor's too) and the
- * ink of text and drawings (`--sc-ink-1` to `-4`, for signatures too).
+ * ink of text and drawings (`--sc-ink-1` to `-5`, for signatures too).
  *
  * In the editor they only colour the screen. Here they're written into the
  * PDF file, so a colour has two sides (ɵresolveColor):
@@ -30,7 +30,7 @@ export const HIGHLIGHT_COLORS = HIGHLIGHT_NAMES.map(
   (_, i) => `var(--sc-highlight-${i + 1})`,
 );
 /** The colours of text and drawings. */
-export const INK_COLORS = [1, 2, 3, 4].map((i) => `var(--sc-ink-${i})`);
+export const INK_COLORS = [1, 2, 3, 4, 5].map((i) => `var(--sc-ink-${i})`);
 
 /** Page colours with both colours real (as shown now), or null. */
 export function resolvePageColors(
