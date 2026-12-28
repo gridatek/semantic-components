@@ -63,14 +63,9 @@ Each settles when the confetti has fallen.
 
 ## Colors
 
-Like shadcn's `--chart-1` … `--chart-5`, five theme tokens — add them to your `styles.css` (as the charts, a color of the theme each):
+Like shadcn's `--chart-1` … `--chart-5`, five colors of the theme — add them to your `styles.css`, last in `:root` and `.dark` with the library's other variables:
 
 ```css
-@theme inline {
-  --color-confetti-1: var(--sc-confetti-1);
-  /* … to --color-confetti-5 */
-}
-
 :root {
   --sc-confetti-1: oklch(0.646 0.222 41.116);
   --sc-confetti-2: oklch(0.6 0.118 184.704);

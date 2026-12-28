@@ -384,11 +384,6 @@ export default class GetStartedPage {
   /* Semantic Components' own, not shadcn's: always last. */
   --color-success: var(--sc-success);
   --color-warning: var(--sc-warning);
-  --color-confetti-1: var(--sc-confetti-1);
-  --color-confetti-2: var(--sc-confetti-2);
-  --color-confetti-3: var(--sc-confetti-3);
-  --color-confetti-4: var(--sc-confetti-4);
-  --color-confetti-5: var(--sc-confetti-5);
 }
 
 :root {

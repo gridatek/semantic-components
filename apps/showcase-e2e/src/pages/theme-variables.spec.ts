@@ -51,7 +51,11 @@ for (const file of THEMES) {
       }
       return found.flat().flatMap(({ name, ours }) => (ours ? [name] : []));
     };
-    own('@theme inline');
+    // Here only the colours with a Tailwind class (bg-success, text-warning):
+    // the others are read as they are, --sc-….
+    expect(['--color-success --color-warning', '']).toContain(
+      own('@theme inline').join(' '),
+    );
     const light = own(':root');
     expect(light).not.toEqual([]);
     expect(own('.dark')).toEqual(light);
