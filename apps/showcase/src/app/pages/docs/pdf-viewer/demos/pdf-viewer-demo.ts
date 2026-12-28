@@ -209,11 +209,11 @@ import { cn } from 'cn';
 /** Your names for the standard paper sizes. */
 /** The swatches offered for highlights: the theme's (as pdf.js's). */
 const HIGHLIGHT_COLORS = [
-  { name: 'Yellow', value: 'var(--sc-pdf-viewer-highlight-1)' },
-  { name: 'Green', value: 'var(--sc-pdf-viewer-highlight-2)' },
-  { name: 'Blue', value: 'var(--sc-pdf-viewer-highlight-3)' },
-  { name: 'Pink', value: 'var(--sc-pdf-viewer-highlight-4)' },
-  { name: 'Red', value: 'var(--sc-pdf-viewer-highlight-5)' },
+  { name: 'Yellow', value: 'var(--sc-highlight-1)' },
+  { name: 'Green', value: 'var(--sc-highlight-2)' },
+  { name: 'Blue', value: 'var(--sc-highlight-3)' },
+  { name: 'Pink', value: 'var(--sc-highlight-4)' },
+  { name: 'Red', value: 'var(--sc-highlight-5)' },
 ];
 
 /** The swatches offered for text and drawings: the theme's. */

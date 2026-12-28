@@ -17,8 +17,9 @@
 /*
  * The dashboard: its screens on our components, in the
  * nova style (app.config.ts) — shadcn's base-nova, the reference's own style.
- * The theme is shadcn's neutral one, as the showcase's (with its two tokens of
- * ours and two colours darkened for contrast), and Geist, the reference's font.
+ * The theme is shadcn's neutral one, as the showcase's (two colours darkened
+ * for contrast, our own variables last in each block), and Geist, the
+ * reference's font.
  * No CSS of the app's own beyond the theme: the style carries the look.
  */
 
@@ -37,12 +38,6 @@
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
   --color-chart-5: var(--chart-5);
-  /* Not shadcn's: the confetti's colors, as the charts' (bright: the charts' are grey). */
-  --color-confetti-1: var(--sc-confetti-1);
-  --color-confetti-2: var(--sc-confetti-2);
-  --color-confetti-3: var(--sc-confetti-3);
-  --color-confetti-4: var(--sc-confetti-4);
-  --color-confetti-5: var(--sc-confetti-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
@@ -51,9 +46,6 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
-  /* Not shadcn's: the toast's success and warning. */
-  --color-success: var(--sc-success);
-  --color-warning: var(--sc-warning);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -75,6 +67,15 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Semantic Components' own, not shadcn's: always last. */
+  --color-success: var(--sc-success);
+  --color-warning: var(--sc-warning);
+  --color-confetti-1: var(--sc-confetti-1);
+  --color-confetti-2: var(--sc-confetti-2);
+  --color-confetti-3: var(--sc-confetti-3);
+  --color-confetti-4: var(--sc-confetti-4);
+  --color-confetti-5: var(--sc-confetti-5);
 }
 
 :root {
@@ -96,10 +97,6 @@
   --accent-foreground: oklch(0.205 0 0);
   /* Not shadcn's (0.577): 4.5:1 for text-destructive on bg-destructive/10. */
   --destructive: oklch(0.52 0.245 27.325);
-  /* Not shadcn's: the toast's success and warning text, 4.5:1 on the popover
-     even at 90% opacity. */
-  --sc-success: oklch(0.49 0.14 150);
-  --sc-warning: oklch(0.52 0.15 49);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
@@ -108,12 +105,6 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  /* Not shadcn's: the confetti's colors. */
-  --sc-confetti-1: oklch(0.646 0.222 41.116);
-  --sc-confetti-2: oklch(0.6 0.118 184.704);
-  --sc-confetti-3: oklch(0.488 0.243 264.376);
-  --sc-confetti-4: oklch(0.828 0.189 84.429);
-  --sc-confetti-5: oklch(0.645 0.246 16.439);
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -123,15 +114,26 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-  /* The editor's highlight colours (scEditorHighlightColor values) and search
-     matches: pale yellow, the current one orange (as browsers do). */
-  --sc-editor-highlight-1: oklch(0.945 0.12 100);
-  --sc-editor-highlight-2: oklch(0.93 0.08 150);
-  --sc-editor-highlight-3: oklch(0.92 0.06 240);
-  --sc-editor-highlight-4: oklch(0.92 0.06 300);
-  --sc-editor-highlight-5: oklch(0.92 0.07 20);
-  --sc-editor-search-match: oklch(0.945 0.12 100 / 60%);
-  --sc-editor-search-current: oklch(0.85 0.14 65);
+
+  /* Semantic Components' own, not shadcn's: always last. */
+  /* Success and warning text (toast, alert, badge): 4.5:1 on the popover even
+     at 90% opacity. */
+  --sc-success: oklch(0.49 0.14 150);
+  --sc-warning: oklch(0.52 0.15 49);
+  /* The editor's highlights: yellow, green, blue, pink, red. The first marks
+     search matches too, --sc-search-current the current one. */
+  --sc-highlight-1: oklch(0.978 0.125 108.512);
+  --sc-highlight-2: oklch(0.896 0.169 162.965);
+  --sc-highlight-3: oklch(0.8831 0.1026 211.128);
+  --sc-highlight-4: oklch(0.895 0.068 345.997);
+  --sc-highlight-5: oklch(0.678 0.211 19.899);
+  --sc-search-current: oklch(0.85 0.14 65);
+  /* The confetti: bright, the charts' colors are grey. */
+  --sc-confetti-1: oklch(0.646 0.222 41.116);
+  --sc-confetti-2: oklch(0.6 0.118 184.704);
+  --sc-confetti-3: oklch(0.488 0.243 264.376);
+  --sc-confetti-4: oklch(0.828 0.189 84.429);
+  --sc-confetti-5: oklch(0.645 0.246 16.439);
 }
 
 .dark {
@@ -150,8 +152,6 @@
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --sc-success: oklch(0.792 0.209 151.711);
-  --sc-warning: oklch(0.828 0.189 84.429);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
@@ -160,11 +160,6 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sc-confetti-1: oklch(0.705 0.213 47.604);
-  --sc-confetti-2: oklch(0.696 0.17 162.48);
-  --sc-confetti-3: oklch(0.627 0.265 303.9);
-  --sc-confetti-4: oklch(0.852 0.199 91.936);
-  --sc-confetti-5: oklch(0.645 0.246 16.439);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
@@ -173,15 +168,21 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
-  /* The editor's highlight colours (scEditorHighlightColor values) and search
-     matches: pale yellow, the current one orange (as browsers do). */
-  --sc-editor-highlight-1: oklch(0.45 0.09 95);
-  --sc-editor-highlight-2: oklch(0.42 0.08 150);
-  --sc-editor-highlight-3: oklch(0.42 0.08 250);
-  --sc-editor-highlight-4: oklch(0.42 0.09 300);
-  --sc-editor-highlight-5: oklch(0.42 0.1 20);
-  --sc-editor-search-match: oklch(0.45 0.09 95 / 60%);
-  --sc-editor-search-current: oklch(0.52 0.13 55);
+
+  /* Semantic Components' own, not shadcn's: always last. */
+  --sc-success: oklch(0.792 0.209 151.711);
+  --sc-warning: oklch(0.828 0.189 84.429);
+  --sc-highlight-1: oklch(0.45 0.09 108.512);
+  --sc-highlight-2: oklch(0.45 0.09 162.965);
+  --sc-highlight-3: oklch(0.45 0.08 211.128);
+  --sc-highlight-4: oklch(0.45 0.09 345.997);
+  --sc-highlight-5: oklch(0.45 0.12 19.899);
+  --sc-search-current: oklch(0.52 0.13 55);
+  --sc-confetti-1: oklch(0.705 0.213 47.604);
+  --sc-confetti-2: oklch(0.696 0.17 162.48);
+  --sc-confetti-3: oklch(0.627 0.265 303.9);
+  --sc-confetti-4: oklch(0.852 0.199 91.936);
+  --sc-confetti-5: oklch(0.645 0.246 16.439);
 }
 
 @layer base {

@@ -46,9 +46,10 @@ test.describe('Search Editor Demo', () => {
     await expect(input).toBeFocused();
 
     await input.fill('colour');
-    await expect(
-      draft(page).locator('.find-and-replace-result').first(),
-    ).toBeVisible();
+    const match = draft(page).locator('.find-and-replace-result').first();
+    await expect(match).toBeVisible();
+    // Marked in the theme's colours.
+    await expect(match).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await input.press('Escape');
     await expect(bar(page)).toBeHidden();
     await expect(draft(page)).toBeFocused();

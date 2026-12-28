@@ -754,7 +754,7 @@ export class ScPdfViewer {
   });
   // Editor params
   /**
-   * Colours are CSS colours — the theme's variables: `var(--sc-pdf-viewer-highlight-1)`
+   * Colours are CSS colours — the theme's variables: `var(--sc-highlight-1)`
    * to `-5` for highlights (pdf.js's yellow, green, blue, pink, red),
    * `var(--sc-pdf-viewer-ink-1)` to `-4` for text and drawings. pdf.js gets
    * them as real colours, and writes them into the PDF: the variable's

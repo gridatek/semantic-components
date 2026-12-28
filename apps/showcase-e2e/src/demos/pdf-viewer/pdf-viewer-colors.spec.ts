@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { expect, test } from '../../test';
+import { findPdf, openPdf } from './pdf-fixtures';
 
 /** A #RRGGBB colour's luminance (0–255). */
 function luminance(hex: string): number {
@@ -108,6 +109,86 @@ test.describe('PDF Viewer colours', () => {
     await expect(colours).toHaveAccessibleDescription(
       'Not available in this browser.',
     );
+  });
+});
+
+// pdf.js draws its matches over the text: the theme's colours as a tint, which
+// colours the paper and leaves the letters readable.
+test.describe('PDF Viewer search colours', () => {
+  /** Searches the document, every match marked. */
+  async function find(page: Page, text: string) {
+    await page.getByRole('button', { name: 'Find in document' }).click();
+    await page.getByRole('checkbox', { name: 'Highlight all' }).check();
+    await page.getByRole('searchbox', { name: 'Find in document' }).fill(text);
+    await expect(page.locator('.textLayer .highlight.selected')).toHaveCount(1);
+  }
+
+  /** What the current match looks like over a colour: [r, g, b]. */
+  function matchOver(page: Page, under: string): Promise<number[]> {
+    return page
+      .locator('.textLayer .highlight.selected')
+      .evaluate((match, color) => {
+        const canvas = document.createElement('canvas');
+        const draw = canvas.getContext('2d');
+        if (!draw) return [];
+        for (const fill of [color, getComputedStyle(match).backgroundColor]) {
+          draw.fillStyle = fill;
+          draw.fillRect(0, 0, 1, 1);
+        }
+        return Array.from(draw.getImageData(0, 0, 1, 1).data.slice(0, 3));
+      }, under);
+  }
+
+  function contrast(a: number[], b: number[]): number {
+    const [light, dark] = [a, b]
+      .map((color) => {
+        const [r, g, bl] = color.map((c) =>
+          c <= 10 ? c / 3294 : ((c / 255 + 0.055) / 1.055) ** 2.4,
+        );
+        return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+      })
+      .sort((x, y) => y - x);
+    return (light + 0.05) / (dark + 0.05);
+  }
+
+  for (const mode of ['light', 'dark']) {
+    test(`${mode} mode, white pages: the theme’s light orange, the text readable`, async ({
+      page,
+      baseURL,
+    }) => {
+      await page
+        .context()
+        .addCookies([{ name: 'sc-mode', value: mode, url: baseURL ?? '' }]);
+      await openPdf(page, 'find.pdf', findPdf());
+      await find(page, 'cat');
+      const [r, g, b] = await matchOver(page, 'white');
+      expect(r).toBeGreaterThan(g);
+      expect(g).toBeGreaterThan(b);
+      // Paper still, not the .dark value's brown.
+      expect(contrast([r, g, b], [0, 0, 0])).toBeGreaterThanOrEqual(10);
+      expect(
+        contrast([r, g, b], await matchOver(page, 'black')),
+      ).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+
+  test('on dark pages it is dark, its text light', async ({ page }) => {
+    await openPdf(page, 'find.pdf', findPdf());
+    test.skip(!(await canRecolour(page)), 'No canvas filter (WebKit)');
+    await page.evaluate(() => document.documentElement.classList.add('dark'));
+    await page.getByRole('button', { name: 'View options' }).click();
+    await page.getByRole('switch', { name: 'Reading colours' }).check();
+    await page.keyboard.press('Escape');
+    await expect
+      .poll(async () => luminance((await pageBackground(page)) || '#ffffff'), {
+        timeout: 20_000,
+      })
+      .toBeLessThan(128);
+    await find(page, 'cat');
+    const paper = await matchOver(page, await pageBackground(page));
+    const text = await matchOver(page, 'rgb(228, 228, 231)');
+    expect(contrast(paper, text)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(paper, [0, 0, 0])).toBeLessThan(4.5);
   });
 });
 

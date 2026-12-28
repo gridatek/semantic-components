@@ -267,8 +267,8 @@ Their group is the Toolbar's `scToolbarWidgetGroup`, without a `value`: it group
   </button>
   <ng-template scPopoverPortal>
     <div scPopover aria-label="Highlight colours" class="flex w-auto items-center gap-2 p-2">
-      <button scEditorHighlightColor="var(--sc-editor-highlight-1)"><span class="sr-only">Yellow</span></button>
-      <button scEditorHighlightColor="var(--sc-editor-highlight-2)"><span class="sr-only">Green</span></button>
+      <button scEditorHighlightColor="var(--sc-highlight-1)"><span class="sr-only">Yellow</span></button>
+      <button scEditorHighlightColor="var(--sc-highlight-2)"><span class="sr-only">Green</span></button>
       <button scEditorRemoveHighlight>
         <svg siBanIcon></svg>
         <span class="sr-only">Remove highlight</span>
@@ -278,7 +278,7 @@ Their group is the Toolbar's `scToolbarWidgetGroup`, without a `value`: it group
 </div>
 ```
 
-A popover keeps the selection — still shown while it has focus — so the link or colour goes where it was. The editor's styles have five highlight colours, for light and dark: `var(--sc-editor-highlight-1)` to `var(--sc-editor-highlight-5)`; any CSS colour works.
+A popover keeps the selection — still shown while it has focus — so the link or colour goes where it was. Your theme has five highlight colours, for light and dark, the PDF Viewer's too: `var(--sc-highlight-1)` to `var(--sc-highlight-5)` (yellow, green, blue, pink, red); any CSS colour works. The document keeps the name, not the colour: it follows the theme it is shown in.
 
 ## Images
 
@@ -464,27 +464,25 @@ Its `layout` sets how it sits in the box (`data-layout`):
 <div scEditorContent ariaLabel="Article" layout="page" class="max-h-[600px] min-h-[400px]"></div>
 ```
 
-The editor's styles are your style's `editor.css`: the placeholder, task lists — their box as the style's `scCheckbox` — tables with cells to write in, highlights, search matches and the kept selection, in plain CSS on the theme's `--border`, `--input`, `--muted`, `--muted-foreground`, `--primary`, `--ring` and `--accent`, with the style's corners (its Typeset variables: tables as its code block, search matches and selected nodes as its inline code). The highlight colours and the search matches' are your theme's too — add them to your theme, at the end of its own `:root` and `.dark` (your `styles.css`), with its other tokens. Matches pale yellow, the current one orange (as browsers and code editors do), underlined in a shade of it so it isn't told by colour alone:
+The editor's styles are your style's `editor.css`: the placeholder, task lists — their box as the style's `scCheckbox` — tables with cells to write in, highlights, search matches and the kept selection, in plain CSS on the theme's `--border`, `--input`, `--muted`, `--muted-foreground`, `--primary`, `--ring` and `--accent`, with the style's corners (its Typeset variables: tables as its code block, search matches and selected nodes as its inline code). The highlight colours and the current search match's are your theme's too, shared with the PDF Viewer — add them at the end of its `:root` and `.dark` (your `styles.css`), with the library's other variables. Matches take the first highlight, paler; the current one is orange (as browsers and code editors do), underlined in a shade of it so it isn't told by colour alone:
 
 ```css
 :root {
-  --sc-editor-highlight-1: oklch(0.945 0.12 100);
-  --sc-editor-highlight-2: oklch(0.93 0.08 150);
-  --sc-editor-highlight-3: oklch(0.92 0.06 240);
-  --sc-editor-highlight-4: oklch(0.92 0.06 300);
-  --sc-editor-highlight-5: oklch(0.92 0.07 20);
-  --sc-editor-search-match: oklch(0.945 0.12 100 / 60%);
-  --sc-editor-search-current: oklch(0.85 0.14 65);
+  --sc-highlight-1: oklch(0.978 0.125 108.512);
+  --sc-highlight-2: oklch(0.896 0.169 162.965);
+  --sc-highlight-3: oklch(0.8831 0.1026 211.128);
+  --sc-highlight-4: oklch(0.895 0.068 345.997);
+  --sc-highlight-5: oklch(0.678 0.211 19.899);
+  --sc-search-current: oklch(0.85 0.14 65);
 }
 
 .dark {
-  --sc-editor-highlight-1: oklch(0.45 0.09 95);
-  --sc-editor-highlight-2: oklch(0.42 0.08 150);
-  --sc-editor-highlight-3: oklch(0.42 0.08 250);
-  --sc-editor-highlight-4: oklch(0.42 0.09 300);
-  --sc-editor-highlight-5: oklch(0.42 0.1 20);
-  --sc-editor-search-match: oklch(0.45 0.09 95 / 60%);
-  --sc-editor-search-current: oklch(0.52 0.13 55);
+  --sc-highlight-1: oklch(0.45 0.09 108.512);
+  --sc-highlight-2: oklch(0.45 0.09 162.965);
+  --sc-highlight-3: oklch(0.45 0.08 211.128);
+  --sc-highlight-4: oklch(0.45 0.09 345.997);
+  --sc-highlight-5: oklch(0.45 0.12 19.899);
+  --sc-search-current: oklch(0.52 0.13 55);
 }
 ```
 

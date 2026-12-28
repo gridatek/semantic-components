@@ -128,15 +128,16 @@
   /* The traffic chart's lines (shadcn's theme: { light, dark }). */
   --traffic-views: var(--chart-5);
   --traffic-unique: var(--chart-1);
-  /* The editor's highlight colours (scEditorHighlightColor values) and search
-     matches: pale yellow, the current one orange (as browsers do). */
-  --sc-editor-highlight-1: oklch(0.945 0.12 100);
-  --sc-editor-highlight-2: oklch(0.93 0.08 150);
-  --sc-editor-highlight-3: oklch(0.92 0.06 240);
-  --sc-editor-highlight-4: oklch(0.92 0.06 300);
-  --sc-editor-highlight-5: oklch(0.92 0.07 20);
-  --sc-editor-search-match: oklch(0.945 0.12 100 / 60%);
-  --sc-editor-search-current: oklch(0.85 0.14 65);
+
+  /* Semantic Components' own, not shadcn's: always last. */
+  /* The editor's highlights: yellow, green, blue, pink, red. The first marks
+     search matches too, --sc-search-current the current one. */
+  --sc-highlight-1: oklch(0.978 0.125 108.512);
+  --sc-highlight-2: oklch(0.896 0.169 162.965);
+  --sc-highlight-3: oklch(0.8831 0.1026 211.128);
+  --sc-highlight-4: oklch(0.895 0.068 345.997);
+  --sc-highlight-5: oklch(0.678 0.211 19.899);
+  --sc-search-current: oklch(0.85 0.14 65);
 }
 
 .dark {
@@ -173,15 +174,14 @@
   --sidebar-ring: oklch(0.547 0.021 43.1);
   --traffic-views: var(--chart-1);
   --traffic-unique: var(--chart-2);
-  /* The editor's highlight colours (scEditorHighlightColor values) and search
-     matches: pale yellow, the current one orange (as browsers do). */
-  --sc-editor-highlight-1: oklch(0.45 0.09 95);
-  --sc-editor-highlight-2: oklch(0.42 0.08 150);
-  --sc-editor-highlight-3: oklch(0.42 0.08 250);
-  --sc-editor-highlight-4: oklch(0.42 0.09 300);
-  --sc-editor-highlight-5: oklch(0.42 0.1 20);
-  --sc-editor-search-match: oklch(0.45 0.09 95 / 60%);
-  --sc-editor-search-current: oklch(0.52 0.13 55);
+
+  /* Semantic Components' own, not shadcn's: always last. */
+  --sc-highlight-1: oklch(0.45 0.09 108.512);
+  --sc-highlight-2: oklch(0.45 0.09 162.965);
+  --sc-highlight-3: oklch(0.45 0.08 211.128);
+  --sc-highlight-4: oklch(0.45 0.09 345.997);
+  --sc-highlight-5: oklch(0.45 0.12 19.899);
+  --sc-search-current: oklch(0.52 0.13 55);
 }
 
 @layer base {

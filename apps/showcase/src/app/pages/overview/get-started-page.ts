@@ -351,12 +351,6 @@ export default class GetStartedPage {
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
   --color-chart-5: var(--chart-5);
-  /* Not shadcn's: the confetti's colors, as the charts' (bright: the charts' are grey). */
-  --color-confetti-1: var(--sc-confetti-1);
-  --color-confetti-2: var(--sc-confetti-2);
-  --color-confetti-3: var(--sc-confetti-3);
-  --color-confetti-4: var(--sc-confetti-4);
-  --color-confetti-5: var(--sc-confetti-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
@@ -365,9 +359,6 @@ export default class GetStartedPage {
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
-  /* Not shadcn's: the toast's success and warning. */
-  --color-success: var(--sc-success);
-  --color-warning: var(--sc-warning);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -389,6 +380,15 @@ export default class GetStartedPage {
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Semantic Components' own, not shadcn's: always last. */
+  --color-success: var(--sc-success);
+  --color-warning: var(--sc-warning);
+  --color-confetti-1: var(--sc-confetti-1);
+  --color-confetti-2: var(--sc-confetti-2);
+  --color-confetti-3: var(--sc-confetti-3);
+  --color-confetti-4: var(--sc-confetti-4);
+  --color-confetti-5: var(--sc-confetti-5);
 }
 
 :root {
@@ -409,10 +409,6 @@ export default class GetStartedPage {
   --accent-foreground: oklch(0.205 0 0);
   /* Not shadcn's (0.577): 4.5:1 for text-destructive on bg-destructive/10. */
   --destructive: oklch(0.52 0.245 27.325);
-  /* Not shadcn's: the toast's success and warning text, 4.5:1 on the popover
-     even at 90% opacity. */
-  --sc-success: oklch(0.49 0.14 150);
-  --sc-warning: oklch(0.52 0.15 49);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
@@ -421,12 +417,6 @@ export default class GetStartedPage {
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  /* Not shadcn's: the confetti's colors. */
-  --sc-confetti-1: oklch(0.646 0.222 41.116);
-  --sc-confetti-2: oklch(0.6 0.118 184.704);
-  --sc-confetti-3: oklch(0.488 0.243 264.376);
-  --sc-confetti-4: oklch(0.828 0.189 84.429);
-  --sc-confetti-5: oklch(0.645 0.246 16.439);
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -436,6 +426,18 @@ export default class GetStartedPage {
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  /* Semantic Components' own, not shadcn's: always last. */
+  /* Success and warning text (toast, alert, badge): 4.5:1 on the popover even
+     at 90% opacity. */
+  --sc-success: oklch(0.49 0.14 150);
+  --sc-warning: oklch(0.52 0.15 49);
+  /* The confetti: bright, the charts' colors are grey. */
+  --sc-confetti-1: oklch(0.646 0.222 41.116);
+  --sc-confetti-2: oklch(0.6 0.118 184.704);
+  --sc-confetti-3: oklch(0.488 0.243 264.376);
+  --sc-confetti-4: oklch(0.828 0.189 84.429);
+  --sc-confetti-5: oklch(0.645 0.246 16.439);
 }
 
 .dark {
@@ -454,8 +456,6 @@ export default class GetStartedPage {
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --sc-success: oklch(0.792 0.209 151.711);
-  --sc-warning: oklch(0.828 0.189 84.429);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
@@ -464,11 +464,6 @@ export default class GetStartedPage {
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sc-confetti-1: oklch(0.705 0.213 47.604);
-  --sc-confetti-2: oklch(0.696 0.17 162.48);
-  --sc-confetti-3: oklch(0.627 0.265 303.9);
-  --sc-confetti-4: oklch(0.852 0.199 91.936);
-  --sc-confetti-5: oklch(0.645 0.246 16.439);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
@@ -477,6 +472,15 @@ export default class GetStartedPage {
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+
+  /* Semantic Components' own, not shadcn's: always last. */
+  --sc-success: oklch(0.792 0.209 151.711);
+  --sc-warning: oklch(0.828 0.189 84.429);
+  --sc-confetti-1: oklch(0.705 0.213 47.604);
+  --sc-confetti-2: oklch(0.696 0.17 162.48);
+  --sc-confetti-3: oklch(0.627 0.265 303.9);
+  --sc-confetti-4: oklch(0.852 0.199 91.936);
+  --sc-confetti-5: oklch(0.645 0.246 16.439);
 }
 
 @layer base {

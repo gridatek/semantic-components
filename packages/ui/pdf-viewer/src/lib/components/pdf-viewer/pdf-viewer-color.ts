@@ -9,7 +9,7 @@ export type ScPdfViewerColorSetting =
 /**
  * A colour swatch for a tool: sets `setting` (`highlightColor`,
  * `freetextColor`, `inkColor`) to its colour — the theme's, e.g.
- * `var(--sc-pdf-viewer-highlight-1)` — pressed while it's the one. Put them
+ * `var(--sc-highlight-1)` — pressed while it's the one. Put them
  * in a named group (`role="group"`), and name each (the colour's name).
  */
 @Directive({

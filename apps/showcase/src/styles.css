@@ -16,8 +16,8 @@
 
 /*
  * The theme: shadcn's nova (from a generated app, see shadcn-reference), with
- * our differences marked "Not shadcn's": two tokens of ours, two colors
- * darkened for contrast (WCAG AA).
+ * our differences marked "Not shadcn's": two colors darkened for contrast
+ * (WCAG AA). Our own variables are last in each block.
  */
 
 @custom-variant dark (&:is(.dark *));
@@ -35,12 +35,6 @@
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
   --color-chart-5: var(--chart-5);
-  /* Not shadcn's: the confetti's colors, as the charts' (bright: the charts' are grey). */
-  --color-confetti-1: var(--sc-confetti-1);
-  --color-confetti-2: var(--sc-confetti-2);
-  --color-confetti-3: var(--sc-confetti-3);
-  --color-confetti-4: var(--sc-confetti-4);
-  --color-confetti-5: var(--sc-confetti-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
@@ -49,9 +43,6 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
-  /* Not shadcn's: the toast's success and warning. */
-  --color-success: var(--sc-success);
-  --color-warning: var(--sc-warning);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -73,6 +64,15 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Semantic Components' own, not shadcn's: always last. */
+  --color-success: var(--sc-success);
+  --color-warning: var(--sc-warning);
+  --color-confetti-1: var(--sc-confetti-1);
+  --color-confetti-2: var(--sc-confetti-2);
+  --color-confetti-3: var(--sc-confetti-3);
+  --color-confetti-4: var(--sc-confetti-4);
+  --color-confetti-5: var(--sc-confetti-5);
 }
 
 :root {
@@ -94,10 +94,6 @@
   --accent-foreground: oklch(0.205 0 0);
   /* Not shadcn's (0.577): 4.5:1 for text-destructive on bg-destructive/10. */
   --destructive: oklch(0.52 0.245 27.325);
-  /* Not shadcn's: the toast's success and warning text, 4.5:1 on the popover
-     even at 90% opacity. */
-  --sc-success: oklch(0.49 0.14 150);
-  --sc-warning: oklch(0.52 0.15 49);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
@@ -106,12 +102,6 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  /* Not shadcn's: the confetti's colors. */
-  --sc-confetti-1: oklch(0.646 0.222 41.116);
-  --sc-confetti-2: oklch(0.6 0.118 184.704);
-  --sc-confetti-3: oklch(0.488 0.243 264.376);
-  --sc-confetti-4: oklch(0.828 0.189 84.429);
-  --sc-confetti-5: oklch(0.645 0.246 16.439);
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -121,36 +111,37 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-  /* The editor's highlight colours (scEditorHighlightColor values) and search
-     matches: pale yellow, the current one orange (as browsers do). */
-  --sc-editor-highlight-1: oklch(0.945 0.12 100);
-  --sc-editor-highlight-2: oklch(0.93 0.08 150);
-  --sc-editor-highlight-3: oklch(0.92 0.06 240);
-  --sc-editor-highlight-4: oklch(0.92 0.06 300);
-  --sc-editor-highlight-5: oklch(0.92 0.07 20);
-  --sc-editor-search-match: oklch(0.945 0.12 100 / 60%);
-  --sc-editor-search-current: oklch(0.85 0.14 65);
-  /* The PDF viewer's colours: highlights (pdf.js's yellow, green, blue,
-     pink, red) and text and drawings (the scPdfViewerColor swatches). Unlike
-     the editor's highlights above, they're written into the PDF file — and
-     the file doesn't depend on the mode: what's saved is always the value
-     here, on :root (the viewer reads it from the stylesheet, even in dark
-     mode). The .dark values are only shown: highlights on dark pages
-     (pageColors in dark mode), the swatches in dark mode. */
-  --sc-pdf-viewer-highlight-1: oklch(0.978 0.125 108.512);
-  --sc-pdf-viewer-highlight-2: oklch(0.896 0.169 162.965);
-  --sc-pdf-viewer-highlight-3: oklch(0.8831 0.1026 211.128);
-  --sc-pdf-viewer-highlight-4: oklch(0.895 0.068 345.997);
-  --sc-pdf-viewer-highlight-5: oklch(0.678 0.211 19.899);
+
+  /* Semantic Components' own, not shadcn's: always last. */
+  /* Success and warning text (toast, alert, badge): 4.5:1 on the popover even
+     at 90% opacity. */
+  --sc-success: oklch(0.49 0.14 150);
+  --sc-warning: oklch(0.52 0.15 49);
+  /* Highlights, in the editor and in PDFs: pdf.js's yellow, green, blue, pink,
+     red. The first marks search matches too, --sc-search-current the current
+     one. A PDF always saves the values here, on :root, whatever the mode (the
+     viewer reads them from the stylesheet); the .dark ones only show. */
+  --sc-highlight-1: oklch(0.978 0.125 108.512);
+  --sc-highlight-2: oklch(0.896 0.169 162.965);
+  --sc-highlight-3: oklch(0.8831 0.1026 211.128);
+  --sc-highlight-4: oklch(0.895 0.068 345.997);
+  --sc-highlight-5: oklch(0.678 0.211 19.899);
+  --sc-search-current: oklch(0.85 0.14 65);
+  /* The PDF viewer: text and drawings (black, red, blue, green), saved as the
+     highlights are; the page in reading colours ([pageColors]="true"), only on
+     screen. */
   --sc-pdf-viewer-ink-1: oklch(0 0 0);
   --sc-pdf-viewer-ink-2: oklch(0.586 0.222 17.585);
   --sc-pdf-viewer-ink-3: oklch(0.546 0.215 262.881);
   --sc-pdf-viewer-ink-4: oklch(0.627 0.17 149.214);
-  /* The PDF viewer's page colours ([pageColors]="true", a reading mode):
-     only on screen, so light here and dark under .dark, as every theme
-     colour. */
   --sc-pdf-viewer-page: oklch(0.944 0.028 88.752);
   --sc-pdf-viewer-page-foreground: oklch(0.412 0.038 58.735);
+  /* The confetti: bright, the charts' colors are grey. */
+  --sc-confetti-1: oklch(0.646 0.222 41.116);
+  --sc-confetti-2: oklch(0.6 0.118 184.704);
+  --sc-confetti-3: oklch(0.488 0.243 264.376);
+  --sc-confetti-4: oklch(0.828 0.189 84.429);
+  --sc-confetti-5: oklch(0.645 0.246 16.439);
 }
 
 .dark {
@@ -169,8 +160,6 @@
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --sc-success: oklch(0.792 0.209 151.711);
-  --sc-warning: oklch(0.828 0.189 84.429);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
@@ -179,11 +168,6 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sc-confetti-1: oklch(0.705 0.213 47.604);
-  --sc-confetti-2: oklch(0.696 0.17 162.48);
-  --sc-confetti-3: oklch(0.627 0.265 303.9);
-  --sc-confetti-4: oklch(0.852 0.199 91.936);
-  --sc-confetti-5: oklch(0.645 0.246 16.439);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
@@ -192,26 +176,27 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
-  /* The editor's highlight colours (scEditorHighlightColor values) and search
-     matches: pale yellow, the current one orange (as browsers do). */
-  --sc-editor-highlight-1: oklch(0.45 0.09 95);
-  --sc-editor-highlight-2: oklch(0.42 0.08 150);
-  --sc-editor-highlight-3: oklch(0.42 0.08 250);
-  --sc-editor-highlight-4: oklch(0.42 0.09 300);
-  --sc-editor-highlight-5: oklch(0.42 0.1 20);
-  --sc-editor-search-match: oklch(0.45 0.09 95 / 60%);
-  --sc-editor-search-current: oklch(0.52 0.13 55);
-  --sc-pdf-viewer-highlight-1: oklch(0.45 0.09 108.512);
-  --sc-pdf-viewer-highlight-2: oklch(0.45 0.09 162.965);
-  --sc-pdf-viewer-highlight-3: oklch(0.45 0.08 211.128);
-  --sc-pdf-viewer-highlight-4: oklch(0.45 0.09 345.997);
-  --sc-pdf-viewer-highlight-5: oklch(0.45 0.12 19.899);
+
+  /* Semantic Components' own, not shadcn's: always last. */
+  --sc-success: oklch(0.792 0.209 151.711);
+  --sc-warning: oklch(0.828 0.189 84.429);
+  --sc-highlight-1: oklch(0.45 0.09 108.512);
+  --sc-highlight-2: oklch(0.45 0.09 162.965);
+  --sc-highlight-3: oklch(0.45 0.08 211.128);
+  --sc-highlight-4: oklch(0.45 0.09 345.997);
+  --sc-highlight-5: oklch(0.45 0.12 19.899);
+  --sc-search-current: oklch(0.52 0.13 55);
   --sc-pdf-viewer-ink-1: oklch(0.985 0 0);
   --sc-pdf-viewer-ink-2: oklch(0.704 0.191 22.216);
   --sc-pdf-viewer-ink-3: oklch(0.707 0.165 254.624);
   --sc-pdf-viewer-ink-4: oklch(0.792 0.209 151.711);
   --sc-pdf-viewer-page: oklch(0.21 0.006 285.885);
   --sc-pdf-viewer-page-foreground: oklch(0.92 0.004 286.32);
+  --sc-confetti-1: oklch(0.705 0.213 47.604);
+  --sc-confetti-2: oklch(0.696 0.17 162.48);
+  --sc-confetti-3: oklch(0.627 0.265 303.9);
+  --sc-confetti-4: oklch(0.852 0.199 91.936);
+  --sc-confetti-5: oklch(0.645 0.246 16.439);
 }
 
 @layer base {

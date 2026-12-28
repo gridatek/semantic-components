@@ -82,8 +82,9 @@ import { PdfViewerUsageDemoContainer } from './demos/pdf-viewer-usage-demo-conta
           Then define the viewer&apos;s colours in your theme, as every colour
           of it — light on <code scTypeset>:root</code>, dark under
           <code scTypeset>.dark</code>:
-          <code scTypeset>--sc-pdf-viewer-highlight-1</code> to
-          <code scTypeset>-5</code>,
+          <code scTypeset>--sc-highlight-1</code> to
+          <code scTypeset>-5</code> and
+          <code scTypeset>--sc-search-current</code> (the Editor&apos;s too),
           <code scTypeset>--sc-pdf-viewer-ink-1</code> to
           <code scTypeset>-4</code>,
           <code scTypeset>--sc-pdf-viewer-page</code> and
@@ -145,7 +146,7 @@ import { PdfViewerUsageDemoContainer } from './demos/pdf-viewer-usage-demo-conta
             into pdf.js&apos;s elements; its editing cursors are plain, and
             <code scTypeset>--sc-pdf-viewer-…-cursor</code> variables take
             yours. Annotation colours are the theme&apos;s CSS variables —
-            <code scTypeset>--sc-pdf-viewer-highlight-1</code> to
+            <code scTypeset>--sc-highlight-1</code> to
             <code scTypeset>-5</code>,
             <code scTypeset>--sc-pdf-viewer-ink-1</code> to
             <code scTypeset>-4</code> — in oklch, light on

@@ -2,15 +2,16 @@ import type { ScPdfPageColors } from './pdf-viewer-types';
 
 /**
  * The viewer's colours are CSS variables, in your theme as every colour of
- * it: their value on `:root`, their dark one under `.dark` — pdf.js's five
- * highlight colours (`--sc-pdf-viewer-highlight-1` to `-5`) and the colours
- * for text and drawings (`--sc-pdf-viewer-ink-1` to `-4`). These are their
- * values when the theme doesn't define them: pdf.js's highlight colours, and
- * black, red, blue, green.
+ * it: their value on `:root`, their dark one under `.dark` — the five
+ * highlight colours (`--sc-highlight-1` to `-5`, the editor's too), the
+ * current search match's (`--sc-search-current`, the editor's too) and the
+ * colours for text and drawings (`--sc-pdf-viewer-ink-1` to `-4`). These are
+ * their values when the theme doesn't define them: pdf.js's highlight
+ * colours, orange, and black, red, blue, green.
  *
- * Unlike the editor's highlights, these colours are written into the PDF
- * file — and the file mustn't depend on the mode it was annotated in. So a
- * colour has two sides:
+ * In the editor they only colour the screen. Here they're written into the
+ * PDF file — and the file mustn't depend on the mode it was annotated in. So
+ * a colour has two sides:
  *
  * - **saved**: its `:root` value, always — read from the stylesheets, whatever
  *   the app's mode (in dark mode, the variable reads its `.dark` value);
@@ -24,11 +25,12 @@ import type { ScPdfPageColors } from './pdf-viewer-types';
  * colour saved. Their `.dark` values only colour your swatches.
  */
 const DEFAULT_COLORS: Record<string, string> = {
-  '--sc-pdf-viewer-highlight-1': 'oklch(0.978 0.125 108.512)',
-  '--sc-pdf-viewer-highlight-2': 'oklch(0.896 0.169 162.965)',
-  '--sc-pdf-viewer-highlight-3': 'oklch(0.8831 0.1026 211.128)',
-  '--sc-pdf-viewer-highlight-4': 'oklch(0.895 0.068 345.997)',
-  '--sc-pdf-viewer-highlight-5': 'oklch(0.678 0.211 19.899)',
+  '--sc-highlight-1': 'oklch(0.978 0.125 108.512)',
+  '--sc-highlight-2': 'oklch(0.896 0.169 162.965)',
+  '--sc-highlight-3': 'oklch(0.8831 0.1026 211.128)',
+  '--sc-highlight-4': 'oklch(0.895 0.068 345.997)',
+  '--sc-highlight-5': 'oklch(0.678 0.211 19.899)',
+  '--sc-search-current': 'oklch(0.85 0.14 65)',
   '--sc-pdf-viewer-ink-1': 'oklch(0 0 0)',
   '--sc-pdf-viewer-ink-2': 'oklch(0.586 0.222 17.585)',
   '--sc-pdf-viewer-ink-3': 'oklch(0.546 0.215 262.881)',
@@ -40,7 +42,7 @@ const HIGHLIGHT_NAMES = ['yellow', 'green', 'blue', 'pink', 'red'];
 
 /** The highlight colours' variables. */
 export const HIGHLIGHT_COLORS = HIGHLIGHT_NAMES.map(
-  (_, i) => `var(--sc-pdf-viewer-highlight-${i + 1})`,
+  (_, i) => `var(--sc-highlight-${i + 1})`,
 );
 /** The colours of text and drawings. */
 export const INK_COLORS = [1, 2, 3, 4].map(
@@ -187,6 +189,78 @@ export function highlightColorsOption(
       : saved;
     return [`${name}=${saved}`, `${name}_HCM=${shown}`];
   }).join(',');
+}
+
+/** #RRGGBB as [r, g, b], 0–255. */
+const channels = (hex: string): number[] =>
+  [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+
+/** Two colours' contrast (WCAG): 1 to 21. */
+function contrast(a: number[], b: number[]): number {
+  const [dark, light] = [a, b]
+    .map((color) => {
+      const [r, g, bl] = color.map((channel) => {
+        const value = channel / 255;
+        return value <= 0.04045
+          ? value / 12.92
+          : ((value + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+    })
+    .sort((x, y) => x - y);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+/**
+ * A colour as a tint, laid over the page — where pdf.js draws its search
+ * matches, over the text: the paper takes the colour, without the white (or, on
+ * dark pages, the black) mixed in it, so the letters keep theirs. As strong as
+ * `strength`, less where the text would fall under 4.5:1 (4.6, for the rounding).
+ */
+function tint(hex: string, page: ScPdfPageColors, strength: number): string {
+  const paper = isDarkColor(page.background) ? 0 : 255;
+  const color = channels(hex);
+  const share = Math.max(...color.map((c) => Math.abs(c - paper))) / 255;
+  if (!share) return 'transparent';
+  const ink = color.map((c) => Math.round(paper + (c - paper) / share));
+  let opacity = Math.min(share, strength);
+  const under = (hex: string) =>
+    channels(hex).map((c, i) => Math.round(c + (ink[i] - c) * opacity));
+  while (
+    opacity > 0.1 &&
+    contrast(under(page.background), under(page.foreground)) < 4.6
+  ) {
+    opacity -= 0.05;
+  }
+  return `rgb(${ink.join(' ')} / ${opacity.toFixed(2)})`;
+}
+
+/**
+ * The search matches' colours, as tints: the first highlight, paler, and the
+ * current match's. As the highlights: their `:root` value on white pages,
+ * whatever the mode, the one shown now on dark pages.
+ */
+export function searchTints(
+  context: Element,
+  pageColors: ScPdfPageColors | null,
+): { match: string; current: string } {
+  const page = {
+    foreground:
+      (pageColors && resolveColor(pageColors.foreground, context, 'shown')) ??
+      '#000000',
+    background:
+      (pageColors && resolveColor(pageColors.background, context, 'shown')) ??
+      '#FFFFFF',
+  };
+  const side = isDarkColor(page.background) ? 'shown' : 'saved';
+  const tinted = (color: string, strength: number) => {
+    const hex = resolveColor(color, context, side);
+    return hex ? tint(hex, page, strength) : 'transparent';
+  };
+  return {
+    match: tinted(HIGHLIGHT_COLORS[0], 0.25),
+    current: tinted('var(--sc-search-current)', 0.4),
+  };
 }
 
 /**
