@@ -15,6 +15,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { ɵresolveColor } from '@semantic-components/ui';
 import { cn } from 'cn';
 import type { PDFDocumentLoadingTask, PDFDocumentProxy } from 'pdfjs-dist';
 import {
@@ -29,7 +30,6 @@ import {
   HIGHLIGHT_COLORS,
   INK_COLORS,
   colorSetting,
-  resolveColor,
   resolvePageColors,
 } from './pdf-viewer-colors';
 import type {
@@ -754,9 +754,9 @@ export class ScPdfViewer {
   });
   // Editor params
   /**
-   * Colours are CSS colours — the theme's variables: `var(--sc-pdf-viewer-highlight-1)`
-   * to `-5` for highlights (pdf.js's yellow, green, blue, pink, red),
-   * `var(--sc-pdf-viewer-ink-1)` to `-4` for text and drawings. pdf.js gets
+   * Colours are CSS colours — the theme's variables: `var(--sc-highlight-1)`
+   * to `-5` for highlights (yellow, green, blue, pink, orange),
+   * `var(--sc-ink-1)` to `-5` for text and drawings. pdf.js gets
    * them as real colours, and writes them into the PDF: the variable's
    * `:root` value, whatever the mode; its `.dark` value shows on dark pages
    * only (see pdf-viewer-colors.ts).
@@ -2705,7 +2705,7 @@ export class ScPdfViewer {
       // The colour pdf.js shows: a highlight's dark side on dark pages
       // (pdf.js saves its `:root` side), else the colour saved.
       value: COLOR_PARAMS.has(type)
-        ? (resolveColor(
+        ? (ɵresolveColor(
             String(value),
             engine.viewer.container,
             type === EDITOR_PARAMS.HIGHLIGHT_COLOR && engine.pagesDark

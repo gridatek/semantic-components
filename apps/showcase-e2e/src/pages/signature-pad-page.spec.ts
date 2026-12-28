@@ -8,6 +8,7 @@ test.describe('Signature Pad Page', () => {
       'Usage',
       'Anatomy',
       'The value',
+      'Pen colours',
       'Accessibility',
       'Examples',
       'API reference',

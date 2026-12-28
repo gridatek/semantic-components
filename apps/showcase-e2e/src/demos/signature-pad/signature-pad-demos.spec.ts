@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { type Locator, type Page, expect, test } from '../../test';
 
 const pad = (page: Page, name = 'Signature') =>
@@ -91,7 +92,17 @@ test('Pen: the strokes take the colour and width chosen', async ({ page }) => {
   await expect(pad(page)).toBeVisible();
   await page.getByRole('button', { name: 'Blue' }).click();
   await sign(page, pad(page));
-  await expect(ink(pad(page))).toHaveAttribute('fill', '#2563eb');
+  // The theme's ink, and it has one: a variable nobody defines is black.
+  await expect(ink(pad(page))).toHaveAttribute('fill', 'var(--sc-ink-3)');
+  await expect(ink(pad(page))).not.toHaveCSS('fill', 'rgb(0, 0, 0)');
+
+  await page.getByRole('button', { name: 'Purple' }).click();
+  await sign(page, pad(page), 30);
+  await expect(ink(pad(page)).last()).toHaveAttribute(
+    'fill',
+    'var(--sc-ink-5)',
+  );
+  await expect(ink(pad(page)).last()).not.toHaveCSS('fill', 'rgb(0, 0, 0)');
 });
 
 test('Export: a trimmed PNG and an SVG, downloaded', async ({ page }) => {
@@ -111,6 +122,61 @@ test('Export: a trimmed PNG and an SVG, downloaded', async ({ page }) => {
   await page.getByRole('button', { name: 'SVG' }).click();
   expect((await svg).suggestedFilename()).toBe('signature.svg');
 });
+
+for (const { mode, root } of [
+  { mode: 'light', root: /^(?!.*\bdark\b)/ },
+  { mode: 'dark', root: /\bdark\b/ },
+]) {
+  test(`Export, ${mode} mode: the theme’s ink in its light colour`, async ({
+    page,
+    baseURL,
+  }) => {
+    await page
+      .context()
+      .addCookies([{ name: 'sc-mode', value: mode, url: baseURL ?? '' }]);
+    await page.goto('/demos/signature-pad/export-signature-pad-demo');
+    await expect(page.locator('html')).toHaveClass(root);
+    await expect(pad(page)).toBeVisible();
+    await sign(page, pad(page));
+    await expect(ink(pad(page))).toHaveAttribute('fill', 'var(--sc-ink-3)');
+
+    await page.getByRole('button', { name: 'PNG' }).click();
+    const preview = page.getByRole('img', {
+      name: 'The signature, as exported',
+    });
+    await expect
+      .poll(async () => isInk3(await preview.evaluate(solidPixel)))
+      .toBe(true);
+
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'SVG' }).click();
+    const svg = await readFile(await (await download).path(), 'utf8');
+    const [, hex = ''] = /fill="#([0-9a-f]{6})"/i.exec(svg) ?? [];
+    expect(isInk3((hex.match(/../g) ?? []).map((c) => parseInt(c, 16)))).toBe(
+      true,
+    );
+  });
+}
+
+/** --sc-ink-3 on :root, as a file has it: no theme there to read. */
+const isInk3 = (color: number[]) =>
+  color.length === 3 &&
+  [37, 99, 235].every((c, i) => Math.abs(c - color[i]) <= 3);
+
+/** The first pixel of an image that isn't see-through: [r, g, b]. */
+function solidPixel(img: HTMLImageElement): number[] {
+  const canvas = document.createElement('canvas');
+  canvas.width = img.naturalWidth;
+  canvas.height = img.naturalHeight;
+  const draw = canvas.getContext('2d');
+  if (!draw || !canvas.width || !canvas.height) return [];
+  draw.drawImage(img, 0, 0);
+  const { data } = draw.getImageData(0, 0, canvas.width, canvas.height);
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i + 3] === 255) return Array.from(data.slice(i, i + 3));
+  }
+  return [];
+}
 
 test('Read-only and disabled: a saved one drawn again, nothing added', async ({
   page,

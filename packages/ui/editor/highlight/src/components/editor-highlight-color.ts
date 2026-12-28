@@ -7,8 +7,8 @@ import { cn } from 'cn';
 
 /**
  * A highlight swatch, in your highlight popover: highlights the selection in
- * `color` (any CSS colour — the editor's styles have
- * `var(--sc-editor-highlight-1)` to `var(--sc-editor-highlight-5)`,
+ * `color` (any CSS colour — your theme has
+ * `var(--sc-highlight-1)` to `var(--sc-highlight-5)`,
  * light and dark), or removes it when it's on. Name it (the colour's name).
  */
 @Directive({

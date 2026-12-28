@@ -1,3 +1,5 @@
+import { ɵresolveColor } from '../../utils/theme-color';
+
 /** A point of a stroke: where, and how hard (0–1). */
 export type ScSignaturePoint = readonly [
   x: number,
@@ -42,9 +44,20 @@ export interface ScSignatureBlobOptions extends ScSignatureExportOptions {
 /** How far a point trails the pointer: 0 as written, 1 never moves. */
 const STREAMLINE = 0.45;
 
-/** The ink's colour on paper: `currentColor` is black there. */
-const inkColor = (color: string) =>
-  color === 'currentColor' ? '#000000' : color;
+/**
+ * The ink's colour in a file, where there's no theme to read: `currentColor`
+ * is black, a variable of the theme (`var(--sc-ink-3)`) its `:root` value,
+ * whatever the mode — black where there's no page to read it from (a server).
+ */
+function inkColor(color: string): string {
+  if (color === 'currentColor') return '#000000';
+  if (!color.includes('var(')) return color;
+  return (
+    (typeof document === 'undefined'
+      ? null
+      : ɵresolveColor(color, document.documentElement)) ?? '#000000'
+  );
+}
 
 /**
  * The next point of a stroke: smoothed, and — without a pen's pressure —

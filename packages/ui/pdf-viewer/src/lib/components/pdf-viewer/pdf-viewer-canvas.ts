@@ -12,13 +12,14 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { ɵresolveColor } from '@semantic-components/ui';
 import { cn } from 'cn';
 import { SC_PDF_VIEWER } from './pdf-viewer';
 import {
   highlightColorsOption,
   isDarkColor,
-  resolveColor,
   resolvePageColors,
+  searchTints,
 } from './pdf-viewer-colors';
 import type { ScPdfViewerModule } from './pdf-viewer-engine';
 import { ScPdfEngine, loadViewerModule } from './pdf-viewer-engine';
@@ -137,8 +138,12 @@ export class ScPdfViewerCanvas {
         // highlights' dark side (see pdf-viewer-colors.ts).
         const pageColors = resolvePageColors(options.pageColors, container);
         const background =
-          pageColors && resolveColor(pageColors.background, container, 'shown');
+          pageColors &&
+          ɵresolveColor(pageColors.background, container, 'shown');
         const pagesDark = !!background && isDarkColor(background);
+        const { match, current } = searchTints(container, pageColors);
+        container.style.setProperty('--sc-pdf-viewer-search-match', match);
+        container.style.setProperty('--sc-pdf-viewer-search-current', current);
         return new ScPdfEngine(module, {
           ...options,
           pageColors,

@@ -36,6 +36,19 @@
 }
 
 /*
+ * Search matches in the theme's highlights, as the editor's: the first, paler,
+ * and the last for the current one. pdf.js draws them over the text, so the
+ * viewer gives them as tints, which leave the letters readable (searchTints in
+ * pdf-viewer-colors.ts). In forced colours, pdf.js's.
+ */
+@media not (forced-colors: active) {
+  [data-slot='pdf-viewer-canvas'] .textLayer .highlight {
+    --highlight-bg-color: var(--sc-pdf-viewer-search-match);
+    --highlight-selected-bg-color: var(--sc-pdf-viewer-search-current);
+  }
+}
+
+/*
  * pdf.js's icons on the pages are yours (scPdfViewerIcon, stamped into its
  * elements): the pseudo-elements it drew its images in are off — the comment
  * button by an annotation, the badge on an image without alt text, the

@@ -9,5 +9,6 @@ export * from './navigation-end';
 export * from './open-delay';
 export * from './overlay-positions';
 export * from './storage';
+export * from './theme-color';
 export * from './week-start';
 export * from './numbering-system';

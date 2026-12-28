@@ -46,9 +46,10 @@ test.describe('Search Editor Demo', () => {
     await expect(input).toBeFocused();
 
     await input.fill('colour');
-    await expect(
-      draft(page).locator('.find-and-replace-result').first(),
-    ).toBeVisible();
+    const match = draft(page).locator('.find-and-replace-result').first();
+    await expect(match).toBeVisible();
+    // Marked in the theme's colours.
+    await expect(match).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await input.press('Escape');
     await expect(bar(page)).toBeHidden();
     await expect(draft(page)).toBeFocused();
@@ -101,6 +102,16 @@ test('the current match: a stronger colour and an underline (not colour alone), 
     await other.evaluate(look),
   ];
   expect(now.background).not.toBe(rest.background);
+  // A highlight, the theme's fifth.
+  const fifth = await current.evaluate((el) => {
+    const probe = el.ownerDocument.createElement('span');
+    probe.style.backgroundColor = 'var(--sc-highlight-5)';
+    el.ownerDocument.body.append(probe);
+    const color = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return color;
+  });
+  expect(now.background).toBe(fifth);
   expect(now.shadow).toContain('inset');
   expect(rest.shadow).toBe('none');
   expect(now.outline).toBe('none');
