@@ -10,7 +10,7 @@ import {
 } from '@semantic-components/ui';
 import { SiDownloadIcon } from '@semantic-icons/lucide-icons';
 
-/** Exported from the value, trimmed to the ink: a PNG (transparent) or an SVG, downloaded. */
+/** Exported from the value, trimmed to the ink: a PNG (transparent) or an SVG, downloaded — in blue ink, the theme's. */
 @Component({
   selector: 'app-export-signature-pad-demo',
   imports: [ScButton, ScFrame, ScSignaturePad, SiDownloadIcon],
@@ -20,6 +20,7 @@ import { SiDownloadIcon } from '@semantic-icons/lucide-icons';
         scSignaturePad
         #pad="scSignaturePad"
         aria-label="Signature"
+        penColor="var(--sc-ink-3)"
         [(value)]="signature"
       ></div>
       <div class="flex flex-wrap gap-2">

@@ -47,7 +47,7 @@ import {
             <button scToggleGroupItem [value]="pen.value">
               <span
                 class="size-3 rounded-full"
-                [style.background]="pen.swatch"
+                [style.background]="pen.value"
               ></span>
               <span class="sr-only">{{ pen.name }}</span>
             </button>
@@ -89,15 +89,18 @@ import {
 })
 export class PenSignaturePadDemo {
   private readonly colors = [
-    { name: 'Ink', value: 'currentColor', swatch: 'currentColor' },
-    { name: 'Blue', value: '#2563eb', swatch: '#2563eb' },
-    { name: 'Red', value: '#dc2626', swatch: '#dc2626' },
+    { name: 'Black', value: 'var(--sc-ink-1)' },
+    { name: 'Red', value: 'var(--sc-ink-2)' },
+    { name: 'Blue', value: 'var(--sc-ink-3)' },
+    { name: 'Green', value: 'var(--sc-ink-4)' },
   ];
 
-  private readonly color = signal(['currentColor']);
+  private readonly color = signal(['var(--sc-ink-1)']);
   private readonly width = signal(['3']);
 
-  private readonly penColor = computed(() => this.color()[0] ?? 'currentColor');
+  private readonly penColor = computed(
+    () => this.color()[0] ?? 'var(--sc-ink-1)',
+  );
   private readonly penWidth = computed(() => Number(this.width()[0] ?? 3));
 }`;
 }

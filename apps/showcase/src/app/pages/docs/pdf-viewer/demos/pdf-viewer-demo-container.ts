@@ -238,10 +238,10 @@ const HIGHLIGHT_COLORS = [
 
 /** The swatches offered for text and drawings: the theme's. */
 const INK_COLORS = [
-  { name: 'Black', value: 'var(--sc-pdf-viewer-ink-1)' },
-  { name: 'Red', value: 'var(--sc-pdf-viewer-ink-2)' },
-  { name: 'Blue', value: 'var(--sc-pdf-viewer-ink-3)' },
-  { name: 'Green', value: 'var(--sc-pdf-viewer-ink-4)' },
+  { name: 'Black', value: 'var(--sc-ink-1)' },
+  { name: 'Red', value: 'var(--sc-ink-2)' },
+  { name: 'Blue', value: 'var(--sc-ink-3)' },
+  { name: 'Green', value: 'var(--sc-ink-4)' },
 ];
 
 @Component({

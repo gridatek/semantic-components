@@ -26,6 +26,25 @@ Anything inside the pad (a line, "Sign here" in your words) shows under the ink.
 
 Through `#pad="scSignaturePad"`: `empty()`, `canUndo()`, `undo()` (the last stroke), `clear()`.
 
+## Pen colours
+
+`penColor` is any CSS colour. The theme's ink — black, red, blue, green, the PDF Viewer's too — reads in dark mode: `penColor="var(--sc-ink-3)"`. Define it in your `styles.css`:
+
+```css
+:root {
+  --sc-ink-1: oklch(0 0 0);
+  --sc-ink-2: oklch(0.586 0.222 17.585);
+  --sc-ink-3: oklch(0.546 0.215 262.881);
+  --sc-ink-4: oklch(0.627 0.17 149.214);
+}
+.dark {
+  --sc-ink-1: oklch(0.985 0 0);
+  --sc-ink-2: oklch(0.704 0.191 22.216);
+  --sc-ink-3: oklch(0.707 0.165 254.624);
+  --sc-ink-4: oklch(0.792 0.209 151.711);
+}
+```
+
 ## The value
 
 `{ width, height, strokes: [{ points: [x, y, pressure][], color, width }] }`, or `null` before any stroke. Plain JSON: store it, give it back, and the pad draws it again fitted to its size. The pressure is a pen's, or a mouse's and a finger's speed (faster, thinner). A tap is a dot.
@@ -37,7 +56,7 @@ Functions on the value, so a stored signature exports without a pad, trimmed to 
 - `signatureToSvg(value, { padding })`: an SVG document (`''` without ink).
 - `signatureToBlob(value, { type, quality, scale, padding })`: an image, PNG by default (transparent; others on white), at `scale` 2. In the browser only.
 
-`currentColor` ink is exported black.
+A file has no theme to read, so the colours are real ones there: `currentColor` is black, a theme's variable its `:root` value, whatever the mode (on a server, with no stylesheet to read, black).
 
 ## Accessibility
 

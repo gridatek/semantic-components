@@ -84,6 +84,24 @@ import { TypeSignaturePadDemoContainer } from './demos/type-signature-pad-demo-c
       </section>
 
       <section class="space-y-4">
+        <h2 scTypeset appToc>Pen colours</h2>
+        <p>
+          <code scTypeset>penColor</code> is any CSS colour: the text&apos;s by
+          default (<code scTypeset>currentColor</code>), or the theme&apos;s
+          ink, <code scTypeset>var(--sc-ink-1)</code> to
+          <code scTypeset>-4</code> — black, red, blue, green, the PDF
+          Viewer&apos;s too, defined in your
+          <code scTypeset>styles.css</code> with a light and a dark value. Both
+          read in dark mode.
+        </p>
+        <p>
+          Exported, a signature has the light value, whatever the mode, and
+          <code scTypeset>currentColor</code> is black: a file has no theme to
+          read.
+        </p>
+      </section>
+
+      <section class="space-y-4">
         <h2 scTypeset appToc>Accessibility</h2>
         <ul class="list-disc space-y-2 ps-6">
           <li>
@@ -98,11 +116,6 @@ import { TypeSignaturePadDemoContainer } from './demos/type-signature-pad-demo-c
           <li>
             Drawing needs a pointer. Offer a way to sign with a keyboard — a
             typed name, as a second field (see Type instead).
-          </li>
-          <li>
-            The ink is the text&apos;s colour by default (<code scTypeset
-              >currentColor</code
-            >), so it reads in dark mode; exported, it is black.
           </li>
         </ul>
       </section>
