@@ -55,8 +55,6 @@ import { ScEmojiPickerState } from './emoji-picker-state';
     '[style.padding-top.px]': 'state.measured() ? state.offsetTop() : null',
     '[style.visibility]': 'state.measured() ? null : "hidden"',
     '[style.min-width.px]': 'state.rowWidth()',
-    '[style.--sc-emoji-picker-row-height.px]': 'state.rowHeight()',
-    '[style.--sc-emoji-picker-header-height.px]': 'state.headerHeight()',
   },
 })
 export class ScEmojiPickerList {

@@ -64,6 +64,10 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Semantic Components' own, not shadcn's: always last. */
+  --color-success: var(--sc-success);
+  --color-warning: var(--sc-warning);
 }
 
 /*
@@ -130,6 +134,10 @@
   --traffic-unique: var(--chart-1);
 
   /* Semantic Components' own, not shadcn's: always last. */
+  /* Success and warning text (toast, alert, badge): 4.5:1 on the popover even
+     at 90% opacity. */
+  --sc-success: oklch(0.49 0.14 150);
+  --sc-warning: oklch(0.52 0.15 49);
   /* The editor's highlights: yellow, green, blue, pink, orange. The first
      marks search matches too, the last the current one. */
   --sc-highlight-1: oklch(0.978 0.125 108.512);
@@ -175,6 +183,8 @@
   --traffic-unique: var(--chart-2);
 
   /* Semantic Components' own, not shadcn's: always last. */
+  --sc-success: oklch(0.792 0.209 151.711);
+  --sc-warning: oklch(0.828 0.189 84.429);
   --sc-highlight-1: oklch(0.45 0.09 108.512);
   --sc-highlight-2: oklch(0.45 0.09 162.965);
   --sc-highlight-3: oklch(0.45 0.08 211.128);

@@ -51,11 +51,13 @@ for (const file of THEMES) {
       }
       return found.flat().flatMap(({ name, ours }) => (ours ? [name] : []));
     };
-    // Here only the colours with a Tailwind class (bg-success, text-warning):
-    // the others are read as they are, --sc-….
-    expect(['--color-success --color-warning', '']).toContain(
-      own('@theme inline').join(' '),
-    );
+    // Here only the colours with a Tailwind class, in every theme: without them
+    // bg-success and text-warning don't exist (toast, alert, badge). The others
+    // are read as they are, --sc-….
+    expect(own('@theme inline')).toEqual([
+      '--color-success',
+      '--color-warning',
+    ]);
     const light = own(':root');
     expect(light).not.toEqual([]);
     expect(own('.dark')).toEqual(light);
@@ -68,3 +70,22 @@ for (const file of THEMES) {
     );
   });
 }
+
+test("the theme to copy has all the library's variables, as the showcase", () => {
+  const own = (file: string) =>
+    [':root', '.dark'].map(
+      (selector) =>
+        readFileSync(join(workspaceRoot, file), 'utf8')
+          .replace(/\r\n/g, '\n')
+          .split(`\n${selector} {\n`)
+          .slice(1)
+          .map((rest) => rest.split('\n}')[0])
+          .join('\n')
+          .match(/^ {2}--sc-[\w-]+: [^;]*;/gm) ?? [],
+    );
+  const showcase = own('apps/showcase/src/styles.css');
+  expect(showcase[0].length).toBeGreaterThan(0);
+  expect(
+    own('apps/showcase/src/app/pages/overview/get-started-page.ts'),
+  ).toEqual(showcase);
+});

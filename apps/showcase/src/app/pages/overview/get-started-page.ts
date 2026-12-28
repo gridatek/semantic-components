@@ -427,6 +427,26 @@ export default class GetStartedPage {
      at 90% opacity. */
   --sc-success: oklch(0.49 0.14 150);
   --sc-warning: oklch(0.52 0.15 49);
+  /* Highlights, in the editor and in PDFs: pdf.js's yellow, green, blue and
+     pink, then orange. The first marks search matches too, the last the current
+     one. A PDF always saves the values here, on :root, whatever the mode (the
+     viewer reads them from the stylesheet); the .dark ones only show. */
+  --sc-highlight-1: oklch(0.978 0.125 108.512);
+  --sc-highlight-2: oklch(0.896 0.169 162.965);
+  --sc-highlight-3: oklch(0.8831 0.1026 211.128);
+  --sc-highlight-4: oklch(0.895 0.068 345.997);
+  --sc-highlight-5: oklch(0.85 0.14 65);
+  /* Ink, for text and drawings in PDFs and for signatures: black, red, blue,
+     green, purple. Saved as the highlights are. */
+  --sc-ink-1: oklch(0 0 0);
+  --sc-ink-2: oklch(0.586 0.222 17.585);
+  --sc-ink-3: oklch(0.546 0.215 262.881);
+  --sc-ink-4: oklch(0.627 0.17 149.214);
+  --sc-ink-5: oklch(0.558 0.252 302.321);
+  /* The PDF viewer's page in reading colours ([pageColors]="true"), only on
+     screen. */
+  --sc-pdf-viewer-page: oklch(0.944 0.028 88.752);
+  --sc-pdf-viewer-page-foreground: oklch(0.412 0.038 58.735);
   /* The confetti: bright, the charts' colors are grey. */
   --sc-confetti-1: oklch(0.646 0.222 41.116);
   --sc-confetti-2: oklch(0.6 0.118 184.704);
@@ -471,6 +491,18 @@ export default class GetStartedPage {
   /* Semantic Components' own, not shadcn's: always last. */
   --sc-success: oklch(0.792 0.209 151.711);
   --sc-warning: oklch(0.828 0.189 84.429);
+  --sc-highlight-1: oklch(0.45 0.09 108.512);
+  --sc-highlight-2: oklch(0.45 0.09 162.965);
+  --sc-highlight-3: oklch(0.45 0.08 211.128);
+  --sc-highlight-4: oklch(0.45 0.09 345.997);
+  --sc-highlight-5: oklch(0.52 0.13 55);
+  --sc-ink-1: oklch(0.985 0 0);
+  --sc-ink-2: oklch(0.704 0.191 22.216);
+  --sc-ink-3: oklch(0.707 0.165 254.624);
+  --sc-ink-4: oklch(0.792 0.209 151.711);
+  --sc-ink-5: oklch(0.714 0.18 305.504);
+  --sc-pdf-viewer-page: oklch(0.21 0.006 285.885);
+  --sc-pdf-viewer-page-foreground: oklch(0.92 0.004 286.32);
   --sc-confetti-1: oklch(0.705 0.213 47.604);
   --sc-confetti-2: oklch(0.696 0.17 162.48);
   --sc-confetti-3: oklch(0.627 0.265 303.9);
