@@ -4,6 +4,14 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Changed
+
+- Date Picker and Date Range Picker: in a field, a click on the label focuses the trigger, as for every other control. It opened the calendar.
+
+### Fixed
+
+- Date Picker and Date Range Picker: in a field, a screen reader says the date picked, and the error. The trigger was named by its label alone, and wasn't described by the field's description and errors. The label needs no `for`, the trigger no `id`.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added

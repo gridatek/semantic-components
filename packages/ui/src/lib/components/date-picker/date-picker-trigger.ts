@@ -1,6 +1,7 @@
 import { CdkOverlayOrigin } from '@angular/cdk/overlay';
 import { Directive, computed, inject, input } from '@angular/core';
 import { cn } from 'cn';
+import { ɵfieldTrigger } from '../field';
 import { ScInputGroup } from '../input-group';
 import { ScPopoverProvider } from '../popover';
 import { ScDatePicker } from './date-picker';
@@ -20,6 +21,9 @@ import { ScDatePicker } from './date-picker';
   host: {
     'data-slot': 'date-picker-trigger',
     type: 'button',
+    '[attr.id]': 'aria.id()',
+    '[attr.aria-labelledby]': 'aria.labelledBy()',
+    '[attr.aria-describedby]': 'aria.describedBy()',
     'aria-haspopup': 'dialog',
     '[attr.aria-expanded]': 'popover.open()',
     '[attr.data-placeholder]': '!picker.hasValue() || null',
@@ -36,6 +40,17 @@ export class ScDatePickerTrigger {
   readonly overlayOrigin = inject(CdkOverlayOrigin);
 
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly idInput = input('', { alias: 'id' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
+  readonly ariaDescribedByInput = input('', { alias: 'aria-describedby' });
+
+  /** In a field, its control — in an input group, the typed input is. */
+  private readonly aria = ɵfieldTrigger({
+    when: !this.group,
+    id: this.idInput,
+    labelledBy: this.labelledByInput,
+    describedBy: this.ariaDescribedByInput,
+  });
 
   private readonly class = computed(() => cn(this.classInput()));
 }

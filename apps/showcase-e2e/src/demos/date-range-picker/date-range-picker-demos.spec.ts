@@ -152,6 +152,30 @@ test('In a form: a whole range required; booked', async ({ page }) => {
   );
 });
 
+test('In a field: named by its label and what it shows, described by the error; a click on the label focuses it', async ({
+  page,
+}) => {
+  await page.goto(demo('form'));
+  // The label alone would leave the date out of its name: never read.
+  await expect(trigger(page)).toHaveAccessibleName('Stay Pick dates');
+  await expect(trigger(page)).toHaveAccessibleDescription('');
+  await page.getByRole('button', { name: 'Book' }).click();
+  await expect(trigger(page)).toHaveAttribute('aria-invalid', 'true');
+  await expect(trigger(page)).toHaveAccessibleDescription(
+    'Pick your arrival and departure.',
+  );
+  // As every field's label: focus, the calendar stays closed.
+  await page.getByRole('button', { name: 'Book' }).focus();
+  await page.getByText('Stay', { exact: true }).click();
+  await expect(trigger(page)).toBeFocused();
+  await expect(trigger(page)).toHaveAttribute('aria-expanded', 'false');
+  await trigger(page).click();
+  await day(page, '2026-10-28').click();
+  await day(page, '2026-10-30').click();
+  await expect(trigger(page)).toHaveAccessibleName('Stay Oct 28 – 30, 2026');
+  await expect(trigger(page)).toHaveAccessibleDescription('');
+});
+
 test('Duration: days by Intl, nights written by you; following the draft', async ({
   page,
 }) => {

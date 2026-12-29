@@ -42,5 +42,6 @@ The same in every picker: each pick moves on to the next part (the start to the 
 ## Accessibility
 
 - The trigger: `aria-haspopup="dialog"`, `aria-expanded`, `aria-invalid` alone; an icon trigger needs an `sr-only` name.
+- In a `scField`, the trigger alone takes the field's id, and is named by its label (`scLabel`, no `for`) and its own text ("Stay Oct 28 – 30, 2026"), described by its description and errors; a click on the label focuses it. Your `id`, `aria-label`, `aria-labelledby` or `aria-describedby` win. Beside a typed range, the range input is the field's control.
 - The presets are a group you name; the duration is a polite live region.
 - Closing puts focus back on the trigger. `focus()` (Signal Forms' `focusBoundControl()`) goes to it too, or to the typed range's first part.

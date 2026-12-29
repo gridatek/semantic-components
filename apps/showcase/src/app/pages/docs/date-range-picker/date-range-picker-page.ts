@@ -104,6 +104,11 @@ import { TypedDateRangePickerDemoContainer } from './demos/typed-date-range-pick
             popover and the calendar are named by you.
           </li>
           <li>
+            In a field, the trigger — named by its label and the dates it shows
+            — or the typed range takes its label, its description and its
+            errors.
+          </li>
+          <li>
             A preset is pressed (aria-pressed) while it is the value; the
             presets are a group you name.
           </li>

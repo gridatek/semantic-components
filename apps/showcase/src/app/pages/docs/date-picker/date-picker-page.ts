@@ -88,9 +88,10 @@ import { TypedDatePickerDemoContainer } from './demos/typed-date-picker-demo-con
             aria-label): the library writes no words.
           </li>
           <li>
-            In a field, the trigger or the typed input takes its label and
-            description; invalid (aria-invalid) once the calendar has closed,
-            with Signal Forms.
+            In a field, the trigger — named by its label and the date it shows —
+            or the typed input takes its label, its description and its errors;
+            invalid (aria-invalid) once the calendar has closed, with Signal
+            Forms.
           </li>
           <li>
             The value is written in the app’s language (Intl), and the calendar

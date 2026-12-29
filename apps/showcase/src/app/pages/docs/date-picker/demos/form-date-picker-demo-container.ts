@@ -72,7 +72,7 @@ import {
   template: \`
     <form [formRoot]="bookingForm" class="grid w-64 gap-3">
       <div scField>
-        <label scLabel for="arrival">Arrival</label>
+        <label scLabel>Arrival</label>
         <div scDatePicker #dp="scDatePicker" [formField]="bookingForm.arrival">
           <div
             scPopoverProvider
@@ -81,7 +81,6 @@ import {
           >
             <button
               scInputButton
-              id="arrival"
               scDatePickerTrigger
               #trigger="scDatePickerTrigger"
             >
