@@ -135,7 +135,7 @@ export default class NativeSelectPage {
       name: 'ScNativeSelect',
       selector: 'select[scNativeSelect]',
       description:
-        "The browser's select, in the style's look. size ('default', 'sm'); its id and description from a scField; [formField] on it (disabled and required from the schema); aria-invalid once touched.",
+        "The browser's select, in the style's look. controlSize ('default', 'sm'); its id and description from a scField; [formField] on it (disabled and required from the schema); aria-invalid once touched.",
     },
     {
       name: 'ScNativeSelectContainer',

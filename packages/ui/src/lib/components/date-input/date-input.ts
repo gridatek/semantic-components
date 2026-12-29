@@ -45,8 +45,8 @@ export class ScDateInput
 
   /** The date: `[formField]` or `[(value)]`; `null` until every part is filled. In a date picker, the picker's. */
   readonly value = model<Temporal.PlainDate | null>(null);
-  /** In a date picker's range: the end it is. */
-  readonly part = input<'start' | 'end' | undefined>(undefined);
+  /** In a date picker's range: its start or its end. */
+  readonly rangeDay = input<'start' | 'end' | undefined>(undefined);
   // TODO(angular): minDate / maxDate go once Signal Forms' min() / max()
   // take Temporal dates (docs/todo.md, "Date bounds from the form").
   // Angular: https://github.com/angular/angular/issues/67643
@@ -74,13 +74,13 @@ export class ScDateInput
 
   /** A date range input's end: the range is named by the field, not it. */
   protected override ɵnamedByField(): boolean {
-    return !this.part();
+    return !this.rangeDay();
   }
 
   override readonly id = computed(
     () =>
       this.idInput() ||
-      (this.part() === 'end' ? null : this.field?.id()) ||
+      (this.rangeDay() === 'end' ? null : this.field?.id()) ||
       null,
   );
 
@@ -88,7 +88,7 @@ export class ScDateInput
   readonly date = computed<Temporal.PlainDate | null>(() => {
     if (!this.picker) return this.value();
     const value = this.picker.value();
-    const part = this.part();
+    const part = this.rangeDay();
     if (!part) return value instanceof Temporal.PlainDate ? value : null;
     const range = value as ScCalendarRange | null;
     return (part === 'start' ? range?.from : range?.to) ?? null;
@@ -106,9 +106,9 @@ export class ScDateInput
     if (this.picker) {
       if (!this.picker.canPick(date)) return true;
       const range = this.picker.value() as ScCalendarRange | null;
-      if (this.part() === 'end' && range?.from)
+      if (this.rangeDay() === 'end' && range?.from)
         return Temporal.PlainDate.compare(date, range.from) < 0;
-      if (this.part() === 'start' && range?.to)
+      if (this.rangeDay() === 'start' && range?.to)
         return Temporal.PlainDate.compare(date, range.to) > 0;
       return false;
     }
@@ -140,7 +140,7 @@ export class ScDateInput
       this.value.set(date);
       return;
     }
-    const part = this.part();
+    const part = this.rangeDay();
     if (!part) {
       this.picker.value.set(date);
       return;

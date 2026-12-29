@@ -17,9 +17,9 @@ import {
       <div scField class="w-80 max-w-full">
         <label scLabel>Stay</label>
         <div scDateRangeInput #stayInput="scDateRangeInput" [(value)]="stay">
-          <div scDateInput part="start" aria-label="Check-in"></div>
+          <div scDateInput rangeDay="start" aria-label="Check-in"></div>
           <span aria-hidden="true" class="text-muted-foreground">–</span>
-          <div scDateInput part="end" aria-label="Check-out"></div>
+          <div scDateInput rangeDay="end" aria-label="Check-out"></div>
         </div>
       </div>
       <button scButton variant="outline" (click)="stayInput.clear()">

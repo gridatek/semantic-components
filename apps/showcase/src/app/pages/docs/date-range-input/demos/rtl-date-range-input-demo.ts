@@ -17,9 +17,9 @@ import {
       <div scField class="w-full max-w-80">
         <label scLabel>الإقامة</label>
         <div scDateRangeInput [(value)]="stay">
-          <div scDateInput part="start" aria-label="الوصول"></div>
+          <div scDateInput rangeDay="start" aria-label="الوصول"></div>
           <span aria-hidden="true" class="text-muted-foreground">–</span>
-          <div scDateInput part="end" aria-label="المغادرة"></div>
+          <div scDateInput rangeDay="end" aria-label="المغادرة"></div>
         </div>
       </div>
     </div>

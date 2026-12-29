@@ -260,7 +260,7 @@ function defaults(): Set<string> {
                     <div scNativeSelectContainer class="w-full">
                       <select
                         scNativeSelect
-                        size="sm"
+                        controlSize="sm"
                         [attr.aria-label]="t.roleOf + person.name"
                         [value]="roleOf()[person.id]"
                         (change)="setRole(person.id, $any($event.target).value)"

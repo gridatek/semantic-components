@@ -22,7 +22,7 @@ import { SC_FIELD } from '../field';
     '[attr.aria-invalid]': 'ariaInvalid()',
     '[attr.aria-describedby]': 'ariaDescribedBy()',
     '[attr.disabled]': 'disabled() || null',
-    '[attr.data-size]': 'size()',
+    '[attr.data-size]': 'controlSize()',
     '[class]': 'class()',
   },
 })
@@ -35,7 +35,7 @@ export class ScNativeSelect {
   readonly classInput = input<string>('', { alias: 'class' });
   readonly ariaDescribedByInput = input('', { alias: 'aria-describedby' });
   /** Its height: `default`, or `sm` (smaller). */
-  readonly size = input<'default' | 'sm'>('default');
+  readonly controlSize = input<'default' | 'sm'>('default');
   // Bound automatically by the Field directive (FormUiControl contract).
   readonly invalid = input<boolean>(false);
   readonly touched = input<boolean>(false);

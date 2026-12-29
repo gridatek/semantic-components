@@ -22,9 +22,9 @@ import {
     <div scField class="w-full max-w-80">
       <label scLabel>Stay</label>
       <div scDateRangeInput [(value)]="stay">
-        <div scDateInput part="start" aria-label="Check-in"></div>
+        <div scDateInput rangeDay="start" aria-label="Check-in"></div>
         <span aria-hidden="true" class="text-muted-foreground">–</span>
-        <div scDateInput part="end" aria-label="Check-out"></div>
+        <div scDateInput rangeDay="end" aria-label="Check-out"></div>
       </div>
       <p scFieldDescription>Check-in, then check-out.</p>
     </div>

@@ -58,10 +58,10 @@ import { RtlDateRangeInputDemoContainer } from './demos/rtl-date-range-input-dem
         <p>
           The box is the range; inside it, your two
           <code scTypeset>scDateInput</code>s —
-          <code scTypeset>part="start"</code> and
-          <code scTypeset>part="end"</code>, each named by you — and what goes
-          between them. The ends lose their own box: the range draws one round
-          both.
+          <code scTypeset>rangeDay="start"</code> and
+          <code scTypeset>rangeDay="end"</code>, each named by you — and what
+          goes between them. The ends lose their own box: the range draws one
+          round both.
         </p>
         <app-anatomy [imports]="anatomy.imports" [markup]="anatomy.markup" />
       </section>
@@ -135,9 +135,9 @@ export default class DateRangeInputPage {
       "import { ScDateInput, ScDateRangeInput } from '@semantic-components/ui';",
     markup: [
       '<div scDateRangeInput [formField]="form.stay">',
-      '  <div scDateInput part="start" aria-label="Check-in"></div>',
+      '  <div scDateInput rangeDay="start" aria-label="Check-in"></div>',
       '  <span aria-hidden="true">–</span>',
-      '  <div scDateInput part="end" aria-label="Check-out"></div>',
+      '  <div scDateInput rangeDay="end" aria-label="Check-out"></div>',
       '</div>',
     ].join('\n'),
   };
@@ -151,9 +151,9 @@ export default class DateRangeInputPage {
     },
     {
       name: 'ScDateInput',
-      selector: 'div[scDateInput][part]',
+      selector: 'div[scDateInput][rangeDay]',
       description:
-        "An end: part='start' or 'end', named by you; its box dropped in the range's.",
+        "An end: rangeDay='start' or 'end', named by you; its box dropped in the range's.",
     },
   ];
 

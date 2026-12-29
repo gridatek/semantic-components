@@ -33,11 +33,11 @@ import {
   template: \`
     <div scFieldGroup class="w-full max-w-40">
       <div scField orientation="horizontal">
-        <input scSwitch size="sm" />
+        <input scSwitch controlSize="sm" />
         <label scLabel>Small</label>
       </div>
       <div scField orientation="horizontal">
-        <input scSwitch size="default" />
+        <input scSwitch controlSize="default" />
         <label scLabel>Default</label>
       </div>
     </div>

@@ -13,9 +13,9 @@ A switch: a native checkbox with `role="switch"` that draws itself (`appearance-
 
 ## Parts
 
-| Part       | Selector          | What it does                                                                                                             |
-| ---------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `ScSwitch` | `input[scSwitch]` | The native input, drawn: `checked` (model, or `[formField]`), `size` (`default`, `sm`), `disabled`; invalid once touched |
+| Part       | Selector          | What it does                                                                                                                    |
+| ---------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `ScSwitch` | `input[scSwitch]` | The native input, drawn: `checked` (model, or `[formField]`), `controlSize` (`default`, `sm`), `disabled`; invalid once touched |
 
 ## Accessibility
 

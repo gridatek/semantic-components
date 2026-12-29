@@ -19,7 +19,9 @@ export class ScNativeSelectContainer {
 
   readonly classInput = input<string>('', { alias: 'class' });
 
-  private readonly size = computed(() => this.select()?.size() ?? 'default');
+  private readonly size = computed(
+    () => this.select()?.controlSize() ?? 'default',
+  );
 
   private readonly class = computed(() =>
     cn(
