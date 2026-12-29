@@ -76,9 +76,11 @@ import { RtlMessagePatternDemoContainer } from './demos/rtl-message-pattern-demo
       <section class="space-y-4">
         <h2 scTypeset appToc>Markdown</h2>
         <p>
-          The reply streams as markdown. The library has no Markdown renderer
-          yet: here the reply is written out, its code in a
+          The reply is
+          <a scLink routerLink="/docs/components/markdown">Markdown</a>, its
+          code in a
           <a scLink routerLink="/docs/components/code-block">Code Block</a>.
+          While it streams, add <code scTypeset>streaming</code>.
         </p>
       </section>
 

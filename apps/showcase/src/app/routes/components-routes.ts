@@ -567,6 +567,11 @@ export const componentsRoutes: Route[] = [
         loadComponent: () => import('../pages/docs/trace/trace-page'),
       },
       {
+        path: 'markdown',
+        title: 'Markdown - Semantic Components',
+        loadComponent: () => import('../pages/docs/markdown/markdown-page'),
+      },
+      {
         path: 'marker',
         title: 'Marker - Semantic Components',
         loadComponent: () => import('../pages/docs/marker/marker-page'),

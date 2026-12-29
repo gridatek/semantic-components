@@ -217,6 +217,12 @@ import { ScCarousel, ScCarouselItem } from '@semantic-components/ui/carousel';`;
       needs: ['@angular/localize'],
     },
     {
+      path: 'markdown',
+      holds: 'Markdown',
+      link: '/docs/components/markdown',
+      needs: ['marked', 'shiki'],
+    },
+    {
       path: 'pdf-viewer',
       holds: 'PDF Viewer',
       needs: ['pdfjs-dist'],

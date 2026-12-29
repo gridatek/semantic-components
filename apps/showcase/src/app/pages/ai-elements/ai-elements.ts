@@ -70,8 +70,10 @@ import { ChatUsageDemo } from '../docs/ai-elements/chat/demos/chat-usage-demo';
         A thread built with the
         <a scLink routerLink="/docs/components/message-scroller"
           >Message Scroller</a
-        >, the <a scLink routerLink="/docs/components/message">Message</a> and
-        the <a scLink routerLink="/docs/components/trace">Trace</a>. Press send.
+        >, the <a scLink routerLink="/docs/components/message">Message</a>, the
+        <a scLink routerLink="/docs/components/trace">Trace</a> and
+        <a scLink routerLink="/docs/components/markdown">Markdown</a>. Press
+        send.
       </p>
     </section>
 

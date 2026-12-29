@@ -18,8 +18,7 @@ import { ChatUsageDemo } from './chat-usage-demo';
   encapsulation: ViewEncapsulation.None,
 })
 export class ChatUsageDemoContainer {
-  private readonly code = `import { NgTemplateOutlet } from '@angular/common';
-import {
+  private readonly code = `import {
   Component,
   DestroyRef,
   ViewEncapsulation,
@@ -75,6 +74,7 @@ import {
   ScCodeBlock,
   ScCodeBlockContent,
 } from '@semantic-components/ui/code-block';
+import { ScMarkdown } from '@semantic-components/ui/markdown';
 import {
   SiArrowDownIcon,
   SiArrowUpIcon,
@@ -89,27 +89,14 @@ import {
   SiTerminalIcon,
 } from '@semantic-icons/lucide-icons';
 
-/** A run of text: plain, inline code or bold. */
-interface Span {
-  readonly text: string;
-  readonly code?: boolean;
-  readonly strong?: boolean;
-}
-
-/** A block of a reply: a paragraph, a list item, or a code block. */
-interface Block {
-  readonly kind: 'p' | 'li' | 'code';
-  readonly spans: readonly Span[];
-}
-
-/** One scripted turn: the question, then the agent's thinking, command and reply. */
+/** One scripted turn: the question, then the agent's thinking, command and reply (Markdown). */
 interface Turn {
   readonly question: string;
   readonly reasoning?: string;
   readonly command: string;
   readonly output: string;
   readonly runTime: number;
-  readonly reply: readonly Block[];
+  readonly reply: string;
 }
 
 interface UserMessage {
@@ -126,20 +113,10 @@ interface AgentMessage {
     readonly command: string;
     readonly output?: string;
   };
-  readonly reply: readonly Block[];
+  readonly reply: string;
 }
 
 type ChatMessage = UserMessage | AgentMessage;
-
-const p = (...spans: Span[]): Block => ({ kind: 'p', spans });
-const li = (...spans: Span[]): Block => ({ kind: 'li', spans });
-const code = (text: string): Block => ({
-  kind: 'code',
-  spans: [{ text }],
-});
-const c = (text: string): Span => ({ text, code: true });
-const b = (text: string): Span => ({ text, strong: true });
-const t = (text: string): Span => ({ text });
 
 const TURNS: readonly Turn[] = [
   {
@@ -149,29 +126,16 @@ const TURNS: readonly Turn[] = [
     command: 'rg -l ThemeProvider app',
     output: 'app/layout.tsx',
     runTime: 800,
-    reply: [
-      p(
-        t('next-themes is already set up in '),
-        c('app/layout.tsx'),
-        t(', so the toggle only has to call '),
-        c('setTheme'),
-        t('.'),
-      ),
-      p(b('Changes')),
-      li(
-        t('Added '),
-        c('components/mode-toggle.tsx'),
-        t(' with a Light and Dark option.'),
-      ),
-      li(
-        t('Put '),
-        c('<ModeToggle />'),
-        t(' next to the Appearance heading in '),
-        c('app/settings/page.tsx'),
-        t('.'),
-      ),
-      code('const { setTheme } = useTheme()'),
-    ],
+    reply: \`next-themes is already set up in \\\`app/layout.tsx\\\`, so the toggle only has to call \\\`setTheme\\\`.
+
+**Changes**
+
+- Added \\\`components/mode-toggle.tsx\\\` with a Light and Dark option.
+- Put \\\`<ModeToggle />\\\` next to the Appearance heading in \\\`app/settings/page.tsx\\\`.
+
+\\\`\\\`\\\`ts
+const { setTheme } = useTheme()
+\\\`\\\`\\\`\`,
   },
   {
     question: 'Make it follow the system setting by default.',
@@ -180,27 +144,13 @@ const TURNS: readonly Turn[] = [
     command: 'rg -n defaultTheme app/layout.tsx',
     output: '12:  <ThemeProvider attribute="class" defaultTheme="light">',
     runTime: 800,
-    reply: [
-      p(
-        t('It was set to '),
-        c('light'),
-        t('. I updated the '),
-        c('ThemeProvider'),
-        t(' in '),
-        c('app/layout.tsx'),
-        t(':'),
-      ),
-      code(
-        '<ThemeProvider attribute="class" defaultTheme="system" enableSystem>',
-      ),
-      p(
-        t(
-          'New visitors now get the theme from their OS. The toggle also has a ',
-        ),
-        b('System'),
-        t(' option, so anyone who picked Light or Dark can switch back.'),
-      ),
-    ],
+    reply: \`It was set to \\\`light\\\`. I updated the \\\`ThemeProvider\\\` in \\\`app/layout.tsx\\\`:
+
+\\\`\\\`\\\`html
+<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+\\\`\\\`\\\`
+
+New visitors now get the theme from their OS. The toggle also has a **System** option, so anyone who picked Light or Dark can switch back.\`,
   },
   {
     question: 'Run the build before I ship it.',
@@ -208,53 +158,16 @@ const TURNS: readonly Turn[] = [
     output:
       '▲ Next.js 16.0.0\\n\\n✓ Compiled successfully in 4.2s\\n✓ Linting and checking validity of types\\n✓ Generating static pages (12/12)',
     runTime: 1600,
-    reply: [
-      p(t('The build passes, so it is ready to ship.')),
-      li(t('Compiled in '), b('4.2s'), t('.')),
-      li(t('No lint or type errors.')),
-      li(t('Generated all '), b('12'), t(' static pages.')),
-    ],
+    reply: \`The build passes, so it is ready to ship.
+
+- Compiled in **4.2s**.
+- No lint or type errors.
+- Generated all **12** static pages.\`,
   },
 ];
 
-const FALLBACK: readonly Block[] = [
-  p(t('This demo only knows the scripted turns. Press reset to start over.')),
-];
-
-/** The first \`count\` words of a reply; a code block comes whole once reached. */
-function cut(blocks: readonly Block[], count: number): Block[] {
-  const out: Block[] = [];
-  let left = count;
-  for (const block of blocks) {
-    if (left <= 0) break;
-    if (block.kind === 'code') {
-      out.push(block);
-      left -= 1;
-      continue;
-    }
-    const spans: Span[] = [];
-    for (const span of block.spans) {
-      if (left <= 0) break;
-      const words = span.text.split(/(?<= )/);
-      spans.push({ ...span, text: words.slice(0, left).join('') });
-      left -= words.length;
-    }
-    out.push({ ...block, spans });
-  }
-  return out;
-}
-
-/** How many words \`cut\` counts in a reply. */
-function size(blocks: readonly Block[]): number {
-  return blocks.reduce(
-    (n, block) =>
-      n +
-      (block.kind === 'code'
-        ? 1
-        : block.spans.reduce((m, s) => m + s.text.split(/(?<= )/).length, 0)),
-    0,
-  );
-}
+const FALLBACK =
+  'This demo only knows the scripted turns. Press reset to start over.';
 
 /** A reasoning row: open while it thinks, closed when done — your click wins. */
 @Component({
@@ -312,7 +225,6 @@ export class ChatReasoningRow {
   selector: 'app-chat-usage-demo',
   imports: [
     ChatReasoningRow,
-    NgTemplateOutlet,
     FormField,
     FormRoot,
     ScBubble,
@@ -331,6 +243,7 @@ export class ChatReasoningRow {
     ScInputGroup,
     ScInputGroupAddon,
     ScInputGroupButton,
+    ScMarkdown,
     ScMenu,
     ScMenuContent,
     ScMenuItem,
@@ -486,46 +399,11 @@ export class ChatReasoningRow {
                               }
                             </div>
                           }
-                          @if (message.reply.length) {
-                            <div class="flex flex-col gap-3">
-                              @for (block of message.reply; track $index) {
-                                @switch (block.kind) {
-                                  @case ('code') {
-                                    <div scCodeBlock size="sm">
-                                      <pre
-                                        scCodeBlockContent
-                                        wrap
-                                        language="tsx"
-                                        [code]="block.spans[0].text"
-                                      ></pre>
-                                    </div>
-                                  }
-                                  @case ('li') {
-                                    <p class="flex gap-2 ps-1">
-                                      <span aria-hidden="true">•</span>
-                                      <span>
-                                        <ng-container
-                                          [ngTemplateOutlet]="spans"
-                                          [ngTemplateOutletContext]="{
-                                            $implicit: block.spans,
-                                          }"
-                                        />
-                                      </span>
-                                    </p>
-                                  }
-                                  @default {
-                                    <p>
-                                      <ng-container
-                                        [ngTemplateOutlet]="spans"
-                                        [ngTemplateOutletContext]="{
-                                          $implicit: block.spans,
-                                        }"
-                                      />
-                                    </p>
-                                  }
-                                }
-                              }
-                            </div>
+                          @if (message.reply) {
+                            <div
+                              [scMarkdown]="message.reply"
+                              [streaming]="busy() && $last"
+                            ></div>
                           }
                         </div>
                       </div>
@@ -599,20 +477,6 @@ export class ChatReasoningRow {
         </div>
       </form>
     </div>
-
-    <ng-template #spans let-spans>
-      @for (span of spans; track $index) {
-        @if (span.code) {
-          <code class="bg-muted rounded px-1 py-0.5 font-mono text-[0.9em]">{{
-            span.text
-          }}</code>
-        } @else if (span.strong) {
-          <strong class="font-semibold">{{ span.text }}</strong>
-        } @else {
-          <span>{{ span.text }}</span>
-        }
-      }
-    </ng-template>
   \`,
   host: { class: 'block w-full' },
   encapsulation: ViewEncapsulation.None,
@@ -667,7 +531,7 @@ export class ChatUsageDemo {
 
     // Your own words, or the script ran out: the fallback reply.
     if (!turn || text !== turn.question) {
-      this.at(600, () => this.add({ id, role: 'assistant', reply: [] }));
+      this.at(600, () => this.add({ id, role: 'assistant', reply: '' }));
       this.streamReply(id, FALLBACK, 600, () => this.finish());
       return;
     }
@@ -678,7 +542,7 @@ export class ChatUsageDemo {
         id,
         role: 'assistant',
         reasoning: turn.reasoning ? { text: '', running: true } : undefined,
-        reply: [],
+        reply: '',
       }),
     );
     if (turn.reasoning) {
@@ -714,17 +578,18 @@ export class ChatUsageDemo {
   /** Writes the reply a word at a time from \`start\`, then calls \`done\`. */
   private streamReply(
     id: string,
-    reply: readonly Block[],
+    reply: string,
     start: number,
     done: () => void,
   ): void {
     let time = start;
-    for (let count = 1; count <= size(reply); count++) {
+    const words = reply.split(/(?<=\\s)/);
+    words.forEach((_, i) => {
       time += 25;
       this.at(time, () =>
-        this.update(id, () => ({ reply: cut(reply, count) })),
+        this.update(id, () => ({ reply: words.slice(0, i + 1).join('') })),
       );
-    }
+    });
     this.at(time, done);
   }
 

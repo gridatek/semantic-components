@@ -496,6 +496,14 @@
     "category": "Forms"
   },
   {
+    "name": "Markdown",
+    "path": "markdown",
+    "description": "Markdown as elements, set by Typeset — a model’s reply as it streams, half-written marks finished; its HTML is shown as text.",
+    "status": "Experimental",
+    "library": "ui",
+    "category": "Data Display"
+  },
+  {
     "name": "Marker",
     "path": "marker",
     "description": "Label a point in a list or feed: a date divider, an unread boundary, or a short inline note.",

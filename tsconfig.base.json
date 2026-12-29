@@ -38,6 +38,9 @@
         "./packages/ui/virtual-list/src/index.ts"
       ],
       "@semantic-components/ui/qr-code": ["./packages/ui/qr-code/src/index.ts"],
+      "@semantic-components/ui/markdown": [
+        "./packages/ui/markdown/src/index.ts"
+      ],
       "@semantic-components/ui/pdf-viewer": [
         "./packages/ui/pdf-viewer/src/index.ts"
       ],

@@ -460,7 +460,7 @@ A message's surface (`div[scBubble]`; restyled 2026-11-05): shadcn's Bubble. A s
 - **Reactions at the end by default**, `data-side` / `data-align` set, as shadcn's (ours were at the start).
 - **Links and buttons**: `scBubbleContent` on a `button` (`type="button"`) or an `a` for shadcn's `render`.
 - **The examples**: Variants, Alignment, Group, Links and buttons, Reactions, Show more (our Collapsible: the first paragraph, the rest in its panel, for shadcn's swapped text), Tooltip, Popover, RTL.
-- **Not** the Markdown example: no Markdown component; its point (ghost, full width) is in Variants.
+- **Not** the Markdown example: it is on the Markdown page (In a bubble).
 
 ## Questionnaire
 
@@ -489,6 +489,24 @@ An agent's steps (`div[scTrace]`; built 2026-10-29, restyled 2026-11-05): shadcn
 - **Each style's look**, as the `trace` key (`root`, `line`, `icon`, `collapsibleIcon`, `collapsibleTrigger`, `collapsiblePanelContent`), with our contrast fixes (a pending step dims its icon only) and the output at the lines' size.
 - **All the examples**; the Usage, Reasoning and Tool ones without the AI SDK: Usage a static turn, Reasoning and Tool replay their states on a timer (a Replay button), in a live region.
 - **Open state** through the Collapsible's `[(open)]`, "open while running, your click wins" as `choice() ?? running()`.
+
+## Markdown
+
+Markdown as elements (`div[scMarkdown]`, entry `ui/markdown`; built 2026-12-30): shadcn's Markdown, which wraps Streamdown (React only).
+
+| Library                                                                                                                                     | What to read                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| shadcn Markdown (`apps/v4/components/markdown.tsx`, examples `markdown-demo`, `message-markdown`, `bubble-markdown`, `code-block-markdown`) | Code blocks as Code Blocks, the copy button waiting for the closing fence; inline code; in a message, a bubble |
+| Streamdown (what shadcn's wraps)                                                                                                            | Half-written marks finished as the text streams                                                                |
+| marked (its `lexer`)                                                                                                                        | The parser: tokens only, never its HTML — Angular draws the elements                                           |
+
+**Taken:**
+
+- **The look from Typeset**, one for every rendered text, where shadcn uses Streamdown's own classes; its size and color are its place's.
+- **Marks finished while it streams** (`streaming`): bold from its first letter, a link once its address is whole, a table once its second row is.
+- **`complete`** for a code block of your own (shadcn's `useIsCodeFenceIncomplete`), written once in `scMarkdownCode`.
+- **Ours, stricter:** HTML is text; a link leads to a page, an email or a phone only; images are links until `images` — an image's address in a reply made by an attacker can carry the conversation away.
+- **Not** Streamdown's controls (download, fullscreen), Mermaid and math: heavy, and shadcn turns the controls off.
 
 ## Marker
 
@@ -530,7 +548,7 @@ A row of a conversation (`div[scMessage]`; restyled 2026-11-05): shadcn's Messag
 
 - **Each style's look** as the `message` key (`group`, `root`, `content`, `header`, `footer`); the avatar stays in its part. The footer's `justify-end` on your messages, which ours lacked.
 - **The examples**: Avatar, Group, Header and footer, Actions, Attachment (ours), Status (a Marker, from shadcn's accessibility notes), Pattern (Copy → Copied; feedback with `aria-pressed`), RTL.
-- **Not** Markdown (no Markdown component), nor the Pattern's local `MessageAction` (button + tooltip): actions are your `scButton`s, named in sr-only text.
+- **Not** Markdown (on the Markdown page; the AI Elements' Message uses it), nor the Pattern's local `MessageAction` (button + tooltip): actions are your `scButton`s, named in sr-only text.
 
 ## Message Scroller
 
