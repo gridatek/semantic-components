@@ -26,4 +26,29 @@ test.describe('Switch in its style', () => {
         .toEqual([]);
     }
   });
+
+  test('the thumb is centred: no part of a pixel left over for one side', async ({
+    page,
+  }) => {
+    await page.goto('/demos/switch/sizes-switch-demo');
+    const switches = page.locator('input[scSwitch]');
+    await expect(switches).toHaveCount(2);
+    for (const one of await switches.all()) {
+      // What the track leaves the thumb: under half a pixel, or the same
+      // whole pixels on each side.
+      await expect
+        .poll(() =>
+          one.evaluate((track) => {
+            const { height, borderTopWidth } = getComputedStyle(track);
+            const thumb = getComputedStyle(track, '::before').height;
+            const room =
+              parseFloat(height) -
+              2 * parseFloat(borderTopWidth) -
+              parseFloat(thumb);
+            return room % 2;
+          }),
+        )
+        .toBeLessThan(0.5);
+    }
+  });
 });
