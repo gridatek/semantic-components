@@ -95,6 +95,19 @@ test('a page picked in the mobile menu: the menu closes at once, then the page c
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Charts');
 });
 
+test('on a phone, a button in the bar opens the search', async ({ page }) => {
+  await starsAnswered(page);
+  await page.setViewportSize({ width: 360, height: 700 });
+  await page.goto('/');
+  await page
+    .getByRole('banner')
+    .getByRole('button', { name: 'Search', exact: true })
+    .click();
+  await expect(
+    page.getByRole('combobox', { name: 'Search the docs' }),
+  ).toBeFocused();
+});
+
 for (const style of STYLES) {
   test(`${style}: the header on one line at every width`, async ({
     page,

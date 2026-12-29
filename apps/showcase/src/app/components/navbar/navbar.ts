@@ -9,6 +9,9 @@ import {
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import {
   ScButton,
+  ScCollapsible,
+  ScCollapsiblePanel,
+  ScCollapsibleTrigger,
   ScHeader,
   ScHeaderMobileMenu,
   ScHeaderMobileMenuToggle,
@@ -47,6 +50,9 @@ import { ThemeMenu } from '../theme-menu/theme-menu';
   imports: [
     PageName,
     ScButton,
+    ScCollapsible,
+    ScCollapsiblePanel,
+    ScCollapsibleTrigger,
     RouterLink,
     RouterLinkActive,
     ScHeader,
@@ -244,8 +250,8 @@ import { ThemeMenu } from '../theme-menu/theme-menu';
 
       <!-- Mobile Menu -->
       <ng-template scHeaderMobileMenu>
-        <!-- The site's pages, then the docs' (the sidebar's groups): a long
-             menu, scrolling inside. -->
+        <!-- The site's pages, then the docs' (the sidebar's groups), each
+             group closed: some 180 links. Opened, it scrolls inside. -->
         <nav aria-label="Main" class="flex flex-col gap-1">
           <a
             scNavigationMenuLink
@@ -312,31 +318,39 @@ import { ThemeMenu } from '../theme-menu/theme-menu';
             Customize
           </a>
           @for (group of docsGroups(); track group.label) {
-            <div
-              [id]="'mobile-menu-group-' + $index"
-              class="text-muted-foreground px-2 pt-5 pb-1 text-xs font-medium"
-            >
-              {{ group.label }}
+            <div scCollapsible [class.mt-3]="$first">
+              <button
+                scButton
+                variant="ghost"
+                scCollapsibleTrigger
+                [id]="'mobile-menu-group-' + $index"
+                class="text-muted-foreground w-full justify-between px-2 [&[aria-expanded=true]>svg]:rotate-180"
+              >
+                {{ group.label }}
+                <svg siChevronDownIcon class="transition-transform"></svg>
+              </button>
+              <div scCollapsiblePanel hiddenUntilFound>
+                <ul
+                  [attr.aria-labelledby]="'mobile-menu-group-' + $index"
+                  class="flex flex-col gap-1 ps-2"
+                >
+                  @for (page of group.pages; track page.path) {
+                    <li>
+                      <a
+                        scNavigationMenuLink
+                        [routerLink]="page.path"
+                        routerLinkActive
+                        [routerLinkActiveOptions]="{ exact: true }"
+                        #pageRla="routerLinkActive"
+                        [active]="pageRla.isActive"
+                      >
+                        <span app-page-name [name]="page.name"></span>
+                      </a>
+                    </li>
+                  }
+                </ul>
+              </div>
             </div>
-            <ul
-              [attr.aria-labelledby]="'mobile-menu-group-' + $index"
-              class="flex flex-col gap-1"
-            >
-              @for (page of group.pages; track page.path) {
-                <li>
-                  <a
-                    scNavigationMenuLink
-                    [routerLink]="page.path"
-                    routerLinkActive
-                    [routerLinkActiveOptions]="{ exact: true }"
-                    #pageRla="routerLinkActive"
-                    [active]="pageRla.isActive"
-                  >
-                    <span app-page-name [name]="page.name"></span>
-                  </a>
-                </li>
-              }
-            </ul>
           }
         </nav>
       </ng-template>
@@ -384,16 +398,13 @@ export default class Navbar {
     ? 'max-lg:hidden'
     : '';
   /**
-   * Search: the box from the width where it fits, else an icon button (from
-   * md: below it, the bar has no search) — measured 2026-11-19: the box from
-   * 1024px, from 1280px in sera.
+   * Search: the box from the width where it fits, else an icon button, on a
+   * phone too — measured 2026-11-19: the box from 1024px, from 1280px in sera.
    */
   private readonly searchBoxClass =
     this.style === 'sera' ? 'hidden w-64 xl:flex' : 'hidden w-64 lg:flex';
   private readonly searchIconClass =
-    this.style === 'sera'
-      ? 'hidden md:inline-flex xl:hidden'
-      : 'hidden md:inline-flex lg:hidden';
+    this.style === 'sera' ? 'xl:hidden' : 'lg:hidden';
 
   private readonly componentsService = inject(ComponentsService);
   private readonly featuredComponents = computed(() =>
