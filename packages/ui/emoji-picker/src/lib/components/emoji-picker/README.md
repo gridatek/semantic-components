@@ -15,7 +15,7 @@ You write the markup and every piece of text — placeholders, labels, empty and
 
 ```html
 <div scEmojiPicker (emojiSelect)="pick($event)">
-  <div scEmojiPickerSearchField>
+  <div scEmojiPickerInputGroup>
     <svg siSearchIcon></svg>
     <input scEmojiPickerSearch placeholder="Search…" aria-label="Search emojis" />
   </div>
@@ -45,7 +45,7 @@ In a popover, put it in a `scPopover` (with `p-0`) opened by your `scButton`: th
 | Part                          | Selector                                         | Does                                                                                                                                                                                                                                                                         |
 | ----------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ScEmojiPicker`               | `div[scEmojiPicker]`                             | The picker (`exportAs: 'scEmojiPicker'`). Arrow keys / Enter while focus is in the search field or the list.                                                                                                                                                                 |
-| `ScEmojiPickerSearchField`    | `div[scEmojiPickerSearchField]`                  | The search row: your icon, then the field.                                                                                                                                                                                                                                   |
+| `ScEmojiPickerInputGroup`     | `div[scEmojiPickerInputGroup]`                   | The search row: your icon, then the field.                                                                                                                                                                                                                                   |
 | `ScEmojiPickerSearch`         | `input[scEmojiPickerSearch]`                     | Filters as you type (by name, then keywords); the first result becomes active.                                                                                                                                                                                               |
 | `ScEmojiPickerViewport`       | `div[scEmojiPickerViewport]`                     | The scrolling frame (focusable: the arrows work from it too).                                                                                                                                                                                                                |
 | `ScEmojiPickerList`           | `div[scEmojiPickerList]`                         | The grid (`role="grid"`): draws the emojis — only the rows in view (`role="row"`, `gridcell` buttons named by their labels, `data-active` on the active one) — under their categories, whose headers stick (`[sticky]="false"` on the picker: not). Give it an `aria-label`. |

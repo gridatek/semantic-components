@@ -231,7 +231,7 @@ export default class EmojiPickerPage {
   private readonly anatomy = {
     imports: [
       'import {',
-      '  ScEmojiPicker, ScEmojiPickerSearchField, ScEmojiPickerSearch,',
+      '  ScEmojiPicker, ScEmojiPickerInputGroup, ScEmojiPickerSearch,',
       '  ScEmojiPickerViewport, ScEmojiPickerLoading, ScEmojiPickerEmpty,',
       '  ScEmojiPickerError, ScEmojiPickerAnnouncer, ScEmojiPickerList,',
       '  ScEmojiPickerFooter, ScEmojiPickerPreview, ScEmojiPickerSkinTone,',
@@ -239,7 +239,7 @@ export default class EmojiPickerPage {
     ].join('\n'),
     markup: [
       '<div scEmojiPicker>',
-      '  <div scEmojiPickerSearchField>',
+      '  <div scEmojiPickerInputGroup>',
       '    <input scEmojiPickerSearch aria-label="…" />',
       '  </div>',
       '  <div scEmojiPickerViewport>',
@@ -340,8 +340,8 @@ export default class EmojiPickerPage {
         'The picker (#picker="scEmojiPicker"): categories() for a toolbar, skinToneNames(), activeEmoji(), loading(), failed(), empty(), search(); focus(), scrollToCategory(i), nextSkinTone().',
     },
     {
-      name: 'ScEmojiPickerSearchField',
-      selector: 'div[scEmojiPickerSearchField]',
+      name: 'ScEmojiPickerInputGroup',
+      selector: 'div[scEmojiPickerInputGroup]',
       description: 'The search row: your icon, then the field.',
     },
     {

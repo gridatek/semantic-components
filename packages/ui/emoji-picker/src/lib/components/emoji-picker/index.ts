@@ -15,7 +15,7 @@ export { ScEmojiPickerList } from './emoji-picker-list';
 export { ScEmojiPickerLoading } from './emoji-picker-loading';
 export { ScEmojiPickerPreview } from './emoji-picker-preview';
 export { ScEmojiPickerSearch } from './emoji-picker-search';
-export { ScEmojiPickerSearchField } from './emoji-picker-search-field';
+export { ScEmojiPickerInputGroup } from './emoji-picker-input-group';
 export { ScEmojiPickerSkinTone } from './emoji-picker-skin-tone';
 export { ScEmojiPickerState } from './emoji-picker-state';
 export type {

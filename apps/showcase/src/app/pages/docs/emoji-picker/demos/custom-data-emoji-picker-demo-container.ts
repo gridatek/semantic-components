@@ -28,10 +28,10 @@ import {
   ScEmojiPickerAnnouncer,
   ScEmojiPickerEmpty,
   ScEmojiPickerFooter,
+  ScEmojiPickerInputGroup,
   ScEmojiPickerList,
   ScEmojiPickerPreview,
   ScEmojiPickerSearch,
-  ScEmojiPickerSearchField,
   ScEmojiPickerViewport,
 } from '@semantic-components/ui/emoji-picker';
 import { SiSearchIcon } from '@semantic-icons/lucide-icons';
@@ -91,7 +91,7 @@ const DATA: ScEmojiData = {
   imports: [
     ScFrame,
     ScEmojiPicker,
-    ScEmojiPickerSearchField,
+    ScEmojiPickerInputGroup,
     ScEmojiPickerSearch,
     ScEmojiPickerViewport,
     ScEmojiPickerEmpty,
@@ -110,7 +110,7 @@ const DATA: ScEmojiData = {
       [data]="data"
       (emojiSelect)="selected.set($event)"
     >
-      <div scEmojiPickerSearchField>
+      <div scEmojiPickerInputGroup>
         <svg siSearchIcon></svg>
         <input
           scEmojiPickerSearch
