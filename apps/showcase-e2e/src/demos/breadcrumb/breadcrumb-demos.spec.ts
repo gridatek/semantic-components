@@ -79,7 +79,11 @@ test('Custom Separator: your icon between the steps', async ({ page }) => {
 
 test('Dropdown: a crumb opens a menu', async ({ page }) => {
   await page.goto(demo('dropdown'));
-  await page.getByRole('button', { name: 'Components' }).click();
+  // Its icon is written bare: the item sizes it, as the separators'.
+  const crumb = page.getByRole('button', { name: 'Components' });
+  await expect(crumb.locator('svg')).not.toHaveClass(/\bsize-/);
+  await expect(crumb.locator('svg')).toHaveCSS('width', '14px');
+  await crumb.click();
   await expect(page.getByRole('menuitem', { name: 'Themes' })).toBeVisible();
 });
 

@@ -11,6 +11,10 @@ export class ScItemActions {
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly class = computed(() =>
-    cn('gap-2 flex items-center', this.classInput()),
+    cn(
+      'gap-2 flex items-center',
+      "[&>svg:not([class*='size-'])]:size-4",
+      this.classInput(),
+    ),
   );
 }

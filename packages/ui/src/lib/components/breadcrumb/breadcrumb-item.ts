@@ -14,6 +14,11 @@ export class ScBreadcrumbItem {
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly class = computed(() =>
-    cn(this.styles.item, this.classInput()),
+    cn(
+      this.styles.item,
+      // A bare icon, as the separators'. :where: the ellipsis's own size wins.
+      "[&_:where(svg:not([class*='size-']))]:size-3.5",
+      this.classInput(),
+    ),
   );
 }

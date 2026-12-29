@@ -33,7 +33,7 @@ import {
           <p scItemDescription>Learn how to get started with our components.</p>
         </div>
         <div scItemActions>
-          <svg siChevronRightIcon class="size-4"></svg>
+          <svg siChevronRightIcon></svg>
         </div>
       </a>
       <a
@@ -50,7 +50,7 @@ import {
           <p scItemDescription>Opens in a new tab with security attributes.</p>
         </div>
         <div scItemActions>
-          <svg siExternalLinkIcon class="size-4"></svg>
+          <svg siExternalLinkIcon></svg>
         </div>
       </a>
     </div>

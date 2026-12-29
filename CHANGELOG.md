@@ -4,6 +4,10 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Changed
+
+- Item and Breadcrumb: an icon written without a size gets one — 20px in an item's media, 16px in its actions or at its end, 14px in a breadcrumb item.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added

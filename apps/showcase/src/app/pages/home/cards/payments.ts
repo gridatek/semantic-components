@@ -118,10 +118,7 @@ import {
                   Adjust how much you can send from your balance.
                 </p>
               </div>
-              <svg
-                siChevronRightIcon
-                class="text-muted-foreground size-4 shrink-0"
-              ></svg>
+              <svg siChevronRightIcon class="text-muted-foreground"></svg>
             </a>
           </div>
           <div role="listitem" class="w-full">
@@ -138,10 +135,7 @@ import {
                   Set up a transfer to send at a later date.
                 </p>
               </div>
-              <svg
-                siChevronRightIcon
-                class="text-muted-foreground size-4 shrink-0"
-              ></svg>
+              <svg siChevronRightIcon class="text-muted-foreground"></svg>
             </a>
           </div>
           <div role="listitem" class="w-full">
@@ -156,10 +150,7 @@ import {
                 <div scItemTitle>Recurring card payments</div>
                 <p scItemDescription>Manage your repeated card transactions.</p>
               </div>
-              <svg
-                siChevronRightIcon
-                class="text-muted-foreground size-4 shrink-0"
-              ></svg>
+              <svg siChevronRightIcon class="text-muted-foreground"></svg>
             </a>
           </div>
         </div>

@@ -98,7 +98,7 @@ import {
               Archive account and remove catalog
             </p>
           </div>
-          <svg siArrowRightIcon class="size-4"></svg>
+          <svg siArrowRightIcon></svg>
         </a>
       </div>
     </div>

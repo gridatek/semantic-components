@@ -26,6 +26,8 @@ export class ScItem {
   private readonly class = computed(() =>
     cn(
       this.styles.root({ variant: this.variant(), size: this.size() }),
+      // A bare icon at its end (a chevron), sized.
+      "[&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4",
       '[button]:cursor-pointer [button]:text-start [button]:transition-colors [button]:hover:bg-muted',
       this.classInput(),
     ),

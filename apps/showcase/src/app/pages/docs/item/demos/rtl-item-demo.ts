@@ -48,12 +48,12 @@ import {
         </div>
       </div>
       <a scItem variant="outline" size="sm" routerLink="." fragment="rtl">
-        <div scItemMedia><svg siBadgeCheckIcon class="size-5"></svg></div>
+        <div scItemMedia><svg siBadgeCheckIcon></svg></div>
         <div scItemBody>
           <div scItemTitle>تم التحقق من ملفك الشخصي.</div>
         </div>
         <div scItemActions>
-          <svg siChevronLeftIcon class="size-4"></svg>
+          <svg siChevronLeftIcon></svg>
         </div>
       </a>
     </div>
