@@ -7,3 +7,4 @@ export * from './calendar-next';
 export * from './calendar-footer';
 export * from './calendar-today';
 export * from './calendar-clear';
+export type { ScCalendarSystem } from './calendar-system';

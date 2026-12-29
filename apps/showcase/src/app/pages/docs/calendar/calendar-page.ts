@@ -16,10 +16,12 @@ import { LocaleCalendarDemoContainer } from './demos/locale-calendar-demo-contai
 import { MonthsYearsCalendarDemoContainer } from './demos/months-years-calendar-demo-container';
 import { MultipleCalendarDemoContainer } from './demos/multiple-calendar-demo-container';
 import { OutsideCalendarDemoContainer } from './demos/outside-calendar-demo-container';
+import { PersianCalendarDemoContainer } from './demos/persian-calendar-demo-container';
 import { PresetsCalendarDemoContainer } from './demos/presets-calendar-demo-container';
 import { RangeCalendarDemoContainer } from './demos/range-calendar-demo-container';
 import { RtlCalendarDemoContainer } from './demos/rtl-calendar-demo-container';
 import { SingleCalendarDemoContainer } from './demos/single-calendar-demo-container';
+import { SystemsCalendarDemoContainer } from './demos/systems-calendar-demo-container';
 import { TimeCalendarDemoContainer } from './demos/time-calendar-demo-container';
 import { WeekNumbersCalendarDemoContainer } from './demos/week-numbers-calendar-demo-container';
 
@@ -44,6 +46,8 @@ import { WeekNumbersCalendarDemoContainer } from './demos/week-numbers-calendar-
     TimeCalendarDemoContainer,
     WeekNumbersCalendarDemoContainer,
     LocaleCalendarDemoContainer,
+    SystemsCalendarDemoContainer,
+    PersianCalendarDemoContainer,
     OutsideCalendarDemoContainer,
     FormCalendarDemoContainer,
     RtlCalendarDemoContainer,
@@ -105,6 +109,18 @@ import { WeekNumbersCalendarDemoContainer } from './demos/week-numbers-calendar-
         </ul>
       </section>
 
+      <section class="space-y-4">
+        <h2 scTypeset appToc>Other calendars</h2>
+        <p>
+          The months and years are those of the locale&apos;s calendar: Persian
+          in <code scTypeset>fa</code>, Buddhist in <code scTypeset>th</code>,
+          the Gregorian in most. <code scTypeset>calendarSystem</code> names
+          another, such as <code scTypeset>islamic-umalqura</code> for the Hijri
+          calendar. The value stays an ISO date: the same day, whatever the
+          calendar.
+        </p>
+      </section>
+
       <section class="space-y-8">
         <h2 scTypeset appToc>Examples</h2>
         <app-basic-calendar-demo-container />
@@ -120,6 +136,8 @@ import { WeekNumbersCalendarDemoContainer } from './demos/week-numbers-calendar-
         <app-time-calendar-demo-container />
         <app-week-numbers-calendar-demo-container />
         <app-locale-calendar-demo-container />
+        <app-systems-calendar-demo-container />
+        <app-persian-calendar-demo-container />
         <app-outside-calendar-demo-container />
         <app-form-calendar-demo-container />
         <app-rtl-calendar-demo-container />
@@ -166,7 +184,7 @@ export default class CalendarPage {
       name: 'ScCalendar',
       selector: 'div[scCalendar]',
       description:
-        "[(value)], mode ('single', 'multiple', 'range'), minDate, maxDate, unavailable, firstDayOfWeek, numberOfMonths, showOutsideDays, fixedWeeks, showWeekNumbers, weekdayFormat ('short', 'long', 'narrow': the day names — short by default, narrow where a language's short names are whole words; long falls back to short where a name doesn't fit its column), startView (the view it opens on while empty; with a value, its days); a [formField]. Its cells from the preset's --cell-size and --cell-radius.",
+        "[(value)], mode ('single', 'multiple', 'range'), minDate, maxDate, unavailable, firstDayOfWeek, calendarSystem (whose months and years: 'islamic-umalqura', 'persian'…; the locale's by default), numberOfMonths, showOutsideDays, fixedWeeks, showWeekNumbers, weekdayFormat ('short', 'long', 'narrow': the day names — short by default, narrow where a language's short names are whole words; long falls back to short where a name doesn't fit its column), startView (the view it opens on while empty; with a value, its days); a [formField]. Its cells from the preset's --cell-size and --cell-radius.",
     },
     {
       name: 'ScCalendarHeader, ScCalendarHeading',

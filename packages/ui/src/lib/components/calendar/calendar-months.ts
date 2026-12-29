@@ -6,7 +6,6 @@ import {
   inject,
 } from '@angular/core';
 import { cn } from 'cn';
-import { injectDisplayLocale } from '../../utils';
 import { ScCalendar } from './calendar';
 
 /**
@@ -24,7 +23,7 @@ import { ScCalendar } from './calendar';
       <div
         role="grid"
         class="w-full"
-        [attr.aria-label]="year()"
+        [attr.aria-label]="calendar.heading()"
         (keydown)="onKeydown($event)"
       >
         @for (row of rows(); track $index) {
@@ -44,6 +43,10 @@ import { ScCalendar } from './calendar';
                 <span class="sr-only">{{ long(month) }}</span>
               </div>
             }
+            <!-- A thirteenth month (Hebrew, Coptic…) as wide as the others. -->
+            @for (blank of row.length === 1 ? [1, 2] : []; track blank) {
+              <div class="min-w-0 flex-1"></div>
+            }
           </div>
         }
       </div>
@@ -54,26 +57,27 @@ import { ScCalendar } from './calendar';
 })
 export class ScCalendarMonths {
   private readonly calendar = inject(forwardRef(() => ScCalendar));
-  /** What it shows: the locale, in the user's numbering system. */
-  private readonly locale = injectDisplayLocale();
 
-  private readonly year = computed(() => this.calendar.focused().year);
+  /** The day in focus, in the calendar shown. */
+  private readonly focused = computed(() =>
+    this.calendar.ɵinSystem(this.calendar.focused()),
+  );
 
   private readonly rows = computed(() => {
-    const year = this.year();
-    return Array.from({ length: 4 }, (_, r) =>
-      Array.from({ length: 3 }, (_, c) =>
-        Temporal.PlainYearMonth.from({ year, month: r * 3 + c + 1 }),
+    const { year, calendarId: calendar, monthsInYear } = this.focused();
+    return Array.from({ length: Math.ceil(monthsInYear / 3) }, (_, r) =>
+      Array.from({ length: Math.min(3, monthsInYear - r * 3) }, (_, c) =>
+        Temporal.PlainYearMonth.from({ year, month: r * 3 + c + 1, calendar }),
       ),
     );
   });
 
   private isFocused(month: Temporal.PlainYearMonth): boolean {
-    return month.equals(this.calendar.focused().toPlainYearMonth());
+    return month.equals(this.focused().toPlainYearMonth());
   }
 
   private isCurrent(month: Temporal.PlainYearMonth): boolean {
-    return month.equals(this.calendar.today().toPlainYearMonth());
+    return month.equals(this.calendar.ɵmonthOf(this.calendar.today()));
   }
 
   /** Wholly before min or after max. */
@@ -82,23 +86,21 @@ export class ScCalendarMonths {
     const max = this.calendar.maxDate();
     return (
       (!!min &&
-        Temporal.PlainYearMonth.compare(month, min.toPlainYearMonth()) < 0) ||
+        Temporal.PlainYearMonth.compare(month, this.calendar.ɵmonthOf(min)) <
+          0) ||
       (!!max &&
-        Temporal.PlainYearMonth.compare(month, max.toPlainYearMonth()) > 0)
+        Temporal.PlainYearMonth.compare(month, this.calendar.ɵmonthOf(max)) > 0)
     );
   }
 
   private short(month: Temporal.PlainYearMonth): string {
-    return month
-      .toPlainDate({ day: 1 })
-      .toLocaleString(this.locale(), { month: 'short' });
+    return this.calendar.ɵformat(month.toPlainDate({ day: 1 }), {
+      month: 'short',
+    });
   }
 
   private long(month: Temporal.PlainYearMonth): string {
-    return month.toPlainDate({ day: 1 }).toLocaleString(this.locale(), {
-      month: 'long',
-      year: 'numeric',
-    });
+    return this.calendar.monthHeading(month);
   }
 
   private pick(month: Temporal.PlainYearMonth): void {
@@ -118,7 +120,7 @@ export class ScCalendarMonths {
       PageUp: { years: -1 },
       PageDown: { years: 1 },
     };
-    const focused = this.calendar.focused();
+    const focused = this.focused();
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       this.pick(focused.toPlainYearMonth());
@@ -127,14 +129,20 @@ export class ScCalendarMonths {
     if (event.key === 'Home' || event.key === 'End') {
       event.preventDefault();
       const column = (focused.month - 1) % 3;
-      const months = event.key === 'Home' ? -column : 2 - column;
-      this.calendar.moveTo(focused.add({ months }), true);
+      const last = Math.min(2 - column, focused.monthsInYear - focused.month);
+      const months = event.key === 'Home' ? -column : last;
+      this.move({ months });
       return;
     }
     const step = by[event.key];
     if (!step) return;
     event.preventDefault();
-    this.calendar.moveTo(focused.add(step), true);
+    this.move(step);
+  }
+
+  private move(by: Temporal.DurationLike): void {
+    const calendar = this.calendar;
+    calendar.moveTo(calendar.ɵadd(calendar.focused(), by), true);
   }
 
   private cellClass(month: Temporal.PlainYearMonth): string {

@@ -4,6 +4,14 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Added
+
+- The Calendar shows other calendars' months and years: `calendarSystem` (`'islamic-umalqura'`, `'persian'`, `'hebrew'`…). The value stays an ISO date.
+
+### Fixed
+
+- In a locale with a calendar of its own (Persian, Thai), the Calendar mixed it with the Gregorian one: Gregorian months, with the other calendar's day numbers. It now shows the locale's calendar.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added

@@ -1138,6 +1138,20 @@ export const demosRoutes: Route[] = [
           ),
       },
       {
+        path: 'systems-calendar-demo',
+        loadComponent: () =>
+          import('../pages/docs/calendar/demos/systems-calendar-demo').then(
+            (m) => m.SystemsCalendarDemo,
+          ),
+      },
+      {
+        path: 'persian-calendar-demo',
+        loadComponent: () =>
+          import('../pages/docs/calendar/demos/persian-calendar-demo').then(
+            (m) => m.PersianCalendarDemo,
+          ),
+      },
+      {
         path: 'outside-calendar-demo',
         loadComponent: () =>
           import('../pages/docs/calendar/demos/outside-calendar-demo').then(

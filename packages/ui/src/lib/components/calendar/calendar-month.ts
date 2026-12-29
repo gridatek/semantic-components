@@ -16,6 +16,7 @@ import { injectDisplayLocale } from '../../utils';
 import { ScCalendar } from './calendar';
 
 interface ScCalendarDay {
+  /** The day, an ISO date. */
   readonly date: Temporal.PlainDate;
   readonly key: string;
   /** Of the month before or after. */
@@ -233,8 +234,9 @@ export class ScCalendarMonth {
     const start = first.subtract({ days: offset });
     return Array.from({ length: count }, (_, w) =>
       Array.from({ length: 7 }, (_, d): ScCalendarDay => {
-        const date = start.add({ days: w * 7 + d });
-        const outside = date.month !== month.month;
+        const shown = start.add({ days: w * 7 + d });
+        const outside = shown.month !== month.month;
+        const date = shown.withCalendar('iso8601');
         return {
           date,
           key: date.toString(),
@@ -255,11 +257,11 @@ export class ScCalendarMonth {
   }
 
   private number(date: Temporal.PlainDate): string {
-    return date.toLocaleString(this.locale(), { day: 'numeric' });
+    return this.calendar.ɵformat(date, { day: 'numeric' });
   }
 
   private fullDate(date: Temporal.PlainDate): string {
-    return date.toLocaleString(this.locale(), { dateStyle: 'full' });
+    return this.calendar.ɵformat(date, { dateStyle: 'full' });
   }
 
   private context(day: ScCalendarDay) {
