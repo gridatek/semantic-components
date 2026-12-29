@@ -360,6 +360,37 @@ test('Popup: Down opens it with an empty search; Escape and a click outside clos
   await expect(page.getByRole('dialog')).toBeHidden();
 });
 
+test('Popup: typing on the closed trigger opens it, the text in its search', async ({
+  page,
+}) => {
+  await page.goto(demo('popup'));
+  const trigger = page.getByRole('button', { name: /^Country/ });
+  const search = page.getByRole('combobox', { name: 'Search countries' });
+  await trigger.focus();
+  // Keys sent at once: those that come before the search is there are kept.
+  await page.keyboard.type('fra');
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue('fra');
+  await expect(options(page)).toHaveText([/France/]);
+  // The caret after it: typing goes on.
+  await page.keyboard.type('n');
+  await expect(search).toHaveValue('fran');
+
+  // Closed and opened again, the search is empty.
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue('');
+  await expect(options(page)).toHaveCount(12);
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+
+  // A shortcut is not a text.
+  await page.keyboard.press('Control+b');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
 test('Form: required; submitting empty shows the error, a pick submits', async ({
   page,
 }) => {
