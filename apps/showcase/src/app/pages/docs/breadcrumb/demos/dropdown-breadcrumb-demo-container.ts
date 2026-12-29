@@ -70,7 +70,7 @@ import { SiChevronDownIcon, SiDotIcon } from '@semantic-icons/lucide-icons';
               class="hover:text-foreground flex items-center gap-1 transition-colors"
             >
               Components
-              <svg siChevronDownIcon class="size-3.5"></svg>
+              <svg siChevronDownIcon></svg>
             </button>
             <ng-template scMenuPortal>
               <div scMenu>

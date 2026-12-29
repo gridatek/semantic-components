@@ -28,6 +28,19 @@ test('Usage: an item with its action; a link item named by its text', async ({
   ).toHaveAttribute('href', '/demos/item/item-usage-demo#usage');
 });
 
+test('Icons: written bare, sized by the item — beside its text, larger', async ({
+  page,
+}) => {
+  await page.goto('/demos/item/item-usage-demo');
+  const icons = page.getByRole('link').locator('svg');
+  await expect(icons).toHaveCount(2);
+  for (const [index, size] of ['20px', '16px'].entries()) {
+    await expect(icons.nth(index)).not.toHaveClass(/\bsize-/);
+    await expect(icons.nth(index)).toHaveCSS('width', size);
+    await expect(icons.nth(index)).toHaveCSS('height', size);
+  }
+});
+
 test('Variant and Size: each marked; smaller each time', async ({ page }) => {
   await page.goto(demo('variant'));
   // Rendered first: read at once, they may not be there yet.

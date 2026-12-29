@@ -18,6 +18,11 @@ export class ScItemMedia {
   readonly variant = input<ScItemMediaVariant>('default');
 
   private readonly class = computed(() =>
-    cn(this.styles.media({ variant: this.variant() }), this.classInput()),
+    cn(
+      this.styles.media({ variant: this.variant() }),
+      // A bare icon, a little larger than the icon variant's.
+      this.variant() === 'default' && "[&>svg:not([class*='size-'])]:size-5",
+      this.classInput(),
+    ),
   );
 }

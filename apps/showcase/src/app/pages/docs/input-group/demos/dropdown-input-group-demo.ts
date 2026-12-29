@@ -64,7 +64,7 @@ import {
           <div scMenuProvider alignment="end">
             <button scInputGroupButton scMenuTrigger class="pe-1.5! text-xs">
               Search In...
-              <svg siChevronDownIcon class="size-3"></svg>
+              <svg siChevronDownIcon></svg>
             </button>
             <ng-template scMenuPortal>
               <div scMenu>

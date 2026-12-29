@@ -94,8 +94,8 @@ Container for media content (icons, images) within an item.
 
 **ItemMediaVariant:**
 
-- `default` - Transparent background
-- `icon` - Sized for icons
+- `default` - Transparent background; a bare icon at 20px
+- `icon` - A bare icon at 16px
 - `image` - Sized for images with overflow hidden
 
 ### ScItemBody
