@@ -32,9 +32,11 @@ test('Usage: one Tab stop; the arrows reach every kind of widget, wrapping', asy
     toolbar.getByRole('button', { name: 'Align end' }),
   ).toBeFocused();
   await press(page, 'End');
-  await expect(
-    toolbar.getByRole('link', { name: 'Edited 51m ago' }),
-  ).toBeFocused();
+  const edited = toolbar.getByRole('link', { name: 'Edited 51m ago' });
+  await expect(edited).toBeFocused();
+  // The Tab stop follows, on a link too.
+  await expect(edited).toHaveAttribute('tabindex', '0');
+  await expect(start).toHaveAttribute('tabindex', '-1');
   await press(page, 'ArrowRight');
   await expect(start).toBeFocused();
 });
@@ -55,12 +57,18 @@ test('With Menu: its trigger is a widget; Enter opens its menu', async ({
   page,
 }) => {
   await page.goto(demo('menu'));
-  await page.getByRole('button', { name: 'Save' }).focus();
-  await press(page, 'End');
+  const save = page.getByRole('button', { name: 'Save' });
   const exportButton = page.getByRole('button', { name: 'Export' });
+  // One Tab stop: the toolbar's, not the menu trigger's own.
+  await expect(save).toHaveAttribute('tabindex', '0');
+  await expect(exportButton).toHaveAttribute('tabindex', '-1');
+  await save.focus();
+  await press(page, 'End');
   await expect(exportButton).toBeFocused();
+  await expect(exportButton).toHaveAttribute('tabindex', '0');
+  await expect(save).toHaveAttribute('tabindex', '-1');
   await press(page, 'Enter');
-  await expect(page.getByRole('menuitem', { name: 'PDF' })).toBeVisible();
+  await expect(page.getByRole('menuitem', { name: 'PDF' })).toBeFocused();
 });
 
 test('With input: the input is a widget, last', async ({ page }) => {

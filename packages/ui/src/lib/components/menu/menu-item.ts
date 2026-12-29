@@ -171,12 +171,6 @@ export class ScMenuItem {
     ),
   );
 
-  /**
-   * Opened by a key: its submenu's first item gets focus once it is rendered.
-   * Aria moves focus on open, but the submenu exists only after that.
-   */
-  private readonly focusFirst = signal(false);
-
   constructor() {
     // Its items render after it opens: placed again as it grows (the flip).
     followOverlaySize(this.overlay, this.submenuOpen);
@@ -185,16 +179,6 @@ export class ScMenuItem {
     effect(() => {
       const menu = this.submenuPortal()?.menu();
       if (menu) setInput(this.menuItem.submenu, menu);
-    });
-    effect(() => {
-      if (!this.focusFirst()) return;
-      if (!this.submenuOpen()) return;
-      const menu = this.submenuPortal()?.menu();
-      if (!menu?._pattern.inputs.items().length) return;
-      untracked(() => {
-        menu._pattern.first();
-        this.focusFirst.set(false);
-      });
     });
   }
 
@@ -226,6 +210,7 @@ export class ScMenuItem {
     if (event.defaultPrevented) return;
     // Not from an item of its submenu, rendered inside it.
     if (event.target !== this.menuItem.element) return;
+    // With a submenu, the keys are Aria's: it opens on its first item.
     if (!this.submenuPortal()) {
       if (
         (event.key !== 'Enter' && event.key !== ' ') ||
@@ -252,12 +237,6 @@ export class ScMenuItem {
       ) {
         this.menuItem.element.click();
       }
-      return;
-    }
-    const expand =
-      this.directionality.value === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
-    if (event.key === expand || event.key === 'Enter' || event.key === ' ') {
-      this.focusFirst.set(true);
     }
   }
 }

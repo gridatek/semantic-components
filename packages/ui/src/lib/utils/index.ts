@@ -10,5 +10,6 @@ export * from './open-delay';
 export * from './overlay-positions';
 export * from './storage';
 export * from './theme-color';
+export * from './toolbar-tab-index';
 export * from './week-start';
 export * from './numbering-system';

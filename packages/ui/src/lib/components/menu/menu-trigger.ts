@@ -1,8 +1,8 @@
 import { MenuTrigger } from '@angular/aria/menu';
-import { ToolbarWidget } from '@angular/aria/toolbar';
 import { CdkOverlayOrigin } from '@angular/cdk/overlay';
 import { Directive, computed, inject, input } from '@angular/core';
 import { cn } from 'cn';
+import { ɵinjectToolbarTabIndex } from '../../utils';
 import { SC_MENU } from './menu-context';
 
 /**
@@ -25,11 +25,7 @@ export class ScMenuTrigger {
   readonly trigger = inject(MenuTrigger);
   readonly overlayOrigin = inject(CdkOverlayOrigin);
   readonly expanded = this.trigger.expanded;
-  /** In a toolbar (`scToolbarWidget` beside it): the toolbar's widget. */
-  private readonly widget = inject(ToolbarWidget, {
-    self: true,
-    optional: true,
-  });
+  private readonly toolbarTabIndex = ɵinjectToolbarTabIndex();
 
   readonly classInput = input<string>('', { alias: 'class' });
 
@@ -41,6 +37,6 @@ export class ScMenuTrigger {
    * wins would depend on the order the component imports them.
    */
   private readonly tabIndex = computed(() =>
-    this.widget ? this.widget._pattern.tabIndex() : this.trigger.tabIndex(),
+    this.toolbarTabIndex ? this.toolbarTabIndex() : this.trigger.tabIndex(),
   );
 }

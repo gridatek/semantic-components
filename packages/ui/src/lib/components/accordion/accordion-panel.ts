@@ -1,5 +1,4 @@
 import { AccordionPanel } from '@angular/aria/accordion';
-import { DeferredContentAware } from '@angular/aria/private';
 import { Directive, computed, inject, input } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
@@ -41,9 +40,6 @@ export class ScAccordionPanel extends AccordionPanel {
 
   constructor() {
     super();
-    // Kept once created: the close animates the content, not an empty box.
-    // (Aria's, from the panel's host directive; published as private.)
-    inject(DeferredContentAware).preserveContent.set(true);
     this.item.registerPanel(this);
   }
 }

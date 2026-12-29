@@ -1,4 +1,3 @@
-import { ToolbarWidget } from '@angular/aria/toolbar';
 import {
   DestroyRef,
   Directive,
@@ -11,6 +10,7 @@ import {
 } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
+import { ɵinjectToolbarTabIndex } from '../../utils';
 import { type ScButtonVariants } from '../button';
 
 /**
@@ -58,12 +58,7 @@ const LINK_TO_BUTTON: Record<
 })
 export class ScLink {
   private readonly preset = injectStyle();
-  // A toolbar's widget: its roving tabindex (one Tab stop for the toolbar),
-  // which this binding would otherwise override.
-  private readonly widget = inject(ToolbarWidget, {
-    self: true,
-    optional: true,
-  });
+  private readonly toolbarTabIndex = ɵinjectToolbarTabIndex();
 
   readonly classInput = input<string>('', { alias: 'class' });
   /** A link in text (default), or a button's look. */
@@ -76,7 +71,7 @@ export class ScLink {
   });
 
   private readonly tabIndex = computed(() =>
-    this.widget ? this.widget._pattern.tabIndex() : this.disabled() ? -1 : null,
+    this.toolbarTabIndex ? this.toolbarTabIndex() : this.disabled() ? -1 : null,
   );
 
   private readonly class = computed(() => {
