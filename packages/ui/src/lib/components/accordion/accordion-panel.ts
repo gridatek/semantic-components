@@ -2,12 +2,13 @@ import { AccordionPanel } from '@angular/aria/accordion';
 import { Directive, computed, inject, input } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
+import { ɵinjectPanelAnimation } from '../../utils/panel-animation';
 import { SC_ACCORDION_ITEM } from './accordion-item-context';
 
 /**
  * An item's panel (role region, named by its trigger). Its content, in an `ng-template scAccordionPanelContent`, is created when it
- * first opens and kept: closed, the panel is inert and its height animates to
- * nothing.
+ * first opens and kept: closed, the panel is inert, and hidden once its height
+ * has animated to nothing.
  *
  * Angular Aria's panel itself (extended, not a host directive), so the item
  * can give it to its trigger.
@@ -16,7 +17,9 @@ import { SC_ACCORDION_ITEM } from './accordion-item-context';
   selector: '[scAccordionPanel]',
   exportAs: 'scAccordionPanel',
   host: {
+    '[attr.hidden]': 'animation.closed() ? "" : null',
     '[class]': 'class()',
+    '(animationend)': 'animation.end($event)',
   },
 })
 export class ScAccordionPanel extends AccordionPanel {
@@ -27,15 +30,12 @@ export class ScAccordionPanel extends AccordionPanel {
   /** As its item, not its trigger: kept while the trigger is away (a title being renamed). */
   override readonly visible = this.item.open;
 
+  private readonly animation = ɵinjectPanelAnimation(this.visible);
+
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly class = computed(() =>
-    cn(
-      this.styles.panel,
-      // Open and close: the height, to and from auto (interpolate-size).
-      'transition-[height,display] transition-discrete duration-200 ease-out starting:h-0 [[inert]]:hidden [[inert]]:h-0',
-      this.classInput(),
-    ),
+    cn(this.styles.panel, this.animation.class(), this.classInput()),
   );
 
   constructor() {
