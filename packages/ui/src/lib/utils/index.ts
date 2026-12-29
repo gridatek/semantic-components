@@ -8,6 +8,7 @@ export * from './hour-cycle';
 export * from './navigation-end';
 export * from './open-delay';
 export * from './overlay-positions';
+export * from './panel-animation';
 export * from './storage';
 export * from './theme-color';
 export * from './toolbar-tab-index';

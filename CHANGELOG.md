@@ -4,6 +4,10 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Fixed
+
+- Accordion: a panel opens and closes without moving when the system asks for less motion.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added

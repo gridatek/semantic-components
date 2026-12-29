@@ -206,7 +206,24 @@ test('The panel animates its height as it opens', async ({ page }) => {
   const panel = page.getByRole('region', { name: /contact customer support/ });
   await expect(panel).toBeVisible();
   // Its height grows, then settles.
+  await expect(panel).toHaveCSS('animation-name', 'collapsible-down');
   await expect.poll(async () => (await box(panel)).height).toBeGreaterThan(30);
+
+  // Closed, it goes the other way, then is hidden.
+  const element = page.locator(`#${await panel.getAttribute('id')}`);
+  await trigger(page, /contact customer support/).click();
+  await expect(element).toHaveCSS('animation-name', 'collapsible-up');
+  await expect(element).toBeHidden();
+  await expect(element).toHaveAttribute('hidden');
+
+  // At first render, and with less motion asked for, it doesn't move.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  const shipping = page.getByRole('region', { name: /shipping options/ });
+  await expect(shipping).toBeVisible();
+  await trigger(page, /contact customer support/).click();
+  await expect(panel).toBeVisible();
+  await expect(panel).toHaveCSS('animation-name', 'none');
 });
 
 test('Multiple: several open at once', async ({ page }) => {
