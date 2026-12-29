@@ -7342,6 +7342,20 @@ export const demosRoutes: Route[] = [
           ),
       },
       {
+        path: 'loading-tree-table-demo',
+        loadComponent: () =>
+          import('../pages/docs/tree-table/demos/loading-tree-table-demo').then(
+            (m) => m.LoadingTreeTableDemo,
+          ),
+      },
+      {
+        path: 'cells-tree-table-demo',
+        loadComponent: () =>
+          import('../pages/docs/tree-table/demos/cells-tree-table-demo').then(
+            (m) => m.CellsTreeTableDemo,
+          ),
+      },
+      {
         path: 'filter-tree-table-demo',
         loadComponent: () =>
           import('../pages/docs/tree-table/demos/filter-tree-table-demo').then(

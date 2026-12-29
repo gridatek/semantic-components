@@ -28,7 +28,7 @@ type ScDataTableRowState = Partial<ScDataTableTreeRow>;
   host: {
     // Its focus ring, in a tree grid (the only rows that take focus).
     class:
-      'focus-visible:outline-ring/50 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2',
+      'focus-visible:outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2',
     '[attr.data-state]': 'row()?.getIsSelected?.() ? "selected" : null',
     '[attr.data-row-id]': 'tree ? row()?.id : null',
     '[attr.aria-level]': 'tree ? (row()?.depth ?? 0) + 1 : null',
@@ -38,7 +38,7 @@ type ScDataTableRowState = Partial<ScDataTableTreeRow>;
     '[attr.aria-selected]':
       'tree?.selectable() ? !!row()?.getIsSelected?.() : null',
     '[attr.tabindex]': 'tree ? (focused() ? 0 : -1) : null',
-    '(focusin)': 'onFocus()',
+    '(focusin)': 'onFocus($event)',
   },
 })
 export class ScDataTableRow {
@@ -59,9 +59,12 @@ export class ScDataTableRow {
     return !!row.getIsExpanded?.();
   });
 
-  private readonly focused = computed(
-    () => !!this.tree && this.tree.focusedId() === this.row()?.id,
-  );
+  /** In the tab order: the row in focus — unless one of its cells is. */
+  private readonly focused = computed(() => {
+    if (!this.tree || this.tree.focusedId() !== this.row()?.id) return false;
+    const cell = this.tree.ɵactiveCell();
+    return !cell || !this.element.contains(cell);
+  });
 
   constructor() {
     effect((onCleanup) => {
@@ -70,8 +73,12 @@ export class ScDataTableRow {
     });
   }
 
-  private onFocus(): void {
+  private onFocus(event: Event): void {
     const id = this.row()?.id;
-    if (this.tree && id) this.tree.activate(id);
+    if (!this.tree || !id) return;
+    const cell = this.tree.cellNavigation()
+      ? (event.target as Element).closest<HTMLElement>('td, th')
+      : null;
+    this.tree.activate(id, cell);
   }
 }

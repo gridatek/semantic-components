@@ -1009,11 +1009,12 @@ show it.
 - **A parent half-ticked** while only some of its children are selected,
   selected itself or not — as TanStack's examples.
 
-**Open — to follow them later:**
-
-- **Children loaded on opening**: a row's children fetched when it opens.
-- **Cell focus** inside a row (the treegrid pattern's cell navigation): rows
-  only, for now.
+- **Cell focus** inside a row (2026-12-30), the pattern's, as an input
+  (`cellNavigation`): it moves → on an open row to its first cell, where the
+  user's choice above is its first child. A cell takes the focus, not the one
+  button in it: Enter goes in, Escape comes back.
+- **Children loaded on opening** (2026-12-30): TanStack's `getRowCanExpand`
+  and `onExpandedChange`, shown in a demo; no part of ours.
 
 ## Gantt
 
