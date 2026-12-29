@@ -57,6 +57,25 @@ test('One at a time: opening an item closes the other; a second click closes it'
   await expect(shown(page)).toHaveCount(0);
 });
 
+test('The content is created when its panel first opens, then kept', async ({
+  page,
+}) => {
+  await page.goto(usage);
+  // Closed or not: what is in the page.
+  const bodies = page.locator('[scAccordionPanelBody]');
+  await expect(trigger(page, /shipping options/)).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
+  await expect(bodies).toHaveCount(1);
+  const returns = trigger(page, /return policy/);
+  await returns.click();
+  await expect(bodies).toHaveCount(2);
+  await returns.click();
+  await expect(shown(page)).toHaveCount(0);
+  await expect(bodies).toHaveCount(2);
+});
+
 test('Saved on change: nothing saved on load, then once for each change', async ({
   page,
 }) => {
