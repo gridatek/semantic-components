@@ -10,6 +10,7 @@ import { packagesRoutes } from './routes/packages-routes';
 import { recipesRoutes } from './routes/recipes-routes';
 import { utilitiesRoutes } from './routes/utilities-routes';
 
+/** `data: { preload: true }`: a page the header links to (MarkedPagesPreloading). */
 export const appRoutes: Route[] = [
   ...demosRoutes,
   ...overviewRoutes,
@@ -32,26 +33,31 @@ export const appRoutes: Route[] = [
       {
         path: 'customize',
         title: 'Customize - Semantic Components',
+        data: { preload: true },
         loadComponent: () => import('./pages/customize/customize'),
       },
       {
         path: 'components',
         title: 'Components - Semantic Components',
+        data: { preload: true },
         loadComponent: () => import('./pages/components/components'),
       },
       {
         path: 'ai-elements',
         title: 'AI Elements - Semantic Components',
+        data: { preload: true },
         loadComponent: () => import('./pages/ai-elements/ai-elements'),
       },
       {
         path: 'charts',
         title: 'Charts - Semantic Components',
+        data: { preload: true },
         loadComponent: () => import('./pages/charts/charts'),
       },
       {
         path: 'typeset',
         title: 'Typeset - Semantic Components',
+        data: { preload: true },
         loadComponent: () => import('./pages/typeset/typeset'),
       },
       // No page at the address. `404`: the address it's prerendered at
