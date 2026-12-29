@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { twMerge } from 'cn';
 import { expect, test } from '../test';
 import { currentStyle, styleName } from './style';
@@ -18,5 +19,25 @@ test.describe('Input Group in its style', () => {
         return classes.filter((c) => !have.has(c));
       }, `${style} classes missing`)
       .toEqual([]);
+  });
+
+  test('disabled, its control dims, not the words beside it', async ({
+    page,
+  }) => {
+    await page.goto('/demos/spinner/input-group-spinner-demo');
+    const group = page
+      .locator('[scInputGroup]')
+      .filter({ hasText: 'Validating...' });
+    const control = group.locator('[data-slot=control]');
+    await control.evaluate((el: HTMLTextAreaElement) => (el.disabled = true));
+    await expect(control).toHaveCSS('opacity', '0.5');
+    await expect(group).toHaveCSS('opacity', '1');
+    // Their contrast: 4.5:1.
+    const { violations, passes } = await new AxeBuilder({ page })
+      .include('[scInputGroupAddon][data-side=bottom]')
+      .withRules(['color-contrast'])
+      .analyze();
+    expect(violations).toEqual([]);
+    expect(passes).toHaveLength(1);
   });
 });

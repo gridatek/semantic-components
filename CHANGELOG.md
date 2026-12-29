@@ -4,6 +4,10 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Fixed
+
+- Input Group: in nova and lyra, a disabled control no longer dims the words beside it, which fell below the 4.5:1 contrast.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added
