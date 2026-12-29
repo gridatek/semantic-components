@@ -4,6 +4,14 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Added
+
+- Navigation Menu: `orientation="vertical"`, the items in a column and their panels at the side; and a menu inside a panel.
+
+### Fixed
+
+- Navigation Menu: with items in an `@for`, the arrow keys and the slide followed the wrong order.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added

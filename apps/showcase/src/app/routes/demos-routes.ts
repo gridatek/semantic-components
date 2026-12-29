@@ -7450,6 +7450,20 @@ export const demosRoutes: Route[] = [
           ),
       },
       {
+        path: 'vertical-navigation-menu-demo',
+        loadComponent: () =>
+          import('../pages/docs/navigation-menu/demos/vertical-navigation-menu-demo').then(
+            (m) => m.VerticalNavigationMenuDemo,
+          ),
+      },
+      {
+        path: 'nested-navigation-menu-demo',
+        loadComponent: () =>
+          import('../pages/docs/navigation-menu/demos/nested-navigation-menu-demo').then(
+            (m) => m.NestedNavigationMenuDemo,
+          ),
+      },
+      {
         path: 'rtl-navigation-menu-demo',
         loadComponent: () =>
           import('../pages/docs/navigation-menu/demos/rtl-navigation-menu-demo').then(

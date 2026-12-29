@@ -1,6 +1,7 @@
 export { ScNavigationMenu } from './navigation-menu';
 export type {
   ScNavigationMenuAlign,
+  ScNavigationMenuOrientation,
   ScNavigationMenuItemRef,
 } from './navigation-menu';
 export { ScNavigationMenuContent } from './navigation-menu-content';

@@ -236,3 +236,145 @@ test('RTL: ← goes to the next item; the panel lines up with its trigger end', 
     })
     .toBe(0);
 });
+
+/** The panel beside its item, their tops level; which side. */
+const beside = async (page: Page, index: number, name: string) => {
+  const li = await trigger(page, name).boundingBox();
+  const box = await panel(page, index).boundingBox();
+  if (!li || !box) return null;
+  if (Math.abs(box.y - li.y) > 1) return 'not level';
+  if (box.x >= li.x + li.width) return 'right';
+  return box.x + box.width <= li.x ? 'left' : 'over';
+};
+
+test('Vertical: ↑ ↓ between the items, → into the panel at the side, ← back', async ({
+  page,
+}) => {
+  await page.goto(demo('vertical'));
+  const forms = trigger(page, 'Forms');
+  await focus(forms);
+  await press(page, 'ArrowDown');
+  await expect(trigger(page, 'Overlays')).toBeFocused();
+  await press(page, 'ArrowDown');
+  await expect(page.getByRole('link', { name: 'All' })).toBeFocused();
+  await press(page, 'Home');
+  await expect(forms).toBeFocused();
+  await expect(forms).toHaveAttribute('aria-expanded', 'false');
+
+  await press(page, 'ArrowRight');
+  await expect(forms).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('link', { name: 'Checkbox' })).toBeFocused();
+  await expect.poll(() => beside(page, 0, 'Forms')).toBe('right');
+  // The shared box with it.
+  await expect
+    .poll(async () => {
+      const box = await viewport(page).boundingBox();
+      const own = await panel(page, 0).boundingBox();
+      if (!box || !own) return null;
+      return [box.x - own.x, box.y - own.y, box.width - own.width].map(
+        (distance) => Math.abs(Math.round(distance)),
+      );
+    })
+    .toEqual([0, 0, 0]);
+  await press(page, 'ArrowDown');
+  await expect(page.getByRole('link', { name: 'Combobox' })).toBeFocused();
+
+  await press(page, 'ArrowLeft');
+  await expect(forms).toBeFocused();
+  await expect(forms).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('Vertical: hover, across the gap into the panel; right to left, on the other side', async ({
+  page,
+}) => {
+  await page.goto(demo('vertical'));
+  await trigger(page, 'Overlays').hover();
+  await expect(trigger(page, 'Overlays')).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
+  await page.getByRole('link', { name: 'Popover' }).hover();
+  await expect(trigger(page, 'Overlays')).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
+  await page.mouse.move(5, 500);
+  await expect(trigger(page, 'Overlays')).toHaveAttribute(
+    'aria-expanded',
+    'false',
+  );
+
+  await page.evaluate(() => (document.documentElement.dir = 'rtl'));
+  await focus(trigger(page, 'Overlays'));
+  await press(page, 'ArrowLeft');
+  await expect(page.getByRole('link', { name: 'Dialog' })).toBeFocused();
+  await expect.poll(() => beside(page, 1, 'Overlays')).toBe('left');
+  await press(page, 'ArrowRight');
+  await expect(trigger(page, 'Overlays')).toBeFocused();
+});
+
+test('Nested: a menu in a panel, its own panels at the side; the keyboard goes through both', async ({
+  page,
+}) => {
+  await page.goto(demo('nested'));
+  const components = trigger(page, 'Components');
+  const forms = trigger(page, 'Forms');
+  await focus(components);
+  await press(page, 'ArrowDown');
+  await expect(page.getByRole('link', { name: 'Badge' })).toBeFocused();
+  // Down the whole panel: the nested items are on the way.
+  await press(page, 'ArrowDown');
+  await expect(forms).toBeFocused();
+  await press(page, 'ArrowDown');
+  await expect(trigger(page, 'Overlays')).toBeFocused();
+  await press(page, 'ArrowDown');
+  await expect(page.getByRole('link', { name: 'All' })).toBeFocused();
+  await press(page, 'ArrowUp');
+  await press(page, 'ArrowUp');
+  await expect(forms).toBeFocused();
+
+  await press(page, 'ArrowRight');
+  await expect(page.getByRole('link', { name: 'Checkbox' })).toBeFocused();
+  await expect.poll(() => beside(page, 1, 'Forms')).toBe('right');
+  // Escape closes one at a time.
+  await press(page, 'Escape');
+  await expect(forms).toBeFocused();
+  await expect(forms).toHaveAttribute('aria-expanded', 'false');
+  await expect(components).toHaveAttribute('aria-expanded', 'true');
+  await press(page, 'Escape');
+  await expect(components).toBeFocused();
+  await expect(components).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('Nested: the pointer in the inner panel keeps both; a link followed closes both', async ({
+  page,
+}) => {
+  await page.goto(demo('nested'));
+  const components = trigger(page, 'Components');
+  const overlays = trigger(page, 'Overlays');
+  await components.hover();
+  await expect(components).toHaveAttribute('aria-expanded', 'true');
+  await overlays.hover();
+  await expect(overlays).toHaveAttribute('aria-expanded', 'true');
+  const dialog = page.getByRole('link', { name: 'Dialog' });
+  await dialog.hover();
+  await expect(components).toHaveAttribute('aria-expanded', 'true');
+  await expect(overlays).toHaveAttribute('aria-expanded', 'true');
+  // Back on the outer panel: the inner one goes.
+  await page.getByRole('link', { name: 'Badge' }).hover();
+  await expect(overlays).toHaveAttribute('aria-expanded', 'false');
+  await expect(components).toHaveAttribute('aria-expanded', 'true');
+
+  await overlays.click();
+  // Stays on this page: what closes the menus is the link, not the page going.
+  // Ctrl, as the router leaves such a click to the browser, stopped here.
+  await dialog.evaluate((link) =>
+    link.addEventListener('click', (event) => event.preventDefault(), {
+      capture: true,
+    }),
+  );
+  await dialog.click({ modifiers: ['ControlOrMeta'] });
+  await expect(page).toHaveURL(demo('nested'));
+  await expect(overlays).toHaveAttribute('aria-expanded', 'false');
+  await expect(components).toHaveAttribute('aria-expanded', 'false');
+});
