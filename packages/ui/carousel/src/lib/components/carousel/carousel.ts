@@ -13,7 +13,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { ɵwarnIfUnnamed } from '@semantic-components/ui';
+import { ɵinDocumentOrder, ɵwarnIfUnnamed } from '@semantic-components/ui';
 import { cn } from 'cn';
 import EmblaCarousel, {
   type EmblaCarouselType,
@@ -76,12 +76,7 @@ export class ScCarousel {
   );
   private readonly items = signal<readonly HTMLElement[]>([]);
   /** The slides, in page order (they register themselves): each one's place, for its name ("2 of 5"). */
-  readonly slides = computed(() =>
-    [...this.items()].sort((a, b) =>
-      // 4: b follows a (Node.DOCUMENT_POSITION_FOLLOWING, no Node global on the server).
-      a.compareDocumentPosition(b) & 4 ? -1 : 1,
-    ),
-  );
+  readonly slides = computed(() => [...this.items()].sort(ɵinDocumentOrder));
   readonly canScrollPrev = signal(false);
   readonly canScrollNext = signal(false);
 

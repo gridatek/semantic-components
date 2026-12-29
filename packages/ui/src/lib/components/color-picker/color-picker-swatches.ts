@@ -1,14 +1,10 @@
-import {
-  Directive,
-  Injector,
-  afterNextRender,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
+import { Directive, computed, input, signal } from '@angular/core';
 import { cn } from 'cn';
-import { ɵwarnIfUnnamed } from '../../utils';
+import {
+  ɵinDocumentOrder,
+  ɵsortOnceRendered,
+  ɵwarnIfUnnamed,
+} from '../../utils';
 
 /** What the group knows of an item. */
 export interface ScColorPickerSwatchItemRef {
@@ -16,20 +12,11 @@ export interface ScColorPickerSwatchItemRef {
   readonly checked: () => boolean;
 }
 
-/**
- * In page order. An item not yet in the page (a `@for` row being made) has no
- * order: it stays where it was added, and the list is sorted again once drawn.
- */
+/** In page order: sorted again once drawn, for an item not yet in the page (a `@for` row being made). */
 const byPageOrder = (
   items: readonly ScColorPickerSwatchItemRef[],
 ): ScColorPickerSwatchItemRef[] =>
-  [...items].sort((a, b) => {
-    if (!a.element.isConnected || !b.element.isConnected) return 0;
-    return a.element.compareDocumentPosition(b.element) &
-      Node.DOCUMENT_POSITION_FOLLOWING
-      ? -1
-      : 1;
-  });
+  [...items].sort((a, b) => ɵinDocumentOrder(a.element, b.element));
 
 /** Preset colours: a radio group of `scColorPickerSwatchItem`s — one Tab stop, the arrows move and choose. Name it. */
 @Directive({
@@ -41,12 +28,13 @@ const byPageOrder = (
   },
 })
 export class ScColorPickerSwatches {
-  private readonly injector = inject(Injector);
   readonly classInput = input<string>('', { alias: 'class' });
 
   /** Its items, in page order: registered by each. */
   readonly items = signal<readonly ScColorPickerSwatchItemRef[]>([]);
-  private sortPending = false;
+  private readonly sortOnceRendered = ɵsortOnceRendered(() =>
+    this.items.update(byPageOrder),
+  );
 
   /** The item in the Tab order: the checked one — or, with none, the first. */
   readonly reachable = computed(() => {
@@ -64,15 +52,7 @@ export class ScColorPickerSwatches {
 
   register(item: ScColorPickerSwatchItemRef): void {
     this.items.update((items) => byPageOrder([...items, item]));
-    if (this.sortPending) return;
-    this.sortPending = true;
-    afterNextRender(
-      () => {
-        this.sortPending = false;
-        this.items.update(byPageOrder);
-      },
-      { injector: this.injector },
-    );
+    this.sortOnceRendered();
   }
 
   unregister(item: ScColorPickerSwatchItemRef): void {
