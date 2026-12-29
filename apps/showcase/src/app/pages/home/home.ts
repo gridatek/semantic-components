@@ -27,8 +27,9 @@ import { HomeCards } from './cards/home-cards';
         appPageDescription
         class="text-foreground max-w-4xl text-base text-balance sm:text-lg"
       >
-        Accessible components for modern Angular, built with Tailwind CSS on
-        Angular Aria and the CDK: parts you compose, in the look of your style.
+        Accessible components for Angular, in shadcn/ui&apos;s styles or your
+        own. You own the markup; fixes still arrive through npm: no ::ng-deep to
+        fight a component&apos;s styles, no copied code to keep in sync.
       </p>
       <div class="flex w-full items-center justify-center gap-2 pt-2">
         <a scLink variant="button" routerLink="/docs/overview/get-started">
@@ -38,6 +39,10 @@ import { HomeCards } from './cards/home-cards';
           View Components
         </a>
       </div>
+      <p class="text-muted-foreground pt-2 text-sm text-balance">
+        For zoneless apps, with Tailwind CSS and Signal Forms only: no ngModel,
+        no reactive forms.
+      </p>
     </section>
 
     <app-home-cards />

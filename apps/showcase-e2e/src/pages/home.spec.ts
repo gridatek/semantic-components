@@ -35,6 +35,14 @@ test.describe('Home Page', () => {
     expect(messages).toEqual([]);
   });
 
+  test('says why, and what it needs, before any install', async ({ page }) => {
+    await page.goto('/');
+    const intro = page.getByRole('main').locator('section').first();
+    await expect(intro).toContainText('You own the markup');
+    await expect(intro).toContainText('npm');
+    await expect(intro).toContainText('no ngModel, no reactive forms');
+  });
+
   test('no accessibility violations, light and dark', async ({ page }) => {
     await page.goto('/');
     await expectNoA11yViolations(page);
