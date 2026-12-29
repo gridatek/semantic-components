@@ -105,8 +105,6 @@ import { type Metric, compact, duration, ranked } from './readership';
       <div scCardBody class="flex-1">
         <div
           scTableContainer
-          tabindex="0"
-          role="region"
           aria-label="Top editorials"
           class="overflow-y-hidden"
         >

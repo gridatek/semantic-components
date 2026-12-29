@@ -147,12 +147,7 @@ import { TooltipChartDemoContainer } from './demos/tooltip-chart-demo-container'
           on its own page. Each part takes
           <code scTypeset>class</code>, merged over its own.
         </p>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Chart parts"
-        >
+        <div scTableContainer aria-label="Chart parts">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

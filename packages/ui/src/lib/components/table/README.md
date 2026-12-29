@@ -40,7 +40,7 @@ shadcn's parts, each a directive on the native element, so the table stays a tab
 
 - The caption names the table; header cells name their columns and `scTableRowHeader` names its row.
 - A table holds data, and data has column names: always a header row, visually hidden when the look shows none (`<thead scTableHeader class="sr-only">`). Without header cells it is a layout table to checkers such as WAVE, and screen readers lose the column names. Rows of things that aren't data (recent activity, a feed) are a list: an Item group (`scItemGroup`, `role="list"`). A grid with no column names to give is `div`s with ARIA roles, not a table (the Calendar's months and years views).
-- The container scrolls a wide table sideways instead of the page. When it may scroll, make it focusable and name it (`tabindex="0" role="region" aria-label="…"`) so the keyboard reaches what is hidden.
+- The container scrolls a wide table sideways instead of the page. While it overflows it is a Tab stop, so the arrow keys scroll it; when the table fits, it isn't. Name it (`aria-label`) and it is a region; without a name, the table's caption names it while it overflows.
 - A row is highlighted on hover, while it holds an expanded control (`aria-expanded`, an open menu) and with `data-state="selected"`.
 - Align numbers with `text-end`: it follows the reading direction.
 
@@ -48,18 +48,18 @@ shadcn's parts, each a directive on the native element, so the table stays a tab
 
 Each part takes `class`, merged over the style.
 
-| Part                | Selector                  | Description                                                                |
-| ------------------- | ------------------------- | -------------------------------------------------------------------------- |
-| `ScTableContainer`  | `div[scTableContainer]`   | Scrolls a wide table sideways. Framed: add `scFrame`.                      |
-| `ScTable`           | `table[scTable]`          | Full width; its text size from the style.                                  |
-| `ScTableCaption`    | `caption[scTableCaption]` | Names the table; shown below it.                                           |
-| `ScTableHeader`     | `thead[scTableHeader]`    | The header rows, a line below.                                             |
-| `ScTableBody`       | `tbody[scTableBody]`      | The rows; no line below the last.                                          |
-| `ScTableFooter`     | `tfoot[scTableFooter]`    | Totals: muted, a line above.                                               |
-| `ScTableRow`        | `tr[scTableRow]`          | A line below; highlighted on hover, with an expanded control, or selected. |
-| `ScTableHeaderCell` | `th[scTableHeaderCell]`   | Names its column.                                                          |
-| `ScTableRowHeader`  | `th[scTableRowHeader]`    | Names its row with `scope="row"` and uses the body cell padding.           |
-| `ScTableCell`       | `td[scTableCell]`         | A cell; no padding at the end beside a checkbox.                           |
+| Part                | Selector                  | Description                                                                                                                              |
+| ------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `ScTableContainer`  | `div[scTableContainer]`   | Scrolls a wide table sideways, a Tab stop while it does. `aria-label`, `aria-labelledby`: a region, by that name. Framed: add `scFrame`. |
+| `ScTable`           | `table[scTable]`          | Full width; its text size from the style.                                                                                                |
+| `ScTableCaption`    | `caption[scTableCaption]` | Names the table; shown below it.                                                                                                         |
+| `ScTableHeader`     | `thead[scTableHeader]`    | The header rows, a line below.                                                                                                           |
+| `ScTableBody`       | `tbody[scTableBody]`      | The rows; no line below the last.                                                                                                        |
+| `ScTableFooter`     | `tfoot[scTableFooter]`    | Totals: muted, a line above.                                                                                                             |
+| `ScTableRow`        | `tr[scTableRow]`          | A line below; highlighted on hover, with an expanded control, or selected.                                                               |
+| `ScTableHeaderCell` | `th[scTableHeaderCell]`   | Names its column.                                                                                                                        |
+| `ScTableRowHeader`  | `th[scTableRowHeader]`    | Names its row with `scope="row"` and uses the body cell padding.                                                                         |
+| `ScTableCell`       | `td[scTableCell]`         | A cell; no padding at the end beside a checkbox.                                                                                         |
 
 ## Styles
 

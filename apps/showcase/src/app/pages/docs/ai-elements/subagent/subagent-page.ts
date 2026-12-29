@@ -74,7 +74,7 @@ import { SubagentUsageDemoContainer } from './demos/subagent-usage-demo-containe
           The subagent streams what it has done so far, then its final result,
           which replaces it: show &quot;Ran&quot; only once the result is final.
         </p>
-        <div scTableContainer tabindex="0" role="region" aria-label="States">
+        <div scTableContainer aria-label="States">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

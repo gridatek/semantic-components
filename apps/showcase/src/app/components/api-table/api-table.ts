@@ -31,12 +31,7 @@ export interface ApiInput {
     ScTableRow,
   ],
   template: `
-    <div
-      scTableContainer
-      tabindex="0"
-      role="region"
-      [attr.aria-label]="label()"
-    >
+    <div scTableContainer [aria-label]="label()">
       <table scTable>
         <thead scTableHeader>
           <tr scTableRow>

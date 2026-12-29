@@ -98,12 +98,7 @@ import { VerticalSegmentedControlDemoContainer } from './demos/vertical-segmente
 
       <section class="space-y-4">
         <h2 scTypeset appToc>Keyboard</h2>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Segmented Control keys"
-        >
+        <div scTableContainer aria-label="Segmented Control keys">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

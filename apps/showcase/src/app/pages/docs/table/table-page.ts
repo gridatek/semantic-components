@@ -75,9 +75,11 @@ import { TableUsageDemoContainer } from './demos/table-usage-demo-container';
           </li>
           <li>
             The container scrolls a wide table sideways instead of the page.
-            Make it focusable and name it (<code scTypeset
-              >tabindex="0" role="region" aria-label</code
-            >) when it may scroll, so the keyboard can reach what is hidden.
+            While it overflows it is a Tab stop, so the arrow keys scroll it;
+            when the table fits, it isn&apos;t. Name it (<code scTypeset
+              >aria-label</code
+            >) and it is a region; without a name, the table&apos;s caption
+            names it while it overflows.
           </li>
           <li>
             Name each row with <code scTypeset>th scTableRowHeader</code>:

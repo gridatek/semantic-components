@@ -104,12 +104,7 @@ import { TokenInputUsageDemoContainer } from './demos/token-input-usage-demo-con
 
       <section class="space-y-4">
         <h2 scTypeset appToc>Keyboard</h2>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Token Input keys"
-        >
+        <div scTableContainer aria-label="Token Input keys">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

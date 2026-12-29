@@ -105,12 +105,7 @@ import { TriggerMenuUsageDemoContainer } from './demos/trigger-menu-usage-demo-c
 
       <section class="space-y-4">
         <h2 scTypeset appToc>Keyboard</h2>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Trigger Menu keys"
-        >
+        <div scTableContainer aria-label="Trigger Menu keys">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

@@ -71,12 +71,7 @@ import {
         </div>
       </div>
       <div scCardBody>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Recent transactions"
-        >
+        <div scTableContainer aria-label="Recent transactions">
           <table scTable>
             <!-- A data table: its column names, out of sight (the card shows
                  none). Without a header cell it is a layout table to WAVE. -->

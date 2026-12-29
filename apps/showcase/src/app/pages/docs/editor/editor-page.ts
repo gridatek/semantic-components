@@ -201,7 +201,7 @@ import { ViewEditorDemoContainer } from './demos/view-editor-demo-container';
             language="typescript"
           ></pre>
         </div>
-        <div scTableContainer tabindex="0" role="region" aria-label="Features">
+        <div scTableContainer aria-label="Features">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>
@@ -266,12 +266,7 @@ import { ViewEditorDemoContainer } from './demos/view-editor-demo-container';
           <kbd scKbd>Ctrl + Shift + J</kbd> opens the console; with AltGr
           layouts, <kbd scKbd>Ctrl + Alt</kbd> is <kbd scKbd>AltGr</kbd>.
         </p>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Keyboard shortcuts"
-        >
+        <div scTableContainer aria-label="Keyboard shortcuts">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

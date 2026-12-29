@@ -111,12 +111,7 @@ import { SpacesColorPickerDemoContainer } from './demos/spaces-color-picker-demo
 
       <section class="space-y-4">
         <h2 scTypeset appToc>Keyboard</h2>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Color Picker keys"
-        >
+        <div scTableContainer aria-label="Color Picker keys">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

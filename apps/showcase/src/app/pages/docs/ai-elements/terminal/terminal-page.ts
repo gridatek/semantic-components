@@ -71,7 +71,7 @@ import { TerminalUsageDemoContainer } from './demos/terminal-usage-demo-containe
           status. It is a tool call, so its states map as in
           <a scLink routerLink="/docs/ai-elements/tool">Tool</a>.
         </p>
-        <div scTableContainer tabindex="0" role="region" aria-label="Exit code">
+        <div scTableContainer aria-label="Exit code">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

@@ -60,14 +60,7 @@ const columns = columnHelper.columns([
     SiEllipsisIcon,
   ],
   template: `
-    <div
-      scDataTableContainer
-      scFrame
-      tabindex="0"
-      role="region"
-      aria-label="Employees"
-      class="max-w-xl"
-    >
+    <div scDataTableContainer scFrame aria-label="Employees" class="max-w-xl">
       <table scDataTable>
         <thead scDataTableHeader>
           @for (group of table.getHeaderGroups(); track group.id) {

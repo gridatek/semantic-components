@@ -82,6 +82,31 @@ test('Scrolling: the container scrolls sideways, reached and moved by the keyboa
   await expectNoHorizontalScroll(page);
 });
 
+test('The container is a tab stop only while its table overflows', async ({
+  page,
+}) => {
+  // Named by you: a region, at any width.
+  await page.goto(demo('scrolling'));
+  const orders = page.getByRole('region', { name: 'Orders' });
+  await expect(orders).toHaveAttribute('tabindex', '0');
+
+  // Not named: by the table's caption, once it scrolls.
+  await page.setViewportSize({ width: 1000, height: 700 });
+  await page.goto('/demos/table/table-usage-demo');
+  const container = page.locator('[scTableContainer]');
+  await expect(container).toBeVisible();
+  await expect(container).not.toHaveAttribute('tabindex');
+  await expect(container).not.toHaveAttribute('role');
+  await page.setViewportSize({ width: 240, height: 700 });
+  const invoices = page.getByRole('region', {
+    name: 'A list of your recent invoices.',
+  });
+  await expect(invoices).toHaveAttribute('tabindex', '0');
+  await page.setViewportSize({ width: 1000, height: 700 });
+  await expect(container).not.toHaveAttribute('tabindex');
+  await expect(container).not.toHaveAttribute('role');
+});
+
 test('RTL: the first column on the right', async ({ page }) => {
   await page.goto(demo('rtl'));
   const table = page.getByRole('table', { name: 'قائمة بفواتيرك الأخيرة.' });

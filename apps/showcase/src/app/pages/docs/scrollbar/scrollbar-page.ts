@@ -121,12 +121,7 @@ interface Row {
           its scrollbars and those inside it. The style&apos;s file sets the
           thumb and its corners.
         </p>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Scrollbar variables"
-        >
+        <div scTableContainer aria-label="Scrollbar variables">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>
@@ -161,12 +156,7 @@ interface Row {
           Tailwind&apos;s and shadcn&apos;s utilities, not ours: the file is in
           the base layer, so they win.
         </p>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Scrollbar classes"
-        >
+        <div scTableContainer aria-label="Scrollbar classes">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

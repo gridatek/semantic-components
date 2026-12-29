@@ -130,7 +130,7 @@ const DOT_CLASS: Record<Status, string> = {
         </div>
       </div>
       <div scCardBody>
-        <div scTableContainer tabindex="0" role="region" aria-label="Articles">
+        <div scTableContainer aria-label="Articles">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow class="hover:bg-transparent">

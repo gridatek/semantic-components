@@ -124,12 +124,7 @@ import { TimePickerUsageDemoContainer } from './demos/time-picker-usage-demo-con
 
       <section class="space-y-4">
         <h2 scTypeset appToc>Keyboard</h2>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Time Picker keys"
-        >
+        <div scTableContainer aria-label="Time Picker keys">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

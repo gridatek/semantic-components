@@ -116,12 +116,7 @@ import { VirtualFocusListboxDemoContainer } from './demos/virtual-focus-listbox-
 
       <section class="space-y-4">
         <h2 scTypeset appToc>Keyboard</h2>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Listbox keys"
-        >
+        <div scTableContainer aria-label="Listbox keys">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

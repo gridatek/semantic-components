@@ -47,14 +47,7 @@ import {
     ScTableRow,
   ],
   template: \`
-    <div
-      scTableContainer
-      tabindex="0"
-      role="region"
-      aria-label="Orders"
-      scFrame
-      class="max-w-md"
-    >
+    <div scTableContainer aria-label="Orders" scFrame class="max-w-md">
       <table scTable>
         <thead scTableHeader>
           <tr scTableRow>
