@@ -60,7 +60,7 @@ test('the mobile menu over the page: the page behind does not scroll, its scroll
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
 });
 
-test("the mobile menu lists the docs' pages, as the sidebar does, and scrolls inside", async ({
+test("the mobile menu has the docs' groups, as the sidebar does: closed, one opened lists its pages, and the menu scrolls inside", async ({
   page,
 }) => {
   await starsAnswered(page);
@@ -71,9 +71,17 @@ test("the mobile menu lists the docs' pages, as the sidebar does, and scrolls in
   await settled(toggle);
   await toggle.click();
   const menu = page.locator('[data-slot=header-menu]');
-  // The sidebar's groups, each a list named by its label.
-  for (const group of ['Overview', 'Guides', 'Components', 'AI Elements'])
-    await expect(menu.getByRole('list', { name: group })).toBeVisible();
+  const group = (name: string) => menu.getByRole('button', { name });
+  // The sidebar's groups, closed: a short menu, the site's pages first.
+  for (const name of ['Overview', 'Guides', 'Components', 'AI Elements'])
+    await expect(group(name)).toHaveAttribute('aria-expanded', 'false');
+  await expect(menu.getByRole('list')).toHaveCount(0);
+  await expect(menu.getByRole('link')).toHaveCount(7);
+  await expectNoA11yViolations(page);
+
+  // Opened, a list named by its group.
+  await group('Components').click();
+  await expect(group('Components')).toHaveAttribute('aria-expanded', 'true');
   await expect(
     // "Button component" to screen readers: "Button" alone is a vague link.
     menu.getByRole('list', { name: 'Components' }).getByRole('link', {
@@ -92,6 +100,7 @@ test("the mobile menu lists the docs' pages, as the sidebar does, and scrolls in
   expect(await page.evaluate(() => scrollY)).toBe(0);
 
   // A page of the docs, from the menu: it closes, and the page comes.
+  await group('AI Elements').click();
   const link = menu
     .getByRole('list', { name: 'AI Elements' })
     .getByRole('link', { name: 'Chat', exact: true });
