@@ -53,7 +53,7 @@ export class ScComboboxItem<T = unknown> {
     effect(() => {
       const label =
         this.option.label() || this.element.textContent?.trim() || '';
-      this.root.registerLabel(this.option.value(), label);
+      this.root.ɵregisterLabel(this.option.value(), label);
     });
 
     // Highlighted: its label, for an Autocomplete's inline completion.
@@ -61,13 +61,13 @@ export class ScComboboxItem<T = unknown> {
       if (!this.option.active()) return;
       const label =
         this.option.label() || this.element.textContent?.trim() || '';
-      untracked(() => this.root.activeLabel.set(label));
+      untracked(() => this.root.ɵactiveLabel.set(label));
     });
 
     effect((onCleanup) => {
       const value = this.option.value();
-      this.root.setRendered(value, true);
-      onCleanup(() => this.root.setRendered(value, false));
+      this.root.ɵsetRendered(value, true);
+      onCleanup(() => this.root.ɵsetRendered(value, false));
     });
   }
 }

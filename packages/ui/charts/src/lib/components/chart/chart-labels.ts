@@ -81,7 +81,7 @@ export class ScChartLabels {
     const format =
       this.formatter() ?? ((value: number) => this.formatNumber(value));
     return this.series
-      .labelPoints(this.position(), this.offset())
+      .ɵlabelPoints(this.position(), this.offset())
       .map((point) => ({
         ...point,
         text: format(point.value, categories[point.index], point.index),

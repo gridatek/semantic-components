@@ -164,7 +164,7 @@ export class ScQuestionnaire {
   private check(item: ScQuestionnaireItemRef): boolean {
     if (item.valid()) return true;
     item.touch();
-    item.focusInvalid();
+    item.ɵfocusInvalid();
     return false;
   }
 
@@ -174,7 +174,7 @@ export class ScQuestionnaire {
   ) {
     this.item.set(item.name());
     afterNextRender(
-      () => (focus === 'invalid' ? item.focusInvalid() : item.focus()),
+      () => (focus === 'invalid' ? item.ɵfocusInvalid() : item.focus()),
       { injector: this.injector },
     );
   }
@@ -184,7 +184,7 @@ export class ScQuestionnaire {
     const wrong = this.items().find((item) => !item.valid());
     if (!wrong) return;
     wrong.touch();
-    if (wrong === this.active()) wrong.focusInvalid();
+    if (wrong === this.active()) wrong.ɵfocusInvalid();
     else this.goTo(wrong, 'invalid');
   }
 
@@ -245,7 +245,7 @@ export class ScQuestionnaire {
     const keys = this.shortcutKeys();
     const key =
       this.shortcuts() === 'letters' ? event.key.toUpperCase() : event.key;
-    const choice = active.choiceInputs()[keys.indexOf(key)];
+    const choice = active.ɵchoiceInputs()[keys.indexOf(key)];
     if (!keys.includes(key) || !choice || choice.disabled) return;
     event.preventDefault();
     if (event.repeat) return;

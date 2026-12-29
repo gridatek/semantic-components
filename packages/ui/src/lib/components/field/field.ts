@@ -70,7 +70,7 @@ export class ScField implements ScFieldContext {
   /** The control that registered itself (see ScFieldContext). */
   readonly control = signal<unknown>(null);
   /** The custom control named by its label (see ScFieldContext). */
-  readonly customControl = signal<ScFieldCustomControl | null>(null);
+  readonly ɵcustomControl = signal<ScFieldCustomControl | null>(null);
   readonly classInput = input<string>('', { alias: 'class' });
   readonly orientation = input<ScFieldVariants['orientation']>('vertical');
   readonly invalidInput = input<boolean>(false, { alias: 'invalid' });

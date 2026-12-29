@@ -108,7 +108,7 @@ export class ScSchedulerDayPointer {
     const original = this.scheduler.events().find((e) => e.id === drag.id);
     if (!original) return;
     const days = drag.origin.until(day).days;
-    this.scheduler.preview.set({
+    this.scheduler.ɵpreview.set({
       id: original.id,
       start: original.start.add({ days }),
       end: original.end.add({ days }),
@@ -120,16 +120,16 @@ export class ScSchedulerDayPointer {
     this.drag = null;
     if (!drag) return;
     if (drag.mode === 'move') {
-      const preview = this.scheduler.preview();
+      const preview = this.scheduler.ɵpreview();
       if (!drag.started || !preview) return;
       this.swallowClick = true;
-      this.scheduler.change(preview.id, preview.start, preview.end);
+      this.scheduler.ɵchange(preview.id, preview.start, preview.end);
       return;
     }
     const range = this.range() ?? { from: drag.origin, to: drag.origin };
     this.range.set(null);
     const timeZone = this.scheduler.timeZone();
-    this.scheduler.pick({
+    this.scheduler.ɵpick({
       start: range.from.toZonedDateTime(timeZone),
       end: range.to.add({ days: 1 }).toZonedDateTime(timeZone),
       allDay: true,
@@ -140,7 +140,7 @@ export class ScSchedulerDayPointer {
   cancel(): void {
     this.drag = null;
     this.range.set(null);
-    this.scheduler.preview.set(null);
+    this.scheduler.ɵpreview.set(null);
   }
 
   /** Whether `day` is being picked. */

@@ -29,7 +29,7 @@ export interface ScFieldContext {
    * `labelFor` (a native element in it: a trigger button, a date's first
    * part), or none; a click on the label focuses it.
    */
-  customControl: WritableSignal<ScFieldCustomControl | null>;
+  ɵcustomControl: WritableSignal<ScFieldCustomControl | null>;
 }
 
 /** A field's custom control (see `ScFieldContext.customControl`). */
@@ -60,13 +60,13 @@ export function ɵregisterFieldControl(
     labelFor: options.labelFor ?? (() => null),
   };
   const release = () => {
-    if (untracked(field.customControl) === control)
-      field.customControl.set(null);
+    if (untracked(field.ɵcustomControl) === control)
+      field.ɵcustomControl.set(null);
   };
   const when = options.when;
   if (when)
-    effect(() => (when() ? field.customControl.set(control) : release()));
-  else field.customControl.set(control);
+    effect(() => (when() ? field.ɵcustomControl.set(control) : release()));
+  else field.ɵcustomControl.set(control);
   inject(DestroyRef).onDestroy(release);
   return field;
 }

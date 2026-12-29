@@ -27,8 +27,8 @@ export interface ScPreferenceDefinition<
   readonly storageKey?: string;
   /** On `<html>`, for the whole page — not on the element that applies it. */
   readonly global?: boolean;
-  /** @internal The library's own: renamed by the app's `storageKeys` (this entry), else `storageKey`. */
-  readonly storageKeyName?: keyof ScStorageKeys;
+  /** The library's own: renamed by the app's `storageKeys` (this entry), else `storageKey`. */
+  readonly ɵstorageKeyName?: keyof ScStorageKeys;
 }
 
 /** A preference, declared once in a file of yours; `injectPreference` gives its value. */
@@ -86,8 +86,8 @@ export class ScPreferences {
     if (!entry) {
       // The app's name for a library choice, else the definition's.
       const key =
-        (definition.storageKeyName &&
-          this.storageKeys?.[definition.storageKeyName]) ||
+        (definition.ɵstorageKeyName &&
+          this.storageKeys?.[definition.ɵstorageKeyName]) ||
         definition.storageKey;
       const value = signal<string | undefined>(
         this.valid(definition, key ? this.storage.get(key) : null),

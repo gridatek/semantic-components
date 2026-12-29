@@ -15,7 +15,8 @@ export class ScComboboxGroup {
   readonly classInput = input<string>('', { alias: 'class' });
   readonly labelledByInput = input('', { alias: 'aria-labelledby' });
   /** Set by its label. */
-  readonly labelId = signal<string | null>(null);
+  readonly ɵlabelId = signal<string | null>(null);
+  private readonly labelId = this.ɵlabelId.asReadonly();
 
   private readonly class = computed(() => cn(this.classInput()));
 }

@@ -16,8 +16,8 @@ import { SC_TOOLTIP_CONTEXT } from './tooltip-context';
     '[id]': 'tooltip.id',
     '[attr.data-side]': 'tooltip.placedSide()',
     '[class]': 'class()',
-    '(pointerenter)': 'tooltip.keepOpen()',
-    '(pointerleave)': 'tooltip.hideSoon()',
+    '(pointerenter)': 'keepOpen()',
+    '(pointerleave)': 'hideSoon()',
     'animate.enter': 'animate-in fade-in-0 zoom-in-95',
     'animate.leave': 'animate-out fade-out-0 zoom-out-95',
   },
@@ -30,4 +30,12 @@ export class ScTooltip {
   private readonly class = computed(() =>
     cn('relative duration-100', this.styles.popup, this.classInput()),
   );
+
+  private keepOpen(): void {
+    this.tooltip.ɵkeepOpen();
+  }
+
+  private hideSoon(): void {
+    this.tooltip.ɵhideSoon();
+  }
 }

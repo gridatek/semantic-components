@@ -106,18 +106,18 @@ export class ScScheduler<
   readonly today = computed(() => this.now().toPlainDate());
   private readonly clock = signal(Temporal.Now.instant());
 
-  /** @internal An event being dragged: where it would go. */
-  readonly preview = signal<{
+  /** An event being dragged: where it would go. */
+  readonly ɵpreview = signal<{
     id: string;
     start: Temporal.ZonedDateTime;
     end: Temporal.ZonedDateTime;
   } | null>(null);
-  /** @internal An event moved by the keys, to focus again once placed. */
-  readonly refocus = signal<string | null>(null);
+  /** An event moved by the keys, to focus again once placed. */
+  readonly ɵrefocus = signal<string | null>(null);
 
   /** The events as shown: the one dragged where it would go. */
   readonly shownEvents = computed((): readonly T[] => {
-    const preview = this.preview();
+    const preview = this.ɵpreview();
     const events = this.events();
     if (!preview) return events;
     return events.map((event) =>
@@ -207,23 +207,23 @@ export class ScScheduler<
     if (view) this.view.set(view);
   }
 
-  /** @internal A slot picked (a view's click, drag or keys). */
-  pick(slot: ScSchedulerSlot): void {
+  /** A slot picked (a view's click, drag or keys). */
+  ɵpick(slot: ScSchedulerSlot): void {
     if (!this.pickable()) return;
     this.slotPick.emit(slot);
   }
 
   /**
-   * @internal An event moved or resized (a drag, the keys): emitted, and its
+   * An event moved or resized (a drag, the keys): emitted, and its
    * new times said to screen readers; `refocus` keeps the keyboard on it.
    */
-  change(
+  ɵchange(
     id: string,
     start: Temporal.ZonedDateTime,
     end: Temporal.ZonedDateTime,
     refocus = false,
   ): void {
-    this.preview.set(null);
+    this.ɵpreview.set(null);
     const event = this.events().find((e) => e.id === id);
     if (!event || !this.editable()) return;
     if (
@@ -232,7 +232,7 @@ export class ScScheduler<
     ) {
       return;
     }
-    if (refocus) this.refocus.set(id);
+    if (refocus) this.ɵrefocus.set(id);
     this.eventChange.emit({ event, start, end });
     this.announcer.announce(this.describe(start, end, !!event.allDay));
   }

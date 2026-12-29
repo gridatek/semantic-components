@@ -59,7 +59,7 @@ export type ScTooltipSide = ScOverlayLogicalSide;
         (positionChange)="onPositionChange($event)"
         (detach)="hide()"
       >
-        <ng-container [ngTemplateOutlet]="portal().templateRef" />
+        <ng-container [ngTemplateOutlet]="content()" />
       </ng-template>
     }
   `,
@@ -95,6 +95,7 @@ export class ScTooltipProvider implements ScTooltipContext {
 
   private readonly trigger = contentChild(ScTooltipTrigger);
   private readonly portal = contentChild.required(ScTooltipPortal);
+  private readonly content = computed(() => this.portal().ɵtemplateRef);
 
   private readonly timing = new ScOpenDelay(this.open);
 
@@ -136,7 +137,7 @@ export class ScTooltipProvider implements ScTooltipContext {
   }
 
   /** Opens after the delay — at once when its group is warm. */
-  showSoon(): void {
+  ɵshowSoon(): void {
     if (this.disabled()) return;
     this.timing.openSoon(this.group?.warm() ? 0 : this.delay());
   }
@@ -148,12 +149,12 @@ export class ScTooltipProvider implements ScTooltipContext {
   }
 
   /** Closes after the close delay — time to move onto the tooltip. */
-  hideSoon(): void {
+  ɵhideSoon(): void {
     this.timing.closeSoon(this.closeDelay());
   }
 
   /** The pointer is on the tooltip: it stays. */
-  keepOpen(): void {
+  ɵkeepOpen(): void {
     this.timing.cancel();
   }
 

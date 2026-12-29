@@ -35,12 +35,9 @@ private readonly pickerLabelledBy = this.ɵtriggerId.asReadonly();
 
 Or a `computed()` that reads it (`ScDateTimeSegment.id`, from `owner.ɵfirstPart()`).
 
-## Today
+## Keeping it so
 
-The convention is used in many places, but not everywhere:
+Every member and export that only the library reads has its `ɵ`. When you add one, ask who reads it:
 
-- 82 `ɵ` names across 139 files in `packages`: helpers (`ɵwarnIfUnnamed`, `ɵkeepDigitOrder`, `ɵregisterFieldControl`) and members (`ɵtrigger`, `ɵset`, `ɵcommit`, `ɵeditor`…).
-- About 20 members marked `/** @internal */` instead, with a plain name.
-- Members that only sibling parts read but have plain, public names, so nothing tells an app to stay away from them.
-
-Making this consistent is on the [to do list](../todo.md).
+- Nothing marked `/** @internal */` with a plain name: the `ɵ` says it.
+- A part with `exportAs`, a service and a plain class keep their API plain even when nothing in the repository reads it: apps reach it through `#ref="scX"` or `inject()`. An abstract class counts as the parts that extend it (`ScSegmentedInput.isReadonly`, on every date input).

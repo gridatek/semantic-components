@@ -15,7 +15,7 @@ export type ScHourCycle = 'h12' | 'h23';
 export const SC_HOUR_CYCLES: readonly ScHourCycle[] = ['h12', 'h23'];
 
 /**
- * @internal The clock the user chose, kept (`sc-hour-cycle`, a cookie the
+ * The clock the user chose, kept (`sc-hour-cycle`, a cookie the
  * server reads; other tabs follow); nothing kept until they choose, so the
  * locale's follows the language meanwhile. Apps use `injectHourCycle()`.
  */
@@ -23,11 +23,11 @@ export const ɵHOUR_CYCLE = definePreference({
   attribute: 'data-hour-cycle',
   values: SC_HOUR_CYCLES,
   storageKey: 'sc-hour-cycle',
-  storageKeyName: 'hourCycle',
+  ɵstorageKeyName: 'hourCycle',
   global: true,
 });
 
-/** @internal The clock the user chose, if any: it comes before a part's. */
+/** The clock the user chose, if any: it comes before a part's. */
 export function ɵchosenHourCycle(): Signal<ScHourCycle | undefined> {
   return injectPreference(ɵHOUR_CYCLE).value;
 }

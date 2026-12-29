@@ -14,8 +14,8 @@ import { ScPreviewCardProvider } from './preview-card-provider';
   host: {
     '[attr.data-side]': 'card.placedSide()',
     '[class]': 'class()',
-    '(pointerenter)': 'card.keepOpen()',
-    '(pointerleave)': 'card.hideSoon()',
+    '(pointerenter)': 'keepOpen()',
+    '(pointerleave)': 'hideSoon()',
     'animate.enter': 'animate-in fade-in-0 zoom-in-95',
     'animate.leave': 'animate-out fade-out-0 zoom-out-95',
   },
@@ -28,4 +28,12 @@ export class ScPreviewCard {
   private readonly class = computed(() =>
     cn(this.styles.popup, this.classInput()),
   );
+
+  private keepOpen(): void {
+    this.card.ɵkeepOpen();
+  }
+
+  private hideSoon(): void {
+    this.card.ɵhideSoon();
+  }
 }

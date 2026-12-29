@@ -6,6 +6,6 @@ import { Directive, TemplateRef, inject, signal } from '@angular/core';
   selector: 'ng-template[scMenuPortal]',
 })
 export class ScMenuPortal {
-  readonly templateRef = inject(TemplateRef);
+  readonly ɵtemplateRef = inject(TemplateRef);
   readonly menu = signal<Menu<unknown> | undefined>(undefined);
 }

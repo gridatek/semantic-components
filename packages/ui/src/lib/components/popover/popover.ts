@@ -15,8 +15,8 @@ import { ScPopoverProvider } from './popover-provider';
     'data-slot': 'popover',
     role: 'dialog',
     '[id]': 'popover.id',
-    '[attr.aria-labelledby]': 'labelledByInput() || popover.titleId()',
-    '[attr.aria-describedby]': 'popover.descriptionId()',
+    '[attr.aria-labelledby]': 'labelledByInput() || titleId()',
+    '[attr.aria-describedby]': 'descriptionId()',
     '[attr.data-side]': 'popover.placedSide()',
     '[class]': 'class()',
     '(pointerenter)': 'popover.timing.cancel()',
@@ -28,6 +28,8 @@ import { ScPopoverProvider } from './popover-provider';
 export class ScPopover {
   private readonly styles = injectStyle().popover;
   private readonly popover = inject(ScPopoverProvider);
+  private readonly titleId = this.popover.ɵtitleId.asReadonly();
+  private readonly descriptionId = this.popover.ɵdescriptionId.asReadonly();
   readonly classInput = input<string>('', { alias: 'class' });
   readonly labelledByInput = input('', { alias: 'aria-labelledby' });
 
@@ -37,7 +39,7 @@ export class ScPopover {
 
   /** Opened by the pointer's hover: leaving it closes it. */
   private onPointerLeave(): void {
-    if (this.popover.openedByHover)
+    if (this.popover.ɵopenedByHover)
       this.popover.timing.closeSoon(this.popover.trigger()?.closeDelay() ?? 0);
   }
 }

@@ -237,7 +237,7 @@ export class ScChartSankey implements ScChartSeriesLabels {
   }
 
   /** In the middle of each flow, whatever the position. */
-  labelPoints(): ScChartLabelPoint[] {
+  ɵlabelPoints(): ScChartLabelPoint[] {
     const rows = this.state.data();
     return this.flows().map((flow) => ({
       index: flow.index,

@@ -5,5 +5,5 @@ import { Directive, TemplateRef, inject } from '@angular/core';
   selector: 'ng-template[scTriggerMenuPortal]',
 })
 export class ScTriggerMenuPortal {
-  readonly templateRef = inject(TemplateRef);
+  readonly ɵtemplateRef = inject(TemplateRef);
 }

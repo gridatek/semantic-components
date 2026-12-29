@@ -46,7 +46,7 @@ export type ScSheetSide = ScOverlayLogicalSide;
     <ng-template #overlayTemplate>
       <div scBackdrop></div>
       <div scFocusTrap>
-        <ng-container [ngTemplateOutlet]="portal().templateRef" />
+        <ng-container [ngTemplateOutlet]="content()" />
       </div>
     </ng-template>
   `,
@@ -84,12 +84,13 @@ export class ScSheetProvider {
 
   readonly id = inject(_IdGenerator).getId('sc-sheet-');
   /** Its title's and description's ids, registered by those parts. */
-  readonly titleId = signal<string | null>(null);
-  readonly descriptionId = signal<string | null>(null);
+  readonly ɵtitleId = signal<string | null>(null);
+  readonly ɵdescriptionId = signal<string | null>(null);
 
   private readonly overlayTemplate =
     viewChild.required<TemplateRef<unknown>>('overlayTemplate');
   private readonly portal = contentChild.required(ScSheetPortal);
+  private readonly content = computed(() => this.portal().ɵtemplateRef);
 
   private overlayRef: OverlayRef | null = null;
 

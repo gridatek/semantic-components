@@ -31,8 +31,7 @@ import type { ScStepperControl, ScStepperStatus } from './stepper-types';
 })
 export class ScStepperItem {
   readonly stepper = inject(ScStepper);
-  /** @internal */
-  readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  readonly ɵelement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   readonly classInput = input<string>('', { alias: 'class' });
   /** The step's form (a Signal Forms field): done once valid and visited. */
@@ -81,7 +80,7 @@ export class ScStepperItem {
   readonly reachable = computed(() => this.stepper.canReach(this.index()));
 
   constructor() {
-    inject(DestroyRef).onDestroy(this.stepper.register(this));
+    inject(DestroyRef).onDestroy(this.stepper.ɵregister(this));
   }
 
   private readonly class = computed(() =>

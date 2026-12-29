@@ -17,7 +17,7 @@ import { SC_TREE } from './tree-tokens';
 })
 export class ScTreeGroupContent<V = string> extends ScTreeParent<V> {
   /** Angular Aria's group, under this one. */
-  readonly ariaGroup = inject<ScTreeAriaGroup<V>>(ScTreeAriaGroup);
+  readonly ɵariaGroup = inject<ScTreeAriaGroup<V>>(ScTreeAriaGroup);
   /** The item it belongs to. */
   readonly owner = inject<ScTreeItem<V>>(ScTreeItem);
 
@@ -25,7 +25,7 @@ export class ScTreeGroupContent<V = string> extends ScTreeParent<V> {
     super();
     const tree = inject(SC_TREE) as ScTree<V>;
     // Its owner, set before Aria's group registers with it.
-    setInput(this.ariaGroup.ownedBy, this.owner.ariaItem);
+    setInput(this.ɵariaGroup.ownedBy, this.owner.ariaItem);
     this.owner.branch.set(true);
     inject(DestroyRef).onDestroy(() => this.owner.branch.set(false));
     // Expand all on: a branch appearing opens too.

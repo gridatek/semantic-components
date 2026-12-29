@@ -27,9 +27,9 @@ export class ScListboxGroupLabel {
   );
 
   constructor() {
-    this.group.labelId.set(this.id);
+    this.group.ɵlabelId.set(this.id);
     inject(DestroyRef).onDestroy(() => {
-      if (this.group.labelId() === this.id) this.group.labelId.set(null);
+      if (this.group.ɵlabelId() === this.id) this.group.ɵlabelId.set(null);
     });
   }
 }

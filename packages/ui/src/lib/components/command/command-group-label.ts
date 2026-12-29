@@ -25,7 +25,7 @@ export class ScCommandGroupLabel {
 
   constructor() {
     const group = inject(ScCommandGroup);
-    group.labelId.set(this.id);
-    inject(DestroyRef).onDestroy(() => group.labelId.set(null));
+    group.ɵlabelId.set(this.id);
+    inject(DestroyRef).onDestroy(() => group.ɵlabelId.set(null));
   }
 }

@@ -24,7 +24,7 @@ import { ScNativeDialogPortal } from './native-dialog-portal';
   template: `
     <ng-content />
     @if (open()) {
-      <ng-container [ngTemplateOutlet]="portal().templateRef" />
+      <ng-container [ngTemplateOutlet]="content()" />
     }
   `,
   host: {
@@ -34,6 +34,7 @@ import { ScNativeDialogPortal } from './native-dialog-portal';
 })
 export class ScNativeDialogProvider {
   private readonly portal = contentChild.required(ScNativeDialogPortal);
+  private readonly content = computed(() => this.portal().ɵtemplateRef);
 
   readonly classInput = input<string>('', { alias: 'class' });
 

@@ -83,7 +83,7 @@ export class ScTimePickerColumns {
   );
 
   /** Focus on the first column's option — a date-time picker's day picked: on to the time. */
-  focusFirst(): void {
+  ɵfocusFirst(): void {
     this.columns()[0]?.focus();
   }
 

@@ -29,7 +29,7 @@ import { ScDialogPortal } from './dialog-portal';
     <ng-template #overlayTemplate>
       <div scBackdrop></div>
       <div scFocusTrap>
-        <ng-container [ngTemplateOutlet]="dialogPortal().templateRef" />
+        <ng-container [ngTemplateOutlet]="content()" />
       </div>
     </ng-template>
   `,
@@ -61,6 +61,7 @@ export class ScDialogProvider {
     viewChild.required<TemplateRef<unknown>>('overlayTemplate');
 
   private readonly dialogPortal = contentChild.required(ScDialogPortal);
+  private readonly content = computed(() => this.dialogPortal().ɵtemplateRef);
 
   /** Shown or not; the dialog and backdrop animate in and out (`animate.enter` / `animate.leave`). */
   readonly open = model<boolean>(false);

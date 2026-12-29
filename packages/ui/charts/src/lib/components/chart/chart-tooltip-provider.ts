@@ -66,7 +66,7 @@ const FINGER = 40;
         (positionChange)="onPositionChange($event)"
         (detach)="onDetach()"
       >
-        <ng-container [ngTemplateOutlet]="portal().templateRef" />
+        <ng-container [ngTemplateOutlet]="content()" />
       </ng-template>
     }
   `,
@@ -97,6 +97,7 @@ export class ScChartTooltipProvider {
   readonly animationEasing = input<ScEasing>('ease');
 
   private readonly portal = contentChild.required(ScChartTooltipPortal);
+  private readonly content = computed(() => this.portal().ɵtemplateRef);
 
   /** A category is pointed at or reached, and its row exists: it shows. */
   readonly active = computed(() => {

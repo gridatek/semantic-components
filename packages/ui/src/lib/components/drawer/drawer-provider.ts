@@ -56,7 +56,7 @@ export type ScDrawerModal = boolean | 'trap-focus';
         <div scBackdrop></div>
       }
       <div [scFocusTrap]="modal() !== false">
-        <ng-container [ngTemplateOutlet]="portal().templateRef" />
+        <ng-container [ngTemplateOutlet]="content()" />
       </div>
     </ng-template>
   `,
@@ -105,7 +105,7 @@ export class ScDrawerProvider {
   readonly lang = (): string | null =>
     this.host.closest('[lang]')?.getAttribute('lang') ?? null;
 
-  readonly physicalDirection = computed<ScDrawerPhysicalDirection>(() => {
+  readonly ɵphysicalDirection = computed<ScDrawerPhysicalDirection>(() => {
     const d = this.swipeDirection();
     if (d !== 'inline-start' && d !== 'inline-end') return d;
     return (d === 'inline-start') !== (this.direction() === 'rtl')
@@ -113,22 +113,23 @@ export class ScDrawerProvider {
       : 'right';
   });
   readonly axis = computed(() =>
-    this.physicalDirection() === 'down' || this.physicalDirection() === 'up'
+    this.ɵphysicalDirection() === 'down' || this.ɵphysicalDirection() === 'up'
       ? 'y'
       : 'x',
   );
-  readonly hasSnapPoints = computed(() => !!this.snapPoints()?.length);
+  readonly ɵhasSnapPoints = computed(() => !!this.snapPoints()?.length);
 
   readonly id = inject(_IdGenerator).getId('sc-drawer-');
   /** Its title's and description's ids, registered by those parts. */
-  readonly titleId = signal<string | null>(null);
-  readonly descriptionId = signal<string | null>(null);
+  readonly ɵtitleId = signal<string | null>(null);
+  readonly ɵdescriptionId = signal<string | null>(null);
   /** Drawers open on top of this one. */
-  readonly nestedOpen = signal(0);
+  readonly ɵnestedOpen = signal(0);
 
   private readonly overlayTemplate =
     viewChild.required<TemplateRef<unknown>>('overlayTemplate');
   private readonly portal = contentChild.required(ScDrawerPortal);
+  private readonly content = computed(() => this.portal().ɵtemplateRef);
 
   private overlayRef: OverlayRef | null = null;
 
@@ -153,11 +154,11 @@ export class ScDrawerProvider {
       untracked(() => {
         if (!this.parent || open === counted) return;
         counted = open;
-        this.parent.nestedOpen.update((n) => n + (open ? 1 : -1));
+        this.parent.ɵnestedOpen.update((n) => n + (open ? 1 : -1));
       });
     });
     inject(DestroyRef).onDestroy(() => {
-      if (counted) this.parent?.nestedOpen.update((n) => n - 1);
+      if (counted) this.parent?.ɵnestedOpen.update((n) => n - 1);
       this.overlayRef?.dispose();
     });
   }
@@ -167,7 +168,7 @@ export class ScDrawerProvider {
   }
 
   /** The snap point after the one it rests at, round to the first. */
-  nextSnapPoint(): void {
+  ɵnextSnapPoint(): void {
     const points = this.snapPoints();
     if (!points?.length) return;
     const at = points.indexOf(this.snapPoint() ?? points[0]);
@@ -175,7 +176,7 @@ export class ScDrawerProvider {
   }
 
   /** A snap point's visible height, in pixels. */
-  snapHeight(point: number): number {
+  ɵsnapHeight(point: number): number {
     return point <= 1 ? point * window.innerHeight : point;
   }
 

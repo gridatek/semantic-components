@@ -55,7 +55,7 @@ export class ScColorPickerSwatches {
     this.sortOnceRendered();
   }
 
-  unregister(item: ScColorPickerSwatchItemRef): void {
+  ɵunregister(item: ScColorPickerSwatchItemRef): void {
     this.items.update((items) => items.filter((i) => i !== item));
   }
 }

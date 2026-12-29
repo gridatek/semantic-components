@@ -41,7 +41,7 @@ import { ScComboboxListTemplate } from './combobox-list-template';
     '[attr.role]': 'withSearch() ? "dialog" : null',
     '[attr.aria-label]': 'withSearch() ? label() : null',
     '[attr.aria-labelledby]':
-      'labelledByInput() || (withSearch() && !label() ? root.labelId() : null)',
+      'labelledByInput() || (withSearch() && !label() ? comboboxLabelId() : null)',
     '[attr.data-side]': 'root.side()',
     '[attr.data-empty]': 'root.rendered().length ? null : ""',
     '[animate.enter]': 'styles.popupEnter',
@@ -56,6 +56,7 @@ import { ScComboboxListTemplate } from './combobox-list-template';
 export class ScComboboxPopup {
   private readonly styles = injectStyle().combobox;
   private readonly root = inject(ScComboboxBase);
+  private readonly comboboxLabelId = this.root.ɵlabelId;
   private readonly element =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
@@ -69,7 +70,7 @@ export class ScComboboxPopup {
   /** A trigger opened it: the search is inside. */
   private readonly withSearch = computed(() => !this.root.field());
   private readonly label = computed(
-    () => this.ariaLabel() ?? this.root.triggerLabel(),
+    () => this.ariaLabel() ?? this.root.ɵtriggerLabel(),
   );
 
   private readonly class = computed(() =>
@@ -93,7 +94,7 @@ export class ScComboboxPopup {
     if (!this.withSearch()) return;
     const next = event.relatedTarget as Node | null;
     if (!next || this.element.contains(next)) return;
-    if (this.root.triggerElement()?.contains(next)) return;
+    if (this.root.ɵtriggerElement()?.contains(next)) return;
     this.root.open.set(false);
     this.root.touch.emit();
   }

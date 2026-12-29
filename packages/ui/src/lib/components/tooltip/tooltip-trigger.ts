@@ -37,13 +37,13 @@ export class ScTooltipTrigger {
 
   private onPointerEnter(event: PointerEvent): void {
     if (event.pointerType === 'touch' || this.clicked) return;
-    this.tooltip.showSoon();
+    this.tooltip.ɵshowSoon();
   }
 
   private onPointerLeave(event: PointerEvent): void {
     if (event.pointerType === 'touch') return;
     this.clicked = false;
-    this.tooltip.hideSoon();
+    this.tooltip.ɵhideSoon();
   }
 
   private onFocus(event: FocusEvent): void {

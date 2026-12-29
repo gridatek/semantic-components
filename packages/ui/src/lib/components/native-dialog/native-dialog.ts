@@ -62,8 +62,10 @@ export class ScNativeDialog {
   readonly labelledByInput = input('', { alias: 'aria-labelledby' });
 
   private readonly dialogId = inject(_IdGenerator).getId('sc-native-dialog-');
-  readonly titleId = `${this.dialogId}-title`;
-  readonly descriptionId = `${this.dialogId}-description`;
+  readonly ɵtitleId = `${this.dialogId}-title`;
+  private readonly titleId = this.ɵtitleId;
+  readonly ɵdescriptionId = `${this.dialogId}-description`;
+  private readonly descriptionId = this.ɵdescriptionId;
 
   private readonly shellClass =
     'fixed inset-0 m-0 flex size-full max-h-none max-w-none overflow-y-auto border-0 bg-transparent p-0 py-4 outline-none backdrop:bg-transparent';

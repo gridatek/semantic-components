@@ -25,7 +25,8 @@ export class ScCommandGroup {
   readonly labelledByInput = input('', { alias: 'aria-labelledby' });
 
   /** Its label's id. */
-  readonly labelId = signal<string | null>(null);
+  readonly ɵlabelId = signal<string | null>(null);
+  private readonly labelId = this.ɵlabelId.asReadonly();
 
   private readonly shown = computed(() =>
     this.command.shownItems().some((item) => item.group === this),

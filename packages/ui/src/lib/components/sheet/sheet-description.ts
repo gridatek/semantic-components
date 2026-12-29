@@ -23,7 +23,7 @@ export class ScSheetDescription {
 
   constructor() {
     const sheet = inject(ScSheetProvider);
-    sheet.descriptionId.set(this.id);
-    inject(DestroyRef).onDestroy(() => sheet.descriptionId.set(null));
+    sheet.ɵdescriptionId.set(this.id);
+    inject(DestroyRef).onDestroy(() => sheet.ɵdescriptionId.set(null));
   }
 }

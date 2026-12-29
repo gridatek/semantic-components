@@ -79,7 +79,7 @@ export class ScTriggerMenuInput implements ScTriggerMenuField {
     return this.canEdit();
   }
 
-  rectAt(offset: number): DOMRect | null {
+  ɵrectAt(offset: number): DOMRect | null {
     return scTextFieldRect(this.host, offset);
   }
 

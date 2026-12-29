@@ -70,7 +70,7 @@ export class ScQuestionnaireItem implements ScQuestionnaireItemRef {
   private readonly placed = signal(0);
   private placing = false;
 
-  readonly choiceInputs = computed(() => {
+  readonly ɵchoiceInputs = computed(() => {
     this.placed();
     return [...this.choices()].sort(ɵinDocumentOrder);
   });
@@ -98,7 +98,7 @@ export class ScQuestionnaireItem implements ScQuestionnaireItemRef {
     this.element.focus();
   }
 
-  focusInvalid(): void {
+  ɵfocusInvalid(): void {
     const answer =
       this.element.querySelector<HTMLElement>('input:checked:not(:disabled)') ??
       this.element.querySelector<HTMLElement>(
@@ -107,15 +107,15 @@ export class ScQuestionnaireItem implements ScQuestionnaireItemRef {
     (answer ?? this.element).focus();
   }
 
-  registerDescription(id: Signal<string>): () => void {
+  ɵregisterDescription(id: Signal<string>): () => void {
     return this.add(this.descriptions, id);
   }
 
-  registerError(id: Signal<string>): () => void {
+  ɵregisterError(id: Signal<string>): () => void {
     return this.add(this.errors, id);
   }
 
-  registerChoice(input: HTMLInputElement): () => void {
+  ɵregisterChoice(input: HTMLInputElement): () => void {
     if (!this.placing) {
       this.placing = true;
       afterNextRender(

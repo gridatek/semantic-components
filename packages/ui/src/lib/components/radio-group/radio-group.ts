@@ -58,12 +58,12 @@ export class ScRadioGroup<T = unknown> implements FormValueControl<
   readonly touch = output<void>();
 
   /** The radios' shared name: the field's, or one of its own. */
-  readonly radioName = computed(() => this.name() || this.fallbackName);
+  readonly ɵradioName = computed(() => this.name() || this.fallbackName);
   /**
    * The group holds the choice once it has one (a [formField], [(value)]);
    * otherwise its radios are each the Angular way (a [formField] on each).
    */
-  readonly holdsChoice = computed(() => this.value() !== undefined);
+  readonly ɵholdsChoice = computed(() => this.value() !== undefined);
   /** Invalid once touched, as the other controls. */
   readonly showInvalid = computed(() => this.touched() && this.invalid());
 
@@ -90,7 +90,7 @@ export class ScRadioGroup<T = unknown> implements FormValueControl<
    * Read-only: the focus to the next radio (`step` 1) or the previous (-1),
    * around the ends — what the arrows do, without the choice.
    */
-  focusSibling(radio: HTMLInputElement, step: 1 | -1): void {
+  ɵfocusSibling(radio: HTMLInputElement, step: 1 | -1): void {
     const radios = [
       ...this.element.querySelectorAll<HTMLInputElement>(
         'input[type="radio"]:not(:disabled)',

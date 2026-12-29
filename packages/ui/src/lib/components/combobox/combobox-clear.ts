@@ -46,6 +46,6 @@ export class ScComboboxClear {
 
   constructor() {
     ɵwarnIfUnnamed('scComboboxClear');
-    effect(() => this.root.clearVisible.set(this.visible()));
+    effect(() => this.root.ɵclearVisible.set(this.visible()));
   }
 }

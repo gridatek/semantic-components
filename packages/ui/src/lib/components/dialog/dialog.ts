@@ -43,8 +43,10 @@ export class ScDialog {
 
   private readonly dialogId = inject(_IdGenerator).getId('sc-dialog-');
 
-  readonly titleId = `${this.dialogId}-title`;
-  readonly descriptionId = `${this.dialogId}-description`;
+  readonly ɵtitleId = `${this.dialogId}-title`;
+  private readonly titleId = this.ɵtitleId;
+  readonly ɵdescriptionId = `${this.dialogId}-description`;
+  private readonly descriptionId = this.ɵdescriptionId;
 
   private readonly class = computed(() =>
     cn(

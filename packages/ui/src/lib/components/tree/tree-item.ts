@@ -21,7 +21,7 @@ import { SC_TREE } from './tree-tokens';
 export abstract class ScTreeParent<V = unknown> {
   abstract readonly owner: ScTreeItem<V>;
   /** Angular Aria's group: the children's `parent`. */
-  abstract readonly ariaGroup: TreeItemGroup<V>;
+  abstract readonly ɵariaGroup: TreeItemGroup<V>;
 }
 
 /**
@@ -116,7 +116,7 @@ export class ScTreeItem<V = string> {
     // registers.
     setInput(
       this.ariaItem.parent,
-      this.parent ? this.parent.ariaGroup : this.tree.ariaTree,
+      this.parent ? this.parent.ɵariaGroup : this.tree.ariaTree,
     );
     // A group's content stays once rendered: it closes with its animation,
     // and its items keep their place for reveal and the checkboxes.

@@ -6,14 +6,14 @@ import { ScAlertDialog } from './alert-dialog';
 @Directive({
   selector: 'p[scAlertDialogDescription]',
   host: {
-    '[id]': 'dialog.descriptionId',
+    '[id]': 'id',
     '[class]': 'class()',
   },
 })
 export class ScAlertDialogDescription {
   private readonly styles = injectStyle().alertDialog;
 
-  private readonly dialog = inject(ScAlertDialog);
+  private readonly id = inject(ScAlertDialog).ɵdescriptionId;
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly class = computed(() =>

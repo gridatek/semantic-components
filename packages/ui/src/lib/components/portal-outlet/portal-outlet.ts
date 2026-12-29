@@ -22,7 +22,7 @@ import {
 })
 export class ScPortalOutlet {
   readonly portal = input.required<{
-    readonly templateRef: TemplateRef<unknown>;
+    readonly ɵtemplateRef: TemplateRef<unknown>;
   }>({
     alias: 'scPortalOutlet',
   });
@@ -33,7 +33,7 @@ export class ScPortalOutlet {
 
     effect((onCleanup) => {
       const viewRef = viewContainerRef.createEmbeddedView(
-        this.portal().templateRef,
+        this.portal().ɵtemplateRef,
         undefined,
         { injector },
       );

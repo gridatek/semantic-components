@@ -117,10 +117,10 @@ export class ScResizablePanelGroup {
     const j = panels.indexOf(after);
     if (i < 0 || j < 0) return;
     const pair = start[i] + start[j];
-    let a = before.constrain(Math.min(pair, Math.max(0, wanted)));
-    let b = after.constrain(pair - a);
+    let a = before.ɵconstrain(Math.min(pair, Math.max(0, wanted)));
+    let b = after.ɵconstrain(pair - a);
     // The panel after couldn't take it: the panel before gives way.
-    if (round(a + b) !== round(pair)) a = before.constrain(pair - b);
+    if (round(a + b) !== round(pair)) a = before.ɵconstrain(pair - b);
     b = pair - a;
     const next = [...start];
     next[i] = round(a);

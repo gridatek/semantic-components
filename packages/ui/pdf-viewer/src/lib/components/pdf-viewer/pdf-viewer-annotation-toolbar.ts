@@ -88,7 +88,7 @@ export class ScPdfViewerAnnotationToolbar {
 
   private stampFor(toolbar: HTMLElement) {
     const id = toolbar.parentElement?.id;
-    const editor = id ? this.pdfViewer.annotationEditor(id) : undefined;
+    const editor = id ? this.pdfViewer.ɵannotationEditor(id) : undefined;
     if (!editor) return null;
     const annotation: ScPdfAnnotation = {
       id: editor.id,

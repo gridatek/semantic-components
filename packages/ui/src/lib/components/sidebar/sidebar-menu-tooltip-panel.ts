@@ -41,11 +41,11 @@ export class ScSidebarMenuTooltipPanel implements ScTooltipContext {
   }
   readonly placedSide = computed<string>(() => this.side());
 
-  keepOpen(): void {
+  ɵkeepOpen(): void {
     this.hovered.emit(true);
   }
 
-  hideSoon(): void {
+  ɵhideSoon(): void {
     this.hovered.emit(false);
   }
 }

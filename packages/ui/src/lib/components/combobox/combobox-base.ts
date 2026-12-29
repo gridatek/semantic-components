@@ -28,7 +28,7 @@ export interface ScComboboxInputRef {
 
 /** The popup's template (`ng-template[scComboboxPortal]`). */
 export interface ScComboboxPortalRef {
-  readonly templateRef: TemplateRef<unknown>;
+  readonly ɵtemplateRef: TemplateRef<unknown>;
 }
 
 // Below its field, or above it without room. The gap is shadcn's sideOffset.
@@ -104,13 +104,14 @@ export abstract class ScComboboxBase<T = unknown> {
   /** The search inside the popup (a trigger opens it), once rendered. */
   readonly search = signal<ScComboboxInputRef | undefined>(undefined);
   /** The trigger's element. */
-  readonly triggerElement = signal<HTMLElement | undefined>(undefined);
+  readonly ɵtriggerElement = signal<HTMLElement | undefined>(undefined);
+  protected readonly popoverTrigger = this.ɵtriggerElement.asReadonly();
   /** The chips' element (multiple). */
-  readonly chipsElement = signal<HTMLElement | undefined>(undefined);
+  readonly ɵchipsElement = signal<HTMLElement | undefined>(undefined);
   /** Whether a clear button shows (it takes the trigger's place). */
-  readonly clearVisible = signal(false);
+  readonly ɵclearVisible = signal(false);
   /** The trigger's accessible name, for the popup it opens. */
-  readonly triggerLabel = signal<string | null>(null);
+  readonly ɵtriggerLabel = signal<string | null>(null);
 
   /**
    * What to filter the options by: the text typed since the list opened —
@@ -130,10 +131,10 @@ export abstract class ScComboboxBase<T = unknown> {
   private readonly anchor = computed<HTMLElement | undefined>(() => {
     const input = this.field()?.element;
     return (
-      this.chipsElement() ??
+      this.ɵchipsElement() ??
       input?.closest<HTMLElement>('[data-slot=input-group]') ??
       input ??
-      this.triggerElement()
+      this.ɵtriggerElement()
     );
   });
 
@@ -150,7 +151,7 @@ export abstract class ScComboboxBase<T = unknown> {
    */
   readonly namedByField = signal(true);
   /** The field's label's id. */
-  readonly labelId = computed(() =>
+  readonly ɵlabelId = computed(() =>
     this.formField && this.namedByField()
       ? `${this.formField.id()}-label`
       : null,
@@ -162,9 +163,9 @@ export abstract class ScComboboxBase<T = unknown> {
       : null,
   );
   /** The highlighted option's label (an Autocomplete completes the text with it). */
-  readonly activeLabel = signal<string | null>(null);
+  readonly ɵactiveLabel = signal<string | null>(null);
   /** The value's element in a trigger (`scComboboxValue`): part of its name. */
-  readonly valueId = signal<string | null>(null);
+  readonly ɵvalueId = signal<string | null>(null);
 
   /** Labels of the options seen so far. */
   private readonly labels = signal<ReadonlyMap<T, string>>(new Map());
@@ -284,12 +285,12 @@ export abstract class ScComboboxBase<T = unknown> {
   }
 
   focus(options?: FocusOptions): void {
-    (this.field()?.element ?? this.triggerElement())?.focus(options);
+    (this.field()?.element ?? this.ɵtriggerElement())?.focus(options);
   }
 
   /** From the input, towards the chips: the last chip's remove button. */
-  focusLastChip(): void {
-    const buttons = this.chipsElement()?.querySelectorAll<HTMLElement>(
+  ɵfocusLastChip(): void {
+    const buttons = this.ɵchipsElement()?.querySelectorAll<HTMLElement>(
       '[data-slot=combobox-chip-remove]',
     );
     buttons?.[buttons.length - 1]?.focus();
@@ -297,19 +298,19 @@ export abstract class ScComboboxBase<T = unknown> {
 
   /** A click outside a popup that a trigger opened. */
   private onOutsideClick(event: MouseEvent): void {
-    if (this.triggerElement()?.contains(event.target as Node)) return;
+    if (this.ɵtriggerElement()?.contains(event.target as Node)) return;
     this.open.set(false);
   }
 
-  /** @internal An option rendered, or gone. */
-  setRendered(value: T, rendered: boolean): void {
+  /** An option rendered, or gone. */
+  ɵsetRendered(value: T, rendered: boolean): void {
     this.renderedSignal.update((values) =>
       rendered ? [...values, value] : values.filter((item) => item !== value),
     );
   }
 
-  /** @internal An option's text, for its value's label. */
-  registerLabel(value: T, label: string): void {
+  /** An option's text, for its value's label. */
+  ɵregisterLabel(value: T, label: string): void {
     if (untracked(this.labels).get(value) === label) return;
     this.labels.update((labels) => new Map(labels).set(value, label));
   }

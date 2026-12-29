@@ -41,8 +41,8 @@ export class ScComboboxValue {
   readonly placeholder = input('');
 
   constructor() {
-    this.root.valueId.set(this.id);
-    inject(DestroyRef).onDestroy(() => this.root.valueId.set(null));
+    this.root.ɵvalueId.set(this.id);
+    inject(DestroyRef).onDestroy(() => this.root.ɵvalueId.set(null));
   }
 
   private readonly class = computed(() =>

@@ -16,7 +16,8 @@ export class ScListboxGroup {
   readonly labelledByInput = input('', { alias: 'aria-labelledby' });
 
   /** Its label's id (`scListboxGroupLabel`). */
-  readonly labelId = signal<string | null>(null);
+  readonly ɵlabelId = signal<string | null>(null);
+  private readonly labelId = this.ɵlabelId.asReadonly();
 
   private readonly class = computed(() =>
     cn('flex flex-col', this.classInput()),

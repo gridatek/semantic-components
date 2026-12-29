@@ -161,7 +161,7 @@ export class ScComboboxInput {
       const towardsChips =
         (getComputedStyle(this.element).direction === 'rtl') ===
         (event.key === 'ArrowRight');
-      if (towardsChips) this.root.focusLastChip();
+      if (towardsChips) this.root.ɵfocusLastChip();
     }
   }
 

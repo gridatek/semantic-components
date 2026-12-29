@@ -26,12 +26,12 @@ export interface ScQuestionnaireItemRef {
   readonly answered: Signal<boolean>;
   readonly valid: Signal<boolean>;
   /** Its choices' inputs, in order: the shortcuts' targets. */
-  readonly choiceInputs: Signal<readonly HTMLInputElement[]>;
+  readonly ɵchoiceInputs: Signal<readonly HTMLInputElement[]>;
   /** Shows its errors. */
   touch(): void;
   focus(): void;
   /** Focuses its answer: the one chosen, or the first. */
-  focusInvalid(): void;
+  ɵfocusInvalid(): void;
 }
 
 /** The keys of a shortcut mode, in order. */

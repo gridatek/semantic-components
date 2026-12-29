@@ -35,7 +35,7 @@ export class ScCarouselItem {
   readonly count = computed(() => this.carousel.slides().length);
 
   constructor() {
-    inject(DestroyRef).onDestroy(this.carousel.register(this.element));
+    inject(DestroyRef).onDestroy(this.carousel.ɵregister(this.element));
   }
 
   private readonly class = computed(() => {

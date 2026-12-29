@@ -57,7 +57,7 @@ export type ScPreviewCardSide = ScOverlayLogicalSide;
         (positionChange)="onPositionChange($event)"
         (detach)="hide()"
       >
-        <ng-container [ngTemplateOutlet]="portal().templateRef" />
+        <ng-container [ngTemplateOutlet]="content()" />
       </ng-template>
     }
   `,
@@ -88,6 +88,7 @@ export class ScPreviewCardProvider {
 
   private readonly trigger = contentChild(ScPreviewCardTrigger);
   private readonly portal = contentChild.required(ScPreviewCardPortal);
+  private readonly content = computed(() => this.portal().ɵtemplateRef);
 
   private readonly origin = computed(
     () => this.originInput() ?? this.trigger()?.overlayOrigin,
@@ -116,12 +117,12 @@ export class ScPreviewCardProvider {
   private readonly class = computed(() => cn('contents', this.classInput()));
 
   /** The pointer is on the card: it stays. */
-  keepOpen(): void {
+  ɵkeepOpen(): void {
     this.timing.cancel();
   }
 
   /** Closes after the trigger's close delay — time to move onto the card. */
-  hideSoon(): void {
+  ɵhideSoon(): void {
     this.timing.closeSoon(this.trigger()?.closeDelay() ?? 300);
   }
 

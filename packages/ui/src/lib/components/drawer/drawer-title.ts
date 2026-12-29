@@ -23,7 +23,7 @@ export class ScDrawerTitle {
 
   constructor() {
     const drawer = inject(ScDrawerProvider);
-    drawer.titleId.set(this.id);
-    inject(DestroyRef).onDestroy(() => drawer.titleId.set(null));
+    drawer.ɵtitleId.set(this.id);
+    inject(DestroyRef).onDestroy(() => drawer.ɵtitleId.set(null));
   }
 }

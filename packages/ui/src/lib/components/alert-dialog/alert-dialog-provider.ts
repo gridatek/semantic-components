@@ -30,7 +30,7 @@ import { ScAlertDialogPortal } from './alert-dialog-portal';
     <ng-template #overlayTemplate>
       <div scBackdrop></div>
       <div scFocusTrap>
-        <ng-container [ngTemplateOutlet]="alertDialogPortal().templateRef" />
+        <ng-container [ngTemplateOutlet]="content()" />
       </div>
     </ng-template>
   `,
@@ -63,6 +63,9 @@ export class ScAlertDialogProvider {
 
   private readonly alertDialogPortal =
     contentChild.required(ScAlertDialogPortal);
+  private readonly content = computed(
+    () => this.alertDialogPortal().ɵtemplateRef,
+  );
 
   /** Shown or not; the dialog and backdrop animate in and out (`animate.enter` / `animate.leave`). */
   readonly open = model<boolean>(false);

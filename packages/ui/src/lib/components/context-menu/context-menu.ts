@@ -80,7 +80,7 @@ export type ScContextMenuSide = ScOverlayLogicalSide;
       (overlayKeydown)="onOverlayKeydown($event)"
       cdkAttachPopoverAsChild
     >
-      <ng-container [ngTemplateOutlet]="menuPortal().templateRef" />
+      <ng-container [ngTemplateOutlet]="content()" />
     </ng-template>
   `,
   host: {
@@ -114,6 +114,7 @@ export class ScContextMenu implements ScMenuContext {
 
   private readonly trigger = contentChild(ScContextMenuTrigger);
   private readonly menuPortal = contentChild.required(ScMenuPortal);
+  private readonly content = computed(() => this.menuPortal().ɵtemplateRef);
   private readonly cursor = viewChild(MenuTrigger);
   private readonly overlay = viewChild(CdkConnectedOverlay);
   private readonly expanded = computed(

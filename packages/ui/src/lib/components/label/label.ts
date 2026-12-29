@@ -63,7 +63,7 @@ export class ScLabel {
   private readonly for = computed(() => {
     if (this.forInput()) return this.forInput();
     if (!this.field) return null;
-    const control = this.field.customControl();
+    const control = this.field.ɵcustomControl();
     if (!control) return this.field.id();
     // A div keeps the pattern: at the control, the field's id.
     return control.labelFor() ?? (this.div ? this.field.id() : null);
@@ -76,7 +76,7 @@ export class ScLabel {
   private focusCustomControl(event: Event): void {
     const control = this.forInput()
       ? null
-      : this.field?.customControl()?.element;
+      : this.field?.ɵcustomControl()?.element;
     if (!control) return;
     event.preventDefault();
     const focusable = (element: HTMLElement) =>

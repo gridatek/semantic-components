@@ -7,13 +7,13 @@ import { ScNativeDialog } from './native-dialog';
 @Directive({
   selector: 'h2[scNativeDialogTitle]',
   host: {
-    '[id]': 'dialog.titleId',
+    '[id]': 'id',
     '[class]': 'class()',
   },
 })
 export class ScNativeDialogTitle {
   private readonly styles = injectStyle().dialog;
-  private readonly dialog = inject(ScNativeDialog);
+  private readonly id = inject(ScNativeDialog).ɵtitleId;
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly class = computed(() =>

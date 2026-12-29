@@ -26,18 +26,18 @@ export class ScPdfViewerPages {
   /** The pages being dragged. */
   readonly dragged = signal<readonly number[]>([]);
   /** Where they'd land: next to a page, before or after it. */
-  readonly dropTarget = signal<{ page: number; after: boolean } | null>(null);
+  readonly ɵdropTarget = signal<{ page: number; after: boolean } | null>(null);
 
   /** Starts dragging a page — the selection when it's selected. */
-  startDrag(page: number): void {
+  ɵstartDrag(page: number): void {
     const selection = this.pdfViewer.pageSelection();
     this.dragged.set(selection.includes(page) ? selection : [page]);
   }
 
   drop(): void {
-    const target = this.dropTarget();
+    const target = this.ɵdropTarget();
     const pages = this.dragged();
-    this.endDrag();
+    this.ɵendDrag();
     if (!target || !pages.length) return;
     const moved = this.pdfViewer.movePages(
       [...pages],
@@ -46,9 +46,9 @@ export class ScPdfViewerPages {
     this.pdfViewer.selectedPages.set(new Set(moved));
   }
 
-  endDrag(): void {
+  ɵendDrag(): void {
     this.dragged.set([]);
-    this.dropTarget.set(null);
+    this.ɵdropTarget.set(null);
   }
 
   private onKeydown(event: KeyboardEvent): void {

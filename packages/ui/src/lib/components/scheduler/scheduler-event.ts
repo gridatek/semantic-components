@@ -44,7 +44,7 @@ export class ScSchedulerEvent {
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly dragged = computed(
-    () => this.scheduler.preview()?.id === this.context.event.id,
+    () => this.scheduler.ɵpreview()?.id === this.context.event.id,
   );
 
   private readonly class = computed(() => {
@@ -80,8 +80,8 @@ export class ScSchedulerEvent {
   constructor() {
     // Moved by the keys, it may be drawn anew: the keyboard comes back to it.
     afterRenderEffect(() => {
-      if (this.scheduler.refocus() !== this.context.event.id) return;
-      this.scheduler.refocus.set(null);
+      if (this.scheduler.ɵrefocus() !== this.context.event.id) return;
+      this.scheduler.ɵrefocus.set(null);
       this.element.focus();
     });
   }
@@ -117,7 +117,7 @@ export class ScSchedulerEvent {
     event.preventDefault();
     const { id, start, end } = this.context.event;
     if (move) {
-      this.scheduler.change(id, start.add(move), end.add(move), true);
+      this.scheduler.ɵchange(id, start.add(move), end.add(move), true);
     } else if (resize) {
       const later = end.add(resize);
       // At least one step long.
@@ -126,7 +126,7 @@ export class ScSchedulerEvent {
       ) {
         return;
       }
-      this.scheduler.change(id, start, later, true);
+      this.scheduler.ɵchange(id, start, later, true);
     }
   }
 }

@@ -89,12 +89,12 @@ export class ScAutocomplete
       if (!field) return;
       const suggestion =
         this.mode() === 'both' && this.open()
-          ? (this.activeLabel() ?? undefined)
+          ? (this.ɵactiveLabel() ?? undefined)
           : undefined;
       untracked(() => setInput(field.combobox.inlineSuggestion, suggestion));
     });
     effect(() => {
-      if (!this.open()) untracked(() => this.activeLabel.set(null));
+      if (!this.open()) untracked(() => this.ɵactiveLabel.set(null));
     });
   }
 }

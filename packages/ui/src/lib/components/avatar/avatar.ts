@@ -19,7 +19,8 @@ export class ScAvatar {
   readonly size = input<ScAvatarSize>('default');
 
   /** Internal state for image loading */
-  readonly imageStatus = signal<ScAvatarImageStatus>('idle');
+  readonly ɵimageStatus = signal<ScAvatarImageStatus>('idle');
+  private readonly imageStatus = this.ɵimageStatus.asReadonly();
 
   private readonly class = computed(() =>
     cn(

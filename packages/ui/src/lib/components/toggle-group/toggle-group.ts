@@ -84,7 +84,7 @@ export class ScToggleGroup<T = unknown> implements FormValueControl<T[]> {
   private readonly activeItem = signal<ScToggleGroupItemRef | null>(null);
 
   /** The item that takes the Tab stop: the focused one, the first pressed, or the first. */
-  readonly tabStop = computed(() => {
+  readonly ɵtabStop = computed(() => {
     const items = this.items().filter((item) => !item.isDisabled());
     const active = this.activeItem();
     if (active && items.includes(active)) return active;
@@ -133,13 +133,13 @@ export class ScToggleGroup<T = unknown> implements FormValueControl<T[]> {
     this.items.update((items) => this.inPageOrder(items)),
   );
 
-  unregister(item: ScToggleGroupItemRef): void {
+  ɵunregister(item: ScToggleGroupItemRef): void {
     this.items.update((items) => items.filter((i) => i !== item));
   }
 
   /** The Tab stop's item. */
   focus(options?: FocusOptions): void {
-    this.tabStop()?.element.focus(options);
+    this.ɵtabStop()?.element.focus(options);
   }
 
   private onKeydown(event: KeyboardEvent): void {

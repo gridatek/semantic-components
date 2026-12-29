@@ -49,11 +49,11 @@ export class ScPopoverTrigger {
     ɵfocusOnPress(this.element);
     this.popover.timing.cancel();
     // Opened by hover, a click keeps it open (it isn't the pointer's any more).
-    if (this.popover.openedByHover && this.popover.open()) {
-      this.popover.openedByHover = false;
+    if (this.popover.ɵopenedByHover && this.popover.open()) {
+      this.popover.ɵopenedByHover = false;
       return;
     }
-    this.popover.openedByHover = false;
+    this.popover.ɵopenedByHover = false;
     this.popover.open.update((open) => !open);
   }
 
@@ -63,13 +63,13 @@ export class ScPopoverTrigger {
       this.popover.timing.cancel();
       return;
     }
-    this.popover.openedByHover = true;
+    this.popover.ɵopenedByHover = true;
     this.popover.timing.openSoon(this.delay());
   }
 
   private onPointerLeave(event: PointerEvent): void {
     if (!this.openOnHover() || event.pointerType === 'touch') return;
-    if (this.popover.openedByHover)
+    if (this.popover.ɵopenedByHover)
       this.popover.timing.closeSoon(this.closeDelay());
     else this.popover.timing.cancel();
   }

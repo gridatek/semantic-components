@@ -29,7 +29,7 @@ export const scComboboxTemplate = `
       </ng-template>
     </ng-template>
   } @else {
-    @if (triggerElement(); as trigger) {
+    @if (popoverTrigger(); as trigger) {
       <ng-template
         [cdkConnectedOverlay]="{
           origin: trigger,
