@@ -2,10 +2,10 @@ import { Component, ViewEncapsulation, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   ScSidebar,
-  ScSidebarContent,
+  ScSidebarBody,
   ScSidebarFooter,
   ScSidebarGroup,
-  ScSidebarGroupContent,
+  ScSidebarGroupBody,
   ScSidebarGroupLabel,
   ScSidebarHeader,
   ScSidebarInset,
@@ -32,10 +32,10 @@ import {
   imports: [
     RouterLink,
     ScSidebar,
-    ScSidebarContent,
+    ScSidebarBody,
     ScSidebarFooter,
     ScSidebarGroup,
-    ScSidebarGroupContent,
+    ScSidebarGroupBody,
     ScSidebarGroupLabel,
     ScSidebarHeader,
     ScSidebarInset,
@@ -80,10 +80,10 @@ import {
             </li>
           </ul>
         </div>
-        <nav scSidebarContent aria-label="Main, usage">
+        <nav scSidebarBody aria-label="Main, usage">
           <div scSidebarGroup>
             <div scSidebarGroupLabel>Application</div>
-            <div scSidebarGroupContent>
+            <div scSidebarGroupBody>
               <ul scSidebarMenu>
                 <li scSidebarMenuItem>
                   <a

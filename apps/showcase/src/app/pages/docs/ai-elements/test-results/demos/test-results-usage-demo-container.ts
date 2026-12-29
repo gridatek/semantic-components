@@ -28,13 +28,13 @@ import {
 } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScCollapsible,
   ScCollapsiblePanel,
   ScCollapsibleTrigger,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScTrace,
   ScTraceCollapsible,
   ScTraceCollapsiblePanelContent,
@@ -111,7 +111,7 @@ function counts(tests: Test[]): string {
   imports: [
     NgTemplateOutlet,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScCodeBlock,
     ScCodeBlockContent,
@@ -119,7 +119,7 @@ function counts(tests: Test[]): string {
     ScCollapsiblePanel,
     ScCollapsibleTrigger,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScTrace,
     ScTraceCollapsible,
     ScTraceCollapsiblePanelContent,
@@ -136,16 +136,16 @@ function counts(tests: Test[]): string {
   template: \`
     <div class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble alignment="end" variant="muted">
-            <div scBubbleContent>Run the checkout tests.</div>
+            <div scBubbleBody>Run the checkout tests.</div>
           </div>
         </div>
       </div>
 
       @if (state()) {
         <div scMessage>
-          <div scMessageContent class="gap-4">
+          <div scMessageContentWrapper class="gap-4">
             <div scTrace aria-live="polite">
               @if (state() === 'running') {
                 <span scTraceLine status="running">

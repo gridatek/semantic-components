@@ -29,13 +29,13 @@ export class ChainOfThoughtUsageDemoContainer {
 import {
   ScBadge,
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScCollapsible,
   ScCollapsiblePanel,
   ScCollapsibleTrigger,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScTrace,
   ScTraceCollapsible,
   ScTraceCollapsiblePanelContent,
@@ -66,7 +66,7 @@ interface Step {
   imports: [
     ScBadge,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScCodeBlock,
     ScCodeBlockContent,
@@ -74,7 +74,7 @@ interface Step {
     ScCollapsiblePanel,
     ScCollapsibleTrigger,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScTrace,
     ScTraceCollapsible,
     ScTraceCollapsiblePanelContent,
@@ -90,16 +90,16 @@ interface Step {
   template: \`
     <div class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble alignment="end" variant="muted">
-            <div scBubbleContent>Why is the checkout deploy so slow?</div>
+            <div scBubbleBody>Why is the checkout deploy so slow?</div>
           </div>
         </div>
       </div>
 
       @if (steps().length) {
         <div scMessage>
-          <div scMessageContent class="gap-4">
+          <div scMessageContentWrapper class="gap-4">
             <div scTrace aria-live="polite">
               <div
                 scCollapsible

@@ -8,9 +8,9 @@ import {
   ScMenuProvider,
   ScMenuTrigger,
   ScSidebar,
-  ScSidebarContent,
+  ScSidebarBody,
   ScSidebarGroup,
-  ScSidebarGroupContent,
+  ScSidebarGroupBody,
   ScSidebarGroupLabel,
   ScSidebarInset,
   ScSidebarMenu,
@@ -40,9 +40,9 @@ import {
     ScMenuProvider,
     ScMenuTrigger,
     ScSidebar,
-    ScSidebarContent,
+    ScSidebarBody,
     ScSidebarGroup,
-    ScSidebarGroupContent,
+    ScSidebarGroupBody,
     ScSidebarGroupLabel,
     ScSidebarInset,
     ScSidebarMenu,
@@ -60,10 +60,10 @@ import {
   template: `
     <div scSidebarProvider [storageKey]="null">
       <aside scSidebar aria-label="Sidebar, menu action">
-        <nav scSidebarContent aria-label="Main, menu action">
+        <nav scSidebarBody aria-label="Main, menu action">
           <div scSidebarGroup>
             <div scSidebarGroupLabel>Projects</div>
-            <div scSidebarGroupContent>
+            <div scSidebarGroupBody>
               <ul scSidebarMenu>
                 <li scSidebarMenuItem>
                   <a

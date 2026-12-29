@@ -21,7 +21,7 @@ test.describe('Marker Page', () => {
     await expect(table.getByRole('row').locator('td:first-child')).toHaveText([
       'ScMarker',
       'ScMarkerIcon',
-      'ScMarkerContent',
+      'ScMarkerBody',
     ]);
   });
 

@@ -27,13 +27,13 @@ export class ToolUsageDemoContainer {
 } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScCollapsible,
   ScCollapsiblePanel,
   ScCollapsibleTrigger,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScTrace,
   ScTraceCollapsible,
   ScTraceCollapsiblePanelContent,
@@ -70,7 +70,7 @@ const CALLS: Call[] = [
   selector: 'app-tool-usage-demo',
   imports: [
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScCodeBlock,
     ScCodeBlockContent,
@@ -78,7 +78,7 @@ const CALLS: Call[] = [
     ScCollapsiblePanel,
     ScCollapsibleTrigger,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScTrace,
     ScTraceCollapsible,
     ScTraceCollapsiblePanelContent,
@@ -91,16 +91,16 @@ const CALLS: Call[] = [
   template: \`
     <div class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble alignment="end" variant="muted">
-            <div scBubbleContent>Which package managers are installed?</div>
+            <div scBubbleBody>Which package managers are installed?</div>
           </div>
         </div>
       </div>
 
       @if (calls().length) {
         <div scMessage>
-          <div scMessageContent class="gap-4">
+          <div scMessageContentWrapper class="gap-4">
             <div scTrace aria-live="polite">
               @for (call of calls(); track call.command) {
                 @if (call.state === 'running') {

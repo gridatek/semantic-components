@@ -3,9 +3,9 @@ import { Component, LOCALE_ID, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   ScSidebar,
-  ScSidebarContent,
+  ScSidebarBody,
   ScSidebarGroup,
-  ScSidebarGroupContent,
+  ScSidebarGroupBody,
   ScSidebarGroupLabel,
   ScSidebarInset,
   ScSidebarMenu,
@@ -30,9 +30,9 @@ import {
     RouterLink,
     Dir,
     ScSidebar,
-    ScSidebarContent,
+    ScSidebarBody,
     ScSidebarGroup,
-    ScSidebarGroupContent,
+    ScSidebarGroupBody,
     ScSidebarGroupLabel,
     ScSidebarInset,
     ScSidebarMenu,
@@ -50,10 +50,10 @@ import {
   template: `
     <div scSidebarProvider [storageKey]="null" dir="rtl" lang="ar">
       <aside scSidebar aria-label="الشريط الجانبي">
-        <nav scSidebarContent aria-label="Main, rtl">
+        <nav scSidebarBody aria-label="Main, rtl">
           <div scSidebarGroup>
             <div scSidebarGroupLabel>التطبيق</div>
-            <div scSidebarGroupContent>
+            <div scSidebarGroupBody>
               <ul scSidebarMenu>
                 <li scSidebarMenuItem>
                   <a

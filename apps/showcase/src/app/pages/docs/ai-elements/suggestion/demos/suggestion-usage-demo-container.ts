@@ -22,13 +22,13 @@ export class SuggestionUsageDemoContainer {
 import { FormField, FormRoot, form } from '@angular/forms/signals';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScInputGroup,
   ScInputGroupAddon,
   ScInputGroupButton,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScTextarea,
 } from '@semantic-components/ui';
 import { SiArrowUpIcon, SiPlusIcon } from '@semantic-icons/lucide-icons';
@@ -69,13 +69,13 @@ interface Turn {
     FormField,
     FormRoot,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScInputGroup,
     ScInputGroupAddon,
     ScInputGroupButton,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScTextarea,
     SiArrowUpIcon,
     SiPlusIcon,
@@ -85,14 +85,14 @@ interface Turn {
       @if (turn(); as turn) {
         <div class="flex flex-col gap-4">
           <div scMessage alignment="end">
-            <div scMessageContent>
+            <div scMessageContentWrapper>
               <div scBubble alignment="end" variant="muted">
-                <div scBubbleContent>{{ turn.prompt }}</div>
+                <div scBubbleBody>{{ turn.prompt }}</div>
               </div>
             </div>
           </div>
           <div scMessage>
-            <div scMessageContent>
+            <div scMessageContentWrapper>
               <p>{{ turn.reply }}</p>
             </div>
           </div>

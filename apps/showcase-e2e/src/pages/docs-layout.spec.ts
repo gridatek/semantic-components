@@ -37,7 +37,7 @@ test.describe('Docs layout', () => {
         ([x, y]) => document.elementFromPoint(x, y)?.getAttribute('data-slot'),
         [x, y],
       ),
-    ).toBe('sidebar-content');
+    ).toBe('sidebar-body');
     await page.mouse.click(x, y);
     await expect(page.locator('[data-slot=sidebar]').first()).toHaveAttribute(
       'data-state',

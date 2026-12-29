@@ -21,13 +21,13 @@ export class GroupChatMessageScrollerDemoContainer {
   private readonly code = `import { Component, ViewEncapsulation, signal } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScFrame,
   ScMarker,
-  ScMarkerContent,
+  ScMarkerBody,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScMessageHeader,
   ScMessageScroller,
   ScMessageScrollerButton,
@@ -42,13 +42,13 @@ import { SiArrowDownIcon } from '@semantic-icons/lucide-icons';
   selector: 'app-group-chat-message-scroller-demo',
   imports: [
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScFrame,
     ScMarker,
-    ScMarkerContent,
+    ScMarkerBody,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScMessageHeader,
     ScMessageScroller,
     ScMessageScrollerButton,
@@ -71,7 +71,7 @@ import { SiArrowDownIcon } from '@semantic-icons/lucide-icons';
                     scrollAnchor
                   >
                     <div scMarker variant="separator">
-                      <span scMarkerContent>{{ message.text }}</span>
+                      <span scMarkerBody>{{ message.text }}</span>
                     </div>
                   </div>
                 } @else {
@@ -80,7 +80,7 @@ import { SiArrowDownIcon } from '@semantic-icons/lucide-icons';
                       scMessage
                       [alignment]="message.author === 'You' ? 'end' : 'start'"
                     >
-                      <div scMessageContent>
+                      <div scMessageContentWrapper>
                         @if (message.author !== 'You') {
                           <div scMessageHeader>{{ message.author }}</div>
                         }
@@ -90,7 +90,7 @@ import { SiArrowDownIcon } from '@semantic-icons/lucide-icons';
                             message.author === 'You' ? 'default' : 'muted'
                           "
                         >
-                          <div scBubbleContent>{{ message.text }}</div>
+                          <div scBubbleBody>{{ message.text }}</div>
                         </div>
                       </div>
                     </div>

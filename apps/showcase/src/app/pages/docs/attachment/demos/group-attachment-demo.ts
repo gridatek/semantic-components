@@ -4,7 +4,7 @@ import {
   ScAttachment,
   ScAttachmentAction,
   ScAttachmentActions,
-  ScAttachmentContent,
+  ScAttachmentBody,
   ScAttachmentDescription,
   ScAttachmentGroup,
   ScAttachmentMedia,
@@ -24,7 +24,7 @@ import {
     NgOptimizedImage,
     ScAttachment,
     ScAttachmentMedia,
-    ScAttachmentContent,
+    ScAttachmentBody,
     ScAttachmentTitle,
     ScAttachmentDescription,
     ScAttachmentActions,
@@ -40,7 +40,7 @@ import {
       <div scAttachmentGroup>
         <div scAttachment>
           <div scAttachmentMedia><svg siFileTextIcon></svg></div>
-          <div scAttachmentContent>
+          <div scAttachmentBody>
             <div scAttachmentTitle>briefing-notes.pdf</div>
             <div scAttachmentDescription>PDF · 1.4 MB</div>
           </div>
@@ -60,7 +60,7 @@ import {
               alt="Café"
             />
           </div>
-          <div scAttachmentContent>
+          <div scAttachmentBody>
             <div scAttachmentTitle>cafe.jpg</div>
             <div scAttachmentDescription>JPG · 820 KB</div>
           </div>
@@ -73,7 +73,7 @@ import {
         </div>
         <div scAttachment>
           <div scAttachmentMedia><svg siTableIcon></svg></div>
-          <div scAttachmentContent>
+          <div scAttachmentBody>
             <div scAttachmentTitle>customers.csv</div>
             <div scAttachmentDescription>CSV · 18 KB</div>
           </div>
@@ -86,7 +86,7 @@ import {
         </div>
         <div scAttachment>
           <div scAttachmentMedia><svg siFileCodeIcon></svg></div>
-          <div scAttachmentContent>
+          <div scAttachmentBody>
             <div scAttachmentTitle>renderer.ts</div>
             <div scAttachmentDescription>TS · 12 KB</div>
           </div>

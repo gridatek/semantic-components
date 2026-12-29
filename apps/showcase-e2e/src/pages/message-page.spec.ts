@@ -22,7 +22,7 @@ test.describe('Message Page', () => {
       'ScMessageGroup',
       'ScMessage',
       'ScMessageAvatar',
-      'ScMessageContent',
+      'ScMessageContentWrapper',
       'ScMessageHeader, ScMessageFooter',
     ]);
   });

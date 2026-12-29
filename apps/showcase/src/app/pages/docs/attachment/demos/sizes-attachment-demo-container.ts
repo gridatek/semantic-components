@@ -21,7 +21,7 @@ export class SizesAttachmentDemoContainer {
   private readonly code = `import { Component, ViewEncapsulation } from '@angular/core';
 import {
   ScAttachment,
-  ScAttachmentContent,
+  ScAttachmentBody,
   ScAttachmentDescription,
   ScAttachmentMedia,
   ScAttachmentTitle,
@@ -34,7 +34,7 @@ import { SiFileTextIcon } from '@semantic-icons/lucide-icons';
   imports: [
     ScAttachment,
     ScAttachmentMedia,
-    ScAttachmentContent,
+    ScAttachmentBody,
     ScAttachmentTitle,
     ScAttachmentDescription,
     SiFileTextIcon,
@@ -43,21 +43,21 @@ import { SiFileTextIcon } from '@semantic-icons/lucide-icons';
     <div class="flex w-full max-w-sm flex-col gap-3">
       <div scAttachment size="default" class="w-full">
         <div scAttachmentMedia><svg siFileTextIcon></svg></div>
-        <div scAttachmentContent>
+        <div scAttachmentBody>
           <div scAttachmentTitle>Default attachment</div>
           <div scAttachmentDescription>PDF · 2.4 MB</div>
         </div>
       </div>
       <div scAttachment size="sm" class="w-full">
         <div scAttachmentMedia><svg siFileTextIcon></svg></div>
-        <div scAttachmentContent>
+        <div scAttachmentBody>
           <div scAttachmentTitle>Small attachment</div>
           <div scAttachmentDescription>PDF · 2.4 MB</div>
         </div>
       </div>
       <div scAttachment size="xs" class="w-full">
         <div scAttachmentMedia><svg siFileTextIcon></svg></div>
-        <div scAttachmentContent>
+        <div scAttachmentBody>
           <div scAttachmentTitle>Extra small attachment</div>
         </div>
       </div>

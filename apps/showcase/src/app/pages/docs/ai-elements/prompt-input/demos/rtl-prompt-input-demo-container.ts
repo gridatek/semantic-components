@@ -24,7 +24,7 @@ import {
   ScAttachment,
   ScAttachmentAction,
   ScAttachmentActions,
-  ScAttachmentContent,
+  ScAttachmentBody,
   ScAttachmentMedia,
   ScAttachmentTitle,
   ScInputGroup,
@@ -47,7 +47,7 @@ import {
     ScAttachment,
     ScAttachmentAction,
     ScAttachmentActions,
-    ScAttachmentContent,
+    ScAttachmentBody,
     ScAttachmentMedia,
     ScAttachmentTitle,
     ScInputGroup,
@@ -65,7 +65,7 @@ import {
         <div scInputGroupAddon side="top" class="flex-wrap">
           <div scAttachment size="sm">
             <div scAttachmentMedia><svg siFileTextIcon></svg></div>
-            <div scAttachmentContent>
+            <div scAttachmentBody>
               <div scAttachmentTitle>التقرير.pdf</div>
             </div>
             <div scAttachmentActions>

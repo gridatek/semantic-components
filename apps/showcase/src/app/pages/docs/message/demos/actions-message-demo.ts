@@ -1,10 +1,10 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScMessageFooter,
 } from '@semantic-components/ui';
 import {
@@ -19,10 +19,10 @@ import {
   selector: 'app-actions-message-demo',
   imports: [
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScMessageFooter,
     SiCopyIcon,
     SiThumbsUpIcon,
@@ -32,9 +32,9 @@ import {
   template: `
     <div class="flex w-full max-w-sm flex-col gap-8 py-6">
       <div scMessage>
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble variant="muted">
-            <div scBubbleContent>
+            <div scBubbleBody>
               The install failure is coming from the workspace package.
             </div>
           </div>
@@ -55,9 +55,9 @@ import {
         </div>
       </div>
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble>
-            <div scBubbleContent>Okay, drop me a link. Taking a look...</div>
+            <div scBubbleBody>Okay, drop me a link. Taking a look...</div>
           </div>
           <div scMessageFooter class="gap-2">
             <span class="text-destructive font-normal">Failed to send</span>

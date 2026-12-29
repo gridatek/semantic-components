@@ -21,7 +21,7 @@ export class GroupBubbleDemoContainer {
   private readonly code = `import { Component, ViewEncapsulation } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScBubbleGroup,
   ScBubbleReactions,
 } from '@semantic-components/ui';
@@ -29,21 +29,21 @@ import {
 /** Consecutive bubbles from the same sender, closer together; align goes on each bubble. */
 @Component({
   selector: 'app-group-bubble-demo',
-  imports: [ScBubbleGroup, ScBubble, ScBubbleContent, ScBubbleReactions],
+  imports: [ScBubbleGroup, ScBubble, ScBubbleBody, ScBubbleReactions],
   template: \`
     <div class="flex w-full max-w-sm flex-col gap-8 py-6">
       <div scBubble variant="muted">
-        <div scBubbleContent>Can you tell me what&apos;s the issue?</div>
+        <div scBubbleBody>Can you tell me what&apos;s the issue?</div>
       </div>
       <div scBubbleGroup>
         <div scBubble alignment="end">
-          <div scBubbleContent>You tell me!</div>
+          <div scBubbleBody>You tell me!</div>
         </div>
         <div scBubble alignment="end">
-          <div scBubbleContent>It worked yesterday. You broke it!</div>
+          <div scBubbleBody>It worked yesterday. You broke it!</div>
         </div>
         <div scBubble alignment="end">
-          <div scBubbleContent>Find the bug and fix it.</div>
+          <div scBubbleBody>Find the bug and fix it.</div>
           <div
             scBubbleReactions
             alignment="start"
@@ -55,7 +55,7 @@ import {
         </div>
       </div>
       <div scBubble variant="muted">
-        <div scBubbleContent>
+        <div scBubbleBody>
           Want me to diff yesterday&apos;s you against today&apos;s you?
           It&apos;s a bit embarrassing.
         </div>

@@ -21,7 +21,7 @@ test.describe('Bubble Page', () => {
     await expect(table.getByRole('row').locator('td:first-child')).toHaveText([
       'ScBubbleGroup',
       'ScBubble',
-      'ScBubbleContent',
+      'ScBubbleBody',
       'ScBubbleReactions',
     ]);
   });

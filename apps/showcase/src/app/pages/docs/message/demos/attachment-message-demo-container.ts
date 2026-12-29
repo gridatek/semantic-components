@@ -24,14 +24,14 @@ import {
   ScAttachment,
   ScAttachmentAction,
   ScAttachmentActions,
-  ScAttachmentContent,
+  ScAttachmentBody,
   ScAttachmentDescription,
   ScAttachmentMedia,
   ScAttachmentTitle,
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
 } from '@semantic-components/ui';
 import { SiDownloadIcon, SiFileTextIcon } from '@semantic-icons/lucide-icons';
 
@@ -43,21 +43,21 @@ import { SiDownloadIcon, SiFileTextIcon } from '@semantic-icons/lucide-icons';
     ScAttachment,
     ScAttachmentAction,
     ScAttachmentActions,
-    ScAttachmentContent,
+    ScAttachmentBody,
     ScAttachmentDescription,
     ScAttachmentMedia,
     ScAttachmentTitle,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     SiFileTextIcon,
     SiDownloadIcon,
   ],
   template: \`
     <div class="flex w-full max-w-sm flex-col gap-8 py-6">
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scAttachment orientation="vertical">
             <div scAttachmentMedia variant="image">
               <img
@@ -69,22 +69,22 @@ import { SiDownloadIcon, SiFileTextIcon } from '@semantic-icons/lucide-icons';
             </div>
           </div>
           <div scBubble>
-            <div scBubbleContent>
+            <div scBubbleBody>
               Here&apos;s the image. Can you add it to the PDF, as the cover?
             </div>
           </div>
         </div>
       </div>
       <div scMessage>
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble variant="muted">
-            <div scBubbleContent>
+            <div scBubbleBody>
               Done. Here&apos;s the PDF with the image as its cover.
             </div>
           </div>
           <div scAttachment>
             <div scAttachmentMedia><svg siFileTextIcon></svg></div>
-            <div scAttachmentContent>
+            <div scAttachmentBody>
               <div scAttachmentTitle>sales-dashboard.pdf</div>
               <div scAttachmentDescription>PDF · 2.4 MB</div>
             </div>
@@ -98,9 +98,9 @@ import { SiDownloadIcon, SiFileTextIcon } from '@semantic-icons/lucide-icons';
         </div>
       </div>
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble>
-            <div scBubbleContent>Thanks. Looks good.</div>
+            <div scBubbleBody>Thanks. Looks good.</div>
           </div>
         </div>
       </div>

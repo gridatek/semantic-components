@@ -24,7 +24,7 @@ export type ScSidebarSide = 'inline-start' | 'inline-end' | 'left' | 'right';
  * on phones (a dialog: the focus kept inside, Escape closes it). On an
  * `aside` it is a landmark (complementary) holding all of it, header and
  * footer too; on a `div`, none — then only your named
- * `nav[scSidebarContent]` is. Its `aria-label` names the `aside`, and the
+ * `nav[scSidebarBody]` is. Its `aria-label` names the `aside`, and the
  * sheet on phones.
  */
 @Component({

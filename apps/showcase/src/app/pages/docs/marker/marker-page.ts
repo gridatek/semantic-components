@@ -107,13 +107,13 @@ import { VariantsMarkerDemoContainer } from './demos/variants-marker-demo-contai
 export default class MarkerPage {
   private readonly anatomy = {
     imports: [
-      'import { ScMarker, ScMarkerIcon, ScMarkerContent } from',
+      'import { ScMarker, ScMarkerIcon, ScMarkerBody } from',
       "  '@semantic-components/ui';",
     ].join('\n'),
     markup: [
       '<div scMarker variant="…">',
       '  <span scMarkerIcon>…</span>',
-      '  <span scMarkerContent>…</span>',
+      '  <span scMarkerBody>…</span>',
       '</div>',
     ].join('\n'),
   };
@@ -131,8 +131,8 @@ export default class MarkerPage {
       description: 'Your icon, hidden from screen readers.',
     },
     {
-      name: 'ScMarkerContent',
-      selector: 'span[scMarkerContent]',
+      name: 'ScMarkerBody',
+      selector: 'span[scMarkerBody]',
       description: 'The words; centered between the lines of a separator.',
     },
   ];

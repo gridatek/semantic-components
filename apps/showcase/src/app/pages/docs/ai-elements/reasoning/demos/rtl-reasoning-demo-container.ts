@@ -22,12 +22,12 @@ export class RtlReasoningDemoContainer {
 import { Component, LOCALE_ID, ViewEncapsulation } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScCollapsible,
   ScCollapsiblePanel,
   ScCollapsibleTrigger,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScTrace,
   ScTraceCollapsible,
   ScTraceCollapsiblePanelContent,
@@ -45,12 +45,12 @@ import { SiCircleCheckIcon } from '@semantic-icons/lucide-icons';
   imports: [
     Dir,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScCollapsible,
     ScCollapsiblePanel,
     ScCollapsibleTrigger,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScTrace,
     ScTraceCollapsible,
     ScTraceCollapsiblePanelContent,
@@ -68,14 +68,14 @@ import { SiCircleCheckIcon } from '@semantic-icons/lucide-icons';
       class="flex w-full max-w-sm flex-col gap-4 py-6 text-sm"
     >
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble alignment="end" variant="muted">
-            <div scBubbleContent>لماذا نشر صفحة الدفع بطيء جدًا؟</div>
+            <div scBubbleBody>لماذا نشر صفحة الدفع بطيء جدًا؟</div>
           </div>
         </div>
       </div>
       <div scMessage>
-        <div scMessageContent class="gap-4">
+        <div scMessageContentWrapper class="gap-4">
           <div scTrace>
             <div scCollapsible scTraceCollapsible [open]="true">
               <button scCollapsibleTrigger scTraceCollapsibleTrigger>

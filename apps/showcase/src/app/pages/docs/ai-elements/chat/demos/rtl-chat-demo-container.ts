@@ -22,9 +22,9 @@ export class RtlChatDemoContainer {
 import { Component, LOCALE_ID, ViewEncapsulation } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScMessageScroller,
   ScMessageScrollerButton,
   ScMessageScrollerContent,
@@ -43,9 +43,9 @@ import { SiArrowDownIcon, SiTerminalIcon } from '@semantic-icons/lucide-icons';
   imports: [
     Dir,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScMessageScroller,
     ScMessageScrollerButton,
     ScMessageScrollerContent,
@@ -65,16 +65,16 @@ import { SiArrowDownIcon, SiTerminalIcon } from '@semantic-icons/lucide-icons';
           <div scMessageScrollerContent class="gap-6 p-4">
             <div scMessageScrollerItem messageId="q1" scrollAnchor>
               <div scMessage alignment="end">
-                <div scMessageContent>
+                <div scMessageContentWrapper>
                   <div scBubble alignment="end" variant="muted">
-                    <div scBubbleContent>شغّل البناء قبل أن أنشره.</div>
+                    <div scBubbleBody>شغّل البناء قبل أن أنشره.</div>
                   </div>
                 </div>
               </div>
             </div>
             <div scMessageScrollerItem messageId="a1">
               <div scMessage>
-                <div scMessageContent class="gap-3">
+                <div scMessageContentWrapper class="gap-3">
                   <div scTrace>
                     <span scTraceLine>
                       <span scTraceIcon><svg siTerminalIcon></svg></span>

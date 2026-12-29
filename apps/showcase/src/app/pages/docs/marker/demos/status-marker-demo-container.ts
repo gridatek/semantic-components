@@ -21,7 +21,7 @@ export class StatusMarkerDemoContainer {
   private readonly code = `import { Component, ViewEncapsulation } from '@angular/core';
 import {
   ScMarker,
-  ScMarkerContent,
+  ScMarkerBody,
   ScMarkerIcon,
   ScSpinner,
 } from '@semantic-components/ui';
@@ -33,7 +33,7 @@ import { SiLoaderCircleIcon } from '@semantic-icons/lucide-icons';
   imports: [
     ScMarker,
     ScMarkerIcon,
-    ScMarkerContent,
+    ScMarkerBody,
     ScSpinner,
     SiLoaderCircleIcon,
   ],
@@ -43,13 +43,13 @@ import { SiLoaderCircleIcon } from '@semantic-icons/lucide-icons';
         <span scMarkerIcon
           ><svg scSpinner siLoaderCircleIcon aria-label="Compacting"></svg
         ></span>
-        <span scMarkerContent>Compacting conversation</span>
+        <span scMarkerBody>Compacting conversation</span>
       </div>
       <div scMarker variant="separator" role="status">
         <span scMarkerIcon
           ><svg scSpinner siLoaderCircleIcon aria-label="Running"></svg
         ></span>
-        <span scMarkerContent>Running tests</span>
+        <span scMarkerBody>Running tests</span>
       </div>
     </div>
   \`,

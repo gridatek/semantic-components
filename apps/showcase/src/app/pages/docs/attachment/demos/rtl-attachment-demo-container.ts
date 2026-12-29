@@ -24,7 +24,7 @@ import {
   ScAttachment,
   ScAttachmentAction,
   ScAttachmentActions,
-  ScAttachmentContent,
+  ScAttachmentBody,
   ScAttachmentDescription,
   ScAttachmentMedia,
   ScAttachmentTitle,
@@ -43,7 +43,7 @@ import {
     Dir,
     ScAttachment,
     ScAttachmentMedia,
-    ScAttachmentContent,
+    ScAttachmentBody,
     ScAttachmentTitle,
     ScAttachmentDescription,
     ScAttachmentActions,
@@ -57,7 +57,7 @@ import {
     <div dir="rtl" lang="ar" class="flex w-full max-w-sm flex-col gap-3">
       <div scAttachment class="w-full">
         <div scAttachmentMedia><svg siFileTextIcon></svg></div>
-        <div scAttachmentContent>
+        <div scAttachmentBody>
           <div scAttachmentTitle>report.pdf</div>
           <div scAttachmentDescription>PDF · 2.4 ميغابايت</div>
         </div>
@@ -72,7 +72,7 @@ import {
         <div scAttachmentMedia>
           <svg scSpinner siLoaderCircleIcon aria-label="جارٍ الرفع"></svg>
         </div>
-        <div scAttachmentContent>
+        <div scAttachmentBody>
           <div scAttachmentTitle>notes.txt</div>
           <div scAttachmentDescription>جارٍ الرفع · 64٪</div>
         </div>

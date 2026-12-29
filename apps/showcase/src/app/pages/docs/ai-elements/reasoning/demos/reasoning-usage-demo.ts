@@ -10,13 +10,13 @@ import {
 } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScCollapsible,
   ScCollapsiblePanel,
   ScCollapsibleTrigger,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScTrace,
   ScTraceCollapsible,
   ScTraceCollapsiblePanelContent,
@@ -31,13 +31,13 @@ import {
   imports: [
     NgTemplateOutlet,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScCollapsible,
     ScCollapsiblePanel,
     ScCollapsibleTrigger,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScTrace,
     ScTraceCollapsible,
     ScTraceCollapsiblePanelContent,
@@ -48,16 +48,16 @@ import {
   template: `
     <div class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble alignment="end" variant="muted">
-            <div scBubbleContent>{{ question }}</div>
+            <div scBubbleBody>{{ question }}</div>
           </div>
         </div>
       </div>
 
       @if (started()) {
         <div scMessage>
-          <div scMessageContent class="gap-4">
+          <div scMessageContentWrapper class="gap-4">
             <div scTrace aria-live="polite">
               <ng-template #line>
                 <span scTraceLine [status]="thinking() ? 'running' : undefined">

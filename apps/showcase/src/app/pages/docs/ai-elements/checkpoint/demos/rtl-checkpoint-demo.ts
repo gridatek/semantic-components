@@ -2,12 +2,12 @@ import { Dir } from '@angular/cdk/bidi';
 import { Component, LOCALE_ID, ViewEncapsulation } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScMarker,
-  ScMarkerContent,
+  ScMarkerBody,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
 } from '@semantic-components/ui';
 
 /** Right to left: the checkpoint between two turns, its Restore button after the label. */
@@ -16,12 +16,12 @@ import {
   imports: [
     Dir,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScMarker,
-    ScMarkerContent,
+    ScMarkerBody,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
   ],
   template: `
     <div
@@ -30,19 +30,19 @@ import {
       class="flex w-full max-w-sm flex-col gap-4 py-6 text-sm"
     >
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble alignment="end" variant="muted">
-            <div scBubbleContent>أعد تسمية مكوّن الزر إلى إجراء.</div>
+            <div scBubbleBody>أعد تسمية مكوّن الزر إلى إجراء.</div>
           </div>
         </div>
       </div>
       <div scMessage>
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <p>أعدت تسمية Button إلى Action في components/ui/button.tsx.</p>
         </div>
       </div>
       <div scMarker variant="separator">
-        <span scMarkerContent class="inline-flex items-center gap-2">
+        <span scMarkerBody class="inline-flex items-center gap-2">
           أُعيدت تسمية الزر
           <button scButton size="xs" variant="outline">
             استعادة
@@ -51,9 +51,9 @@ import {
         </span>
       </div>
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble alignment="end" variant="muted">
-            <div scBubbleContent>حدّث التوثيق ليطابق.</div>
+            <div scBubbleBody>حدّث التوثيق ليطابق.</div>
           </div>
         </div>
       </div>

@@ -2,9 +2,9 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import {
   ScCard,
   ScSidebar,
-  ScSidebarContent,
+  ScSidebarBody,
   ScSidebarGroup,
-  ScSidebarGroupContent,
+  ScSidebarGroupBody,
   ScSidebarGroupLabel,
   ScSidebarMenu,
   ScSidebarMenuButton,
@@ -40,9 +40,9 @@ import {
   imports: [
     ScCard,
     ScSidebar,
-    ScSidebarContent,
+    ScSidebarBody,
     ScSidebarGroup,
-    ScSidebarGroupContent,
+    ScSidebarGroupBody,
     ScSidebarGroupLabel,
     ScSidebarMenu,
     ScSidebarMenuButton,
@@ -77,10 +77,10 @@ import {
       >
         <div scSidebarProvider [storageKey]="null" class="min-h-0">
           <div scSidebar collapsible="none" class="w-full bg-transparent">
-            <div scSidebarContent class="gap-0 overflow-hidden">
+            <div scSidebarBody class="gap-0 overflow-hidden">
               <div scSidebarGroup>
                 <div scSidebarGroupLabel>Overview</div>
-                <div scSidebarGroupContent>
+                <div scSidebarGroupBody>
                   <ul scSidebarMenu class="gap-1">
                     <li scSidebarMenuItem>
                       <button scSidebarMenuButton [active]="true">
@@ -125,10 +125,10 @@ import {
       >
         <div scSidebarProvider [storageKey]="null" class="min-h-0">
           <div scSidebar collapsible="none" class="w-full bg-transparent">
-            <div scSidebarContent class="gap-0 overflow-hidden">
+            <div scSidebarBody class="gap-0 overflow-hidden">
               <div scSidebarGroup>
                 <div scSidebarGroupLabel>Planning</div>
-                <div scSidebarGroupContent>
+                <div scSidebarGroupBody>
                   <ul scSidebarMenu class="gap-1">
                     <li scSidebarMenuItem>
                       <button scSidebarMenuButton>
@@ -173,10 +173,10 @@ import {
       >
         <div scSidebarProvider [storageKey]="null" class="min-h-0">
           <div scSidebar collapsible="none" class="w-full bg-transparent">
-            <div scSidebarContent class="gap-0 overflow-hidden">
+            <div scSidebarBody class="gap-0 overflow-hidden">
               <div scSidebarGroup>
                 <div scSidebarGroupLabel>Support</div>
-                <div scSidebarGroupContent>
+                <div scSidebarGroupBody>
                   <ul scSidebarMenu class="gap-1">
                     <li scSidebarMenuItem>
                       <button scSidebarMenuButton>
@@ -221,10 +221,10 @@ import {
       >
         <div scSidebarProvider [storageKey]="null" class="min-h-0">
           <div scSidebar collapsible="none" class="w-full bg-transparent">
-            <div scSidebarContent class="gap-0 overflow-hidden">
+            <div scSidebarBody class="gap-0 overflow-hidden">
               <div scSidebarGroup>
                 <div scSidebarGroupLabel>Account</div>
-                <div scSidebarGroupContent>
+                <div scSidebarGroupBody>
                   <ul scSidebarMenu class="gap-1">
                     <li scSidebarMenuItem>
                       <button scSidebarMenuButton>

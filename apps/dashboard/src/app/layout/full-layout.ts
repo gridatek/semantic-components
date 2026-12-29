@@ -15,10 +15,10 @@ import {
   ScCollapsiblePanel,
   ScCollapsibleTrigger,
   ScSidebar,
-  ScSidebarContent,
+  ScSidebarBody,
   ScSidebarFooter,
   ScSidebarGroup,
-  ScSidebarGroupContent,
+  ScSidebarGroupBody,
   ScSidebarGroupLabel,
   ScSidebarHeader,
   ScSidebarInset,
@@ -57,10 +57,10 @@ import { SidebarIcon } from './nav-icon';
     ScCollapsiblePanel,
     ScCollapsibleTrigger,
     ScSidebar,
-    ScSidebarContent,
+    ScSidebarBody,
     ScSidebarFooter,
     ScSidebarGroup,
-    ScSidebarGroupContent,
+    ScSidebarGroupBody,
     ScSidebarGroupLabel,
     ScSidebarHeader,
     ScSidebarInset,
@@ -113,13 +113,13 @@ import { SidebarIcon } from './nav-icon';
         </div>
         <nav
           i18n-aria-label="@@layout.fullLayout.main"
-          scSidebarContent
+          scSidebarBody
           aria-label="Main"
         >
           @for (section of nav; track section.heading) {
             <div scSidebarGroup>
               <div scSidebarGroupLabel>{{ section.heading }}</div>
-              <div scSidebarGroupContent>
+              <div scSidebarGroupBody>
                 <ul scSidebarMenu>
                   @for (link of section.links; track link.label) {
                     @if (link.children; as children) {

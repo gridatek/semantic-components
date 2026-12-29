@@ -44,9 +44,9 @@ ScPaginationList;
 ScPaginationContent;
 ```
 
-### `Content`: only for content rendered later
+### `Content`: all of it, never a section
 
-`…Content` names a part on an `ng-template` whose content is rendered later — once its menu has opened, its panel expanded:
+`…Content` names a part that holds the whole content of the one it is in: an `ng-template`, when it is rendered later (once a menu has opened), or the direct child holding everything:
 
 ```html
 <div scMenu>
@@ -54,7 +54,7 @@ ScPaginationContent;
 </div>
 ```
 
-It doesn't name one part among others, as the part between a header and a footer: that is one section of the component, and needs a name saying which. (Being replaced by the rule in [content-body-naming.md](content-body-naming.md): a section is a Body — `ScCardBody`, 2026-11-13.)
+One section among others is named for what it is: Header, Body, Footer. The main one is the Body (`ScCardBody`, `ScSidebarBody`), where shadcn says Content. Some parts grouped beside another are a ContentWrapper (`ScFieldContentWrapper`). See [content-body-naming.md](content-body-naming.md).
 
 ### Attribute selectors, prefixed `sc`
 

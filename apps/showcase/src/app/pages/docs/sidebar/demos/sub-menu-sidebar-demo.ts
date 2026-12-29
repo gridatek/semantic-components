@@ -2,9 +2,9 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   ScSidebar,
-  ScSidebarContent,
+  ScSidebarBody,
   ScSidebarGroup,
-  ScSidebarGroupContent,
+  ScSidebarGroupBody,
   ScSidebarGroupLabel,
   ScSidebarInset,
   ScSidebarMenu,
@@ -24,9 +24,9 @@ import { SiPanelLeftIcon } from '@semantic-icons/lucide-icons';
   imports: [
     RouterLink,
     ScSidebar,
-    ScSidebarContent,
+    ScSidebarBody,
     ScSidebarGroup,
-    ScSidebarGroupContent,
+    ScSidebarGroupBody,
     ScSidebarGroupLabel,
     ScSidebarInset,
     ScSidebarMenu,
@@ -42,10 +42,10 @@ import { SiPanelLeftIcon } from '@semantic-icons/lucide-icons';
   template: `
     <div scSidebarProvider [storageKey]="null">
       <aside scSidebar aria-label="Sidebar, sub-menu">
-        <nav scSidebarContent aria-label="Main, sub-menu">
+        <nav scSidebarBody aria-label="Main, sub-menu">
           <div scSidebarGroup>
             <div scSidebarGroupLabel>Documentation</div>
-            <div scSidebarGroupContent>
+            <div scSidebarGroupBody>
               <ul scSidebarMenu>
                 @for (section of sections; track section.title) {
                   <li scSidebarMenuItem>

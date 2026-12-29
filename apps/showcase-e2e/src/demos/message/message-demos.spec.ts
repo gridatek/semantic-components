@@ -54,7 +54,7 @@ test('Group: the earlier messages in line with the last one’s avatar', async (
   await page.goto(demo('group'));
   const contents = page
     .locator('[data-slot="message-group"]')
-    .locator('[data-slot="message-content"]');
+    .locator('[data-slot="message-content-wrapper"]');
   // Rendered first: evaluateAll doesn't wait (the built app draws after load).
   await expect(contents.first()).toBeVisible();
   const xs = await contents.evaluateAll((all) =>

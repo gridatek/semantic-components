@@ -20,7 +20,7 @@ import {
   ScAttachment,
   ScAttachmentAction,
   ScAttachmentActions,
-  ScAttachmentContent,
+  ScAttachmentBody,
   ScAttachmentDescription,
   ScAttachmentGroup,
   ScAttachmentMedia,
@@ -39,7 +39,7 @@ import {
     NgOptimizedImage,
     ScAttachment,
     ScAttachmentMedia,
-    ScAttachmentContent,
+    ScAttachmentBody,
     ScAttachmentTitle,
     ScAttachmentDescription,
     ScAttachmentActions,
@@ -62,7 +62,7 @@ import {
               alt="Café"
             />
           </div>
-          <div scAttachmentContent>
+          <div scAttachmentBody>
             <div scAttachmentTitle>cafe.jpg</div>
             <div scAttachmentDescription>JPG · 820 KB</div>
           </div>
@@ -71,7 +71,7 @@ import {
           <div scAttachmentMedia variant="image">
             <img ngSrc="/images/gallery/coast-thumb.jpg" fill alt="Coast" />
           </div>
-          <div scAttachmentContent>
+          <div scAttachmentBody>
             <div scAttachmentTitle>coast.jpg</div>
             <div scAttachmentDescription>JPG · 1.1 MB</div>
           </div>
@@ -80,7 +80,7 @@ import {
           <div scAttachmentMedia variant="image">
             <img ngSrc="/images/gallery/forest-thumb.jpg" fill alt="Forest" />
           </div>
-          <div scAttachmentContent>
+          <div scAttachmentBody>
             <div scAttachmentTitle>forest.jpg</div>
             <div scAttachmentDescription>JPG · 940 KB</div>
           </div>
@@ -90,7 +90,7 @@ import {
         <div scAttachmentMedia>
           <svg scSpinner siLoaderCircleIcon aria-label="Uploading"></svg>
         </div>
-        <div scAttachmentContent>
+        <div scAttachmentBody>
           <div scAttachmentTitle>sales-dashboard.pdf</div>
           <div scAttachmentDescription>Uploading · 64%</div>
         </div>
@@ -103,7 +103,7 @@ import {
       </div>
       <div scAttachment class="w-full">
         <div scAttachmentMedia><svg siFileCodeIcon></svg></div>
-        <div scAttachmentContent>
+        <div scAttachmentBody>
           <div scAttachmentTitle>message-renderer.ts</div>
           <div scAttachmentDescription>TypeScript · 12 KB</div>
         </div>

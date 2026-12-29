@@ -76,7 +76,7 @@ import { VariantsBubbleDemoContainer } from './demos/variants-bubble-demo-contai
             text.
           </li>
           <li>
-            A clickable bubble is a real button or link (scBubbleContent on it):
+            A clickable bubble is a real button or link (scBubbleBody on it):
             focusable, with a focus ring, named by its text.
           </li>
           <li>
@@ -116,13 +116,13 @@ export default class BubblePage {
   private readonly anatomy = {
     imports: [
       'import {',
-      '  ScBubbleGroup, ScBubble, ScBubbleContent, ScBubbleReactions,',
+      '  ScBubbleGroup, ScBubble, ScBubbleBody, ScBubbleReactions,',
       "} from '@semantic-components/ui';",
     ].join('\n'),
     markup: [
       '<div scBubbleGroup>',
       '  <div scBubble variant="…" alignment="…">',
-      '    <div scBubbleContent>…</div>',
+      '    <div scBubbleBody>…</div>',
       '    <div scBubbleReactions role="img" aria-label="…">…</div>',
       '  </div>',
       '</div>',
@@ -142,9 +142,8 @@ export default class BubblePage {
         "variant ('default', 'secondary', 'muted', 'tinted', 'outline', 'ghost', 'destructive'), align ('start', 'end'). Up to 80% wide; ghost: full width.",
     },
     {
-      name: 'ScBubbleContent',
-      selector:
-        'div[scBubbleContent], button[scBubbleContent], a[scBubbleContent]',
+      name: 'ScBubbleBody',
+      selector: 'div[scBubbleBody], button[scBubbleBody], a[scBubbleBody]',
       description:
         'The text, in the variant’s colours. On a button (type="button") or a link, the whole bubble is clickable.',
     },

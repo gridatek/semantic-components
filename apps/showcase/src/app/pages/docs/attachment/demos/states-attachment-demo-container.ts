@@ -23,7 +23,7 @@ import {
   ScAttachment,
   ScAttachmentAction,
   ScAttachmentActions,
-  ScAttachmentContent,
+  ScAttachmentBody,
   ScAttachmentDescription,
   ScAttachmentMedia,
   ScAttachmentTitle,
@@ -45,7 +45,7 @@ import {
   imports: [
     ScAttachment,
     ScAttachmentMedia,
-    ScAttachmentContent,
+    ScAttachmentBody,
     ScAttachmentTitle,
     ScAttachmentDescription,
     ScAttachmentActions,
@@ -63,7 +63,7 @@ import {
     <div class="flex w-full max-w-sm flex-col gap-3">
       <div scAttachment state="idle" class="w-full">
         <div scAttachmentMedia><svg siClockIcon></svg></div>
-        <div scAttachmentContent>
+        <div scAttachmentBody>
           <div scAttachmentTitle>selected-file.pdf</div>
           <div scAttachmentDescription>Ready to upload</div>
         </div>
@@ -78,7 +78,7 @@ import {
         <div scAttachmentMedia>
           <svg scSpinner siLoaderCircleIcon aria-label="Uploading"></svg>
         </div>
-        <div scAttachmentContent>
+        <div scAttachmentBody>
           <div scAttachmentTitle>design-system.zip</div>
           <div scAttachmentDescription>Uploading · 64%</div>
         </div>
@@ -91,7 +91,7 @@ import {
       </div>
       <div scAttachment state="processing" class="w-full">
         <div scAttachmentMedia><svg siFileTextIcon></svg></div>
-        <div scAttachmentContent>
+        <div scAttachmentBody>
           <div scAttachmentTitle>market-research.pdf</div>
           <div scAttachmentDescription>Processing document</div>
         </div>
@@ -104,7 +104,7 @@ import {
       </div>
       <div scAttachment state="error" class="w-full">
         <div scAttachmentMedia><svg siFileExclamationPointIcon></svg></div>
-        <div scAttachmentContent>
+        <div scAttachmentBody>
           <div scAttachmentTitle>financial-model.xlsx</div>
           <div scAttachmentDescription>Upload failed. Try again.</div>
         </div>
@@ -121,7 +121,7 @@ import {
       </div>
       <div scAttachment state="done" class="w-full">
         <div scAttachmentMedia><svg siCheckIcon></svg></div>
-        <div scAttachmentContent>
+        <div scAttachmentBody>
           <div scAttachmentTitle>uploaded-report.pdf</div>
           <div scAttachmentDescription>Uploaded · 1.8 MB</div>
         </div>

@@ -71,10 +71,10 @@ import { RtlCheckpointDemoContainer } from './demos/rtl-checkpoint-demo-containe
 export default class CheckpointPage {
   private readonly anatomy = {
     imports:
-      "import { ScMarker, ScMarkerContent, ScButton } from '@semantic-components/ui';",
+      "import { ScMarker, ScMarkerBody, ScButton } from '@semantic-components/ui';",
     markup: [
       '<div scMarker variant="separator">',
-      '  <span scMarkerContent class="inline-flex items-center gap-2">',
+      '  <span scMarkerBody class="inline-flex items-center gap-2">',
       '    {{ label }}',
       '    <button scButton size="xs" variant="outline" (click)="restore()">',
       '      Restore',

@@ -24,7 +24,7 @@ import {
   ScAttachment,
   ScAttachmentAction,
   ScAttachmentActions,
-  ScAttachmentContent,
+  ScAttachmentBody,
   ScAttachmentDescription,
   ScAttachmentGroup,
   ScAttachmentMedia,
@@ -40,7 +40,7 @@ import { SiXIcon } from '@semantic-icons/lucide-icons';
     NgOptimizedImage,
     ScAttachment,
     ScAttachmentMedia,
-    ScAttachmentContent,
+    ScAttachmentBody,
     ScAttachmentTitle,
     ScAttachmentDescription,
     ScAttachmentActions,
@@ -61,7 +61,7 @@ import { SiXIcon } from '@semantic-icons/lucide-icons';
               alt="Café"
             />
           </div>
-          <div scAttachmentContent>
+          <div scAttachmentBody>
             <div scAttachmentTitle>cafe.jpg</div>
             <div scAttachmentDescription>JPG · 820 KB</div>
           </div>
@@ -84,7 +84,7 @@ import { SiXIcon } from '@semantic-icons/lucide-icons';
           <div scAttachmentMedia variant="image">
             <img ngSrc="/images/gallery/coast-thumb.jpg" fill alt="Coast" />
           </div>
-          <div scAttachmentContent>
+          <div scAttachmentBody>
             <div scAttachmentTitle>coast.jpg</div>
             <div scAttachmentDescription>JPG · 1.1 MB</div>
           </div>
@@ -107,7 +107,7 @@ import { SiXIcon } from '@semantic-icons/lucide-icons';
           <div scAttachmentMedia variant="image">
             <img ngSrc="/images/gallery/forest-thumb.jpg" fill alt="Forest" />
           </div>
-          <div scAttachmentContent>
+          <div scAttachmentBody>
             <div scAttachmentTitle>forest.jpg</div>
             <div scAttachmentDescription>JPG · 940 KB</div>
           </div>

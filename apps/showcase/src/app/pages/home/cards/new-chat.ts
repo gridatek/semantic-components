@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScCard,
   ScCardAction,
@@ -33,7 +33,7 @@ import {
   ScMenuSeparator,
   ScMenuTrigger,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScMessageScroller,
   ScMessageScrollerButton,
   ScMessageScrollerContent,
@@ -99,7 +99,7 @@ type Segment = { code: boolean; text: string };
   selector: 'app-home-new-chat',
   imports: [
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScCard,
     ScCardAction,
@@ -124,7 +124,7 @@ type Segment = { code: boolean; text: string };
     ScMenuSeparator,
     ScMenuTrigger,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScMessageScroller,
     ScMessageScrollerButton,
     ScMessageScrollerContent,
@@ -209,7 +209,7 @@ type Segment = { code: boolean; text: string };
                       scMessage
                       [alignment]="message.role === 'user' ? 'end' : 'start'"
                     >
-                      <div scMessageContent>
+                      <div scMessageContentWrapper>
                         <div
                           scBubble
                           [alignment]="
@@ -219,7 +219,7 @@ type Segment = { code: boolean; text: string };
                             message.role === 'user' ? 'muted' : 'ghost'
                           "
                         >
-                          <div scBubbleContent class="flex flex-col gap-3">
+                          <div scBubbleBody class="flex flex-col gap-3">
                             @for (
                               paragraph of paragraphs(message.text);
                               track $index

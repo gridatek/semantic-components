@@ -6,16 +6,16 @@ with reactions. A message's avatar, name and time belong to Message, around it.
 ## Usage
 
 ```typescript
-import { ScBubble, ScBubbleContent, ScBubbleGroup, ScBubbleReactions } from '@semantic-components/ui';
+import { ScBubble, ScBubbleBody, ScBubbleGroup, ScBubbleReactions } from '@semantic-components/ui';
 ```
 
 ```html
 <div scBubbleGroup>
   <div scBubble variant="muted">
-    <div scBubbleContent>Are we still on for tomorrow?</div>
+    <div scBubbleBody>Are we still on for tomorrow?</div>
   </div>
   <div scBubble alignment="end">
-    <div scBubbleContent>Yes — 10am works.</div>
+    <div scBubbleBody>Yes — 10am works.</div>
     <div scBubbleReactions role="img" aria-label="Reaction: thumbs up">
       <span>👍</span>
     </div>
@@ -25,7 +25,7 @@ import { ScBubble, ScBubbleContent, ScBubbleGroup, ScBubbleReactions } from '@se
 
 ## Components
 
-The look is the app's style's (`bubble` key: the content and the reactions,
+The look is the app's style's (`bubble` key: the body and the reactions,
 shadcn's in each of the eight styles); the variants and positions are the same
 in every style. All directives accept a `class` input for merging additional
 CSS classes via the `cn` utility.
@@ -42,14 +42,14 @@ CSS classes via the `cn` utility.
 bubble also follows `data-align` on a surrounding message. It is at most 80%
 wide; `ghost` drops the frame and takes the full width (assistant text).
 
-The variants colour the content, so the bubble itself stays a transparent
+The variants colour the body, so the bubble itself stays a transparent
 alignment wrapper.
 
-### ScBubbleContent
+### ScBubbleBody
 
-| Property | Details                                                                 |
-| -------- | ----------------------------------------------------------------------- |
-| Selector | `div[scBubbleContent]`, `button[scBubbleContent]`, `a[scBubbleContent]` |
+| Property | Details                                                        |
+| -------- | -------------------------------------------------------------- |
+| Selector | `div[scBubbleBody]`, `button[scBubbleBody]`, `a[scBubbleBody]` |
 
 On a `button` (given `type="button"`) or an `a`, the whole bubble is clickable,
 named by its text, with a hover colour and a focus ring.

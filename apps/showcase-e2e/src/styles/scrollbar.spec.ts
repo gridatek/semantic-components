@@ -16,7 +16,7 @@ test.describe('Scrollbar in its style', () => {
   test('a part’s scrollbar (the Sidebar’s content)', async ({ page }) => {
     await page.goto('/demos/sidebar/sidebar-usage-demo');
     await expectStyledScrollbar(
-      page.locator('[data-slot=sidebar-content]'),
+      page.locator('[data-slot=sidebar-body]'),
       corners(),
     );
   });

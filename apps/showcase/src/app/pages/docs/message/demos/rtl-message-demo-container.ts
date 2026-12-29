@@ -24,10 +24,10 @@ import {
   ScAvatar,
   ScAvatarFallback,
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScMessage,
   ScMessageAvatar,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScMessageFooter,
   ScMessageHeader,
 } from '@semantic-components/ui';
@@ -40,10 +40,10 @@ import {
     ScAvatar,
     ScAvatarFallback,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScMessage,
     ScMessageAvatar,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScMessageFooter,
     ScMessageHeader,
   ],
@@ -53,10 +53,10 @@ import {
         <div scMessageAvatar>
           <span scAvatar><span scAvatarFallback>ل</span></span>
         </div>
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scMessageHeader>ليلى</div>
           <div scBubble variant="muted">
-            <div scBubbleContent>فشل البناء أثناء تثبيت الحزم.</div>
+            <div scBubbleBody>فشل البناء أثناء تثبيت الحزم.</div>
           </div>
         </div>
       </div>
@@ -64,9 +64,9 @@ import {
         <div scMessageAvatar>
           <span scAvatar><span scAvatarFallback>أ</span></span>
         </div>
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble>
-            <div scBubbleContent>هل يمكنك مشاركة الخطأ؟</div>
+            <div scBubbleBody>هل يمكنك مشاركة الخطأ؟</div>
           </div>
           <div scMessageFooter>قُرئت 10:42</div>
         </div>

@@ -16,8 +16,8 @@ test.describe('Message in its style', () => {
         'message',
       ],
       [
-        page.locator('[data-slot="message-content"]').first(),
-        styles.message.content,
+        page.locator('[data-slot="message-content-wrapper"]').first(),
+        styles.message.contentWrapper,
         'content',
       ],
       [

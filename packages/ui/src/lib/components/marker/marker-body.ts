@@ -2,13 +2,13 @@ import { Directive, computed, input } from '@angular/core';
 import { cn } from 'cn';
 
 @Directive({
-  selector: 'span[scMarkerContent]',
+  selector: 'span[scMarkerBody]',
   host: {
-    'data-slot': 'marker-content',
+    'data-slot': 'marker-body',
     '[class]': 'class()',
   },
 })
-export class ScMarkerContent {
+export class ScMarkerBody {
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly class = computed(() =>

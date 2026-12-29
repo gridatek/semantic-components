@@ -28,12 +28,12 @@ export class CheckpointUsageDemoContainer {
 } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScMarker,
-  ScMarkerContent,
+  ScMarkerBody,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
 } from '@semantic-components/ui';
 
 interface Turn {
@@ -65,34 +65,34 @@ const SCRIPT: readonly Turn[] = [
   selector: 'app-checkpoint-usage-demo',
   imports: [
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScMarker,
-    ScMarkerContent,
+    ScMarkerBody,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
   ],
   template: \`
     <div class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
       @for (turn of turns(); track turn.id; let last = $last) {
         @if (turn.role === 'user') {
           <div scMessage alignment="end">
-            <div scMessageContent>
+            <div scMessageContentWrapper>
               <div scBubble alignment="end" variant="muted">
-                <div scBubbleContent>{{ turn.text }}</div>
+                <div scBubbleBody>{{ turn.text }}</div>
               </div>
             </div>
           </div>
         } @else {
           <div scMessage>
-            <div scMessageContent>
+            <div scMessageContentWrapper>
               <p>{{ turn.text }}</p>
             </div>
           </div>
         }
         @if (turn.checkpoint) {
           <div scMarker variant="separator">
-            <span scMarkerContent class="inline-flex items-center gap-2">
+            <span scMarkerBody class="inline-flex items-center gap-2">
               {{ turn.checkpoint }}
               @if (!last) {
                 <button

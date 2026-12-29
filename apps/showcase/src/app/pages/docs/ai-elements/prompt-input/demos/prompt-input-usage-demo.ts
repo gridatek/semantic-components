@@ -4,7 +4,7 @@ import {
   ScAttachment,
   ScAttachmentAction,
   ScAttachmentActions,
-  ScAttachmentContent,
+  ScAttachmentBody,
   ScAttachmentMedia,
   ScAttachmentTitle,
   ScInputGroup,
@@ -69,7 +69,7 @@ const efforts = [
     ScAttachment,
     ScAttachmentAction,
     ScAttachmentActions,
-    ScAttachmentContent,
+    ScAttachmentBody,
     ScAttachmentMedia,
     ScAttachmentTitle,
     ScInputGroup,
@@ -114,7 +114,7 @@ const efforts = [
             @for (file of files(); track file.id) {
               <div scAttachment size="sm">
                 <div scAttachmentMedia><svg siFileTextIcon></svg></div>
-                <div scAttachmentContent>
+                <div scAttachmentBody>
                   <div scAttachmentTitle>{{ file.name }}</div>
                 </div>
                 <div scAttachmentActions>

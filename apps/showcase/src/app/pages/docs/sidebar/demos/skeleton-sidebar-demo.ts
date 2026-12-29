@@ -9,9 +9,9 @@ import { RouterLink } from '@angular/router';
 import {
   ScButton,
   ScSidebar,
-  ScSidebarContent,
+  ScSidebarBody,
   ScSidebarGroup,
-  ScSidebarGroupContent,
+  ScSidebarGroupBody,
   ScSidebarGroupLabel,
   ScSidebarInset,
   ScSidebarMenu,
@@ -35,9 +35,9 @@ import {
     RouterLink,
     ScButton,
     ScSidebar,
-    ScSidebarContent,
+    ScSidebarBody,
     ScSidebarGroup,
-    ScSidebarGroupContent,
+    ScSidebarGroupBody,
     ScSidebarGroupLabel,
     ScSidebarInset,
     ScSidebarMenu,
@@ -54,10 +54,10 @@ import {
   template: `
     <div scSidebarProvider [storageKey]="null">
       <aside scSidebar aria-label="Sidebar, skeleton">
-        <nav scSidebarContent aria-label="Main, skeleton">
+        <nav scSidebarBody aria-label="Main, skeleton">
           <div scSidebarGroup>
             <div scSidebarGroupLabel>Projects</div>
-            <div scSidebarGroupContent>
+            <div scSidebarGroupBody>
               <ul scSidebarMenu [attr.aria-busy]="loading()">
                 @if (loading()) {
                   @for (row of rows; track row) {

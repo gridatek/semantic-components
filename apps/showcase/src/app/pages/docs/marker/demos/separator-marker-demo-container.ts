@@ -19,22 +19,22 @@ import { SeparatorMarkerDemo } from './separator-marker-demo';
 })
 export class SeparatorMarkerDemoContainer {
   private readonly code = `import { Component, ViewEncapsulation } from '@angular/core';
-import { ScMarker, ScMarkerContent } from '@semantic-components/ui';
+import { ScMarker, ScMarkerBody } from '@semantic-components/ui';
 
 /** A labeled divider — a date, a section — in a conversation. No role="separator": its label would be lost. */
 @Component({
   selector: 'app-separator-marker-demo',
-  imports: [ScMarker, ScMarkerContent],
+  imports: [ScMarker, ScMarkerBody],
   template: \`
     <div class="flex w-full max-w-sm flex-col gap-8 py-6">
       <div scMarker variant="separator">
-        <span scMarkerContent>Today</span>
+        <span scMarkerBody>Today</span>
       </div>
       <div scMarker variant="separator">
-        <span scMarkerContent>Worked for 42s</span>
+        <span scMarkerBody>Worked for 42s</span>
       </div>
       <div scMarker variant="separator">
-        <span scMarkerContent>Conversation compacted</span>
+        <span scMarkerBody>Conversation compacted</span>
       </div>
     </div>
   \`,

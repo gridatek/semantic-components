@@ -11,7 +11,7 @@ import {
 import { FormField, FormRoot, form } from '@angular/forms/signals';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScCollapsible,
   ScCollapsiblePanel,
@@ -32,7 +32,7 @@ import {
   ScMenuSeparator,
   ScMenuTrigger,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScMessageScroller,
   ScMessageScrollerButton,
   ScMessageScrollerContent,
@@ -296,7 +296,7 @@ export class ChatReasoningRow {
     FormField,
     FormRoot,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScCodeBlock,
     ScCodeBlockContent,
@@ -319,7 +319,7 @@ export class ChatReasoningRow {
     ScMenuSeparator,
     ScMenuTrigger,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScMessageScroller,
     ScMessageScrollerButton,
     ScMessageScrollerContent,
@@ -405,9 +405,9 @@ export class ChatReasoningRow {
                       animate.enter="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4"
                     >
                       <div scMessage alignment="end">
-                        <div scMessageContent>
+                        <div scMessageContentWrapper>
                           <div scBubble alignment="end" variant="muted">
-                            <div scBubbleContent>{{ message.text }}</div>
+                            <div scBubbleBody>{{ message.text }}</div>
                           </div>
                         </div>
                       </div>
@@ -415,7 +415,7 @@ export class ChatReasoningRow {
                   } @else {
                     <div scMessageScrollerItem [messageId]="message.id">
                       <div scMessage>
-                        <div scMessageContent class="gap-3">
+                        <div scMessageContentWrapper class="gap-3">
                           @if (message.reasoning || message.tool) {
                             <div scTrace>
                               @if (message.reasoning; as reasoning) {

@@ -80,7 +80,7 @@ test.describe('wide', () => {
     page,
   }) => {
     await page.goto(usage);
-    await expectStyledScrollbar(page.locator('[data-slot=sidebar-content]'));
+    await expectStyledScrollbar(page.locator('[data-slot=sidebar-body]'));
   });
 
   test('Header and Footer: a menu on a menu button; the footer’s opens upwards', async ({

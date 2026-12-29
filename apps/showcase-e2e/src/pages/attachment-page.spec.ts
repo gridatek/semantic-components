@@ -21,7 +21,7 @@ test.describe('Attachment Page', () => {
     await expect(table.getByRole('row').locator('td:first-child')).toHaveText([
       'ScAttachment',
       'ScAttachmentMedia',
-      'ScAttachmentContent, ScAttachmentTitle, ScAttachmentDescription',
+      'ScAttachmentBody, ScAttachmentTitle, ScAttachmentDescription',
       'ScAttachmentActions',
       'ScAttachmentAction',
       'ScAttachmentTrigger',

@@ -20,9 +20,9 @@ export class MenuSidebarDemoContainer {
 import { RouterLink } from '@angular/router';
 import {
   ScSidebar,
-  ScSidebarContent,
+  ScSidebarBody,
   ScSidebarGroup,
-  ScSidebarGroupContent,
+  ScSidebarGroupBody,
   ScSidebarGroupLabel,
   ScSidebarInset,
   ScSidebarMenu,
@@ -44,9 +44,9 @@ import {
   imports: [
     RouterLink,
     ScSidebar,
-    ScSidebarContent,
+    ScSidebarBody,
     ScSidebarGroup,
-    ScSidebarGroupContent,
+    ScSidebarGroupBody,
     ScSidebarGroupLabel,
     ScSidebarInset,
     ScSidebarMenu,
@@ -62,10 +62,10 @@ import {
   template: \`
     <div scSidebarProvider [storageKey]="null">
       <aside scSidebar aria-label="Sidebar, menu">
-        <nav scSidebarContent aria-label="Main, menu">
+        <nav scSidebarBody aria-label="Main, menu">
           <div scSidebarGroup>
             <div scSidebarGroupLabel>Projects</div>
-            <div scSidebarGroupContent>
+            <div scSidebarGroupBody>
               <ul scSidebarMenu>
                 <li scSidebarMenuItem>
                   <a

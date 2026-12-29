@@ -14,7 +14,7 @@ import {
   ScAvatarFallback,
   ScAvatarImage,
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScCard,
   ScInputGroup,
@@ -27,7 +27,7 @@ import {
   ScItemTitle,
   ScMessage,
   ScMessageAvatar,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScMessageScroller,
   ScMessageScrollerButton,
   ScMessageScrollerContent,
@@ -102,7 +102,7 @@ const FALLBACK = $localize`:@@ai.chat.goodQuestionInThisDemo:Good question. In t
     ScAvatarFallback,
     ScAvatarImage,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScCard,
     ScInputGroup,
@@ -115,7 +115,7 @@ const FALLBACK = $localize`:@@ai.chat.goodQuestionInThisDemo:Good question. In t
     ScItemTitle,
     ScMessage,
     ScMessageAvatar,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScMessageScroller,
     ScMessageScrollerButton,
     ScMessageScrollerContent,
@@ -200,9 +200,9 @@ const FALLBACK = $localize`:@@ai.chat.goodQuestionInThisDemo:Good question. In t
                               <span scAvatarFallback>MA</span>
                             </span>
                           </div>
-                          <div scMessageContent>
+                          <div scMessageContentWrapper>
                             <div scBubble>
-                              <div scBubbleContent>{{ message.text }}</div>
+                              <div scBubbleBody>{{ message.text }}</div>
                             </div>
                           </div>
                         </div>
@@ -215,9 +215,9 @@ const FALLBACK = $localize`:@@ai.chat.goodQuestionInThisDemo:Good question. In t
                               ></span>
                             </span>
                           </div>
-                          <div scMessageContent>
+                          <div scMessageContentWrapper>
                             <div scBubble variant="ghost">
-                              <div scBubbleContent class="whitespace-pre-line">
+                              <div scBubbleBody class="whitespace-pre-line">
                                 {{ message.text }}
                               </div>
                             </div>

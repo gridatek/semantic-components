@@ -3,9 +3,9 @@ import { RouterLink } from '@angular/router';
 import {
   ScButton,
   ScSidebar,
-  ScSidebarContent,
+  ScSidebarBody,
   ScSidebarGroup,
-  ScSidebarGroupContent,
+  ScSidebarGroupBody,
   ScSidebarGroupLabel,
   ScSidebarInset,
   ScSidebarMenu,
@@ -28,9 +28,9 @@ import {
     RouterLink,
     ScButton,
     ScSidebar,
-    ScSidebarContent,
+    ScSidebarBody,
     ScSidebarGroup,
-    ScSidebarGroupContent,
+    ScSidebarGroupBody,
     ScSidebarGroupLabel,
     ScSidebarInset,
     ScSidebarMenu,
@@ -46,10 +46,10 @@ import {
   template: `
     <div scSidebarProvider [storageKey]="null" [(open)]="open">
       <aside scSidebar aria-label="Sidebar, controlled">
-        <nav scSidebarContent aria-label="Main, controlled">
+        <nav scSidebarBody aria-label="Main, controlled">
           <div scSidebarGroup>
             <div scSidebarGroupLabel>Projects</div>
-            <div scSidebarGroupContent>
+            <div scSidebarGroupBody>
               <ul scSidebarMenu>
                 <li scSidebarMenuItem>
                   <a
