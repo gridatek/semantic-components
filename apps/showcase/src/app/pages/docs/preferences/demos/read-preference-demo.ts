@@ -28,6 +28,7 @@ const view = definePreference({
       Grid view
     </button>
   `,
+  encapsulation: ViewEncapsulation.None,
 })
 class ViewSwitch {
   private readonly view = injectPreference(view);

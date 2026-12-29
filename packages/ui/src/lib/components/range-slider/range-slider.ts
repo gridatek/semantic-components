@@ -15,7 +15,7 @@ import {
   type FormValueControl,
 } from '@angular/forms/signals';
 import { cn } from 'cn';
-import { bindInput, injectDisplayLocale } from '../../utils';
+import { bindInput, injectDisplayLocale, ɵinDocumentOrder } from '../../utils';
 import { ScField } from '../field';
 
 /** A range slider's orientation. */
@@ -135,10 +135,7 @@ export class ScRangeSlider implements FormValueControl<ScRangeSliderValue> {
   private readonly thumbs = signal<readonly HTMLInputElement[]>([]);
   /** The thumbs in page order: the first is from, the second to. */
   private readonly ordered = computed(() =>
-    [...this.thumbs()].sort((a, b) =>
-      // 4: b follows a (Node.DOCUMENT_POSITION_FOLLOWING, no Node global on the server).
-      a.compareDocumentPosition(b) & 4 ? -1 : 1,
-    ),
+    [...this.thumbs()].sort(ɵinDocumentOrder),
   );
 
   private readonly class = computed(() =>

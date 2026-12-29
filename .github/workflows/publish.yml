@@ -31,7 +31,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
       - name: Install dependencies
-        run: npm i
+        run: npm ci
 
       # Staged: nx release commits it with the versions.
       - name: Name the release in the changelog

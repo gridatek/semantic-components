@@ -34,10 +34,14 @@ jobs:
       - uses: nrwl/nx-set-shas@v5
 
       - name: Install dependencies
-        run: npm i
+        run: npm ci
 
       - name: Lint
         run: npx nx affected -t lint
+
+      # The code shown under each demo is a copy of it.
+      - name: Demo code
+        run: npx nx validate-demo-code
 
       - name: Translations
         run: npx nx affected -t check-i18n
@@ -105,7 +109,7 @@ jobs:
       - uses: nrwl/nx-set-shas@v5
 
       - name: Install dependencies
-        run: npm i
+        run: npm ci
 
       # Which e2e projects the change affects.
       - name: Affected
@@ -154,8 +158,8 @@ jobs:
 
   # The apps rendered on the server (the `ssr` build, on its Node server), then
   # hydrated: every e2e test again, plus `ssr.spec.ts` (every page hydrates),
-  # in Chromium, in the same groups as `csr-e2e`. Not required: the apps stay
-  # client-side by default. Its own Playwright flags: four workers, not the
+  # in Chromium, in the same groups as `csr-e2e`, and like it only when the
+  # change affects them. Not required: the apps stay client-side by default. Its own Playwright flags: four workers, not the
   # Nx preset's CI default of one (which made it run for hours), two retries, and
   # a reporter that shows progress.
   ssr:
@@ -187,14 +191,25 @@ jobs:
       SSR: true
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: 'npm'
 
+      - uses: nrwl/nx-set-shas@v5
+
       - name: Install dependencies
-        run: npm i
+        run: npm ci
+
+      # Whether the change affects the showcase's tests.
+      - name: Affected
+        id: affected
+        run: |
+          projects=$(npx nx show projects --affected -t e2e)
+          echo "showcase=$(echo "$projects" | grep -qw showcase-e2e && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       # The showcase's settings aren't in git: the tests' own
       # (scripts/showcase-config.mjs).
@@ -202,17 +217,20 @@ jobs:
         run: node scripts/showcase-config.mjs test
 
       - name: Build (SSR)
+        if: steps.affected.outputs.showcase == 'true'
         run: npx nx build showcase -c ssr
 
       - name: Install Playwright Browsers
+        if: steps.affected.outputs.showcase == 'true'
         run: npx playwright install --with-deps chromium
 
       - name: E2E tests (showcase, SSR, ${{ matrix.group }})
+        if: steps.affected.outputs.showcase == 'true'
         run: npx playwright test -c apps/showcase-e2e/playwright.config.ts ${{ matrix.projects }} --workers=4 --retries=2 --reporter=line
 
       # What failed on the server: Angular logs it, the page still answers 200.
       - name: Server errors
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.affected.outputs.showcase == 'true' }}
         run: |
           status=0
           for log in dist/ssr-showcase.log; do

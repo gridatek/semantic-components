@@ -69,9 +69,9 @@ npx playwright test src/styles/foo.spec.ts --project=styles-nova --project=style
 
 | Workflow             | Jobs                                                                                                                                                                                             |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `ci.yml` — `csr`     | lint, translations, build (affected)                                                                                                                                                             |
+| `ci.yml` — `csr`     | lint, translations, build (affected), and the demos' code in step with the demos                                                                                                                 |
 | `ci.yml` — `csr-e2e` | 8 jobs: `demos-1`, `demos-2` (`--shard`), `pages`, `styles-nova-vega`, `styles-maia-lyra`, `styles-mira-luma`, `styles-sera-rhea`, `mobile` — each only when the change affects the e2e projects |
-| `ci.yml` — `ssr`     | the same 8 groups against the server-rendered build (not required)                                                                                                                               |
+| `ci.yml` — `ssr`     | the same 8 groups against the server-rendered build, also only when affected (not required)                                                                                                      |
 | `nightly-e2e.yml`    | Firefox and WebKit (CI runs Chromium), three shards each, client-side and server-rendered                                                                                                        |
 
 A group is a `matrix.include` entry in `ci.yml`: its name and its `--project` flags. Branch protection's required checks name these jobs.

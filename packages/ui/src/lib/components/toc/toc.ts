@@ -11,6 +11,7 @@ import {
   signal,
 } from '@angular/core';
 import { cn } from 'cn';
+import { ɵinDocumentOrder } from '../../utils';
 import { ScTocRegistry } from './toc-registry';
 
 /** What the table of contents needs of a link. */
@@ -151,11 +152,7 @@ export class ScToc {
     const targets = [...new Set(this.links().map((link) => link.target()))]
       .map((id) => this.document.getElementById(id))
       .filter((el): el is HTMLElement => !!el)
-      .sort((a, b) =>
-        a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
-          ? -1
-          : 1,
-      );
+      .sort(ɵinDocumentOrder);
     if (targets.length === 0) {
       this.active.set('');
       return;

@@ -2,6 +2,7 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
+  type InputSignal,
   afterNextRender,
   computed,
   contentChild,
@@ -12,7 +13,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { ɵwarnIfUnnamed } from '@semantic-components/ui';
+import { ɵinDocumentOrder, ɵwarnIfUnnamed } from '@semantic-components/ui';
 import { cn } from 'cn';
 import EmblaCarousel, {
   type EmblaCarouselType,
@@ -50,10 +51,16 @@ export class ScCarousel {
 
   readonly classInput = input<string>('', { alias: 'class' });
   readonly orientation = input<ScCarouselOrientation>('horizontal');
+  // Their types written out, here and below: inferred, they name Embla's files by
+  // a path that isn't there in an app.
   /** Embla's options: a change starts it again with them. */
-  readonly options = input<ScCarouselOptions>({});
+  readonly options: InputSignal<ScCarouselOptions> = input<ScCarouselOptions>(
+    {},
+  );
   /** Embla's plugins (autoplay…), none by default: a change starts it again with them. */
-  readonly plugins = input<ScCarouselPlugin[]>([]);
+  readonly plugins: InputSignal<ScCarouselPlugin[]> = input<ScCarouselPlugin[]>(
+    [],
+  );
   /** The slide position shown (Embla's scroll snap). */
   readonly activeIndex = model(0);
 
@@ -69,12 +76,7 @@ export class ScCarousel {
   );
   private readonly items = signal<readonly HTMLElement[]>([]);
   /** The slides, in page order (they register themselves): each one's place, for its name ("2 of 5"). */
-  readonly slides = computed(() =>
-    [...this.items()].sort((a, b) =>
-      // 4: b follows a (Node.DOCUMENT_POSITION_FOLLOWING, no Node global on the server).
-      a.compareDocumentPosition(b) & 4 ? -1 : 1,
-    ),
-  );
+  readonly slides = computed(() => [...this.items()].sort(ɵinDocumentOrder));
   readonly canScrollPrev = signal(false);
   readonly canScrollNext = signal(false);
 

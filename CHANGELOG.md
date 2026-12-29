@@ -23,3 +23,4 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 ### Fixed
 
 - Signature Pad: an exported signature keeps a pen colour that comes from the theme. It was black in an SVG or a PNG, and invisible in a JPEG.
+- Carousel: `options` and `plugins` are type-checked in your app. A wrong option passed without an error.

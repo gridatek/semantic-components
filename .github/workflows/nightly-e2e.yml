@@ -36,7 +36,7 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm i
+        run: npm ci
 
       # The showcase's settings aren't in git: the tests' own
       # (scripts/showcase-config.mjs).
@@ -83,7 +83,7 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm i
+        run: npm ci
 
       # The showcase's settings aren't in git: the tests' own
       # (scripts/showcase-config.mjs).
@@ -150,7 +150,7 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm i
+        run: npm ci
 
       # The showcase's settings aren't in git: the tests' own
       # (scripts/showcase-config.mjs).

@@ -6,6 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { ɵinDocumentOrder } from '../../utils';
 
 /** A heading in a table of contents. */
 export interface ScTocItem {
@@ -60,10 +61,7 @@ export class ScTocRegistry {
   register(entry: ScTocEntry): () => void {
     this.entries.update((entries) =>
       [...entries, entry].sort((a, b) =>
-        a.element.compareDocumentPosition(b.element) &
-        Node.DOCUMENT_POSITION_FOLLOWING
-          ? -1
-          : 1,
+        ɵinDocumentOrder(a.element, b.element),
       ),
     );
     return () => {

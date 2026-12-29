@@ -12,6 +12,7 @@ import {
   signal,
 } from '@angular/core';
 import { cn } from 'cn';
+import { ɵinDocumentOrder } from '../../utils';
 
 /** An item, as the grid places it. */
 export interface ScMasonryGridEntry {
@@ -130,11 +131,7 @@ export class ScMasonryGrid {
     return this.entries()
       .map((entry) => entry.element)
       .filter((element) => element.isConnected)
-      .sort((a, b) =>
-        a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
-          ? -1
-          : 1,
-      );
+      .sort(ɵinDocumentOrder);
   }
 
   /**

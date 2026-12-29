@@ -3,7 +3,6 @@ import {
   DestroyRef,
   Directive,
   Injector,
-  afterNextRender,
   booleanAttribute,
   computed,
   effect,
@@ -14,6 +13,7 @@ import {
 } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
+import { ɵinDocumentOrder, ɵsortOnceRendered } from '../../utils';
 import type { ScCommandItem } from './command-item';
 
 /** Whether an item matches the search: its text, its `value` and its `keywords`. */
@@ -25,13 +25,7 @@ export type ScCommandFilter = (
 
 /** Items in the page's order; one not in the page yet keeps its place. */
 const byPageOrder = (items: readonly ScCommandItem[]): ScCommandItem[] =>
-  [...items].sort((a, b) => {
-    if (!a.element.isConnected || !b.element.isConnected) return 0;
-    return a.element.compareDocumentPosition(b.element) &
-      Node.DOCUMENT_POSITION_FOLLOWING
-      ? -1
-      : 1;
-  });
+  [...items].sort((a, b) => ɵinDocumentOrder(a.element, b.element));
 
 /** Lower case, without accents: "Éclair" is found by "ecla". */
 const normalize = (text: string) =>
@@ -97,10 +91,9 @@ export class ScCommand {
   /** The highlighted item. */
   readonly active = this.activeSignal.asReadonly();
 
-  private readonly injector = inject(Injector);
   private readonly keyManager = new ActiveDescendantKeyManager(
     this.itemsSignal,
-    this.injector,
+    inject(Injector),
   ).skipPredicate((item) => !item.shown() || item.disabled);
 
   private readonly class = computed(() =>
@@ -197,19 +190,9 @@ export class ScCommand {
     this.itemsSignal.update((items) => byPageOrder([...items, item]));
   }
 
-  private sortPending = false;
-
-  private sortOnceRendered(): void {
-    if (this.sortPending) return;
-    this.sortPending = true;
-    afterNextRender(
-      () => {
-        this.sortPending = false;
-        this.itemsSignal.update(byPageOrder);
-      },
-      { injector: this.injector },
-    );
-  }
+  private readonly sortOnceRendered = ɵsortOnceRendered(() =>
+    this.itemsSignal.update(byPageOrder),
+  );
 
   /** @internal */
   unregister(item: ScCommandItem): void {
