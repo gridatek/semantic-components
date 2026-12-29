@@ -2,15 +2,8 @@ import { DOCUMENT } from '@angular/common';
 import { Component, ViewEncapsulation, computed, inject } from '@angular/core';
 import type { ScStyleName } from '@semantic-components/styles';
 import {
+  ScButton,
   ScFrame,
-  ScMenu,
-  ScMenuContent,
-  ScMenuItemIndicator,
-  ScMenuPortal,
-  ScMenuProvider,
-  ScMenuRadioGroup,
-  ScMenuRadioItem,
-  ScMenuTrigger,
   type ScMode,
   ScPresetManager,
   ScStorage,
@@ -19,7 +12,6 @@ import {
   SiBaselineIcon,
   SiCaseSensitiveIcon,
   SiChartColumnIcon,
-  SiCheckIcon,
   SiCircleIcon,
   SiMonitorIcon,
   SiMoonIcon,
@@ -32,38 +24,41 @@ import {
 } from '@semantic-icons/lucide-icons';
 import { STYLES, storeStyle, styleFrom } from '../../styles';
 import { PreviewCards } from './cards/preview-cards';
+import { CustomizeGetCode } from './get-code';
+import {
+  LOOK_OPTIONS,
+  type LookPart,
+  lookOf,
+  randomLook,
+  themeOf,
+} from './look';
+import { type CustomizeOption, CustomizeOptionCard } from './option-card';
 
 /**
  * Customize, as shadcn's Create: the options as cards on the left, the
- * components in that look on the right — for the whole site. Only the style
- * and the mode change for now. The style is set when the app starts, so
- * picking one saves it and reloads.
+ * components in that look on the right — for the whole site. The colors, the
+ * radius and the fonts are words of the theme (themes.css), changed at once;
+ * the style is set when the app starts, so picking one saves it and reloads.
  */
 @Component({
   selector: 'app-customize',
   imports: [
-    SiSunIcon,
-    SiMoonIcon,
-    SiMonitorIcon,
+    CustomizeGetCode,
+    CustomizeOptionCard,
     PreviewCards,
+    ScButton,
     ScFrame,
-    ScMenu,
-    ScMenuContent,
-    ScMenuItemIndicator,
-    ScMenuPortal,
-    ScMenuProvider,
-    ScMenuRadioGroup,
-    ScMenuRadioItem,
-    ScMenuTrigger,
     SiBaselineIcon,
     SiCaseSensitiveIcon,
     SiChartColumnIcon,
-    SiCheckIcon,
     SiCircleIcon,
+    SiMonitorIcon,
+    SiMoonIcon,
     SiPaintBucketIcon,
     SiPaletteIcon,
     SiShapesIcon,
     SiSquareRoundCornerIcon,
+    SiSunIcon,
     SiTypeIcon,
   ],
   template: `
@@ -78,121 +73,101 @@ import { PreviewCards } from './cards/preview-cards';
           class="flex gap-2.5 overflow-x-auto py-px md:flex-col md:gap-3 md:overflow-visible"
         >
           <li>
-            <div scMenuProvider alignment="start">
-              <button scMenuTrigger scFrame type="button" [class]="card">
-                <span class="flex flex-col">
-                  <span class="text-muted-foreground text-xs">Style</span>
-                  <span class="text-sm font-medium capitalize">{{
-                    current
-                  }}</span>
-                </span>
-                <svg siSquareRoundCornerIcon [class]="icon"></svg>
-              </button>
-              <ng-template scMenuPortal>
-                <div scMenu class="w-48">
-                  <ng-template scMenuContent>
-                    <div
-                      scMenuRadioGroup
-                      [value]="current"
-                      (valueChange)="choose($event)"
-                    >
-                      @for (name of names; track name) {
-                        <div scMenuRadioItem closeOnClick [value]="name">
-                          <span class="capitalize">{{ name }}</span>
-                          <span scMenuItemIndicator>
-                            <svg siCheckIcon></svg>
-                          </span>
-                        </div>
-                      }
-                    </div>
-                  </ng-template>
-                </div>
-              </ng-template>
-            </div>
+            <app-customize-option-card
+              name="Style"
+              [options]="styles"
+              [value]="current"
+              (valueChange)="choose($event)"
+            >
+              <svg siSquareRoundCornerIcon></svg>
+            </app-customize-option-card>
           </li>
           <li>
-            <div scMenuProvider alignment="start">
-              <button scMenuTrigger scFrame type="button" [class]="card">
-                <span class="flex flex-col">
-                  <span class="text-muted-foreground text-xs">Mode</span>
-                  <span class="text-sm font-medium">{{ modeLabel() }}</span>
-                </span>
-                @switch (presetManager.mode()) {
-                  @case ('light') {
-                    <svg siSunIcon [class]="icon"></svg>
-                  }
-                  @case ('dark') {
-                    <svg siMoonIcon [class]="icon"></svg>
-                  }
-                  @default {
-                    <svg siMonitorIcon [class]="icon"></svg>
-                  }
+            <app-customize-option-card
+              name="Mode"
+              [options]="modes"
+              [value]="presetManager.mode()"
+              (valueChange)="setMode($event)"
+            >
+              @switch (presetManager.mode()) {
+                @case ('light') {
+                  <svg siSunIcon></svg>
                 }
-              </button>
-              <ng-template scMenuPortal>
-                <div scMenu class="w-48">
-                  <ng-template scMenuContent>
-                    <div
-                      scMenuRadioGroup
-                      [value]="presetManager.mode()"
-                      (valueChange)="setMode($event)"
-                    >
-                      @for (mode of modes; track mode.value) {
-                        <div scMenuRadioItem closeOnClick [value]="mode.value">
-                          {{ mode.label }}
-                          <span scMenuItemIndicator>
-                            <svg siCheckIcon></svg>
-                          </span>
-                        </div>
-                      }
-                    </div>
-                  </ng-template>
-                </div>
-              </ng-template>
-            </div>
+                @case ('dark') {
+                  <svg siMoonIcon></svg>
+                }
+                @default {
+                  <svg siMonitorIcon></svg>
+                }
+              }
+            </app-customize-option-card>
           </li>
-          @for (option of soon; track option.label) {
+          @for (card of cards(); track card.part) {
             <li>
-              <button type="button" scFrame disabled [class]="card">
-                <span class="flex flex-col">
-                  <span class="text-muted-foreground text-xs">{{
-                    option.label
-                  }}</span>
-                  <span class="text-sm font-medium">{{ option.value }}</span>
-                </span>
-                @switch (option.icon) {
-                  @case ('color') {
-                    <svg siCircleIcon [class]="icon"></svg>
+              <app-customize-option-card
+                [name]="card.name"
+                [options]="card.options"
+                [value]="look()[card.part]"
+                [unavailable]="card.part === 'radius' && square"
+                (valueChange)="set(card.part, $event)"
+              >
+                @switch (card.part) {
+                  @case ('base') {
+                    <svg siCircleIcon></svg>
                   }
                   @case ('theme') {
-                    <svg siPaletteIcon [class]="icon"></svg>
+                    <svg siPaletteIcon></svg>
                   }
                   @case ('chart') {
-                    <svg siChartColumnIcon [class]="icon"></svg>
+                    <svg siChartColumnIcon></svg>
                   }
                   @case ('heading') {
-                    <svg siCaseSensitiveIcon [class]="icon"></svg>
+                    <svg siCaseSensitiveIcon></svg>
                   }
                   @case ('font') {
-                    <svg siTypeIcon [class]="icon"></svg>
-                  }
-                  @case ('icons') {
-                    <svg siShapesIcon [class]="icon"></svg>
+                    <svg siTypeIcon></svg>
                   }
                   @case ('radius') {
-                    <svg siBaselineIcon [class]="icon"></svg>
-                  }
-                  @default {
-                    <svg siPaintBucketIcon [class]="icon"></svg>
+                    <svg siBaselineIcon></svg>
                   }
                 }
-              </button>
+              </app-customize-option-card>
             </li>
           }
+          <li>
+            <app-customize-option-card
+              name="Icon Library"
+              value="lucide"
+              unavailable
+              [options]="iconLibraries"
+            >
+              <svg siShapesIcon></svg>
+            </app-customize-option-card>
+          </li>
+          <li>
+            <app-customize-option-card
+              name="Menu"
+              value="default"
+              unavailable
+              [options]="menus"
+            >
+              <svg siPaintBucketIcon></svg>
+            </app-customize-option-card>
+          </li>
         </ul>
+        <div class="mt-3 grid grid-cols-2 gap-2">
+          <button scButton variant="outline" type="button" (click)="shuffle()">
+            Shuffle
+          </button>
+          <button scButton variant="outline" type="button" (click)="reset()">
+            Reset
+          </button>
+          <app-customize-get-code class="col-span-2" [styleName]="current" />
+        </div>
         <p class="text-muted-foreground mt-3 px-1 text-xs">
-          The style and the mode you pick here apply to the whole site. Only
-          these two can change for now; more options are coming.
+          What you pick here applies to the whole site. The icons are written in
+          each page, so their library can&apos;t change; the menus&apos; look
+          can&apos;t yet.
         </p>
       </section>
 
@@ -206,44 +181,97 @@ import { PreviewCards } from './cards/preview-cards';
 })
 export default class Customize {
   private readonly window = inject(DOCUMENT).defaultView;
-
-  private readonly names = Object.keys(STYLES) as ScStyleName[];
-  private readonly current = styleFrom(inject(ScStorage));
-
   private readonly presetManager = inject(ScPresetManager);
-  private readonly modes: readonly { value: ScMode; label: string }[] = [
+
+  private readonly styles: readonly CustomizeOption[] = Object.keys(STYLES).map(
+    (value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }),
+  );
+  private readonly current = styleFrom(inject(ScStorage));
+  /** Its parts have square corners, whatever the radius. */
+  private readonly square = this.current === 'lyra' || this.current === 'sera';
+
+  private readonly modes: readonly (CustomizeOption & { value: ScMode })[] = [
     { value: 'light', label: 'Light' },
     { value: 'dark', label: 'Dark' },
     { value: 'system', label: 'System' },
   ];
-  private readonly modeLabel = computed(
-    () => this.modes.find((m) => m.value === this.presetManager.mode())?.label,
-  );
+  private readonly iconLibraries = [{ value: 'lucide', label: 'Lucide' }];
+  private readonly menus = [{ value: 'default', label: 'Default / Solid' }];
 
-  private setMode(value: string | null): void {
+  private readonly look = computed(() => lookOf(this.presetManager.theme()));
+
+  /** The look's cards; a theme or a chart left out is the base color's. */
+  private readonly cards = computed(() => {
+    const picked = this.look().base;
+    const base = LOOK_OPTIONS.base.find((o) => o.value === picked);
+    const baseName = picked === 'default' ? 'neutral' : picked;
+    const colors = (part: 'theme' | 'chart', first: string, dot: string) =>
+      LOOK_OPTIONS[part].map(({ value, label }) => ({
+        value,
+        label: value === 'default' && part === 'theme' ? base!.label : label,
+        dot: {
+          theme: value === 'default' ? first : `${part}-${value}`,
+          class: dot,
+        },
+      }));
+    const cards: {
+      part: LookPart;
+      name: string;
+      options: readonly CustomizeOption[];
+    }[] = [
+      {
+        part: 'base',
+        name: 'Base Color',
+        options: LOOK_OPTIONS.base.map(({ value, label }) => ({
+          value,
+          label,
+          dot: {
+            theme: `base-${value === 'default' ? 'neutral' : value}`,
+            class: 'bg-muted-foreground',
+          },
+        })),
+      },
+      {
+        part: 'theme',
+        name: 'Theme',
+        options: colors('theme', `base-${baseName}`, 'bg-primary'),
+      },
+      {
+        part: 'chart',
+        name: 'Chart Color',
+        options: colors('chart', 'chart-neutral', 'bg-chart-2'),
+      },
+      { part: 'heading', name: 'Heading', options: LOOK_OPTIONS.heading },
+      { part: 'font', name: 'Font', options: LOOK_OPTIONS.font },
+      { part: 'radius', name: 'Radius', options: LOOK_OPTIONS.radius },
+    ];
+    return cards;
+  });
+
+  private setMode(value: string): void {
     const mode = this.modes.find((m) => m.value === value);
     if (mode) this.presetManager.setMode(mode.value);
   }
 
-  /** An option's card: its name and value, an icon at the end. */
-  private readonly card =
-    'relative flex w-36 shrink-0 items-center justify-between gap-2 px-2.5 py-2 text-start select-none hover:bg-muted focus-visible:ring-ring/50 focus-visible:ring-3 focus-visible:outline-none aria-expanded:bg-muted disabled:pointer-events-none disabled:opacity-50 md:w-full';
-  private readonly icon = 'size-4 shrink-0';
+  private set(part: LookPart, value: string): void {
+    this.presetManager.setTheme(themeOf({ ...this.look(), [part]: value }));
+  }
 
-  /** The options still to come, as shadcn's Create lists them. */
-  private readonly soon = [
-    { label: 'Base Color', value: 'Neutral', icon: 'color' },
-    { label: 'Theme', value: 'Neutral', icon: 'theme' },
-    { label: 'Chart Color', value: 'Neutral', icon: 'chart' },
-    { label: 'Heading', value: 'Geist', icon: 'heading' },
-    { label: 'Font', value: 'Geist', icon: 'font' },
-    { label: 'Icon Library', value: 'Lucide', icon: 'icons' },
-    { label: 'Radius', value: 'Default', icon: 'radius' },
-    { label: 'Menu', value: 'Default / Solid', icon: 'menu' },
-  ] as const;
+  /** Another look at random, never the one shown. */
+  private shuffle(): void {
+    const shown = this.presetManager.theme();
+    let theme = shown;
+    while (theme === shown || theme === 'default')
+      theme = themeOf(randomLook());
+    this.presetManager.setTheme(theme);
+  }
 
-  private choose(name: string | null): void {
-    if (!name || name === this.current) return;
+  private reset(): void {
+    this.presetManager.setTheme('default');
+  }
+
+  private choose(name: string): void {
+    if (name === this.current) return;
     storeStyle(name as ScStyleName);
     this.window?.location.reload();
   }

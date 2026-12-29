@@ -31,9 +31,9 @@ test.describe('Customize Page', () => {
     await page.goto('/customize');
     const style = page.getByRole('button', { name: /Style/ });
     await expect(style).toContainText('nova', { ignoreCase: true, ...shown });
-    // The options still to come are there, not usable yet.
+    // Those the site can't change are there, not usable.
     await expect(
-      page.getByRole('button', { name: /Base Color/ }),
+      page.getByRole('button', { name: /Icon Library/ }),
     ).toBeDisabled();
     await style.click();
     await expect(
@@ -46,6 +46,176 @@ test.describe('Customize Page', () => {
       page.getByRole('heading', { name: 'Contribution History' }),
     ).toBeVisible(shown);
   });
+
+  /** A button of the options (the header has a Theme one, a preview a Reset one). */
+  const card = (page: Page, option: RegExp) =>
+    page
+      .getByRole('region', { name: 'Options' })
+      .getByRole('button', { name: option });
+
+  /** Picks an option's value in its card's menu. */
+  async function pick(page: Page, option: RegExp, value: string) {
+    await card(page, option).click();
+    await page.getByRole('menuitemradio', { name: value, exact: true }).click();
+    await expect(card(page, option)).toContainText(value);
+  }
+
+  /** A variable of the page's theme, as the browser has it. */
+  const variable = (page: Page, name: string) =>
+    page.evaluate(
+      (name) =>
+        getComputedStyle(document.documentElement).getPropertyValue(name),
+      name,
+    );
+
+  test('base color, theme, chart color, radius and fonts change the page at once, and are kept', async ({
+    page,
+  }) => {
+    await page.goto('/customize');
+    await expect(card(page, /^Theme/)).toBeVisible(shown);
+    const names = ['--foreground', '--primary', '--chart-2', '--radius'];
+    const look = () => Promise.all(names.map((name) => variable(page, name)));
+    const before = await look();
+    await pick(page, /^Base Color/, 'Stone');
+    await pick(page, /^Theme/, 'Rose');
+    await pick(page, /^Chart Color/, 'Blue');
+    await pick(page, /^Radius/, 'Large');
+    await pick(page, /^Font/, 'Inter');
+    await pick(page, /^Heading/, 'Playfair Display');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-theme',
+      'base-stone theme-rose chart-blue radius-large font-inter heading-playfair-display',
+    );
+    const after = await look();
+    after.forEach((value, i) => expect(value).not.toBe(before[i]));
+    await expect(page.locator('body')).toHaveCSS('font-family', /^"?Inter/);
+    await expect(
+      page.getByRole('heading', { name: 'Contribution History' }),
+    ).toHaveCSS('font-family', /Playfair/);
+
+    // On every page of the site, and the next time.
+    await page.goto('/docs/components/button');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-theme',
+      /theme-rose/,
+    );
+    expect(await look()).toEqual(after);
+  });
+
+  test('Shuffle draws a look, Reset gives the first one back', async ({
+    page,
+  }) => {
+    await page.goto('/customize');
+    const shuffle = page.getByRole('button', { name: 'Shuffle' });
+    await expect(shuffle).toBeVisible(shown);
+    await shuffle.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', /\w/);
+    const first = await page.locator('html').getAttribute('data-theme');
+    // Another one: never twice the same.
+    await shuffle.click();
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-theme',
+      first ?? '',
+    );
+    await card(page, /^Reset$/).click();
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme');
+    await expect(card(page, /^Theme/)).toContainText('Neutral');
+  });
+
+  test('Get Code: the look, ready for an app', async ({ page }) => {
+    await page.goto('/customize');
+    await expect(card(page, /^Theme/)).toBeVisible(shown);
+    await pick(page, /^Theme/, 'Rose');
+    await pick(page, /^Font/, 'Inter');
+    await page.getByRole('button', { name: 'Get Code' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Get Code' });
+    await expect(dialog).toContainText(
+      "import { nova } from '@semantic-components/styles/nova';",
+    );
+    await expect(dialog).toContainText('preset: { style: nova');
+    const css = dialog.locator('pre').last();
+    await expect(css).toContainText("@import '@fontsource-variable/inter';");
+    // Both modes, and nothing of a base color not picked.
+    await expect(css).toContainText(/:root \{\s*--primary: oklch/);
+    await expect(css).toContainText(/\.dark \{\s*--primary: oklch/);
+    await expect(css).not.toContainText('--background');
+  });
+
+  for (const mode of ['light', 'dark'] as const) {
+    test(`every theme's text is readable, ${mode}: 4.5:1 on its backgrounds`, async ({
+      page,
+      baseURL,
+    }) => {
+      await page.context().addCookies([
+        {
+          name: 'sc-mode',
+          value: mode,
+          url: baseURL ?? 'http://localhost:4200',
+        },
+      ]);
+      await page.goto('/typeset');
+      await expect(page.locator('h1').first()).toBeVisible();
+      const low = await page.evaluate(() => {
+        const themes = [
+          ...new Set(
+            [...document.styleSheets]
+              .flatMap((sheet) => {
+                try {
+                  return [...sheet.cssRules];
+                } catch {
+                  return []; // Another site's.
+                }
+              })
+              .flatMap(
+                (rule) =>
+                  rule.cssText
+                    .split('{')[0]
+                    .match(/(?:base|theme)-[a-z]+(?=["'])/g) ?? [],
+              ),
+          ),
+        ];
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const context = canvas.getContext('2d', { willReadFrequently: true })!;
+        const luminance = (color: string) => {
+          context.fillStyle = color;
+          context.fillRect(0, 0, 1, 1);
+          const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].map(
+            (value) => {
+              const c = value / 255;
+              return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+            },
+          );
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const root = document.documentElement;
+        const low: string[] = [];
+        for (const theme of themes) {
+          root.setAttribute('data-theme', theme);
+          const color = (name: string) =>
+            getComputedStyle(root).getPropertyValue(`--${name}`);
+          for (const [text, background] of [
+            ['foreground', 'background'],
+            ['muted-foreground', 'muted'],
+            ['primary', 'background'],
+            ['primary-foreground', 'primary'],
+            ['secondary-foreground', 'secondary'],
+            ['accent-foreground', 'accent'],
+            ['sidebar-primary-foreground', 'sidebar-primary'],
+          ]) {
+            const [a, b] = [
+              luminance(color(text)),
+              luminance(color(background)),
+            ].sort((x, y) => y - x);
+            const ratio = (a + 0.05) / (b + 0.05);
+            if (ratio < 4.5) low.push(`${theme}: ${text} ${ratio.toFixed(2)}`);
+          }
+        }
+        return { themes: themes.length, low };
+      });
+      expect(low).toEqual({ themes: 24, low: [] });
+    });
+  }
 
   test("the demos' placeholder links stay on this page (a bare # is the home page's)", async ({
     page,
