@@ -4,6 +4,10 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Changed
+
+- Emoji Picker: `scEmojiPickerSearchField`, the row round its search, is `scEmojiPickerInputGroup`, as the Command's. A Field is a label, a control and its text.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added

@@ -3,13 +3,12 @@ import { cn } from 'cn';
 
 /** The search field's row: your icon, then `input[scEmojiPickerSearch]`. */
 @Directive({
-  selector: 'div[scEmojiPickerSearchField]',
+  selector: 'div[scEmojiPickerInputGroup]',
   host: {
-    'data-slot': 'emoji-picker-search-wrapper',
     '[class]': 'class()',
   },
 })
-export class ScEmojiPickerSearchField {
+export class ScEmojiPickerInputGroup {
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly class = computed(() =>

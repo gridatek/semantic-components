@@ -6,11 +6,11 @@ import {
   ScEmojiPickerEmpty,
   ScEmojiPickerError,
   ScEmojiPickerFooter,
+  ScEmojiPickerInputGroup,
   ScEmojiPickerList,
   ScEmojiPickerLoading,
   ScEmojiPickerPreview,
   ScEmojiPickerSearch,
-  ScEmojiPickerSearchField,
   ScEmojiPickerSkinTone,
   ScEmojiPickerViewport,
   type ScEmojiSkinTone,
@@ -24,7 +24,7 @@ import { SiLoaderCircleIcon, SiSearchIcon } from '@semantic-icons/lucide-icons';
     ScFrame,
     ScSpinner,
     ScEmojiPicker,
-    ScEmojiPickerSearchField,
+    ScEmojiPickerInputGroup,
     ScEmojiPickerSearch,
     ScEmojiPickerViewport,
     ScEmojiPickerLoading,
@@ -40,7 +40,7 @@ import { SiLoaderCircleIcon, SiSearchIcon } from '@semantic-icons/lucide-icons';
   ],
   template: `
     <div scEmojiPicker scFrame [(skinTone)]="skinTone" #picker="scEmojiPicker">
-      <div scEmojiPickerSearchField>
+      <div scEmojiPickerInputGroup>
         <svg siSearchIcon></svg>
         <input
           scEmojiPickerSearch

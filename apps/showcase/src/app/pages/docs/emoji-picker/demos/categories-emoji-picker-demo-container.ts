@@ -28,10 +28,10 @@ import {
   ScEmojiPickerCategoryNav,
   ScEmojiPickerEmpty,
   ScEmojiPickerError,
+  ScEmojiPickerInputGroup,
   ScEmojiPickerList,
   ScEmojiPickerLoading,
   ScEmojiPickerSearch,
-  ScEmojiPickerSearchField,
   ScEmojiPickerViewport,
 } from '@semantic-components/ui/emoji-picker';
 import {
@@ -57,7 +57,7 @@ import {
     ScEmojiPicker,
     ScEmojiPickerCategoryNav,
     ScEmojiPickerCategoryButton,
-    ScEmojiPickerSearchField,
+    ScEmojiPickerInputGroup,
     ScEmojiPickerSearch,
     ScEmojiPickerViewport,
     ScEmojiPickerLoading,
@@ -125,7 +125,7 @@ import {
           </button>
         }
       </div>
-      <div scEmojiPickerSearchField>
+      <div scEmojiPickerInputGroup>
         <svg siSearchIcon></svg>
         <input
           scEmojiPickerSearch

@@ -35,10 +35,10 @@ import {
   ScEmojiPickerAnnouncer,
   ScEmojiPickerEmpty,
   ScEmojiPickerError,
+  ScEmojiPickerInputGroup,
   ScEmojiPickerList,
   ScEmojiPickerLoading,
   ScEmojiPickerSearch,
-  ScEmojiPickerSearchField,
   ScEmojiPickerViewport,
 } from '@semantic-components/ui/emoji-picker';
 import {
@@ -69,7 +69,7 @@ interface Reaction extends ScEmoji {
     ScPopover,
     ScSpinner,
     ScEmojiPicker,
-    ScEmojiPickerSearchField,
+    ScEmojiPickerInputGroup,
     ScEmojiPickerSearch,
     ScEmojiPickerViewport,
     ScEmojiPickerLoading,
@@ -128,7 +128,7 @@ interface Reaction extends ScEmoji {
           <ng-template scPopoverPortal>
             <div scPopover class="w-fit p-0">
               <div scEmojiPicker (emojiSelect)="react($event)">
-                <div scEmojiPickerSearchField>
+                <div scEmojiPickerInputGroup>
                   <svg siSearchIcon></svg>
                   <input
                     scEmojiPickerSearch
