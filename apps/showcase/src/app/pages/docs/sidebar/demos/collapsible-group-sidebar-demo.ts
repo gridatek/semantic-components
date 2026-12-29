@@ -5,9 +5,9 @@ import {
   ScCollapsiblePanel,
   ScCollapsibleTrigger,
   ScSidebar,
-  ScSidebarContent,
+  ScSidebarBody,
   ScSidebarGroup,
-  ScSidebarGroupContent,
+  ScSidebarGroupBody,
   ScSidebarGroupLabel,
   ScSidebarInset,
   ScSidebarMenu,
@@ -32,9 +32,9 @@ import {
     ScCollapsiblePanel,
     ScCollapsibleTrigger,
     ScSidebar,
-    ScSidebarContent,
+    ScSidebarBody,
     ScSidebarGroup,
-    ScSidebarGroupContent,
+    ScSidebarGroupBody,
     ScSidebarGroupLabel,
     ScSidebarInset,
     ScSidebarMenu,
@@ -50,7 +50,7 @@ import {
   template: `
     <div scSidebarProvider [storageKey]="null">
       <aside scSidebar aria-label="Sidebar, collapsible group">
-        <nav scSidebarContent aria-label="Main, collapsible group">
+        <nav scSidebarBody aria-label="Main, collapsible group">
           <div scSidebarGroup scCollapsible [open]="true">
             <button
               scSidebarGroupLabel
@@ -61,7 +61,7 @@ import {
               <svg siChevronDownIcon class="ms-auto transition-transform"></svg>
             </button>
             <div scCollapsiblePanel>
-              <div scSidebarGroupContent>
+              <div scSidebarGroupBody>
                 <ul scSidebarMenu>
                   <li scSidebarMenuItem>
                     <a

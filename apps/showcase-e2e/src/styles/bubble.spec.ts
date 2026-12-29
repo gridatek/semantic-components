@@ -11,8 +11,8 @@ test.describe('Bubble in its style', () => {
     await page.goto('/demos/bubble/reactions-bubble-demo');
     for (const [target, wanted, what] of [
       [
-        page.locator('[data-slot="bubble-content"]').first(),
-        styles.bubble.content,
+        page.locator('[data-slot="bubble-body"]').first(),
+        styles.bubble.body,
         'content',
       ],
       [

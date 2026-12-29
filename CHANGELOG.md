@@ -4,6 +4,10 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Changed
+
+- Parts that are one section, not the whole content, are named for it: `scSidebarContent` is now `scSidebarBody`, `scSidebarGroupContent` `scSidebarGroupBody`, `scAttachmentContent` `scAttachmentBody`, `scBubbleContent` `scBubbleBody`, `scMarkerContent` `scMarkerBody`, and `scMessageContent` `scMessageContentWrapper`. Their style keys and `data-slot` follow.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added

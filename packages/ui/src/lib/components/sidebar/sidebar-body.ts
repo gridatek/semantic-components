@@ -4,13 +4,13 @@ import { injectStyle } from '../../config/style';
 
 /** The scrolling middle. On a `nav` with a name, only the menus are navigation — the header and footer stay outside it. */
 @Directive({
-  selector: 'div[scSidebarContent], nav[scSidebarContent]',
+  selector: 'div[scSidebarBody], nav[scSidebarBody]',
   host: {
-    'data-slot': 'sidebar-content',
+    'data-slot': 'sidebar-body',
     '[class]': 'class()',
   },
 })
-export class ScSidebarContent {
+export class ScSidebarBody {
   private readonly styles = injectStyle().sidebar;
   readonly classInput = input<string>('', { alias: 'class' });
   /** Hides its scrollbar (shadcn's look): nothing then shows that it scrolls. */
@@ -18,7 +18,7 @@ export class ScSidebarContent {
 
   private readonly class = computed(() =>
     cn(
-      this.styles.content,
+      this.styles.body,
       // Its scrollbar's room kept: the menus don't shift when it comes and
       // goes (a group opening past the bottom, closing back). Over the rail
       // (z-20), whose inner half covers the scrollbar: the pointer grabs the

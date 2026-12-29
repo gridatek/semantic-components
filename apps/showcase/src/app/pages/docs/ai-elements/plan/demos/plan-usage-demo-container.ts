@@ -28,13 +28,13 @@ export class PlanUsageDemoContainer {
 } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScCollapsible,
   ScCollapsiblePanel,
   ScCollapsibleTrigger,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScTrace,
   ScTraceCollapsible,
   ScTraceCollapsiblePanelContent,
@@ -63,13 +63,13 @@ const STEPS = [
   selector: 'app-plan-usage-demo',
   imports: [
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScCollapsible,
     ScCollapsiblePanel,
     ScCollapsibleTrigger,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScTrace,
     ScTraceCollapsible,
     ScTraceCollapsiblePanelContent,
@@ -86,16 +86,16 @@ const STEPS = [
   template: \`
     <div class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble alignment="end" variant="muted">
-            <div scBubbleContent>Migrate the dialog components to Base UI.</div>
+            <div scBubbleBody>Migrate the dialog components to Base UI.</div>
           </div>
         </div>
       </div>
 
       @if (current() !== null) {
         <div scMessage>
-          <div scMessageContent class="gap-4">
+          <div scMessageContentWrapper class="gap-4">
             <div scTrace aria-live="polite">
               <div scCollapsible scTraceCollapsible [open]="true">
                 <button scCollapsibleTrigger scTraceCollapsibleTrigger>

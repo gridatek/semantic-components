@@ -1,6 +1,6 @@
 export * from './attachment';
 export * from './attachment-media';
-export * from './attachment-content';
+export * from './attachment-body';
 export * from './attachment-title';
 export * from './attachment-description';
 export * from './attachment-action';

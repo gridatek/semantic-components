@@ -28,13 +28,13 @@ export class SourcesUsageDemoContainer {
 } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScCollapsible,
   ScCollapsiblePanel,
   ScCollapsibleTrigger,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScTrace,
   ScTraceCollapsible,
   ScTraceCollapsiblePanelContent,
@@ -72,13 +72,13 @@ const CITED: Source[] = [
   selector: 'app-sources-usage-demo',
   imports: [
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScCollapsible,
     ScCollapsiblePanel,
     ScCollapsibleTrigger,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScTrace,
     ScTraceCollapsible,
     ScTraceCollapsiblePanelContent,
@@ -92,18 +92,16 @@ const CITED: Source[] = [
   template: \`
     <div class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble alignment="end" variant="muted">
-            <div scBubbleContent>
-              How do I start an Astro project with pnpm?
-            </div>
+            <div scBubbleBody>How do I start an Astro project with pnpm?</div>
           </div>
         </div>
       </div>
 
       @if (reply()) {
         <div scMessage>
-          <div scMessageContent class="gap-4">
+          <div scMessageContentWrapper class="gap-4">
             <p>{{ reply() }}</p>
             @if (sources().length) {
               <div scTrace>

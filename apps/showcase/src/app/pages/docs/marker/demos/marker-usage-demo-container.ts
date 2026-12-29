@@ -17,7 +17,7 @@ export class MarkerUsageDemoContainer {
   private readonly code = `import { Component, ViewEncapsulation } from '@angular/core';
 import {
   ScMarker,
-  ScMarkerContent,
+  ScMarkerBody,
   ScMarkerIcon,
   ScSpinner,
 } from '@semantic-components/ui';
@@ -32,7 +32,7 @@ import {
   imports: [
     ScMarker,
     ScMarkerIcon,
-    ScMarkerContent,
+    ScMarkerBody,
     ScSpinner,
     SiGitBranchIcon,
     SiLoaderCircleIcon,
@@ -42,22 +42,22 @@ import {
     <div class="flex w-full max-w-sm flex-col gap-8 py-6">
       <div scMarker>
         <span scMarkerIcon><svg siGitBranchIcon></svg></span>
-        <span scMarkerContent>Switched to a new branch</span>
+        <span scMarkerBody>Switched to a new branch</span>
       </div>
       <div scMarker role="status">
         <span scMarkerIcon
           ><svg scSpinner siLoaderCircleIcon aria-label="Thinking"></svg
         ></span>
-        <span scMarkerContent class="shimmer motion-reduce:shimmer-none"
+        <span scMarkerBody class="shimmer motion-reduce:shimmer-none"
           >Thinking...</span
         >
       </div>
       <div scMarker variant="separator">
-        <span scMarkerContent>Conversation compacted</span>
+        <span scMarkerBody>Conversation compacted</span>
       </div>
       <div scMarker>
         <span scMarkerIcon><svg siSearchIcon></svg></span>
-        <span scMarkerContent>Explored 4 files</span>
+        <span scMarkerBody>Explored 4 files</span>
       </div>
     </div>
   \`,

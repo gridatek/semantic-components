@@ -10,7 +10,7 @@ alignment and pushes itself to the matching side.
 ## Usage
 
 ```typescript
-import { ScMessage, ScMessageAvatar, ScMessageContent, ScMessageGroup, ScMessageHeader } from '@semantic-components/ui';
+import { ScMessage, ScMessageAvatar, ScMessageContentWrapper, ScMessageGroup, ScMessageHeader } from '@semantic-components/ui';
 ```
 
 ```html
@@ -19,10 +19,10 @@ import { ScMessage, ScMessageAvatar, ScMessageContent, ScMessageGroup, ScMessage
     <div scMessageAvatar>
       <span scAvatar><span scAvatarFallback>AR</span></span>
     </div>
-    <div scMessageContent>
+    <div scMessageContentWrapper>
       <div scMessageHeader>Ada</div>
       <div scBubble variant="muted">
-        <div scBubbleContent>The build is green again.</div>
+        <div scBubbleBody>The build is green again.</div>
       </div>
     </div>
   </div>
@@ -42,7 +42,7 @@ the `cn` utility.
 | Inputs   | `alignment`: `start` (default) \| `end` (logical: `start` is the reading start, flipped right to left; no `left` / `right`) |
 
 `align="end"` reverses the row so the avatar sits on the inline end. It is
-published as `data-align`, which `ScBubble` and `ScMessageContent` both read —
+published as `data-align`, which `ScBubble` and `ScMessageContentWrapper` both read —
 the bubbles in an end-aligned message align themselves without being told
 individually.
 
@@ -51,7 +51,7 @@ individually.
 Sits at the bottom of the row. Lifts itself when the message has a footer, so
 it stays level with the last bubble rather than the timestamp.
 
-### ScMessageContent
+### ScMessageContentWrapper
 
 The column of bubbles.
 

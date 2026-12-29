@@ -60,9 +60,10 @@ test('Status and Shimmer: announced; the streaming text shimmers', async ({
   ).toBeVisible();
 
   await page.goto(demo('shimmer'));
-  await expect(
-    page.locator('[data-slot="marker-content"]').first(),
-  ).not.toHaveCSS('animation-name', 'none');
+  await expect(page.locator('[data-slot="marker-body"]').first()).not.toHaveCSS(
+    'animation-name',
+    'none',
+  );
 });
 
 test('With icon: beside the content, or above it', async ({ page }) => {
@@ -70,7 +71,7 @@ test('With icon: beside the content, or above it', async ({ page }) => {
   const stacked = markers(page).nth(2);
   const [icon, content] = [
     await box(stacked.locator('[data-slot="marker-icon"]')),
-    await box(stacked.locator('[data-slot="marker-content"]')),
+    await box(stacked.locator('[data-slot="marker-body"]')),
   ];
   expect(icon.y + icon.height).toBeLessThanOrEqual(content.y + 1);
 });
@@ -97,7 +98,7 @@ test('RTL: the icon on the right', async ({ page }) => {
   await expectRtl(first);
   const [icon, content] = [
     await box(first.locator('[data-slot="marker-icon"]')),
-    await box(first.locator('[data-slot="marker-content"]')),
+    await box(first.locator('[data-slot="marker-body"]')),
   ];
   expect(icon.x).toBeGreaterThan(content.x);
 });

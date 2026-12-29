@@ -19,11 +19,7 @@ import { IconMarkerDemo } from './icon-marker-demo';
 })
 export class IconMarkerDemoContainer {
   private readonly code = `import { Component, ViewEncapsulation } from '@angular/core';
-import {
-  ScMarker,
-  ScMarkerContent,
-  ScMarkerIcon,
-} from '@semantic-components/ui';
+import { ScMarker, ScMarkerBody, ScMarkerIcon } from '@semantic-components/ui';
 import {
   SiBookOpenCheckIcon,
   SiGitBranchIcon,
@@ -36,7 +32,7 @@ import {
   imports: [
     ScMarker,
     ScMarkerIcon,
-    ScMarkerContent,
+    ScMarkerBody,
     SiGitBranchIcon,
     SiSearchIcon,
     SiBookOpenCheckIcon,
@@ -45,15 +41,15 @@ import {
     <div class="flex w-full max-w-sm flex-col gap-12 py-6">
       <div scMarker>
         <span scMarkerIcon><svg siGitBranchIcon></svg></span>
-        <span scMarkerContent>Switched to a new branch</span>
+        <span scMarkerBody>Switched to a new branch</span>
       </div>
       <div scMarker variant="separator">
         <span scMarkerIcon><svg siSearchIcon></svg></span>
-        <span scMarkerContent>Explored 4 files</span>
+        <span scMarkerBody>Explored 4 files</span>
       </div>
       <div scMarker class="flex-col">
         <span scMarkerIcon><svg siBookOpenCheckIcon></svg></span>
-        <span scMarkerContent>Syncing completed</span>
+        <span scMarkerBody>Syncing completed</span>
       </div>
     </div>
   \`,

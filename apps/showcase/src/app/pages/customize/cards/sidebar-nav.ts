@@ -2,9 +2,9 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import {
   ScCard,
   ScSidebar,
-  ScSidebarContent,
+  ScSidebarBody,
   ScSidebarGroup,
-  ScSidebarGroupContent,
+  ScSidebarGroupBody,
   ScSidebarGroupLabel,
   ScSidebarMenu,
   ScSidebarMenuButton,
@@ -44,9 +44,9 @@ interface ScNavGroup {
   imports: [
     ScCard,
     ScSidebar,
-    ScSidebarContent,
+    ScSidebarBody,
     ScSidebarGroup,
-    ScSidebarGroupContent,
+    ScSidebarGroupBody,
     ScSidebarGroupLabel,
     ScSidebarMenu,
     ScSidebarMenuButton,
@@ -78,14 +78,14 @@ interface ScNavGroup {
         <div scCard class="overflow-hidden py-0">
           <div scSidebarProvider [storageKey]="null" class="min-h-0">
             <div scSidebar collapsible="none" class="w-full bg-transparent">
-              <div scSidebarContent class="gap-0">
+              <div scSidebarBody class="gap-0">
                 @for (group of card; track group.label; let first = $first) {
                   @if (!first) {
                     <div scSidebarSeparator class="w-auto"></div>
                   }
                   <div scSidebarGroup [class]="first ? 'pb-1' : 'pt-1'">
                     <div scSidebarGroupLabel>{{ group.label }}</div>
-                    <div scSidebarGroupContent>
+                    <div scSidebarGroupBody>
                       <ul scSidebarMenu>
                         @for (item of group.items; track item.label) {
                           <li scSidebarMenuItem>

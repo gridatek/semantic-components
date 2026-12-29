@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScBubbleReactions,
   ScButton,
   ScPopover,
@@ -19,7 +19,7 @@ import { SiInfoIcon } from '@semantic-icons/lucide-icons';
   selector: 'app-popover-bubble-demo',
   imports: [
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScBubbleReactions,
     ScButton,
     ScPopoverProvider,
@@ -34,10 +34,10 @@ import { SiInfoIcon } from '@semantic-icons/lucide-icons';
   template: `
     <div class="flex w-full max-w-sm flex-col gap-8 py-6">
       <div scBubble alignment="end">
-        <div scBubbleContent>Run the build script.</div>
+        <div scBubbleBody>Run the build script.</div>
       </div>
       <div scBubble variant="destructive">
-        <div scBubbleContent>Failed to run the command.</div>
+        <div scBubbleBody>Failed to run the command.</div>
         <div scBubbleReactions>
           <div scPopoverProvider>
             <button scButton scPopoverTrigger variant="ghost" size="icon-xs">

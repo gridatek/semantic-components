@@ -20,9 +20,9 @@ export class IconSidebarDemoContainer {
 import { RouterLink } from '@angular/router';
 import {
   ScSidebar,
-  ScSidebarContent,
+  ScSidebarBody,
   ScSidebarGroup,
-  ScSidebarGroupContent,
+  ScSidebarGroupBody,
   ScSidebarGroupLabel,
   ScSidebarHeader,
   ScSidebarInset,
@@ -49,9 +49,9 @@ import {
   imports: [
     RouterLink,
     ScSidebar,
-    ScSidebarContent,
+    ScSidebarBody,
     ScSidebarGroup,
-    ScSidebarGroupContent,
+    ScSidebarGroupBody,
     ScSidebarGroupLabel,
     ScSidebarHeader,
     ScSidebarInset,
@@ -96,10 +96,10 @@ import {
             </li>
           </ul>
         </div>
-        <nav scSidebarContent aria-label="Main, icons">
+        <nav scSidebarBody aria-label="Main, icons">
           <div scSidebarGroup>
             <div scSidebarGroupLabel>Application</div>
-            <div scSidebarGroupContent>
+            <div scSidebarGroupBody>
               <ul scSidebarMenu>
                 <li scSidebarMenuItem>
                   <a

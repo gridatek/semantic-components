@@ -23,10 +23,10 @@ import {
   ScAvatar,
   ScAvatarFallback,
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScMessage,
   ScMessageAvatar,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScMessageGroup,
 } from '@semantic-components/ui';
 
@@ -37,10 +37,10 @@ import {
     ScAvatar,
     ScAvatarFallback,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScMessage,
     ScMessageAvatar,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScMessageGroup,
   ],
   template: \`
@@ -48,17 +48,17 @@ import {
       <div scMessageGroup>
         <div scMessage>
           <div scMessageAvatar></div>
-          <div scMessageContent>
+          <div scMessageContentWrapper>
             <div scBubble variant="muted">
-              <div scBubbleContent>I pushed a fix for the install step.</div>
+              <div scBubbleBody>I pushed a fix for the install step.</div>
             </div>
           </div>
         </div>
         <div scMessage>
           <div scMessageAvatar></div>
-          <div scMessageContent>
+          <div scMessageContentWrapper>
             <div scBubble variant="muted">
-              <div scBubbleContent>
+              <div scBubbleBody>
                 It pins the workspace package to the lockfile version.
               </div>
             </div>
@@ -68,9 +68,9 @@ import {
           <div scMessageAvatar>
             <span scAvatar><span scAvatarFallback>OM</span></span>
           </div>
-          <div scMessageContent>
+          <div scMessageContentWrapper>
             <div scBubble variant="muted">
-              <div scBubbleContent>Can you run the build again?</div>
+              <div scBubbleBody>Can you run the build again?</div>
             </div>
           </div>
         </div>
@@ -79,9 +79,9 @@ import {
         <div scMessageAvatar>
           <span scAvatar><span scAvatarFallback>ME</span></span>
         </div>
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble>
-            <div scBubbleContent>Running it now.</div>
+            <div scBubbleBody>Running it now.</div>
           </div>
         </div>
       </div>

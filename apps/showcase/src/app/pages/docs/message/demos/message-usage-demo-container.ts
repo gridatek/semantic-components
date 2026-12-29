@@ -19,10 +19,10 @@ import {
   ScAvatar,
   ScAvatarFallback,
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScMessage,
   ScMessageAvatar,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScMessageFooter,
   ScMessageHeader,
 } from '@semantic-components/ui';
@@ -33,10 +33,10 @@ import {
     ScAvatar,
     ScAvatarFallback,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScMessage,
     ScMessageAvatar,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScMessageFooter,
     ScMessageHeader,
   ],
@@ -46,10 +46,10 @@ import {
         <div scMessageAvatar>
           <span scAvatar><span scAvatarFallback>OM</span></span>
         </div>
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scMessageHeader>Olivia</div>
           <div scBubble variant="muted">
-            <div scBubbleContent>
+            <div scBubbleBody>
               The build failed during dependency installation.
             </div>
           </div>
@@ -59,9 +59,9 @@ import {
         <div scMessageAvatar>
           <span scAvatar><span scAvatarFallback>ME</span></span>
         </div>
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble>
-            <div scBubbleContent>Can you share the exact error?</div>
+            <div scBubbleBody>Can you share the exact error?</div>
           </div>
           <div scMessageFooter>Read 10:42</div>
         </div>

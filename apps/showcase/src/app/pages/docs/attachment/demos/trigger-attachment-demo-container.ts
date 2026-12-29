@@ -23,7 +23,7 @@ import {
   ScAttachment,
   ScAttachmentAction,
   ScAttachmentActions,
-  ScAttachmentContent,
+  ScAttachmentBody,
   ScAttachmentDescription,
   ScAttachmentMedia,
   ScAttachmentTitle,
@@ -49,7 +49,7 @@ import {
   imports: [
     ScAttachment,
     ScAttachmentMedia,
-    ScAttachmentContent,
+    ScAttachmentBody,
     ScAttachmentTitle,
     ScAttachmentDescription,
     ScAttachmentActions,
@@ -71,7 +71,7 @@ import {
     <div scDialogProvider class="w-full max-w-sm">
       <div scAttachment class="w-full">
         <div scAttachmentMedia><svg siFileSearchIcon></svg></div>
-        <div scAttachmentContent>
+        <div scAttachmentBody>
           <div scAttachmentTitle>research-summary.pdf</div>
           <div scAttachmentDescription>Open preview dialog</div>
         </div>

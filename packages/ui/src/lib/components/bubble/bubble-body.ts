@@ -7,14 +7,14 @@ import { injectStyle } from '../../config/style';
  * bubble is clickable, with a focus ring (a button gets `type="button"`).
  */
 @Directive({
-  selector: 'div[scBubbleContent], button[scBubbleContent], a[scBubbleContent]',
+  selector: 'div[scBubbleBody], button[scBubbleBody], a[scBubbleBody]',
   host: {
-    'data-slot': 'bubble-content',
+    'data-slot': 'bubble-body',
     '[attr.type]': "isButton ? 'button' : null",
     '[class]': 'class()',
   },
 })
-export class ScBubbleContent {
+export class ScBubbleBody {
   private readonly styles = injectStyle().bubble;
   readonly classInput = input<string>('', { alias: 'class' });
 
@@ -22,6 +22,6 @@ export class ScBubbleContent {
     inject(ElementRef<HTMLElement>).nativeElement.tagName === 'BUTTON';
 
   private readonly class = computed(() =>
-    cn(this.styles.content, this.classInput()),
+    cn(this.styles.body, this.classInput()),
   );
 }

@@ -28,11 +28,11 @@ import {
 } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScKbd,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScMessageFooter,
   ScTooltip,
   ScTooltipPortal,
@@ -59,12 +59,12 @@ import {
     ScKbd,
     NgTemplateOutlet,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScCodeBlock,
     ScCodeBlockContent,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScMessageFooter,
     ScTooltip,
     ScTooltipPortal,
@@ -80,9 +80,9 @@ import {
   template: \`
     <div class="mx-auto flex w-full max-w-md flex-col gap-8 py-6 text-sm">
       <div scMessage alignment="end">
-        <div scMessageContent class="gap-2">
+        <div scMessageContentWrapper class="gap-2">
           <div scBubble alignment="end" variant="muted">
-            <div scBubbleContent>
+            <div scBubbleBody>
               How do I add a settings dialog? It should open from the gear icon
               in the header.
             </div>
@@ -101,7 +101,7 @@ import {
       </div>
 
       <div scMessage>
-        <div scMessageContent class="gap-2">
+        <div scMessageContentWrapper class="gap-2">
           <div class="flex flex-col gap-3">
             <p>
               Install Dialog, then open it from the gear button in

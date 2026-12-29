@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScCollapsible,
   ScCollapsiblePanel,
@@ -14,7 +14,7 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
   selector: 'app-show-more-bubble-demo',
   imports: [
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScCollapsible,
     ScCollapsibleTrigger,
@@ -24,10 +24,10 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
   template: `
     <div class="flex w-full max-w-sm flex-col gap-8 py-6">
       <div scBubble variant="muted">
-        <div scBubbleContent>How can I help you today?</div>
+        <div scBubbleBody>How can I help you today?</div>
       </div>
       <div scBubble variant="muted" alignment="end">
-        <div scBubbleContent>
+        <div scBubbleBody>
           <div
             scCollapsible
             #details="scCollapsible"

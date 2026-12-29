@@ -8,9 +8,9 @@ import {
   ScMenuProvider,
   ScMenuTrigger,
   ScSidebar,
-  ScSidebarContent,
+  ScSidebarBody,
   ScSidebarGroup,
-  ScSidebarGroupContent,
+  ScSidebarGroupBody,
   ScSidebarGroupLabel,
   ScSidebarHeader,
   ScSidebarInset,
@@ -42,9 +42,9 @@ import {
     ScMenuProvider,
     ScMenuTrigger,
     ScSidebar,
-    ScSidebarContent,
+    ScSidebarBody,
     ScSidebarGroup,
-    ScSidebarGroupContent,
+    ScSidebarGroupBody,
     ScSidebarGroupLabel,
     ScSidebarHeader,
     ScSidebarInset,
@@ -84,10 +84,10 @@ import {
             </li>
           </ul>
         </div>
-        <nav scSidebarContent aria-label="Main, header">
+        <nav scSidebarBody aria-label="Main, header">
           <div scSidebarGroup>
             <div scSidebarGroupLabel>Application</div>
-            <div scSidebarGroupContent>
+            <div scSidebarGroupBody>
               <ul scSidebarMenu>
                 <li scSidebarMenuItem>
                   <a

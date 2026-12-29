@@ -2,10 +2,10 @@ import { Dir } from '@angular/cdk/bidi';
 import { Component, LOCALE_ID, ViewEncapsulation } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScMessageFooter,
 } from '@semantic-components/ui';
 import {
@@ -21,10 +21,10 @@ import {
   imports: [
     Dir,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScMessageFooter,
     SiCopyIcon,
     SiRefreshCcwIcon,
@@ -38,14 +38,14 @@ import {
       class="flex w-full max-w-md flex-col gap-8 py-6 text-sm"
     >
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble alignment="end" variant="muted">
-            <div scBubbleContent>كيف أضيف نافذة للإعدادات؟</div>
+            <div scBubbleBody>كيف أضيف نافذة للإعدادات؟</div>
           </div>
         </div>
       </div>
       <div scMessage>
-        <div scMessageContent class="gap-2">
+        <div scMessageContentWrapper class="gap-2">
           <p>
             ثبّت مكوّن النافذة، ثم افتحها من زر الترس في رأس الصفحة. ينتقل التركيز
             إلى النافذة عند فتحها، ويغلقها زر Esc.

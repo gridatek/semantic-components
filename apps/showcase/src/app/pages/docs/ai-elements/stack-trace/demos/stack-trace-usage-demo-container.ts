@@ -27,13 +27,13 @@ export class StackTraceUsageDemoContainer {
 } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScCollapsible,
   ScCollapsiblePanel,
   ScCollapsibleTrigger,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScTrace,
   ScTraceCollapsible,
   ScTraceCollapsiblePanelContent,
@@ -95,7 +95,7 @@ type CommandState = 'running' | 'ran' | 'failed';
   selector: 'app-stack-trace-usage-demo',
   imports: [
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScCodeBlock,
     ScCodeBlockContent,
@@ -103,7 +103,7 @@ type CommandState = 'running' | 'ran' | 'failed';
     ScCollapsiblePanel,
     ScCollapsibleTrigger,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScTrace,
     ScTraceCollapsible,
     ScTraceCollapsiblePanelContent,
@@ -118,16 +118,16 @@ type CommandState = 'running' | 'ran' | 'failed';
   template: \`
     <div class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble alignment="end" variant="muted">
-            <div scBubbleContent>Reset the database and seed it.</div>
+            <div scBubbleBody>Reset the database and seed it.</div>
           </div>
         </div>
       </div>
 
       @if (reset()) {
         <div scMessage>
-          <div scMessageContent class="gap-4">
+          <div scMessageContentWrapper class="gap-4">
             <div scTrace aria-live="polite">
               @if (reset() === 'ran') {
                 <div scCollapsible scTraceCollapsible>

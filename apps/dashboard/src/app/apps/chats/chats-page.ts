@@ -6,7 +6,7 @@ import {
   ScAvatarFallback,
   ScAvatarImage,
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScCard,
   ScEmpty,
   ScEmptyDescription,
@@ -23,7 +23,7 @@ import {
   ScItemTitle,
   ScMessage,
   ScMessageAvatar,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScMessageFooter,
   ScMessageScroller,
   ScMessageScrollerButton,
@@ -201,7 +201,7 @@ const THREADS: readonly Thread[] = [
     ScAvatarFallback,
     ScAvatarImage,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScCard,
     ScEmpty,
     ScEmptyDescription,
@@ -218,7 +218,7 @@ const THREADS: readonly Thread[] = [
     ScItemTitle,
     ScMessage,
     ScMessageAvatar,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScMessageFooter,
     ScMessageScroller,
     ScMessageScrollerButton,
@@ -366,19 +366,16 @@ const THREADS: readonly Thread[] = [
                             }}</span>
                           </span>
                         </div>
-                        <div scMessageContent>
+                        <div scMessageContentWrapper>
                           <div
                             scBubble
                             [variant]="line.from === 'me' ? 'default' : 'muted'"
                           >
-                            <div scBubbleContent>{{ line.text }}</div>
+                            <div scBubbleBody>{{ line.text }}</div>
                           </div>
                           @if (line.file; as file) {
                             <div scBubble variant="outline">
-                              <div
-                                scBubbleContent
-                                class="flex items-center gap-3"
-                              >
+                              <div scBubbleBody class="flex items-center gap-3">
                                 <img
                                   [ngSrc]="file.icon"
                                   width="28"

@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation, signal } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScBubbleReactions,
   ScButton,
   ScFrame,
@@ -10,13 +10,11 @@ import {
 /** side (bottom, top) and align (end, start). They overlap the edge: leave room between rows (gap-12). Emoji: one image, named; buttons: named. */
 @Component({
   selector: 'app-reactions-bubble-demo',
-  imports: [ScFrame, ScBubble, ScBubbleContent, ScBubbleReactions, ScButton],
+  imports: [ScFrame, ScBubble, ScBubbleBody, ScBubbleReactions, ScButton],
   template: `
     <div class="flex w-full max-w-sm flex-col gap-12 py-6">
       <div scBubble variant="muted" alignment="end">
-        <div scBubbleContent>
-          I don&apos;t need tests, I know my code works.
-        </div>
+        <div scBubbleBody>I don&apos;t need tests, I know my code works.</div>
         <div
           scBubbleReactions
           alignment="start"
@@ -28,7 +26,7 @@ import {
         </div>
       </div>
       <div scBubble variant="muted">
-        <div scBubbleContent>
+        <div scBubbleBody>
           Bold. Fine, I&apos;ll add some tests. I&apos;ll let you know when
           they&apos;re done.
         </div>
@@ -43,7 +41,7 @@ import {
         </div>
       </div>
       <div scBubble alignment="end">
-        <div scBubbleContent>
+        <div scBubbleBody>
           Tests passed on the first try. All 142 of them. Looking good!
         </div>
         <div
@@ -58,7 +56,7 @@ import {
         </div>
       </div>
       <div scBubble variant="destructive">
-        <div scBubbleContent>Are you sure I can run this command?</div>
+        <div scBubbleBody>Are you sure I can run this command?</div>
         <div scBubbleReactions>
           <button scButton variant="ghost" size="xs" (click)="ran.set(true)">
             Yes, run it

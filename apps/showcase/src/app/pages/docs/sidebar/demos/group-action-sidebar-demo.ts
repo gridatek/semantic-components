@@ -2,10 +2,10 @@ import { Component, ViewEncapsulation, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   ScSidebar,
-  ScSidebarContent,
+  ScSidebarBody,
   ScSidebarGroup,
   ScSidebarGroupAction,
-  ScSidebarGroupContent,
+  ScSidebarGroupBody,
   ScSidebarGroupLabel,
   ScSidebarInset,
   ScSidebarMenu,
@@ -28,10 +28,10 @@ import {
   imports: [
     RouterLink,
     ScSidebar,
-    ScSidebarContent,
+    ScSidebarBody,
     ScSidebarGroup,
     ScSidebarGroupAction,
-    ScSidebarGroupContent,
+    ScSidebarGroupBody,
     ScSidebarGroupLabel,
     ScSidebarInset,
     ScSidebarMenu,
@@ -48,14 +48,14 @@ import {
   template: `
     <div scSidebarProvider [storageKey]="null">
       <aside scSidebar aria-label="Sidebar, group action">
-        <nav scSidebarContent aria-label="Main, group action">
+        <nav scSidebarBody aria-label="Main, group action">
           <div scSidebarGroup>
             <div scSidebarGroupLabel>Projects</div>
             <button scSidebarGroupAction (click)="added.set(added() + 1)">
               <svg siPlusIcon></svg>
               <span class="sr-only">Add Project</span>
             </button>
-            <div scSidebarGroupContent>
+            <div scSidebarGroupBody>
               <ul scSidebarMenu>
                 <li scSidebarMenuItem>
                   <a

@@ -28,7 +28,7 @@ export class ConfirmationUsageDemoContainer {
 } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScCollapsible,
   ScCollapsiblePanel,
@@ -40,7 +40,7 @@ import {
   ScItemMedia,
   ScItemTitle,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScTrace,
   ScTraceCollapsible,
   ScTraceCollapsiblePanelContent,
@@ -115,7 +115,7 @@ type CommandState = 'asking' | 'running' | 'ran' | 'denied';
   imports: [
     ConfirmationReasoningRow,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScItem,
     ScItemActions,
@@ -124,7 +124,7 @@ type CommandState = 'asking' | 'running' | 'ran' | 'denied';
     ScItemMedia,
     ScItemTitle,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScTrace,
     ScTraceIcon,
     ScTraceLine,
@@ -135,16 +135,16 @@ type CommandState = 'asking' | 'running' | 'ran' | 'denied';
     <div class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
       @if (sent()) {
         <div scMessage alignment="end">
-          <div scMessageContent>
+          <div scMessageContentWrapper>
             <div scBubble alignment="end" variant="muted">
-              <div scBubbleContent>Clean up the build folder.</div>
+              <div scBubbleBody>Clean up the build folder.</div>
             </div>
           </div>
         </div>
       }
       @if (thought()) {
         <div scMessage>
-          <div scMessageContent class="gap-4">
+          <div scMessageContentWrapper class="gap-4">
             <div scTrace>
               <app-confirmation-reasoning-row
                 [text]="thought()"

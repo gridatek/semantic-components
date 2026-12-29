@@ -10,7 +10,7 @@ An app's side panel, as shadcn's, in the look of the app's style (the `sidebar` 
 - **Ctrl/⌘+B** (`shortcut`, `null` to turn off)
 - **Phones** — a sheet: a named dialog, the focus kept inside, Escape closes it and gives the trigger back the focus; following a link closes it
 - **Collapsed to icons** — each button keeps its name (its hidden text); `tooltip` shows it in the Tooltip's own parts (`scTooltip`, `scTooltipArrow`), only then
-- **Its scrollbar shown** — the content shows its scrollbar when it has more than fits (in the style's look with `scrollbar.css`), its room kept (`scrollbar-gutter: stable`) so the menus don't shift as it comes and goes; `hideScrollbar` hides it (shadcn's look)
+- **Its scrollbar shown** — the body shows its scrollbar when it has more than fits (in the style's look with `scrollbar.css`), its room kept (`scrollbar-gutter: stable`) so the menus don't shift as it comes and goes; `hideScrollbar` hides it (shadcn's look)
 - **Landmarks you choose** — on an `aside`, the whole sidebar is a named landmark (complementary), header and footer included; on a `div`, none. Either way the navigation is the named `nav` you put in it
 
 ## Quick Start
@@ -19,10 +19,10 @@ An app's side panel, as shadcn's, in the look of the app's style (the `sidebar` 
 <div scSidebarProvider>
   <aside scSidebar aria-label="Navigation" collapsible="icon">
     <div scSidebarHeader>…</div>
-    <nav scSidebarContent aria-label="Main">
+    <nav scSidebarBody aria-label="Main">
       <div scSidebarGroup>
         <div scSidebarGroupLabel>Application</div>
-        <div scSidebarGroupContent>
+        <div scSidebarGroupBody>
           <ul scSidebarMenu>
             <li scSidebarMenuItem>
               <a scSidebarMenuButton routerLink="/inbox" tooltip="Inbox" active>
@@ -53,7 +53,7 @@ An app's side panel, as shadcn's, in the look of the app's style (the `sidebar` 
 
 - Use an `aside` when the sidebar holds more than navigation (a team switcher, a user menu): its content is then in a landmark, as axe's `region` rule wants. A `div` suits a sidebar that is only its `nav`.
 - Name the sidebar (`aria-label`): it names the `aside`, and the sheet on phones (on a `div` it isn't written: a `div` has no name of its own).
-- Put the navigation in a named `nav[scSidebarContent]`.
+- Put the navigation in a named `nav[scSidebarBody]`.
 - A menu button's text goes in a `span`, last: it is truncated, hidden when collapsed to icons, and still names the button.
 - The trigger's name is yours (`sr-only`); the rail needs none — it is for the pointer only.
 
@@ -120,13 +120,13 @@ The edge: a click toggles. `aria-hidden`, out of the tab order.
 
 `showOnHover`: seen only while its item is hovered or focused (wide screens). Your icon and its name.
 
-### ScSidebarContent — `nav|div[scSidebarContent]`
+### ScSidebarBody — `nav|div[scSidebarBody]`
 
 The part that scrolls, between the header and the footer. `hideScrollbar`: no scrollbar (shadcn's look; nothing then shows that it scrolls).
 
 ### The others
 
-`scSidebarHeader`, `scSidebarFooter`, `scSidebarSeparator`, `scSidebarInput`, `scSidebarGroup`, `scSidebarGroupLabel` (`div|button`), `scSidebarGroupAction`, `scSidebarGroupContent`, `scSidebarMenu`, `scSidebarMenuItem`, `scSidebarMenuBadge`, `scSidebarMenuSkeleton` (`showIcon`), `scSidebarMenuSub`, `scSidebarMenuSubItem`, `scSidebarInset` (`main`).
+`scSidebarHeader`, `scSidebarFooter`, `scSidebarSeparator`, `scSidebarInput`, `scSidebarGroup`, `scSidebarGroupLabel` (`div|button`), `scSidebarGroupAction`, `scSidebarGroupBody`, `scSidebarMenu`, `scSidebarMenuItem`, `scSidebarMenuBadge`, `scSidebarMenuSkeleton` (`showIcon`), `scSidebarMenuSub`, `scSidebarMenuSubItem`, `scSidebarInset` (`main`).
 
 `ScSidebarState` (provided by the provider): `open`, `openMobile`, `isMobile`, `state`, `expanded`, `toggle()`.
 
@@ -139,7 +139,7 @@ The part that scrolls, between the header and the footer. `hideScrollbar`: no sc
 
 ## Styles
 
-From the style (`sidebar`): the inner panel (floating corners and ring), the inset page, the input, the header, the content, the group and its label, action and content, the menu, the menu button (`variant`, `size`), its action, badge and skeleton, the sub-button. What is the same in every style — the frame (gap, container, rail), the provider, the footer, the separator, the sub-menu — stays in the parts.
+From the style (`sidebar`): the inner panel (floating corners and ring), the inset page, the input, the header, the body, the group and its label, action and body, the menu, the menu button (`variant`, `size`), its action, badge and skeleton, the sub-button. What is the same in every style — the frame (gap, container, rail), the provider, the footer, the separator, the sub-menu — stays in the parts.
 
 ## Left out
 

@@ -30,10 +30,10 @@ import {
   ScCollapsiblePanel,
   ScCollapsibleTrigger,
   ScSidebar,
-  ScSidebarContent,
+  ScSidebarBody,
   ScSidebarFooter,
   ScSidebarGroup,
-  ScSidebarGroupContent,
+  ScSidebarGroupBody,
   ScSidebarGroupLabel,
   ScSidebarHeader,
   ScSidebarInset,
@@ -99,11 +99,11 @@ const GROUP_PAGES: Partial<Record<string, string>> = {
     ScSidebarProvider,
     ScSidebar,
     ScSidebarHeader,
-    ScSidebarContent,
+    ScSidebarBody,
     ScSidebarFooter,
     ScSidebarGroup,
     ScSidebarGroupLabel,
-    ScSidebarGroupContent,
+    ScSidebarGroupBody,
     ScSidebarMenu,
     ScSidebarMenuItem,
     ScSidebarMenuButton,
@@ -188,10 +188,10 @@ const GROUP_PAGES: Partial<Record<string, string>> = {
           </button>
         </div>
 
-        <nav scSidebarContent aria-label="Documentation">
+        <nav scSidebarBody aria-label="Documentation">
           <div scSidebarGroup>
             <div scSidebarGroupLabel>Documentation</div>
-            <div scSidebarGroupContent>
+            <div scSidebarGroupBody>
               <ul scSidebarMenu>
                 <li
                   scSidebarMenuItem

@@ -458,7 +458,7 @@ A message's surface (`div[scBubble]`; restyled 2026-11-05): shadcn's Bubble. A s
 
 - **Each style's look** for what changes, as the `bubble` key (`content`, `reactions`); the variants, alignment and positions stay in the parts.
 - **Reactions at the end by default**, `data-side` / `data-align` set, as shadcn's (ours were at the start).
-- **Links and buttons**: `scBubbleContent` on a `button` (`type="button"`) or an `a` for shadcn's `render`.
+- **Links and buttons**: `scBubbleBody` on a `button` (`type="button"`) or an `a` for shadcn's `render`.
 - **The examples**: Variants, Alignment, Group, Links and buttons, Reactions, Show more (our Collapsible: the first paragraph, the rest in its panel, for shadcn's swapped text), Tooltip, Popover, RTL.
 - **Not** the Markdown example: no Markdown component; its point (ghost, full width) is in Variants.
 

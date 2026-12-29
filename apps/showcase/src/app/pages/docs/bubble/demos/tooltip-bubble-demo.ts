@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScBubbleReactions,
   ScButton,
   ScTooltip,
@@ -17,7 +17,7 @@ import { SiCheckIcon } from '@semantic-icons/lucide-icons';
   selector: 'app-tooltip-bubble-demo',
   imports: [
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScBubbleReactions,
     ScButton,
     ScTooltipProvider,
@@ -30,10 +30,10 @@ import { SiCheckIcon } from '@semantic-icons/lucide-icons';
   template: `
     <div class="flex w-full max-w-sm flex-col gap-8 py-6">
       <div scBubble variant="secondary">
-        <div scBubbleContent>Did you remove the stale route?</div>
+        <div scBubbleBody>Did you remove the stale route?</div>
       </div>
       <div scBubble alignment="end">
-        <div scBubbleContent>Yes, removed it from the registry.</div>
+        <div scBubbleBody>Yes, removed it from the registry.</div>
         <div scBubbleReactions>
           <div scTooltipProvider>
             <button scButton variant="ghost" size="icon-xs" scTooltipTrigger>

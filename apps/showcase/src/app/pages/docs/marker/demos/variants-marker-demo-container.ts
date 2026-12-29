@@ -19,22 +19,22 @@ import { VariantsMarkerDemo } from './variants-marker-demo';
 })
 export class VariantsMarkerDemoContainer {
   private readonly code = `import { Component, ViewEncapsulation } from '@angular/core';
-import { ScMarker, ScMarkerContent } from '@semantic-components/ui';
+import { ScMarker, ScMarkerBody } from '@semantic-components/ui';
 
 /** variant: default (inline notes), separator (a label between lines), border (a row with a line under it). */
 @Component({
   selector: 'app-variants-marker-demo',
-  imports: [ScMarker, ScMarkerContent],
+  imports: [ScMarker, ScMarkerBody],
   template: \`
     <div class="flex w-full max-w-sm flex-col gap-8 py-6">
       <div scMarker>
-        <span scMarkerContent>A default marker for inline notes.</span>
+        <span scMarkerBody>A default marker for inline notes.</span>
       </div>
       <div scMarker variant="separator">
-        <span scMarkerContent>A separator marker</span>
+        <span scMarkerBody>A separator marker</span>
       </div>
       <div scMarker variant="border">
-        <span scMarkerContent>A border marker for row boundaries.</span>
+        <span scMarkerBody>A border marker for row boundaries.</span>
       </div>
     </div>
   \`,

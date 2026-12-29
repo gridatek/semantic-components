@@ -232,7 +232,7 @@ export interface ScAttachmentStyles {
     orientation?: ScAttachmentOrientation | null;
   }) => string;
   media: (props: { variant?: ScAttachmentMediaVariant | null }) => string;
-  content: string;
+  body: string;
   title: string;
   description: string;
   actions: string;
@@ -243,7 +243,7 @@ export interface ScAttachmentStyles {
 /** A bubble's parts that change from style to style. */
 export interface ScBubbleStyles {
   /** The surface: its corners, padding, text and focus ring. */
-  content: string;
+  body: string;
   /** The row of reactions over the bubble's edge (its side and end stay the part's). */
   reactions: string;
 }
@@ -313,7 +313,7 @@ export interface ScMarkerStyles {
 export interface ScMessageStyles {
   group: string;
   root: string;
-  content: string;
+  contentWrapper: string;
   header: string;
   /** At the message's end when it is yours (align end). */
   footer: string;
@@ -732,11 +732,11 @@ export interface ScSidebarStyles {
   input: string;
   header: string;
   /** The scrolling part between header and footer. */
-  content: string;
+  body: string;
   group: string;
   groupLabel: string;
   groupAction: string;
-  groupContent: string;
+  groupBody: string;
   /** The list of a menu's items. */
   menu: string;
   /** A menu item's button or link: its variant and size. */

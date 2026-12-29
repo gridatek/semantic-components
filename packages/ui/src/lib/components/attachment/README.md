@@ -5,13 +5,13 @@ Shows a file alongside its upload state, on its own or in a scrollable row.
 ## Usage
 
 ```typescript
-import { ScAttachment, ScAttachmentAction, ScAttachmentActions, ScAttachmentContent, ScAttachmentDescription, ScAttachmentMedia, ScAttachmentTitle } from '@semantic-components/ui';
+import { ScAttachment, ScAttachmentAction, ScAttachmentActions, ScAttachmentBody, ScAttachmentDescription, ScAttachmentMedia, ScAttachmentTitle } from '@semantic-components/ui';
 ```
 
 ```html
 <div scAttachment>
   <div scAttachmentMedia><svg siFileTextIcon></svg></div>
-  <div scAttachmentContent>
+  <div scAttachmentBody>
     <div scAttachmentTitle>quarterly-report.pdf</div>
     <div scAttachmentDescription>2.4 MB</div>
   </div>
@@ -55,7 +55,7 @@ border.
 `image` dims the media until the attachment reaches `idle` or `done`, and
 sizes a child `img` to fill the square.
 
-### ScAttachmentContent, ScAttachmentTitle, ScAttachmentDescription
+### ScAttachmentBody, ScAttachmentTitle, ScAttachmentDescription
 
 Text column. The title and description both truncate rather than wrap.
 

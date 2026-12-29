@@ -3,11 +3,11 @@ import {
   ScAvatar,
   ScAvatarFallback,
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScBubbleGroup,
   ScMessage,
   ScMessageAvatar,
-  ScMessageContent,
+  ScMessageContentWrapper,
 } from '@semantic-components/ui';
 
 /** scMessageAvatar beside the content, at its bottom; align="end" puts it at the end. */
@@ -17,11 +17,11 @@ import {
     ScAvatar,
     ScAvatarFallback,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScBubbleGroup,
     ScMessage,
     ScMessageAvatar,
-    ScMessageContent,
+    ScMessageContentWrapper,
   ],
   template: `
     <div class="flex w-full max-w-sm flex-col gap-6 py-6">
@@ -29,9 +29,9 @@ import {
         <div scMessageAvatar>
           <span scAvatar><span scAvatarFallback>OM</span></span>
         </div>
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble variant="muted">
-            <div scBubbleContent>
+            <div scBubbleBody>
               The build failed during dependency installation.
             </div>
           </div>
@@ -41,9 +41,9 @@ import {
         <div scMessageAvatar>
           <span scAvatar><span scAvatarFallback>ME</span></span>
         </div>
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble>
-            <div scBubbleContent>Can you share the exact error?</div>
+            <div scBubbleBody>Can you share the exact error?</div>
           </div>
         </div>
       </div>
@@ -51,13 +51,13 @@ import {
         <div scMessageAvatar>
           <span scAvatar><span scAvatarFallback>OM</span></span>
         </div>
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubbleGroup>
             <div scBubble variant="muted">
-              <div scBubbleContent>Here&apos;s the error from the logs</div>
+              <div scBubbleBody>Here&apos;s the error from the logs</div>
             </div>
             <div scBubble variant="muted">
-              <div scBubbleContent>
+              <div scBubbleBody>
                 Something went wrong with the build. The libraries are not
                 installed correctly.
               </div>

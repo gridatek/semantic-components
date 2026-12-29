@@ -21,12 +21,12 @@ export class StatusMessageDemoContainer {
   private readonly code = `import { Component, ViewEncapsulation } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScMarker,
-  ScMarkerContent,
+  ScMarkerBody,
   ScMarkerIcon,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScSpinner,
 } from '@semantic-components/ui';
 import { SiLoaderCircleIcon } from '@semantic-icons/lucide-icons';
@@ -36,21 +36,21 @@ import { SiLoaderCircleIcon } from '@semantic-icons/lucide-icons';
   selector: 'app-status-message-demo',
   imports: [
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScMarker,
-    ScMarkerContent,
+    ScMarkerBody,
     ScMarkerIcon,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScSpinner,
     SiLoaderCircleIcon,
   ],
   template: \`
     <div class="flex w-full max-w-sm flex-col gap-8 py-6">
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble>
-            <div scBubbleContent>Why did the deploy fail?</div>
+            <div scBubbleBody>Why did the deploy fail?</div>
           </div>
         </div>
       </div>
@@ -59,7 +59,7 @@ import { SiLoaderCircleIcon } from '@semantic-icons/lucide-icons';
           <span scMarkerIcon>
             <svg scSpinner siLoaderCircleIcon aria-label="Checking"></svg>
           </span>
-          <span scMarkerContent>Checking the logs...</span>
+          <span scMarkerBody>Checking the logs...</span>
         </div>
       </div>
     </div>

@@ -21,11 +21,11 @@ export class HistoryMessageScrollerDemoContainer {
   private readonly code = `import { Component, ViewEncapsulation, signal } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScFrame,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScMessageScroller,
   ScMessageScrollerButton,
   ScMessageScrollerContent,
@@ -39,10 +39,10 @@ import { SiArrowDownIcon } from '@semantic-icons/lucide-icons';
   imports: [
     ScFrame,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScMessageScroller,
     ScMessageScrollerButton,
     ScMessageScrollerContent,
@@ -78,13 +78,13 @@ import { SiArrowDownIcon } from '@semantic-icons/lucide-icons';
                   scMessage
                   [alignment]="message.role === 'user' ? 'end' : 'start'"
                 >
-                  <div scMessageContent>
+                  <div scMessageContentWrapper>
                     <div
                       scBubble
                       [alignment]="message.role === 'user' ? 'end' : 'start'"
                       [variant]="message.role === 'user' ? 'default' : 'muted'"
                     >
-                      <div scBubbleContent>{{ message.text }}</div>
+                      <div scBubbleBody>{{ message.text }}</div>
                     </div>
                   </div>
                 </div>

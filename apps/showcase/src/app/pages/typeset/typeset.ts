@@ -2,7 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScFrame,
   ScLink,
   ScTabs,
@@ -40,7 +40,7 @@ interface Sample {
     PageDescription,
     RouterLink,
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScFrame,
     ScLink,
     ScTabs,
@@ -87,7 +87,7 @@ interface Sample {
                 <div class="mx-auto flex max-w-[37em] flex-col gap-6">
                   @if (sample.question) {
                     <div scBubble alignment="end">
-                      <div scBubbleContent>{{ sample.question }}</div>
+                      <div scBubbleBody>{{ sample.question }}</div>
                     </div>
                   }
                   <article class="typeset" [innerHTML]="sample.html"></article>

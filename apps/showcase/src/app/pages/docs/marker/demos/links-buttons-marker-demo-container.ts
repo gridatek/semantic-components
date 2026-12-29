@@ -23,7 +23,7 @@ import { RouterLink } from '@angular/router';
 import {
   ScFrame,
   ScMarker,
-  ScMarkerContent,
+  ScMarkerBody,
   ScMarkerIcon,
 } from '@semantic-components/ui';
 import { SiGitBranchIcon, SiRotateCcwIcon } from '@semantic-icons/lucide-icons';
@@ -36,7 +36,7 @@ import { SiGitBranchIcon, SiRotateCcwIcon } from '@semantic-icons/lucide-icons';
     ScFrame,
     ScMarker,
     ScMarkerIcon,
-    ScMarkerContent,
+    ScMarkerBody,
     SiGitBranchIcon,
     SiRotateCcwIcon,
   ],
@@ -44,11 +44,11 @@ import { SiGitBranchIcon, SiRotateCcwIcon } from '@semantic-icons/lucide-icons';
     <div class="flex w-full max-w-sm flex-col gap-8 py-6">
       <a scMarker routerLink="." fragment="links-and-buttons">
         <span scMarkerIcon><svg siGitBranchIcon></svg></span>
-        <span scMarkerContent>View the pull request</span>
+        <span scMarkerBody>View the pull request</span>
       </a>
       <button scMarker (click)="reverted.set(true)">
         <span scMarkerIcon><svg siRotateCcwIcon></svg></span>
-        <span scMarkerContent>Revert this change</span>
+        <span scMarkerBody>Revert this change</span>
       </button>
       @if (reverted()) {
         <p scFrame class="bg-muted p-4 text-sm">Reverted.</p>

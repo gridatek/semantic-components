@@ -78,8 +78,8 @@ test.describe('Sidebar in its style', () => {
         'header',
       ],
       [
-        page.locator('[data-slot=sidebar-content]'),
-        styles.sidebar.content,
+        page.locator('[data-slot=sidebar-body]'),
+        styles.sidebar.body,
         'content',
       ],
       [

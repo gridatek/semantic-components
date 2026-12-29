@@ -107,7 +107,7 @@ export default class MessagePage {
   private readonly anatomy = {
     imports: [
       'import {',
-      '  ScMessageGroup, ScMessage, ScMessageAvatar, ScMessageContent,',
+      '  ScMessageGroup, ScMessage, ScMessageAvatar, ScMessageContentWrapper,',
       '  ScMessageHeader, ScMessageFooter,',
       "} from '@semantic-components/ui';",
     ].join('\n'),
@@ -115,7 +115,7 @@ export default class MessagePage {
       '<div scMessageGroup>',
       '  <div scMessage alignment="…">',
       '    <div scMessageAvatar>…</div>',
-      '    <div scMessageContent>',
+      '    <div scMessageContentWrapper>',
       '      <div scMessageHeader>…</div>',
       '      <div scBubble>…</div>',
       '      <div scMessageFooter>…</div>',
@@ -144,8 +144,8 @@ export default class MessagePage {
         'Your avatar, at the bottom, clear of the footer; empty, it keeps a group in line.',
     },
     {
-      name: 'ScMessageContent',
-      selector: 'div[scMessageContent]',
+      name: 'ScMessageContentWrapper',
+      selector: 'div[scMessageContentWrapper]',
       description: 'The column: header, bubbles, attachments, footer.',
     },
     {

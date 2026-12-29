@@ -7,10 +7,10 @@ import {
 } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScButton,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScMessageFooter,
 } from '@semantic-components/ui';
 import {
@@ -27,10 +27,10 @@ import {
   selector: 'app-pattern-message-demo',
   imports: [
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScButton,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScMessageFooter,
     SiCopyIcon,
     SiPencilIcon,
@@ -42,9 +42,9 @@ import {
   template: `
     <div class="flex w-full max-w-sm flex-col gap-8 py-6" aria-live="polite">
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble variant="muted">
-            <div scBubbleContent>
+            <div scBubbleBody>
               How do I add a settings dialog? It should open from the gear icon
               in the header.
             </div>
@@ -62,9 +62,9 @@ import {
         </div>
       </div>
       <div scMessage>
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble variant="ghost">
-            <div scBubbleContent>{{ reply }}</div>
+            <div scBubbleBody>{{ reply }}</div>
           </div>
           <div scMessageFooter class="px-0">
             <button scButton variant="ghost" size="icon" (click)="copy()">

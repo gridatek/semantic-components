@@ -3,17 +3,17 @@ import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
 
 @Directive({
-  selector: 'div[scMessageContent]',
+  selector: 'div[scAttachmentBody]',
   host: {
-    'data-slot': 'message-content',
+    'data-slot': 'attachment-body',
     '[class]': 'class()',
   },
 })
-export class ScMessageContent {
-  private readonly styles = injectStyle().message;
+export class ScAttachmentBody {
+  private readonly styles = injectStyle().attachment;
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly class = computed(() =>
-    cn(this.styles.content, this.classInput()),
+    cn(this.styles.body, this.classInput()),
   );
 }

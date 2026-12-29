@@ -1,9 +1,5 @@
 import { Component, ViewEncapsulation } from '@angular/core';
-import {
-  ScMarker,
-  ScMarkerContent,
-  ScMarkerIcon,
-} from '@semantic-components/ui';
+import { ScMarker, ScMarkerBody, ScMarkerIcon } from '@semantic-components/ui';
 import {
   SiFileTextIcon,
   SiGitBranchIcon,
@@ -16,7 +12,7 @@ import {
   imports: [
     ScMarker,
     ScMarkerIcon,
-    ScMarkerContent,
+    ScMarkerBody,
     SiGitBranchIcon,
     SiSearchIcon,
     SiFileTextIcon,
@@ -25,15 +21,15 @@ import {
     <div class="flex w-full max-w-sm flex-col gap-3 py-6">
       <div scMarker variant="border">
         <span scMarkerIcon><svg siGitBranchIcon></svg></span>
-        <span scMarkerContent>Switched to release-candidate</span>
+        <span scMarkerBody>Switched to release-candidate</span>
       </div>
       <div scMarker variant="border">
         <span scMarkerIcon><svg siSearchIcon></svg></span>
-        <span scMarkerContent>Reviewed 8 related files</span>
+        <span scMarkerBody>Reviewed 8 related files</span>
       </div>
       <div scMarker variant="border">
         <span scMarkerIcon><svg siFileTextIcon></svg></span>
-        <span scMarkerContent>Opened implementation notes</span>
+        <span scMarkerBody>Opened implementation notes</span>
       </div>
     </div>
   `,

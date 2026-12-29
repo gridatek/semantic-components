@@ -1,25 +1,25 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScBubbleGroup,
   ScBubbleReactions,
 } from '@semantic-components/ui';
 
 @Component({
   selector: 'app-bubble-usage-demo',
-  imports: [ScBubbleGroup, ScBubble, ScBubbleContent, ScBubbleReactions],
+  imports: [ScBubbleGroup, ScBubble, ScBubbleBody, ScBubbleReactions],
   template: `
     <div class="flex w-full max-w-sm flex-col gap-8 py-6">
       <div scBubble alignment="end">
-        <div scBubbleContent>Hey there! What&apos;s up?</div>
+        <div scBubbleBody>Hey there! What&apos;s up?</div>
       </div>
       <div scBubbleGroup>
         <div scBubble variant="muted">
-          <div scBubbleContent>Hey! Want to see chat bubbles?</div>
+          <div scBubbleBody>Hey! Want to see chat bubbles?</div>
         </div>
         <div scBubble variant="muted">
-          <div scBubbleContent>
+          <div scBubbleBody>
             I can group messages, switch sides, and keep the whole thread easy
             to scan.
           </div>
@@ -29,10 +29,10 @@ import {
         </div>
       </div>
       <div scBubble alignment="end">
-        <div scBubbleContent>Sure. Hit me with your best demo.</div>
+        <div scBubbleBody>Sure. Hit me with your best demo.</div>
       </div>
       <div scBubble variant="muted">
-        <div scBubbleContent>
+        <div scBubbleBody>
           Yes. You are reading a demo that is demoing itself. Very meta.
         </div>
         <div

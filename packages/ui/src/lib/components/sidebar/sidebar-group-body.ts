@@ -4,17 +4,17 @@ import { injectStyle } from '../../config/style';
 
 /** A group's menu. */
 @Directive({
-  selector: 'div[scSidebarGroupContent]',
+  selector: 'div[scSidebarGroupBody]',
   host: {
-    'data-slot': 'sidebar-group-content',
+    'data-slot': 'sidebar-group-body',
     '[class]': 'class()',
   },
 })
-export class ScSidebarGroupContent {
+export class ScSidebarGroupBody {
   private readonly styles = injectStyle().sidebar;
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly class = computed(() =>
-    cn(this.styles.groupContent, this.classInput()),
+    cn(this.styles.groupBody, this.classInput()),
   );
 }

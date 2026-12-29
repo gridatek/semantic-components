@@ -23,9 +23,9 @@ import {
   ScCollapsiblePanel,
   ScCollapsibleTrigger,
   ScSidebar,
-  ScSidebarContent,
+  ScSidebarBody,
   ScSidebarGroup,
-  ScSidebarGroupContent,
+  ScSidebarGroupBody,
   ScSidebarInset,
   ScSidebarMenu,
   ScSidebarMenuButton,
@@ -50,9 +50,9 @@ import {
     ScCollapsiblePanel,
     ScCollapsibleTrigger,
     ScSidebar,
-    ScSidebarContent,
+    ScSidebarBody,
     ScSidebarGroup,
-    ScSidebarGroupContent,
+    ScSidebarGroupBody,
     ScSidebarInset,
     ScSidebarMenu,
     ScSidebarMenuButton,
@@ -68,9 +68,9 @@ import {
   template: \`
     <div scSidebarProvider [storageKey]="null">
       <aside scSidebar aria-label="Sidebar, collapsible menu">
-        <nav scSidebarContent aria-label="Main, collapsible menu">
+        <nav scSidebarBody aria-label="Main, collapsible menu">
           <div scSidebarGroup>
-            <div scSidebarGroupContent>
+            <div scSidebarGroupBody>
               <ul scSidebarMenu>
                 @for (section of sections; track section.title) {
                   <li scSidebarMenuItem scCollapsible [open]="$first">

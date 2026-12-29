@@ -152,8 +152,8 @@ export default class SidebarPage {
     imports: [
       'import {',
       '  ScSidebarProvider, ScSidebar, ScSidebarInset, ScSidebarTrigger, ScSidebarRail,',
-      '  ScSidebarHeader, ScSidebarContent, ScSidebarFooter, ScSidebarSeparator, ScSidebarInput,',
-      '  ScSidebarGroup, ScSidebarGroupLabel, ScSidebarGroupAction, ScSidebarGroupContent,',
+      '  ScSidebarHeader, ScSidebarBody, ScSidebarFooter, ScSidebarSeparator, ScSidebarInput,',
+      '  ScSidebarGroup, ScSidebarGroupLabel, ScSidebarGroupAction, ScSidebarGroupBody,',
       '  ScSidebarMenu, ScSidebarMenuItem, ScSidebarMenuButton, ScSidebarMenuAction,',
       '  ScSidebarMenuBadge, ScSidebarMenuSkeleton,',
       '  ScSidebarMenuSub, ScSidebarMenuSubItem, ScSidebarMenuSubButton,',
@@ -163,11 +163,11 @@ export default class SidebarPage {
       '<div scSidebarProvider>',
       '  <aside scSidebar aria-label="…">',
       '    <div scSidebarHeader>…</div>',
-      '    <nav scSidebarContent aria-label="…">',
+      '    <nav scSidebarBody aria-label="…">',
       '      <div scSidebarGroup>',
       '        <div scSidebarGroupLabel>…</div>',
       '        <button scSidebarGroupAction>…</button>',
-      '        <div scSidebarGroupContent>',
+      '        <div scSidebarGroupBody>',
       '          <ul scSidebarMenu>',
       '            <li scSidebarMenuItem>',
       '              <a scSidebarMenuButton href="…" tooltip="…">…</a>',
@@ -230,8 +230,8 @@ export default class SidebarPage {
       description: 'They stay at the top and the bottom.',
     },
     {
-      name: 'ScSidebarContent',
-      selector: 'nav[scSidebarContent], div[scSidebarContent]',
+      name: 'ScSidebarBody',
+      selector: 'nav[scSidebarBody], div[scSidebarBody]',
       description:
         'The part that scrolls, between them; its scrollbar shown (hideScrollbar hides it, as shadcn).',
     },
@@ -241,7 +241,7 @@ export default class SidebarPage {
       description: 'A line between sections; a search input in the sidebar.',
     },
     {
-      name: 'ScSidebarGroup, ScSidebarGroupLabel, ScSidebarGroupAction, ScSidebarGroupContent',
+      name: 'ScSidebarGroup, ScSidebarGroupLabel, ScSidebarGroupAction, ScSidebarGroupBody',
       selector: 'div[…], div|button[…Label], button[…Action], div[…]',
       description:
         'A group: its label (a button when it is a Collapsible trigger), a button at its end (name it), its content.',

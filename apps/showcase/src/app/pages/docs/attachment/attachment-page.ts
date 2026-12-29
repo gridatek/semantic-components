@@ -105,7 +105,7 @@ export default class AttachmentPage {
   private readonly anatomy = {
     imports: [
       'import {',
-      '  ScAttachment, ScAttachmentMedia, ScAttachmentContent, ScAttachmentTitle,',
+      '  ScAttachment, ScAttachmentMedia, ScAttachmentBody, ScAttachmentTitle,',
       '  ScAttachmentDescription, ScAttachmentActions, ScAttachmentAction,',
       '  ScAttachmentTrigger, ScAttachmentGroup,',
       "} from '@semantic-components/ui';",
@@ -114,7 +114,7 @@ export default class AttachmentPage {
       '<div scAttachmentGroup>',
       '  <div scAttachment state="…">',
       '    <div scAttachmentMedia>…</div>',
-      '    <div scAttachmentContent>',
+      '    <div scAttachmentBody>',
       '      <div scAttachmentTitle>…</div>',
       '      <div scAttachmentDescription>…</div>',
       '    </div>',
@@ -141,7 +141,7 @@ export default class AttachmentPage {
         "Your icon or image: variant ('icon', 'image' — your img in it).",
     },
     {
-      name: 'ScAttachmentContent, ScAttachmentTitle, ScAttachmentDescription',
+      name: 'ScAttachmentBody, ScAttachmentTitle, ScAttachmentDescription',
       selector: 'div[…]',
       description:
         'The text: the file’s name (shimmering while uploading or processing), and a line about it.',

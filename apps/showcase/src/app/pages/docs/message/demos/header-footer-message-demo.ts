@@ -1,9 +1,9 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import {
   ScBubble,
-  ScBubbleContent,
+  ScBubbleBody,
   ScMessage,
-  ScMessageContent,
+  ScMessageContentWrapper,
   ScMessageFooter,
   ScMessageHeader,
 } from '@semantic-components/ui';
@@ -13,26 +13,26 @@ import {
   selector: 'app-header-footer-message-demo',
   imports: [
     ScBubble,
-    ScBubbleContent,
+    ScBubbleBody,
     ScMessage,
-    ScMessageContent,
+    ScMessageContentWrapper,
     ScMessageFooter,
     ScMessageHeader,
   ],
   template: `
     <div class="flex w-full max-w-sm flex-col gap-8 py-6">
       <div scMessage>
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scMessageHeader>Olivia</div>
           <div scBubble variant="muted">
-            <div scBubbleContent>I already checked the logs.</div>
+            <div scBubbleBody>I already checked the logs.</div>
           </div>
         </div>
       </div>
       <div scMessage alignment="end">
-        <div scMessageContent>
+        <div scMessageContentWrapper>
           <div scBubble>
-            <div scBubbleContent>
+            <div scBubbleBody>
               Send the report to the team. Ping Sam if you need help.
             </div>
           </div>

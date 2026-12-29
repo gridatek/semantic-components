@@ -6,13 +6,13 @@ of the app's style (`marker` key: shadcn's in each of the eight styles).
 ## Usage
 
 ```typescript
-import { ScMarker, ScMarkerContent, ScMarkerIcon } from '@semantic-components/ui';
+import { ScMarker, ScMarkerBody, ScMarkerIcon } from '@semantic-components/ui';
 ```
 
 ```html
 <div scMarker>
   <span scMarkerIcon><svg siInfoIcon></svg></span>
-  <span scMarkerContent>Draft saved a moment ago</span>
+  <span scMarkerBody>Draft saved a moment ago</span>
 </div>
 ```
 
@@ -49,11 +49,11 @@ it is announced as it appears. A labeled divider needs no role — not
 
 Marked `aria-hidden`, since the icon repeats what the content says.
 
-### ScMarkerContent
+### ScMarkerBody
 
-| Property | Details                 |
-| -------- | ----------------------- |
-| Selector | `span[scMarkerContent]` |
+| Property | Details              |
+| -------- | -------------------- |
+| Selector | `span[scMarkerBody]` |
 
 Wraps long text rather than overflowing, and centres itself under the
 `separator` variant.
