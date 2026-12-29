@@ -6,9 +6,8 @@ import { expect, test } from '../../test';
 const demo = (name: string) => `/demos/sheet/${name}-sheet-demo`;
 const sheet = (page: Page) => page.getByRole('dialog');
 
-/** Gone, once it has slid away: WebKit under load may draw no frame for 8 s. */
-const expectClosed = (page: Page) =>
-  expect(sheet(page)).toHaveCount(0, { timeout: 30_000 });
+/** Gone, once it has slid away. */
+const expectClosed = (page: Page) => expect(sheet(page)).toHaveCount(0);
 
 let errors: string[];
 

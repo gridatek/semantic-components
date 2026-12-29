@@ -172,8 +172,7 @@ test('Dialog: Mod+J opens and closes it; the key written for the platform', asyn
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.getByRole('combobox')).toBeFocused();
   await page.keyboard.press(mod);
-  // Gone once it has faded out: WebKit under load can take seconds a frame.
-  await expect(page.getByRole('dialog')).toBeHidden({ timeout: 30_000 });
+  await expect(page.getByRole('dialog')).toBeHidden();
 });
 
 test('Scrollable: the highlighted item kept in view', async ({ page }) => {
