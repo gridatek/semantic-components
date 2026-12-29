@@ -673,7 +673,7 @@ Rewritten 2026-11-12 (the user: "navigation-menu with next process"): built besi
 - **Kept**: the disclosure pattern, panels inside their items and always in the page (Tab order, crawlers), the shared box, the slide from the side you came from, the keyboard.
 - **`data-slot` only on the link** (the panel styles its links by it).
 - **Examples**: shadcn's Demo (the Usage, its links to real showcase pages; With Icon's `href="#"` became `routerLink="." fragment`: `#` resolves against the base href), Open Item, Separate Panels, Align, RTL.
-- **Left for later** (the user): Base UI's vertical orientation and nested menus (docs/todo.md).
+- **`orientation="vertical"` and nested menus** as Base UI's: the keys, a nested root on a `div`, its triggers with the look of the panel's links. ← also goes back to the trigger (Base UI's doesn't). Not taken: its "Nested inline submenus" (a second level in the same panel), and flipping where there is no room (panels aren't overlays).
 
 ## Carousel: rewritten
 

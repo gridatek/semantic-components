@@ -7,9 +7,11 @@ import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { AlignNavigationMenuDemoContainer } from './demos/align-navigation-menu-demo-container';
 import { NavigationMenuUsageDemoContainer } from './demos/navigation-menu-usage-demo-container';
+import { NestedNavigationMenuDemoContainer } from './demos/nested-navigation-menu-demo-container';
 import { OpenItemNavigationMenuDemoContainer } from './demos/open-item-navigation-menu-demo-container';
 import { RtlNavigationMenuDemoContainer } from './demos/rtl-navigation-menu-demo-container';
 import { SeparateNavigationMenuDemoContainer } from './demos/separate-navigation-menu-demo-container';
+import { VerticalNavigationMenuDemoContainer } from './demos/vertical-navigation-menu-demo-container';
 
 @Component({
   selector: 'app-navigation-menu-page',
@@ -22,6 +24,8 @@ import { SeparateNavigationMenuDemoContainer } from './demos/separate-navigation
     OpenItemNavigationMenuDemoContainer,
     SeparateNavigationMenuDemoContainer,
     AlignNavigationMenuDemoContainer,
+    VerticalNavigationMenuDemoContainer,
+    NestedNavigationMenuDemoContainer,
     RtlNavigationMenuDemoContainer,
     TocHeading,
     ComponentBadges,
@@ -70,6 +74,15 @@ import { SeparateNavigationMenuDemoContainer } from './demos/separate-navigation
             <kbd scKbd>↓</kbd> within it.
           </li>
           <li>
+            In a vertical menu, <kbd scKbd>↑</kbd> and <kbd scKbd>↓</kbd> move
+            between the items, <kbd scKbd>→</kbd> goes into the panel at their
+            side and <kbd scKbd>←</kbd> back (mirrored right to left).
+          </li>
+          <li>
+            A menu inside a panel goes on a div: one nav is enough.
+            <kbd scKbd>Escape</kbd> closes one panel at a time.
+          </li>
+          <li>
             <kbd scKbd>Escape</kbd> closes the panel and returns to its trigger;
             the focus leaving it, or a click outside, closes it too.
           </li>
@@ -89,6 +102,8 @@ import { SeparateNavigationMenuDemoContainer } from './demos/separate-navigation
         <app-open-item-navigation-menu-demo-container />
         <app-separate-navigation-menu-demo-container />
         <app-align-navigation-menu-demo-container />
+        <app-vertical-navigation-menu-demo-container />
+        <app-nested-navigation-menu-demo-container />
         <app-rtl-navigation-menu-demo-container />
       </section>
 
@@ -136,14 +151,14 @@ export default class NavigationMenuPage {
   private readonly parts = [
     {
       name: 'ScNavigationMenu',
-      selector: 'nav[scNavigationMenu]',
+      selector: 'nav[scNavigationMenu], div[scNavigationMenu]',
       description:
-        "The navigation. [(value)] (the open item's value, or null); delay and closeDelay (ms, 50); viewport (one shared box that moves between items, default; false: each panel its own); align ('start', 'center', 'end'): where panels line up under their trigger.",
+        "The navigation. [(value)] (the open item's value, or null); delay and closeDelay (ms, 50); viewport (one shared box that moves between items, default; false: each panel its own); orientation ('horizontal', 'vertical': the items in a column, panels at their side); alignment ('start', 'center', 'end'): where panels line up along their trigger. A div inside a panel: a nested menu, vertical.",
     },
     {
       name: 'ScNavigationMenuList',
       selector: 'ul[scNavigationMenuList]',
-      description: 'The top-level items, in a row.',
+      description: 'The items, in a row; in a column in a vertical menu.',
     },
     {
       name: 'ScNavigationMenuItem',
@@ -155,13 +170,13 @@ export default class NavigationMenuPage {
       name: 'ScNavigationMenuTrigger',
       selector: 'button[scNavigationMenuTrigger]',
       description:
-        "Opens its item's panel on hover or press: the style's trigger, aria-expanded and aria-controls.",
+        "Opens its item's panel on hover or press: the style's trigger, aria-expanded and aria-controls. In a nested menu, the look of the panel's links.",
     },
     {
       name: 'ScNavigationMenuTriggerIcon',
       selector: 'svg[scNavigationMenuTriggerIcon]',
       description:
-        'Your chevron after the trigger’s text: turned over while open, hidden from screen readers.',
+        'Your chevron after the trigger’s text, hidden from screen readers: down, turned over while open; right in a vertical menu, at the end of the row.',
     },
     {
       name: 'ScNavigationMenuContent',

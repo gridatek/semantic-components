@@ -35,10 +35,10 @@ export class ScNavigationMenuLink {
   private readonly host = inject(SC_NAVIGATION_MENU_LINK_HOST, {
     optional: true,
   });
+  private readonly menu = inject(ScNavigationMenu, { optional: true });
   /** At a Navigation Menu's top level (not in its panel): the trigger's look. */
   private readonly inBar =
-    !!inject(ScNavigationMenu, { optional: true }) &&
-    !inject(ScNavigationMenuContent, { optional: true });
+    !!this.menu && !inject(ScNavigationMenuContent, { optional: true });
 
   readonly classInput = input<string>('', { alias: 'class' });
   /** The page shown. */
@@ -51,6 +51,7 @@ export class ScNavigationMenuLink {
       this.inBar
         ? cn(
             this.styles.trigger,
+            this.menu?.vertical() && 'w-full justify-start',
             'data-[active=true]:bg-muted/50 data-[active=true]:hover:bg-muted data-[active=true]:focus:bg-muted',
           )
         : cn(

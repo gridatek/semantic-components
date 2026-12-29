@@ -14,14 +14,21 @@ import {
 } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
+import {
+  ɵinDocumentOrder,
+  ɵsortOnceRendered,
+} from '../../utils/document-order';
 import { onNavigationEnd } from '../../utils/navigation-end';
 import {
   SC_NAVIGATION_MENU_LINK_HOST,
   type ScNavigationMenuLinkHost,
 } from './navigation-menu-link-host';
 
-/** Where a panel lines up under its trigger. */
+/** Where a panel lines up along its trigger. */
 export type ScNavigationMenuAlign = 'start' | 'center' | 'end';
+
+/** The items in a row, panels under them; or in a column, panels at their side. */
+export type ScNavigationMenuOrientation = 'horizontal' | 'vertical';
 
 /** An item of the menu, as the menu knows it. */
 export interface ScNavigationMenuItemRef {
@@ -43,6 +50,10 @@ interface ScNavigationMenuBox {
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
 
+/** As they come in the page: an `@for`'s are made after those written beside it. */
+const inOrder = (items: readonly ScNavigationMenuItemRef[]) =>
+  [...items].sort((a, b) => ɵinDocumentOrder(a.element, b.element));
+
 /**
  * Site navigation with panels (a WAI-ARIA disclosure navigation, not a
  * `menu`): a trigger opens its item's panel on hover, click, Enter or Space.
@@ -50,11 +61,15 @@ const FOCUSABLE = 'a[href], button:not([disabled])';
  * box that moves and resizes from item to item, lined up by `align`. Tab
  * follows the page (a trigger, then its links); ← → move between the
  * top-level items (mirrored right to left), Home and End; ↓ goes into the open
- * panel, ↑ ↓ within it, Escape closes it. A click outside, or the focus
- * leaving, closes it too. Name it (`aria-label`).
+ * panel, ↑ ↓ within it, Escape closes it. With `orientation="vertical"`, ↑ ↓
+ * move between the items, → goes into the panel at their side and ← back. A
+ * click outside, or the focus leaving, closes it too. Name it (`aria-label`).
+ *
+ * A menu goes inside a panel too, on a `div` (one `nav` is enough), vertical:
+ * its own panels open at its side.
  */
 @Component({
-  selector: 'nav[scNavigationMenu]',
+  selector: 'nav[scNavigationMenu], div[scNavigationMenu]',
   exportAs: 'scNavigationMenu',
   // Its links tell it when one is followed: it closes its panel.
   providers: [
@@ -98,11 +113,24 @@ export class ScNavigationMenu implements ScNavigationMenuLinkHost {
   readonly closeDelay = input(50, { transform: numberAttribute });
   /** One shared box for the panels, moving from item to item; `false`: each panel its own. */
   readonly viewport = input(true, { transform: booleanAttribute });
-  /** Where a panel lines up under its trigger: its start (default), centre or end. */
+  /** Its items in a row (default), panels under them; or in a column, panels at their side. */
+  readonly orientation = input<ScNavigationMenuOrientation>('horizontal');
+  /** Where a panel lines up along its trigger: its start (default), centre or end. */
   readonly alignment = input<ScNavigationMenuAlign>('start');
+
+  /** The menu whose panel this one is in. */
+  private readonly parent = inject(ScNavigationMenu, {
+    optional: true,
+    skipSelf: true,
+  });
+  readonly nested = !!this.parent;
+  readonly vertical = computed(() => this.orientation() === 'vertical');
 
   private readonly itemsSignal = signal<readonly ScNavigationMenuItemRef[]>([]);
   readonly items = this.itemsSignal.asReadonly();
+  private readonly sortItems = ɵsortOnceRendered(() =>
+    this.itemsSignal.update(inOrder),
+  );
 
   /** Where the open item is: the others' panels rest before or after it. */
   readonly openIndex = computed(() =>
@@ -119,7 +147,8 @@ export class ScNavigationMenu implements ScNavigationMenuLinkHost {
 
   private readonly class = computed(() =>
     cn(
-      'group/navigation-menu relative flex max-w-max flex-1 items-center justify-center',
+      'group/navigation-menu relative flex flex-1 items-center justify-center',
+      !this.nested && 'max-w-max',
       this.classInput(),
     ),
   );
@@ -144,24 +173,21 @@ export class ScNavigationMenu implements ScNavigationMenuLinkHost {
         if (!open || !content || !this.viewport()) return;
         const li = open.element;
         const width = content.offsetWidth;
-        const rtl = getComputedStyle(this.element).direction === 'rtl';
-        const start = rtl
-          ? li.offsetLeft + li.offsetWidth - width
-          : li.offsetLeft;
-        const end = rtl
-          ? li.offsetLeft
-          : li.offsetLeft + li.offsetWidth - width;
-        const align = this.alignment();
+        const height = content.offsetHeight;
+        const centred = this.alignment() === 'center';
+        const vertical = this.vertical();
         const next: ScNavigationMenuBox = {
           left:
-            align === 'center'
-              ? li.offsetLeft + (li.offsetWidth - width) / 2
-              : align === 'end'
-                ? end
-                : start,
-          top: li.offsetTop + content.offsetTop,
+            li.offsetLeft +
+            (centred && !vertical
+              ? (li.offsetWidth - width) / 2
+              : content.offsetLeft),
+          top:
+            li.offsetTop +
+            content.offsetTop -
+            (centred && vertical ? height / 2 : 0),
           width,
-          height: content.offsetHeight,
+          height,
         };
         const box = this.box();
         if (
@@ -178,7 +204,8 @@ export class ScNavigationMenu implements ScNavigationMenuLinkHost {
 
   /** @internal An item, from its directive: until it goes. */
   register(item: ScNavigationMenuItemRef): () => void {
-    this.itemsSignal.update((items) => [...items, item]);
+    this.itemsSignal.update((items) => inOrder([...items, item]));
+    this.sortItems();
     return () =>
       this.itemsSignal.update((items) => items.filter((i) => i !== item));
   }
@@ -218,9 +245,10 @@ export class ScNavigationMenu implements ScNavigationMenuLinkHost {
     clearTimeout(this.timer);
   }
 
-  /** One of its links was followed: the panel closes. */
+  /** One of its links was followed: the panel closes, and those it is in. */
   linkFollowed(): void {
     this.close();
+    this.parent?.linkFollowed();
   }
 
   close(focusTrigger = false): void {
@@ -231,15 +259,22 @@ export class ScNavigationMenu implements ScNavigationMenuLinkHost {
     if (focusTrigger) open?.trigger()?.focus();
   }
 
-  private onKeydown(event: KeyboardEvent): void {
+  private onKeydown(keydown: Event): void {
+    const event = keydown as KeyboardEvent;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
+    // A menu in its panel did it.
+    if (event.defaultPrevented) return;
     const target = event.target as HTMLElement;
     const item = this.items().find((i) => i.element.contains(target));
     const content = item?.content();
     const inContent = !!content?.contains(target);
     const rtl = getComputedStyle(this.element).direction === 'rtl';
-    const next = rtl ? 'ArrowLeft' : 'ArrowRight';
-    const previous = rtl ? 'ArrowRight' : 'ArrowLeft';
+    const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
+    const back = rtl ? 'ArrowRight' : 'ArrowLeft';
+    const vertical = this.vertical();
+    const next = vertical ? 'ArrowDown' : forward;
+    const previous = vertical ? 'ArrowUp' : back;
+    const into = vertical ? forward : 'ArrowDown';
 
     if (event.key === 'Escape') {
       if (this.value() === null) return;
@@ -249,10 +284,17 @@ export class ScNavigationMenu implements ScNavigationMenuLinkHost {
     }
 
     if (inContent && content) {
-      // In a panel: ↓/↑ between its links.
-      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-      const links = [...content.querySelectorAll<HTMLElement>(FOCUSABLE)];
+      // In a panel: ↓/↑ between its links — not those of a menu's panel in it.
+      const links = [
+        ...content.querySelectorAll<HTMLElement>(FOCUSABLE),
+      ].filter((link) => link.closest('[scNavigationMenuContent]') === content);
       const index = links.indexOf(target);
+      if (vertical && event.key === back && index !== -1) {
+        this.close(true);
+        event.preventDefault();
+        return;
+      }
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
       links[index + (event.key === 'ArrowDown' ? 1 : -1)]?.focus();
       event.preventDefault();
       return;
@@ -268,18 +310,20 @@ export class ScNavigationMenu implements ScNavigationMenuLinkHost {
     if (index === -1) return;
     switch (event.key) {
       case next:
-        tops[index + 1]?.focus();
+      case previous: {
+        const top = tops[index + (event.key === next ? 1 : -1)];
+        // Past its ends, a menu in a panel leaves it to that panel.
+        if (!top && this.nested) return;
+        top?.focus();
         break;
-      case previous:
-        tops[index - 1]?.focus();
-        break;
+      }
       case 'Home':
         tops[0]?.focus();
         break;
       case 'End':
         tops[tops.length - 1]?.focus();
         break;
-      case 'ArrowDown': {
+      case into: {
         if (!item || !content) return;
         if (this.value() !== item.value()) this.toggle(item.value());
         // Its panel takes the focus once shown (see scNavigationMenuContent).
@@ -293,8 +337,8 @@ export class ScNavigationMenu implements ScNavigationMenuLinkHost {
   }
 
   /** The focus left the menu, or went to another item: the panel closes. */
-  private onFocusout(event: FocusEvent): void {
-    const to = event.relatedTarget as Node | null;
+  private onFocusout(event: Event): void {
+    const to = (event as FocusEvent).relatedTarget as Node | null;
     if (this.value() === null) return;
     const open = this.items().find((item) => item.value() === this.value());
     if (!to || !open?.element.contains(to)) this.close();
