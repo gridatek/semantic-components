@@ -1,3 +1,4 @@
+import { saveData } from '../save-data';
 import { type Page, expect, test } from '../test';
 
 /**
@@ -64,6 +65,7 @@ test('a page picked in the mobile menu: the menu closes at once, then the page c
   page,
 }) => {
   await starsAnswered(page);
+  await saveData(page);
   await page.setViewportSize({ width: 390, height: 700 });
   await page.goto('/');
   await page.getByRole('button', { name: 'Open menu' }).click();

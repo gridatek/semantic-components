@@ -1,3 +1,4 @@
+import { saveData } from '../save-data';
 import { type Page, expect, test } from '../test';
 
 /**
@@ -55,6 +56,7 @@ test('a slow navigation: the bar shows while the page loads, then goes', async (
   await page.route('https://api.github.com/repos/**', (route) =>
     route.fulfill({ json: { stargazers_count: 1 } }),
   );
+  await saveData(page);
   await page.setViewportSize({ width: 1440, height: 800 });
   await page.goto('/');
   await expect(bar(page)).toHaveAttribute('aria-hidden', 'true');
