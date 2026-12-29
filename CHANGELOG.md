@@ -4,6 +4,10 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Removed
+
+- Control Group: `scControlGroupSeparator`. The library's `<div scSeparator orientation="vertical"></div>` between two buttons looks the same.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added

@@ -127,8 +127,8 @@ export default class ControlGroupPage {
     imports: [
       'import {',
       '  ScControlGroup,',
-      '  ScControlGroupSeparator,',
       '  ScControlGroupText,',
+      '  ScSeparator,',
       "} from '@semantic-components/ui';",
     ].join('\n'),
     markup: [
@@ -136,7 +136,7 @@ export default class ControlGroupPage {
       '  <label scControlGroupText for="…">Text</label>',
       '  <input scInput id="…" />',
       '  <button scButton variant="outline">Button</button>',
-      '  <div scControlGroupSeparator></div>',
+      '  <div scSeparator orientation="vertical"></div>',
       '  <button scButton variant="outline">Button</button>',
       '</div>',
     ].join('\n'),
@@ -154,7 +154,7 @@ export default class ControlGroupPage {
       name: 'ScControlGroup',
       selector: 'div[scControlGroup]',
       description:
-        'The group: role="group", its classes the style’s. A group in a group is spaced from the others.',
+        'The group: role="group", its classes the style’s. A group in a group is spaced from the others. It places a Separator between two buttons of the same look (secondary ones: they have no border); see the Button page’s Group Separator and Split Button.',
       inputs: [
         {
           name: 'orientation',
@@ -171,22 +171,6 @@ export default class ControlGroupPage {
       description:
         'Text beside the buttons. On a label, it names the input it is for.',
       inputs: [this.classRow],
-    },
-    {
-      name: 'ScControlGroupSeparator',
-      selector: 'div[scControlGroupSeparator]',
-      description:
-        'A line between two buttons of the same look (secondary ones: they have no border); see the Button page’s Group Separator and Split Button.',
-      inputs: [
-        {
-          name: 'orientation',
-          type: "'horizontal' | 'vertical'",
-          default: "'vertical'",
-          description:
-            'Vertical between buttons side by side; horizontal in a stacked group.',
-        },
-        this.classRow,
-      ],
     },
   ];
 }

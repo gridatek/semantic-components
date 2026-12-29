@@ -1,17 +1,13 @@
 import { Component, ViewEncapsulation } from '@angular/core';
-import {
-  ScButton,
-  ScControlGroup,
-  ScControlGroupSeparator,
-} from '@semantic-components/ui';
+import { ScButton, ScControlGroup, ScSeparator } from '@semantic-components/ui';
 
 @Component({
   selector: 'app-group-separator-button-demo',
-  imports: [ScButton, ScControlGroup, ScControlGroupSeparator],
+  imports: [ScButton, ScControlGroup, ScSeparator],
   template: `
     <div scControlGroup aria-label="Clipboard">
       <button scButton variant="secondary" size="sm">Copy</button>
-      <div scControlGroupSeparator></div>
+      <div scSeparator orientation="vertical"></div>
       <button scButton variant="secondary" size="sm">Paste</button>
     </div>
   `,

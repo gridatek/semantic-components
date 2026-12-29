@@ -839,6 +839,7 @@ A line between sections (`div[scSeparator]`; restyled 2026-11-06): shadcn's Sepa
 **Taken:**
 
 - **Base UI's semantics** (the user's "ok", 2026-11-06): always `role="separator"` and `aria-orientation`; the `decorative` input (Radix's, true by default here) is gone. A line that is only decoration gets `aria-hidden="true"` in your markup: the library's 32 uses were gone through — lines under headings, behind "Or continue with", and the docs header's were hidden; section breaks, toolbars and lists kept.
+- **One part where nothing is lost.** The OTP Input and the Control Group (shadcn's `ButtonGroupSeparator`) have none of their own: you write `<div scSeparator></div>` and the parent places it. The others stay, each for what `scSeparator` can't do: Combobox's, Command's and Listbox's are `aria-hidden`, and Item's `role="none"`, since a listbox or a list allows no separator inside (Command's also hides during a search); Toolbar's turns with its toolbar; Menu's and Select's take their look from the style, and Sidebar's its own colour; Field's holds text; Breadcrumb's is an `li` with your icon.
 
 ## Skeleton
 
