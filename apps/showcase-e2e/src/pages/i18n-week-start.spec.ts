@@ -39,7 +39,7 @@ test('Set on a locale: Sunday for Arabic (Intl reads it); the others as they are
   const sunday = {
     ...c,
     locales: c.locales.map((l) =>
-      l.id === 'ar' ? { ...l, firstDayOfWeek: 'sun' } : l,
+      l.id === 'ar' ? { ...l, firstDayOfWeek: 'sun' as const } : l,
     ),
   };
   const id = localeTag(sunday, 'ar');
@@ -53,7 +53,7 @@ test('Its region kept', () => {
   const sunday = {
     ...c,
     locales: c.locales.map((l) =>
-      l.id === 'pt-BR' ? { ...l, firstDayOfWeek: 'sun' } : l,
+      l.id === 'pt-BR' ? { ...l, firstDayOfWeek: 'sun' as const } : l,
     ),
   };
   expect(localeTag(sunday, 'pt-BR')).toBe('pt-BR-u-fw-sun');

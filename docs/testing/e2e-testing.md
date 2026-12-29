@@ -55,6 +55,8 @@ With `ALL_BROWSERS` (the nightly) there are also `demos-firefox`, `pages-firefox
 
 Specs outside `styles/` run in nova (`test.ts` sets it); the showcase itself opens in lyra. A spec may still set its own `sc-style` cookie: it replaces the project's.
 
+Playwright runs the tests without checking their types: `npx nx check-types showcase-e2e` does, and so does CI.
+
 Locally, run only what you need, by project:
 
 ```sh

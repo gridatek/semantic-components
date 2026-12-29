@@ -5,5 +5,12 @@
   "sourceRoot": "apps/styles/custom-e2e/src",
   "implicitDependencies": ["custom"],
   "// targets": "to see all targets run: nx show project custom-e2e --web",
-  "targets": {}
+  "targets": {
+    "check-types": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/styles/custom-e2e/tsconfig.json --noEmit"
+      }
+    }
+  }
 }

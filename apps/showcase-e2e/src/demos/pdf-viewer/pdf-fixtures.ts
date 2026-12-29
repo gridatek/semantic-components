@@ -265,8 +265,8 @@ const samplePdf = () =>
  * pdf.js's site: on a slow runner its 14 pages kept the viewer busy past a
  * test's waits. Before `goto`.
  */
-export function serveSample(page: Page): Promise<void> {
-  return page.route(SAMPLE, (route) =>
+export async function serveSample(page: Page): Promise<void> {
+  await page.route(SAMPLE, (route) =>
     route.fulfill({
       contentType: 'application/pdf',
       headers: { 'Access-Control-Allow-Origin': '*' },
