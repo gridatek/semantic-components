@@ -324,8 +324,8 @@ export class InvoiceDetailPage {
 
   private markPaid(): void {
     this.store.setStatus(this.id(), 'Paid');
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@invoice.detail.markedAsPaid:${this.id()} marked as paid`,
     });
   }

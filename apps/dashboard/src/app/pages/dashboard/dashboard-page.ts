@@ -300,15 +300,15 @@ export class DashboardPage {
   private readonly range = signal('Monthly');
 
   private refresh(): void {
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@dashboard.dashboardRefreshed:Dashboard refreshed`,
     });
   }
 
   private export(): void {
-    this.toaster.show({
-      variant: 'info',
+    this.toaster.add({
+      type: 'info',
       title: $localize`:@@dashboard.exportStarted:Export started`,
       description:
         this.range() === 'Yearly'

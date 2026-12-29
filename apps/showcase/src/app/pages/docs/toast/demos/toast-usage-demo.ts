@@ -15,7 +15,7 @@ export class ToastUsageDemo {
   private readonly toaster = inject(ScToaster);
 
   private show(): void {
-    this.toaster.show({
+    this.toaster.add({
       title: 'Event created',
       description: 'Sunday, December 3 at 9:00 AM',
       // Undo it here: the toast closes itself.

@@ -412,8 +412,8 @@ export class FormExamplesPage {
   private sendContact(event: Event): void {
     event.preventDefault();
     void submit(this.contactForm, async () => {
-      this.toaster.show({
-        variant: 'success',
+      this.toaster.add({
+        type: 'success',
         title: $localize`:@@forms.formExamples.messageSent:Message sent`,
       });
       this.contact.set({ name: '', email: '', topic: 'support', message: '' });
@@ -425,8 +425,8 @@ export class FormExamplesPage {
   private sendNewsletter(event: Event): void {
     event.preventDefault();
     void submit(this.newsletterForm, async () => {
-      this.toaster.show({
-        variant: 'success',
+      this.toaster.add({
+        type: 'success',
         title: $localize`:@@forms.formExamples.subscribed:Subscribed`,
         description: this.newsletter().email,
       });
@@ -436,8 +436,8 @@ export class FormExamplesPage {
 
   private sendFeedback(event: Event): void {
     event.preventDefault();
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@forms.formExamples.thanksNoted:Thanks — “${this.feedback().rating}” noted`,
     });
   }
@@ -445,8 +445,8 @@ export class FormExamplesPage {
   private sendCard(event: Event): void {
     event.preventDefault();
     void submit(this.cardForm, async () => {
-      this.toaster.show({
-        variant: 'success',
+      this.toaster.add({
+        type: 'success',
         title: $localize`:@@forms.formExamples.cardSaved:Card saved`,
       });
       return undefined;

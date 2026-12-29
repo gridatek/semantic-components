@@ -346,8 +346,8 @@ export class BlogManagePage {
 
   private remove(post: BlogPost): void {
     this.store.remove(post.id);
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@blog.manage.postDeleted:Post deleted`,
       description: post.title,
     });

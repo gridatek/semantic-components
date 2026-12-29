@@ -11,8 +11,9 @@ export type {
   ScToastConfig,
   ScToastData,
   ScToastPosition,
+  ScToastPriority,
   ScToastPromiseConfig,
-  ScToastVariant,
+  ScToastType,
   ScToasterConfig,
   ScToasterLayout,
 } from './toast-types';

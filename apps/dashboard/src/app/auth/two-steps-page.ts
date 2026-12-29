@@ -128,8 +128,8 @@ export class TwoStepsPage {
   }
 
   private resend(): void {
-    this.toaster.show({
-      variant: 'info',
+    this.toaster.add({
+      type: 'info',
       title: $localize`:@@auth.twoSteps.aNewCodeIsOn:A new code is on its way`,
     });
   }

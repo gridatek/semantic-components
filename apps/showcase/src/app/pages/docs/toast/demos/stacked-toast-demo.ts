@@ -18,7 +18,7 @@ export class StackedToastDemo {
 
   private showThree(): void {
     for (const n of [1, 2, 3]) {
-      this.toaster.show({
+      this.toaster.add({
         title: `Toast ${n}`,
         description: 'Hover or focus the stack to see them all.',
       });

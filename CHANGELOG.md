@@ -4,6 +4,20 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Added
+
+- Toast: `anchor` shows it beside an element, out of the stack; `priority: 'high'` has a screen reader say it at once; `add` with the `id` of a toast that shows changes that one.
+
+### Changed
+
+- Toast: Base UI's names — `add`, `close`, `type` and `timeout`, for `show`, `dismiss`, `variant` and `duration`. `close()` closes them all, for `dismissAll`. `data-variant` is now `data-type`.
+- Toast: F6 moves focus to the toasts, and Tab reaches each one, where Escape closes it. The `hotkey` was empty by default.
+
+### Fixed
+
+- Toast: a click on a toast held the stack open, and its toasts never went.
+- Toast: closing a toast from the keyboard lost the focus.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added

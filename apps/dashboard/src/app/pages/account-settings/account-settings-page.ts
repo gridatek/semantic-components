@@ -839,8 +839,8 @@ export class AccountSettingsPage {
   private saveAccount(event: Event): void {
     event.preventDefault();
     if (this.accountForm().invalid()) return;
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@accountSettings.profileSaved:Profile saved`,
     });
   }
@@ -848,23 +848,24 @@ export class AccountSettingsPage {
   private savePassword(event: Event): void {
     event.preventDefault();
     if (this.passwordForm().invalid()) {
-      this.toaster.show({
-        variant: 'error',
+      this.toaster.add({
+        type: 'error',
+        priority: 'high',
         title: $localize`:@@accountSettings.checkThePasswordFields:Check the password fields`,
       });
       return;
     }
     this.password.set({ current: '', next: '', confirm: '' });
     this.passwordForm().reset();
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@accountSettings.passwordUpdated:Password updated`,
     });
   }
 
   private toggleTwoStep(): void {
     this.twoStep.update((on) => !on);
-    this.toaster.show({
+    this.toaster.add({
       title: this.twoStep()
         ? $localize`:@@accountSettings.twoStepVerificationOn:Two-step verification on`
         : $localize`:@@accountSettings.twoStepVerificationOff:Two-step verification off`,
@@ -873,7 +874,7 @@ export class AccountSettingsPage {
 
   private signOut(id: number): void {
     this.sessions.update((all) => all.filter((s) => s.id !== id));
-    this.toaster.show({
+    this.toaster.add({
       title: $localize`:@@accountSettings.signedOutOfThatDevice:Signed out of that device`,
     });
   }
@@ -885,7 +886,7 @@ export class AccountSettingsPage {
   }
 
   private download(date: string): void {
-    this.toaster.show({
+    this.toaster.add({
       title: $localize`:@@accountSettings.invoiceOfDownloaded:Invoice of ${date} downloaded`,
     });
   }

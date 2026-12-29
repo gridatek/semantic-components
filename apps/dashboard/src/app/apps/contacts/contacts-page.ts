@@ -486,8 +486,8 @@ export class ContactsPage {
       this.selectedId.set(next);
     }
     this.editing.set(false);
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: id
         ? $localize`:@@contacts.contactUpdated:Contact updated`
         : $localize`:@@contacts.contactAdded:Contact added`,
@@ -497,6 +497,6 @@ export class ContactsPage {
   private remove(contact: Contact): void {
     this.contacts.update((all) => all.filter((c) => c.id !== contact.id));
     this.selectedId.set(null);
-    this.toaster.show({ title: `${contact.name} deleted` });
+    this.toaster.add({ title: `${contact.name} deleted` });
   }
 }

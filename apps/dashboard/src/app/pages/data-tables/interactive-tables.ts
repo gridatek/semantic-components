@@ -268,7 +268,7 @@ export class RowSelectionTablePage {
     );
     this.data.update((rows) => rows.filter((r) => !ids.has(r.id)));
     this.table.resetRowSelection();
-    this.toaster.show({ title: `${ids.size} removed` });
+    this.toaster.add({ title: `${ids.size} removed` });
   }
 }
 

@@ -35,10 +35,9 @@ test.describe('Toast', () => {
     await expect(toast).toContainText('Event created');
     await expect(toast).toContainText('Sunday, December 3 at 9:00 AM');
     // The stack is the one live region: each toast is announced in it.
-    await expect(page.locator('[scToastStack]')).toHaveAttribute(
-      'aria-live',
-      'polite',
-    );
+    const region = page.getByRole('region', { name: 'Notifications, F6' });
+    await expect(region).toHaveAttribute('aria-live', 'polite');
+    await expect(region).toContainText('Event created');
 
     // Its close shows without a hover, at the end of the row.
     const close = toast.getByRole('button', { name: 'Close' });
@@ -65,12 +64,12 @@ test.describe('Toast types', () => {
     await page.goto('/demos/toast/types-toast-demo');
     await page.getByRole('button', { name: 'Info' }).click();
     const info = toasts(page).filter({ hasText: 'Arrive 10 minutes' });
-    await expect(info).toHaveAttribute('data-variant', 'info');
+    await expect(info).toHaveAttribute('data-type', 'info');
     await expect(info.locator('[data-slot=toast-icon] svg')).toBeAttached();
 
     await page.getByRole('button', { name: 'Error' }).click();
     const error = toasts(page).filter({ hasText: 'could not be created' });
-    await expect(error).toHaveAttribute('data-variant', 'error');
+    await expect(error).toHaveAttribute('data-type', 'error');
     const color = (target: Locator) =>
       target.evaluate((el) => getComputedStyle(el).color);
     // The error's icon and description in one colour (the Alert's way)…
@@ -160,9 +159,7 @@ test.describe('Toast stack', () => {
     await expect(list).toHaveAttribute('data-expanded', 'false');
   });
 
-  test('the hotkey moves focus to the toasts, and Escape back', async ({
-    page,
-  }) => {
+  test('F6 moves focus to the toasts, and Escape back', async ({ page }) => {
     await page.goto('/demos/toast/toast-usage-demo');
     const button = page.getByRole('button', { name: 'Show Toast' });
     // From the keyboard, so the button has focus to return to (Safari doesn't
@@ -171,16 +168,135 @@ test.describe('Toast stack', () => {
     await page.keyboard.press('Enter');
     await expect(toasts(page)).toHaveCount(1);
     await expect(
-      page.getByRole('region', { name: 'Notifications, Alt+T' }),
+      page.getByRole('region', { name: 'Notifications, F6' }),
     ).toBeAttached();
 
-    await page.keyboard.press('Alt+KeyT');
+    await page.keyboard.press('F6');
     const list = page.locator('[data-slot="toast-list"]');
     await expect(list).toBeFocused();
     await expect(list).toHaveAttribute('data-expanded', 'true');
 
     await page.keyboard.press('Escape');
     await expect(button).toBeFocused();
+  });
+});
+
+test.describe('Toast focus', () => {
+  /** Three toasts, from the keyboard: the focus then on the stack. */
+  const three = async (page: Page) => {
+    await openStill(page, '/demos/toast/stacked-toast-demo');
+    const button = page.getByRole('button', { name: 'Show three toasts' });
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await expect(toasts(page)).toHaveCount(3);
+    await page.keyboard.press('F6');
+    await expect(page.locator('[data-slot="toast-list"]')).toBeFocused();
+    return button;
+  };
+
+  test('Tab reaches each toast, with a ring, named by its text', async ({
+    page,
+  }) => {
+    await three(page);
+    await page.keyboard.press('Tab');
+    const first = toasts(page).first();
+    await expect(first).toBeFocused();
+    await expect(first).toHaveRole('dialog');
+    await expect(first).toHaveAccessibleName(/\S/);
+    await expect(first).toHaveCSS('box-shadow', /3px/);
+  });
+
+  test('Escape on a toast closes it: focus goes to the next, then back', async ({
+    page,
+  }) => {
+    const button = await three(page);
+    await page.keyboard.press('Tab');
+    await expect(toasts(page).first()).toBeFocused();
+    for (const left of [2, 1]) {
+      await page.keyboard.press('Escape');
+      await expect(toasts(page)).toHaveCount(left);
+      await expect(toasts(page).first()).toBeFocused();
+    }
+    await page.keyboard.press('Escape');
+    await expect(toasts(page)).toHaveCount(0);
+    await expect(button).toBeFocused();
+  });
+
+  test('a click on a toast does not hold the stack open', async ({ page }) => {
+    await page.goto('/demos/toast/stacked-toast-demo');
+    await page.getByRole('button', { name: 'Show three toasts' }).click();
+    await expect(toasts(page)).toHaveCount(3);
+    const list = page.locator('[data-slot="toast-list"]');
+    await toasts(page)
+      .last()
+      .click({ position: { x: 5, y: 5 } });
+    await expect(list).toHaveAttribute('data-expanded', 'true');
+    await page.mouse.move(0, 0);
+    await expect(list).toHaveAttribute('data-expanded', 'false');
+  });
+});
+
+test.describe('Toast priority', () => {
+  test('an urgent one is said at once, once; the others wait their turn', async ({
+    page,
+  }) => {
+    await page.goto('/demos/toast/types-toast-demo');
+    await page.getByRole('button', { name: 'Info' }).click();
+    await expect(toasts(page)).toHaveCount(1);
+    await expect(toasts(page)).not.toHaveAttribute('aria-live');
+    await expect(page.getByRole('alert')).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Error' }).click();
+    await expect(page.getByRole('alert')).toHaveText(
+      'The event could not be created.',
+    );
+    // Not a second time by the polite region it is in.
+    const error = toasts(page).filter({ hasText: 'could not be created' });
+    await expect(error).toHaveAttribute('aria-live', 'off');
+    await expect(error).toHaveRole('alertdialog');
+  });
+});
+
+test.describe('Anchored toasts', () => {
+  test('one shows beside its element, out of the stack, said by the region', async ({
+    page,
+  }) => {
+    await openStill(page, '/demos/toast/anchored-toast-demo');
+    const button = page.getByRole('button', { name: 'Copy' });
+    await button.click();
+    const toast = toasts(page);
+    await expect(toast).toHaveText('Copied');
+    await expect(page.locator('[data-slot="toast-list"]')).toHaveCount(0);
+    await expect(
+      page.getByRole('region', { name: 'Notifications, F6' }),
+    ).toContainText('Copied');
+
+    // Centred on it, small; below, as there is no room above.
+    const place = async () => {
+      const [a, b] = [await toast.boundingBox(), await button.boundingBox()];
+      if (!a || !b) return null;
+      return {
+        centred: Math.abs(a.x + a.width / 2 - (b.x + b.width / 2)) < 1.5,
+        small: a.width < 200,
+        side: a.y + a.height <= b.y ? 'above' : 'below',
+      };
+    };
+    await expect
+      .poll(place)
+      .toEqual({ centred: true, small: true, side: 'below' });
+
+    // Again: the same toast, its time started again, not a second one.
+    await button.click();
+    await expect(toast).toHaveCount(1);
+    // Then it goes by itself.
+    await expect(toast).toHaveCount(0, { timeout: 10_000 });
+
+    // With room, above it.
+    await page.addStyleTag({ content: 'body { padding-top: 200px }' });
+    await button.click();
+    await expect
+      .poll(place)
+      .toEqual({ centred: true, small: true, side: 'above' });
   });
 });
 
@@ -192,15 +308,25 @@ test.describe('Toast updates', () => {
     await page.getByRole('button', { name: 'Finish upload' }).click();
     await expect(toasts(page)).toHaveCount(1);
     await expect(toasts(page)).toHaveText(/Upload complete\./);
-    await expect(toasts(page)).toHaveAttribute('data-variant', 'success');
+    await expect(toasts(page)).toHaveAttribute('data-type', 'success');
+  });
+
+  test('added again with its id: the same toast, changed', async ({ page }) => {
+    await page.goto('/demos/toast/id-toast-demo');
+    const button = page.getByRole('button', { name: 'Add to cart' });
+    await button.click();
+    await expect(toasts(page)).toHaveText(/1 item in your cart/);
+    await button.click();
+    await expect(toasts(page)).toHaveText(/2 items in your cart/);
+    await expect(toasts(page)).toHaveCount(1);
   });
 
   test('a promise shows loading, then its result', async ({ page }) => {
     await page.goto('/demos/toast/promise-toast-demo');
     await page.getByRole('button', { name: 'Create Event' }).click();
     await expect(toasts(page)).toHaveText(/Creating event…/);
-    await expect(toasts(page)).toHaveAttribute('data-variant', 'loading');
+    await expect(toasts(page)).toHaveAttribute('data-type', 'loading');
     await expect(toasts(page)).toHaveText(/Event created\./);
-    await expect(toasts(page)).toHaveAttribute('data-variant', 'success');
+    await expect(toasts(page)).toHaveAttribute('data-type', 'success');
   });
 });

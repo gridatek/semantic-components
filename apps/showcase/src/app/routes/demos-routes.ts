@@ -8055,6 +8055,20 @@ export const demosRoutes: Route[] = [
           ),
       },
       {
+        path: 'id-toast-demo',
+        loadComponent: () =>
+          import('../pages/docs/toast/demos/id-toast-demo').then(
+            (m) => m.IdToastDemo,
+          ),
+      },
+      {
+        path: 'anchored-toast-demo',
+        loadComponent: () =>
+          import('../pages/docs/toast/demos/anchored-toast-demo').then(
+            (m) => m.AnchoredToastDemo,
+          ),
+      },
+      {
         path: 'promise-toast-demo',
         loadComponent: () =>
           import('../pages/docs/toast/demos/promise-toast-demo').then(

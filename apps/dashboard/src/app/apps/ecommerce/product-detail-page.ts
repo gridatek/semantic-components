@@ -446,8 +446,8 @@ export class ProductDetailPage {
     const product = this.product();
     if (!product) return;
     this.cart.add(product, this.quantity() ?? 1);
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@ecommerce.productDetail.addedToTheCart:${product.name} added to the cart`,
     });
   }

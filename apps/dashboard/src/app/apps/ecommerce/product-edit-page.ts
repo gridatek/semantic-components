@@ -326,7 +326,7 @@ export class ProductEditPage {
       added: current?.added ?? today(),
       image: this.image() ?? 'images/products/s1.jpg',
     });
-    this.toaster.show({ variant: 'success', title: `${saved.name} saved` });
+    this.toaster.add({ type: 'success', title: `${saved.name} saved` });
     void this.router.navigateByUrl('/apps/ecommerce/list');
   }
 }

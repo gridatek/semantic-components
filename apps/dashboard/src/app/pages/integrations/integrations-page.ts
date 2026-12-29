@@ -270,8 +270,8 @@ export class IntegrationsPage {
         i.id === item.id ? { ...i, connected: !i.connected } : i,
       ),
     );
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: item.connected
         ? `${item.name} disconnected`
         : `${item.name} connected`,

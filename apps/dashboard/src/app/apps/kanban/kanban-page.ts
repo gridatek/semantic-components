@@ -446,8 +446,8 @@ export class KanbanPage {
       ],
     }));
     this.adding.set(false);
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@kanban.taskAdded:Task added`,
     });
   }
@@ -457,6 +457,6 @@ export class KanbanPage {
       ...board,
       [column]: (board[column] ?? []).filter((t) => t.id !== task.id),
     }));
-    this.toaster.show({ title: `${task.title} deleted` });
+    this.toaster.add({ title: `${task.title} deleted` });
   }
 }

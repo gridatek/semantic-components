@@ -208,8 +208,8 @@ export class EditArticle {
       draftOf({ ...model, milestones }, article, status),
       article?.id ?? null,
     );
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: 'Draft submitted',
       description: `“${saved.title}” is ${STATUS_LABEL[status].toLowerCase()}.`,
     });

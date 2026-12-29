@@ -305,6 +305,6 @@ export class InvoiceListPage {
 
   private remove(invoice: Invoice): void {
     this.store.remove(invoice.id);
-    this.toaster.show({ title: `${invoice.id} deleted` });
+    this.toaster.add({ title: `${invoice.id} deleted` });
   }
 }

@@ -122,8 +122,8 @@ export class AnalyticsHeader {
     const name = `audience-report-${this.range()}.csv`;
     const csv = reportCsv(this.rangeLabel(), this.store.read());
     download(this.document, name, new Blob([csv], { type: 'text/csv' }));
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: 'Report exported',
       description: name,
     });

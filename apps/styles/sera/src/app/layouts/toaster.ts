@@ -39,9 +39,9 @@ import {
     SiXIcon,
   ],
   template: `
-    <ng-template scToastTemplate let-toast label="Notifications">
+    <ng-template scToastTemplate let-toast label="Notifications, F6">
       <div scToast>
-        @switch (toast.variant) {
+        @switch (toast.type) {
           @case ('success') {
             <span scToastIcon><svg siCircleCheckIcon></svg></span>
           }

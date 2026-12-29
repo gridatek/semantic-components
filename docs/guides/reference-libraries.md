@@ -703,11 +703,11 @@ Rewritten 2026-11-11: built beside the old one as Native Select Next, switched i
 Restyled 2026-11-11: shadcn's Toast (Base UI's, `toast.tsx` in each style; it replaced Sonner) and its examples.
 
 - **The `toast` style key** (`toast`, `list`): the toast's look, only its corners changing (`rounded-2xl`; mira `rounded-md`; lyra and sera none), and the same corners on the stack's focus ring.
-- **shadcn's look**: the title `font-medium`, the description muted, the variants colour the title, description and icon, the Alert's way — `success`, `warning`, `error`; `info` neutral, its icon enough (the user, 2026-11-11; shadcn's colours only the error icon) — `max-w-sm`, shadcn's stack (12px peek, 12px gap, 10% smaller each). An `info` variant (shadcn's types).
+- **shadcn's look**: the title `font-medium`, the description muted, the types colour the title, description and icon, the Alert's way — `success`, `warning`, `error`; `info` neutral, its icon enough (the user, 2026-11-11; shadcn's colours only the error icon) — `max-w-sm`, shadcn's stack (12px peek, 12px gap, 10% smaller each). An `info` variant (shadcn's types).
 - **The close at the end of the row**, always shown (ghost `icon-sm`, muted, its hit area larger): it was in the corner, shown on hover or focus.
-- **Kept, ours**: `ScToaster`'s API (`show` / `update` / `promise` / `dismiss`, `variant`, `duration`), the template written in the app, six positions, the hotkey, swipe.
+- **Kept, ours**: the template written in the app, six positions, the `hotkey` setting, swipe.
 - **Examples**: shadcn's Demo (the Usage), Types, Promise; ours kept: Position, Duration, Update, Stacked. Basic, Title, Action, Destructive and Variants dropped (the Usage and Types cover them). No RTL example: the toasts follow the page's direction, one stack for the app (a note on the page); tried in the blocks app instead (`/toast`, Arabic).
-- **Left for a rewrite** (docs/todo.md): Base UI's names (`add`, `close`, `type`, `timeout`), `priority`, F6, an update by passing the id again, anchored toasts, focusable toasts.
+- **Base UI's API and behaviour**: `add` (with an `id` that shows, it changes that toast), `close` (all of them without an id), `update`, `promise`, `type`, `timeout`, `priority`; F6, focusable toasts, Escape on one closing it and the focus going to the next or back, focus counted only from the keyboard. **Differs**: an urgent toast is `aria-live="off"` where theirs is `aria-hidden` while its buttons can still be focused (axe rejects it); anchored toasts are `anchor` and `side` on the toast, in the same toaster, where theirs need a provider of their own.
 
 ## Toggle: restyled
 

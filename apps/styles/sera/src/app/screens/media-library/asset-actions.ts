@@ -14,8 +14,8 @@ export class AssetActions {
   /** Saves the file; a sample has none to save. */
   download(asset: Asset): void {
     if (!asset.url) {
-      this.toaster.show({
-        variant: 'info',
+      this.toaster.add({
+        type: 'info',
         title: 'Sample asset',
         description: `${asset.name} has no file: upload your own to download them.`,
       });
@@ -30,7 +30,7 @@ export class AssetActions {
   /** Deletes it, with an Undo. */
   delete(asset: Asset): void {
     const restore = this.store.remove(asset.id);
-    this.toaster.show({
+    this.toaster.add({
       title: 'Asset deleted',
       description: asset.name,
       action: { label: 'Undo', onClick: restore },

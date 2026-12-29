@@ -1,10 +1,10 @@
 import { InjectionToken, type Signal } from '@angular/core';
 import type { ScToastData } from './toast-types';
 
-/** What the parts of a toast act on: the toast (as it is updated), and dismissing it. */
+/** What the parts of a toast act on: the toast (as it is updated), and closing it. */
 export interface ScToastContext {
   readonly toast: Signal<ScToastData>;
-  dismiss(): void;
+  close(): void;
 }
 
 export const SC_TOAST_CONTEXT = new InjectionToken<ScToastContext>(

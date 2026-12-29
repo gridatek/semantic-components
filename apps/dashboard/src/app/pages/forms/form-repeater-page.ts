@@ -239,8 +239,8 @@ export class FormRepeaterPage {
     event.preventDefault();
     void submit(this.inviteForm, async () => {
       const count = this.model().members.length;
-      this.toaster.show({
-        variant: 'success',
+      this.toaster.add({
+        type: 'success',
         title: $localize`:@@forms.formRepeater.invitationsSent:${count} invitations sent`,
       });
       this.model.set({ members: [blank()] });

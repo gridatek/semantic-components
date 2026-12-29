@@ -620,7 +620,7 @@ export class EmailPage {
 
   private archive(id: number): void {
     this.change(id, { folder: 'inbox' });
-    this.toaster.show({
+    this.toaster.add({
       title: $localize`:@@email.movedToTheInbox:Moved to the inbox`,
     });
   }
@@ -628,12 +628,12 @@ export class EmailPage {
   private remove(mail: Mail): void {
     if (mail.folder === 'trash') {
       this.mails.update((mails) => mails.filter((m) => m.id !== mail.id));
-      this.toaster.show({
+      this.toaster.add({
         title: $localize`:@@email.deletedForever:Deleted forever`,
       });
     } else {
       this.change(mail.id, { folder: 'trash' });
-      this.toaster.show({
+      this.toaster.add({
         title: $localize`:@@email.movedToTheTrash:Moved to the trash`,
       });
     }
@@ -676,8 +676,8 @@ export class EmailPage {
       ...mails,
     ]);
     this.composing.set(false);
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@email.messageSent:Message sent`,
     });
   }

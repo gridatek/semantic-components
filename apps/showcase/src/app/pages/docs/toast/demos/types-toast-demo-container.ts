@@ -25,7 +25,7 @@ import {
   ScToaster,
 } from '@semantic-components/ui';
 
-/** A variant for each kind of message: your template gives each its icon. */
+/** A type for each kind of message: your template gives each its icon. An error can't wait: it is said at once. */
 @Component({
   selector: 'app-types-toast-demo',
   imports: [ScButton],
@@ -48,33 +48,34 @@ export class TypesToastDemo {
     { label: 'Default', toast: { description: 'Event has been created.' } },
     {
       label: 'Success',
-      toast: { variant: 'success', description: 'Event has been created.' },
+      toast: { type: 'success', description: 'Event has been created.' },
     },
     {
       label: 'Info',
       toast: {
-        variant: 'info',
+        type: 'info',
         description: 'Arrive 10 minutes before the event.',
       },
     },
     {
       label: 'Warning',
       toast: {
-        variant: 'warning',
+        type: 'warning',
         description: 'The event cannot start before 8:00 AM.',
       },
     },
     {
       label: 'Error',
       toast: {
-        variant: 'error',
+        type: 'error',
+        priority: 'high',
         description: 'The event could not be created.',
       },
     },
   ];
 
   private show(toast: ScToastConfig): void {
-    this.toaster.show(toast);
+    this.toaster.add(toast);
   }
 }`;
 }

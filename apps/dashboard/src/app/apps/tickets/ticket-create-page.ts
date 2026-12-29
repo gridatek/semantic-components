@@ -229,8 +229,9 @@ export class TicketCreatePage {
     event.preventDefault();
     if (this.ticketForm().invalid()) {
       this.ticketForm().markAsTouched();
-      this.toaster.show({
-        variant: 'error',
+      this.toaster.add({
+        type: 'error',
+        priority: 'high',
         title: $localize`:@@tickets.ticketCreate.someFieldsAreMissing:Some fields are missing`,
         description: $localize`:@@tickets.ticketCreate.aTicketNeedsATitle:A ticket needs a title, a description and an agent.`,
       });
@@ -246,8 +247,8 @@ export class TicketCreatePage {
       avatar: agent.avatar,
       date: today(),
     });
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@tickets.ticketCreate.ticketCreated:Ticket ${ticket.id} created`,
     });
     void this.router.navigateByUrl('/apps/tickets');

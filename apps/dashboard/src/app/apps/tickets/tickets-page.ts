@@ -259,8 +259,8 @@ export class TicketsPage {
 
   private remove(id: number): void {
     this.store.remove(id);
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@tickets.ticketDeleted:Ticket ${id} deleted`,
     });
   }

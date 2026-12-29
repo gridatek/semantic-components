@@ -36,9 +36,9 @@ import {
     SiXIcon,
   ],
   template: `
-    <ng-template scToastTemplate let-toast label="Notifications, Alt+T">
+    <ng-template scToastTemplate let-toast label="Notifications, F6">
       <div scToast>
-        @switch (toast.variant) {
+        @switch (toast.type) {
           @case ('success') {
             <span scToastIcon><svg siCircleCheckIcon></svg></span>
           }
@@ -66,10 +66,12 @@ import {
         @if (toast.action) {
           <button scToastAction>{{ toast.action.label }}</button>
         }
-        <button scToastClose>
-          <svg siXIcon></svg>
-          <span class="sr-only">Close</span>
-        </button>
+        @if (!toast.anchor) {
+          <button scToastClose>
+            <svg siXIcon></svg>
+            <span class="sr-only">Close</span>
+          </button>
+        }
       </div>
     </ng-template>
   `,

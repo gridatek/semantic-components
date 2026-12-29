@@ -292,8 +292,8 @@ export class PricingPage {
   }
 
   private choose(plan: string): void {
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@pricing.planChosen:${plan} plan chosen`,
       description: this.yearly()
         ? $localize`:@@pricing.billedYearlyAfterTheTrial:Billed yearly after the trial.`

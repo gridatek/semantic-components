@@ -335,8 +335,8 @@ export class FormLayoutsPage {
 
   private send(event: Event, layout: string): void {
     event.preventDefault();
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@forms.formLayouts.formSent:${layout} form sent`,
     });
   }
