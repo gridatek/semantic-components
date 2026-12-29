@@ -65,7 +65,7 @@ The first match is always highlighted; the pointer highlights what it moves over
 
 ## Built on
 
-Our own engine on the CDK's `ActiveDescendantKeyManager`, not Angular Aria's Combobox: Aria's popup must be an `ng-template` (the old Command's `scCommandListContainer`), it coalesces keys pressed in one frame (three ArrowDowns moved one, checked on 22.2.6), and its listbox doesn't know the items filtering hides. The roles are cmdk's.
+Our own engine on the CDK's `ActiveDescendantKeyManager`, not Angular Aria's Combobox: Aria's popup must be an `ng-template` (the old Command's `scCommandListContainer`), and its listbox doesn't know the items filtering hides. The roles are cmdk's.
 
 ## Left out
 

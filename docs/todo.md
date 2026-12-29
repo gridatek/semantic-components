@@ -27,7 +27,7 @@ Open work found along the way, kept for later — tick an item when it's done. N
 - [ ] **Components size their own icons** (M) — 53 consumer icons still carry a `size-*` the component could give: per component, add `[&_svg:not([class*='size-'])]:size-N` (an explicit size still wins), then remove the matching classes from demos, blocks and READMEs (`node scripts/sync-demo-code.mjs`). Keep the sizes that differ on purpose. Unsized icons are 300×150 until styled, which once made an overlay open upward.
 - [ ] **Drop the Angular workarounds when Angular catches up** (S each):
   - `bindInput` / `setInput` (`utils/bind-input`) write to input signal nodes; replace them with host-directive bindings once [angular/angular#50510](https://github.com/angular/angular/issues/50510) ships. `ScComboboxListTemplate` is a plain template marker for the same reason.
-  - Upstream, in Angular Aria (drafts ready in [maintenance/aria-upstream-issues.md](maintenance/aria-upstream-issues.md)): the combobox relays only the last key per render; the menubar has no Escape for a menu opened from the bar; menus have no Tab handling (`ScMenubar` and `ScMenu` work around both).
+  - Upstream, in Angular Aria (drafts ready in [maintenance/aria-upstream-issues.md](maintenance/aria-upstream-issues.md)): the menubar has no Escape for a menu opened from the bar; menus have no Tab handling (`ScMenubar` and `ScMenu` work around both).
 
 ## Larger items
 
