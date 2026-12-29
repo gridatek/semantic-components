@@ -133,15 +133,10 @@ import { RtlDataTableDemoContainer } from './demos/rtl-data-table-demo-container
           </li>
           <li>The pagination is a navigation landmark: name it.</li>
           <li>
-            A table wider than its box scrolls: make the box a named region that
-            takes focus (<code scTypeset>tabindex="0"</code>,
-            <code scTypeset>role="region"</code>,
-            <code scTypeset>aria-label</code>), so the keyboard scrolls it too —
-            the Pinned Columns example.
-          </li>
-          <li>
-            A change the page doesn&apos;t show — a copied id — said in a live
-            region.
+            A table wider than its box scrolls, and the box is a Tab stop while
+            it does: the arrow keys scroll it. Name it (<code scTypeset
+              >aria-label</code
+            >) and it is a region.
           </li>
         </ul>
       </section>

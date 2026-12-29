@@ -3,12 +3,12 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
-  afterNextRender,
   computed,
   inject,
   input,
 } from '@angular/core';
 import { cn } from 'cn';
+import { ɵonContentResize } from '../../utils/content-resize';
 import { ScScrollAreaState } from './scroll-area-state';
 
 /**
@@ -50,30 +50,7 @@ export class ScScrollAreaViewport {
   constructor() {
     const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     this.area.viewport.set(element);
-    let resize: ResizeObserver | undefined;
-    let mutation: MutationObserver | undefined;
-    afterNextRender(() => {
-      // Its size, and its content's: either changes what overflows.
-      resize = new ResizeObserver(() => this.area.measure());
-      const watch = () => {
-        resize?.disconnect();
-        resize?.observe(element);
-        for (const child of Array.from(element.children))
-          resize?.observe(child);
-      };
-      watch();
-      // Content put in later (an @if, a lazy block) is watched too.
-      mutation = new MutationObserver(() => {
-        watch();
-        this.area.measure();
-      });
-      mutation.observe(element, { childList: true });
-      this.area.measure();
-    });
-    inject(DestroyRef).onDestroy(() => {
-      resize?.disconnect();
-      mutation?.disconnect();
-      this.area.viewport.set(null);
-    });
+    ɵonContentResize(element, () => this.area.measure());
+    inject(DestroyRef).onDestroy(() => this.area.viewport.set(null));
   }
 }

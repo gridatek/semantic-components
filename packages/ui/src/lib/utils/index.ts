@@ -1,6 +1,7 @@
 export * from './accessible-name';
 export * from './active-option';
 export * from './bind-input';
+export * from './content-resize';
 export * from './document-order';
 export * from './easing';
 export * from './focus-on-press';

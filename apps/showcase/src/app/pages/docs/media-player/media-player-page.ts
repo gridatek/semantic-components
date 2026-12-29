@@ -112,12 +112,7 @@ import { RtlMediaPlayerDemoContainer } from './demos/rtl-media-player-demo-conta
       <section class="space-y-4">
         <h2 scTypeset appToc>Keyboard</h2>
         <p>Focused in the player (never page-wide):</p>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Media Player keys"
-        >
+        <div scTableContainer aria-label="Media Player keys">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

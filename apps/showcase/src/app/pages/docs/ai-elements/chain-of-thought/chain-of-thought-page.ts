@@ -77,7 +77,7 @@ import { StepsChainOfThoughtDemoContainer } from './demos/steps-chain-of-thought
           Each step is a line: set its status, and write its title in the
           matching tense.
         </p>
-        <div scTableContainer tabindex="0" role="region" aria-label="Steps">
+        <div scTableContainer aria-label="Steps">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

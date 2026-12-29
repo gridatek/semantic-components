@@ -255,12 +255,7 @@ interface Row {
         <app-parts-table label="Typeset directive" [parts]="parts" />
 
         <h3 scTypeset>Variables</h3>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Typeset variables"
-        >
+        <div scTableContainer aria-label="Typeset variables">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>
@@ -291,12 +286,7 @@ interface Row {
         </div>
 
         <h3 scTypeset>Classes</h3>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Typeset classes"
-        >
+        <div scTableContainer aria-label="Typeset classes">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

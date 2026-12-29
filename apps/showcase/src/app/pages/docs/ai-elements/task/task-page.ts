@@ -74,12 +74,7 @@ import { TaskUsageDemoContainer } from './demos/task-usage-demo-container';
           decides the steps before it starts; a Task when they come from the
           work itself, the next one known only once the last is taken.
         </p>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Task or Plan"
-        >
+        <div scTableContainer aria-label="Task or Plan">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

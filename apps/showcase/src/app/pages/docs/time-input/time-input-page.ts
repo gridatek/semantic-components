@@ -101,12 +101,7 @@ import { TimeInputUsageDemoContainer } from './demos/time-input-usage-demo-conta
 
       <section class="space-y-4">
         <h2 scTypeset appToc>Keyboard</h2>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Time Input keys"
-        >
+        <div scTableContainer aria-label="Time Input keys">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

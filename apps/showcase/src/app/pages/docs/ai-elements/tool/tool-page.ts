@@ -73,7 +73,7 @@ import { ToolUsageDemoContainer } from './demos/tool-usage-demo-container';
           a status and a title.
         </p>
         <app-states-tool-demo-container />
-        <div scTableContainer tabindex="0" role="region" aria-label="States">
+        <div scTableContainer aria-label="States">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

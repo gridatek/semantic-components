@@ -55,12 +55,7 @@ const ITEMS = [
         </div>
       </div>
       <div scCardBody>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Invoice items"
-        >
+        <div scTableContainer aria-label="Invoice items">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

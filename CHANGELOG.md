@@ -4,6 +4,10 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Changed
+
+- Table and Data Table: the container is a Tab stop by itself while its table overflows, and only then: no more `tabindex="0" role="region"` to write. Its `aria-label` makes it a region; without one, the table's caption names it.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added

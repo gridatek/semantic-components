@@ -71,7 +71,7 @@ import { RtlQueueDemoContainer } from './demos/rtl-queue-demo-container';
           latest. Mark the todo in progress as running only while the chat
           streams, so its title stops shimmering when the agent stops.
         </p>
-        <div scTableContainer tabindex="0" role="region" aria-label="Statuses">
+        <div scTableContainer aria-label="Statuses">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

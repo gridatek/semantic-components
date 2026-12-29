@@ -129,7 +129,7 @@ const PAGE_SIZE = 8;
         </div>
       </div>
       <div scCardBody class="px-0 py-0">
-        <div scTableContainer tabindex="0" role="region" aria-label="Assets">
+        <div scTableContainer aria-label="Assets">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

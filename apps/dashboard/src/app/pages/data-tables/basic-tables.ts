@@ -296,7 +296,6 @@ export class DenseTablePage {
         <div
           i18n-aria-label="@@dataTables.basicTables.teamScrollable"
           scDataTableContainer
-          tabindex="0"
           aria-label="Team, scrollable"
           class="[&_thead]:bg-card max-h-[28rem] overflow-y-auto [&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10"
         >

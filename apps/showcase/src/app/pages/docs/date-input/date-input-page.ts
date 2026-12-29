@@ -105,12 +105,7 @@ import { UnavailableDateInputDemoContainer } from './demos/unavailable-date-inpu
 
       <section class="space-y-4">
         <h2 scTypeset appToc>Keyboard</h2>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="Date Input keys"
-        >
+        <div scTableContainer aria-label="Date Input keys">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>

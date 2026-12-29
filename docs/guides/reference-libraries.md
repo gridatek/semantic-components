@@ -198,7 +198,7 @@ The native table elements, styled (`table[scTable]`). A shadcn component; Base U
 
 - **The parts and each style's look** (the table's text size, header cell, cell, caption — the rest is the same in every style); the row's `has-aria-expanded` highlight.
 - **A frame on the container**: `scFrame` (the user, 2026-11-04; first a `bordered` input) — shadcn's Table has none, its examples hard-code `rounded-md border`, which suits no style but vega and mira. The style's `frame`: the style's card radius, ring and shadow.
-- **The container as a part of its own** (`scTableContainer`): a directive on `table` can't wrap it. Named and focusable when it scrolls (axe's `scrollable-region-focusable`).
+- **The container as a part of its own** (`scTableContainer`): a directive on `table` can't wrap it. A Tab stop by itself while it overflows (axe's `scrollable-region-focusable`), a region once named.
 - **Not**: the Actions example (a row's menu) and anything a Data Table does — sorting, selection, pages are on its page (the user, 2026-11-04).
 
 ## Card

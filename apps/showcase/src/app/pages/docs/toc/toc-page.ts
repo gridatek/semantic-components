@@ -146,12 +146,7 @@ interface ApiRow {
           Exported as
           <code scTypeset>scToc</code>.
         </p>
-        <div
-          scTableContainer
-          tabindex="0"
-          role="region"
-          aria-label="ScToc members"
-        >
+        <div scTableContainer aria-label="ScToc members">
           <table scTable>
             <thead scTableHeader>
               <tr scTableRow>
