@@ -60,13 +60,13 @@ A directive applied to `<kbd>` elements to group multiple key indicators togethe
 ### Inside a tooltip
 
 ```html
-<span scTooltipContent>
+<div scTooltip>
   Search
   <kbd scKbd>K</kbd>
-</span>
+</div>
 ```
 
-The component automatically adjusts its colors when rendered inside a `[data-slot=tooltip-content]` container.
+The component automatically adjusts its colors when rendered inside a `scTooltip`.
 
 ## Accessibility
 

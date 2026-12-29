@@ -4,7 +4,7 @@ Status: **decided** (2026-10-16) — option A: a part on a `button` gives it its
 
 ## The rule
 
-A part on a `button` (`scPdfViewerZoomIn`, `scTransferListMoveToTarget`…):
+A part on a `button` (`scPdfViewerZoomIn`, `scStepperNext`…):
 
 1. takes its look from the style's button (`injectStyle().button(…)`, in a field) (a toggle: `injectStyle().toggle(…)`), never from a class list of its own that copies a button;
 2. has `variant` and `size` inputs, with defaults that suit where it sits — the consumer writes nothing to get the right look, and picks another with the same words as `scButton` (`variant="outline" size="icon-sm"`);

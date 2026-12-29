@@ -1,13 +1,13 @@
 # @semantic-components/ui/qr-code
 
-QR code components for the Semantic Components library, generated with `uqr`.
+A QR code for the Semantic Components library, generated with `uqr`.
 
 ## Contents
 
-- **Components**: QR code, download button
+- **`ScQrCode`** (`svg[scQrCode]`): the code, drawn as an SVG
 
 ## Usage
 
 ```ts
-import { ScQrCode, ScQrCodeDownload } from '@semantic-components/ui/qr-code';
+import { ScQrCode } from '@semantic-components/ui/qr-code';
 ```

@@ -31,7 +31,7 @@ Commonly used with `cdkFocusInitial` inside dialogs so the input text is automat
 
 ```html
 <dialog scNativeDialog>
-  <ng-template scNativeDialogContent>
+  <ng-template scNativeDialogPortal>
     <input cdkFocusInitial scSelectOnFocus value="Pedro Duarte" />
   </ng-template>
 </dialog>
