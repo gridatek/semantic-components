@@ -5,8 +5,10 @@ import { Anatomy } from '../../../components/anatomy/anatomy';
 import { PageDescription } from '../../../components/page-description/page-description';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { BasicTreeTableDemoContainer } from './demos/basic-tree-table-demo-container';
+import { CellsTreeTableDemoContainer } from './demos/cells-tree-table-demo-container';
 import { ExpandAllTreeTableDemoContainer } from './demos/expand-all-tree-table-demo-container';
 import { FilterTreeTableDemoContainer } from './demos/filter-tree-table-demo-container';
+import { LoadingTreeTableDemoContainer } from './demos/loading-tree-table-demo-container';
 import { RtlTreeTableDemoContainer } from './demos/rtl-tree-table-demo-container';
 import { SelectionTreeTableDemoContainer } from './demos/selection-tree-table-demo-container';
 import { SortingTreeTableDemoContainer } from './demos/sorting-tree-table-demo-container';
@@ -22,8 +24,10 @@ import { SortingTreeTableDemoContainer } from './demos/sorting-tree-table-demo-c
     ScTypeset,
     TocHeading,
     BasicTreeTableDemoContainer,
+    CellsTreeTableDemoContainer,
     ExpandAllTreeTableDemoContainer,
     FilterTreeTableDemoContainer,
+    LoadingTreeTableDemoContainer,
     RtlTreeTableDemoContainer,
     SelectionTreeTableDemoContainer,
     SortingTreeTableDemoContainer,
@@ -110,6 +114,26 @@ import { SortingTreeTableDemoContainer } from './demos/sorting-tree-table-demo-c
             <kbd scKbd>Space</kbd> selects it, with the selection feature.
           </li>
         </ul>
+        <p>
+          With <code scTypeset>cellNavigation</code>, a row&apos;s cells too:
+        </p>
+        <ul class="list-disc space-y-2 ps-6">
+          <li>
+            <kbd scKbd>→</kbd> on an open row, or on one without children, goes
+            to its first cell, then along the row; <kbd scKbd>←</kbd> comes
+            back, then out to the row.
+          </li>
+          <li>
+            <kbd scKbd>↓</kbd> and <kbd scKbd>↑</kbd> keep the column;
+            <kbd scKbd>Home</kbd> and <kbd scKbd>End</kbd> go to the row&apos;s
+            ends.
+          </li>
+          <li>
+            <kbd scKbd>Enter</kbd> goes to the cell&apos;s button or link,
+            <kbd scKbd>Escape</kbd> comes back. On a cell without one,
+            <kbd scKbd>Enter</kbd> opens or closes the row.
+          </li>
+        </ul>
       </section>
 
       <section class="space-y-4">
@@ -138,6 +162,22 @@ import { SortingTreeTableDemoContainer } from './demos/sorting-tree-table-demo-c
         <app-selection-tree-table-demo-container />
         <app-sorting-tree-table-demo-container />
         <app-filter-tree-table-demo-container />
+        <div class="space-y-3">
+          <p>
+            A large tree, or one on a server: a folder&apos;s files are asked
+            for the first time it opens (<code scTypeset>onExpandedChange</code
+            >). Until then, <code scTypeset>getRowCanExpand</code> says that it
+            opens.
+          </p>
+          <app-loading-tree-table-demo-container />
+        </div>
+        <div class="space-y-3">
+          <p>
+            <code scTypeset>cellNavigation</code>, for rows with something to do
+            in their cells: the arrows go into a row, from cell to cell.
+          </p>
+          <app-cells-tree-table-demo-container />
+        </div>
         <app-rtl-tree-table-demo-container />
       </section>
     </div>

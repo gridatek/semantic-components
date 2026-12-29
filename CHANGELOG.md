@@ -4,6 +4,14 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Added
+
+- `cellNavigation` on the Data Table's tree grid: the arrows also move from cell to cell inside a row; Enter goes to a cell's button, Escape comes back.
+
+### Fixed
+
+- In a tree table, the arrows, Home and End in a cell's text field move its caret, not the row.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added

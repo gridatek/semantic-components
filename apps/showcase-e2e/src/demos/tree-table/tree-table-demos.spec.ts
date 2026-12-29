@@ -156,3 +156,163 @@ test('Sorting: each folder sorted among itself, the tree kept', async ({
   await expect(rows(page).nth(4)).toContainText('styles.css');
   await expect(rows(page).nth(11)).toContainText('package.json');
 });
+
+test("a cell's text field keeps its keys: they move its caret, not the row", async ({
+  page,
+}) => {
+  await page.goto(demo('basic'));
+  await expect(rows(page)).toHaveCount(4);
+  // A field of the app's, in a cell.
+  await row(page, 'public')
+    .locator('td')
+    .nth(1)
+    .evaluate((cell) => {
+      const field = document.createElement('input');
+      field.value = 'abc';
+      cell.append(field);
+    });
+  const field = page.locator('tbody input');
+  await field.focus();
+  await press(page, 'End');
+  await press(page, 'ArrowLeft');
+  await expect(field).toBeFocused();
+  await expect
+    .poll(() => field.evaluate((input: HTMLInputElement) => input.selectionEnd))
+    .toBe(2);
+});
+
+test('Loaded as a row opens: busy, then its files; asked for once', async ({
+  page,
+}) => {
+  await page.goto(demo('loading'));
+  const src = row(page, 'src');
+  await expect(rows(page)).toHaveCount(3);
+  // A folder says it opens before its files are known.
+  await expect(src).toHaveAttribute('aria-expanded', 'false');
+  // What the row and the status say on the way, seen as it happens: a slow
+  // browser would look too late.
+  await src.evaluate((element) => {
+    const said: string[] = [];
+    (window as unknown as { said: string[] }).said = said;
+    const status = document.querySelector('[role="status"]');
+    new MutationObserver(() =>
+      said.push(`${element.ariaBusy} ${status?.textContent?.trim()}`),
+    ).observe(document.body, {
+      attributes: true,
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
+  });
+  await src.focus();
+  await press(page, 'ArrowRight');
+  await expect(src).toHaveAttribute('aria-expanded', 'true');
+  await expect(rows(page)).toHaveCount(5);
+  expect(
+    await page.evaluate(() => (window as unknown as { said: string[] }).said),
+  ).toContain('true Loading src');
+  await expect(src).not.toHaveAttribute('aria-busy');
+  await expect(page.getByRole('status')).toHaveText('src: 2 loaded');
+  // The focus stayed on it, and it is still open: into it.
+  await expect(src).toBeFocused();
+  await press(page, 'ArrowRight');
+  await expect(row(page, 'app')).toBeFocused();
+  await press(page, 'ArrowRight');
+  await expect(row(page, 'app.ts')).toHaveAttribute('aria-level', '3');
+  // Closed and opened again: what is there already, at once.
+  await press(page, 'ArrowLeft');
+  await expect(row(page, 'app.ts')).toHaveCount(0);
+  await press(page, 'ArrowRight');
+  await expect(row(page, 'app.ts')).toBeVisible();
+  await expect(row(page, 'app')).not.toHaveAttribute('aria-busy');
+});
+
+test.describe('Cell by cell', () => {
+  const cell = (page: Page, name: string, index: number) =>
+    row(page, name).locator('td').nth(index);
+
+  test('→ goes into a row, along it; ← back, out to the row, then up', async ({
+    page,
+  }) => {
+    await page.goto(demo('cells'));
+    const src = row(page, 'src');
+    await src.focus();
+    await press(page, 'ArrowRight');
+    await expect(src).toHaveAttribute('aria-expanded', 'true');
+    await expect(src).toBeFocused();
+    await press(page, 'ArrowRight');
+    await expect(cell(page, 'src', 0)).toBeFocused();
+    await press(page, 'ArrowRight');
+    await expect(cell(page, 'src', 1)).toBeFocused();
+    // The same column, a row down and up.
+    await press(page, 'ArrowDown');
+    await expect(cell(page, 'app', 1)).toBeFocused();
+    await press(page, 'ArrowUp');
+    await expect(cell(page, 'src', 1)).toBeFocused();
+    // The row's ends; the last one is the end.
+    await press(page, 'End');
+    await expect(cell(page, 'src', 3)).toBeFocused();
+    await press(page, 'ArrowRight');
+    await expect(cell(page, 'src', 3)).toBeFocused();
+    await press(page, 'Home');
+    await expect(cell(page, 'src', 0)).toBeFocused();
+    await press(page, 'ArrowLeft');
+    await expect(src).toBeFocused();
+    await press(page, 'ArrowLeft');
+    await expect(src).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('one tab stop: the cell in focus, or its row', async ({ page }) => {
+    await page.goto(demo('cells'));
+    const stops = page.locator('tbody [tabindex="0"]');
+    await expect(stops).toHaveCount(1);
+    await row(page, 'public').focus();
+    await press(page, 'ArrowRight');
+    await press(page, 'ArrowRight');
+    await expect(cell(page, 'public', 0)).toBeFocused();
+    await expect(stops).toHaveCount(1);
+    await expect(cell(page, 'public', 0)).toHaveAttribute('tabindex', '0');
+    // Closed from the pointer, a row above: the stop is still there.
+    await row(page, 'src').click();
+    await expect(stops).toHaveCount(1);
+  });
+
+  test('Enter on a cell goes to its button, Escape back; without one, it opens the row', async ({
+    page,
+  }) => {
+    await page.goto(demo('cells'));
+    const src = row(page, 'src');
+    await src.focus();
+    await press(page, 'ArrowRight');
+    await press(page, 'ArrowRight');
+    await press(page, 'Enter');
+    await expect(src).toHaveAttribute('aria-expanded', 'false');
+    await press(page, 'End');
+    await press(page, 'Enter');
+    const download = page.getByRole('button', { name: 'Download src' });
+    await expect(download).toBeFocused();
+    await press(page, 'Enter');
+    await expect(page.getByRole('status')).toHaveText('Downloaded src');
+    await press(page, 'Escape');
+    await expect(cell(page, 'src', 3)).toBeFocused();
+    // From a button too, the arrows move between cells.
+    await press(page, 'Enter');
+    await press(page, 'ArrowDown');
+    await expect(cell(page, 'public', 3)).toBeFocused();
+  });
+
+  test('a row focused in a cell and gone: the tab stop goes back to a row', async ({
+    page,
+  }) => {
+    await page.goto(demo('cells'));
+    const src = row(page, 'src');
+    await src.focus();
+    await press(page, 'ArrowRight');
+    await press(page, 'ArrowRight');
+    await press(page, 'ArrowDown');
+    await expect(cell(page, 'app', 0)).toBeFocused();
+    await src.locator('[scDataTableExpand]').click();
+    await expect(rows(page)).toHaveCount(4);
+    await expect(page.locator('tbody [tabindex="0"]')).toHaveCount(1);
+  });
+});

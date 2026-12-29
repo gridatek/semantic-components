@@ -277,7 +277,7 @@ export default class DataTablePage {
       name: 'ScDataTableTreeGrid',
       selector: 'table[scDataTableTreeGrid]',
       description:
-        "A tree table (WAI-ARIA treegrid), in the Table's look; its table from scDataTableProvider. One tab stop: ↑ ↓ between rows, → / ← open, close or move in and out (mirrored right to left), Home and End, Enter opens, Space selects (exportAs scDataTableTreeGrid).",
+        "A tree table (WAI-ARIA treegrid), in the Table's look; its table from scDataTableProvider. One tab stop: ↑ ↓ between rows, → / ← open, close or move in and out (mirrored right to left), Home and End, Enter opens, Space selects. cellNavigation: the arrows go from cell to cell too (exportAs scDataTableTreeGrid).",
     },
     {
       name: 'ScDataTableTreeCell',
