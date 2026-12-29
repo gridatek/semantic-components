@@ -29,6 +29,10 @@ import {
 import { ScCalendarDay } from './calendar-day';
 import { ScCalendarMonth } from './calendar-month';
 import { ScCalendarMonths } from './calendar-months';
+import {
+  type ScCalendarSystem,
+  ɵresolveCalendarSystem,
+} from './calendar-system';
 import { ScCalendarYears } from './calendar-years';
 
 export type ScCalendarMode = 'single' | 'multiple' | 'range';
@@ -129,6 +133,11 @@ export class ScCalendar implements FormValueControl<ScCalendarValue> {
    * (`injectFirstDayOfWeek()`); left out, the locale's.
    */
   readonly firstDayOfWeek = input<ScFirstDayOfWeek | undefined>(undefined);
+  /**
+   * The calendar its months and years are of: `'islamic-umalqura'` (Hijri),
+   * `'persian'`… Left out, the locale's. The value stays an ISO date.
+   */
+  readonly calendarSystem = input<ScCalendarSystem | undefined>(undefined);
   readonly numberOfMonths = input(1);
   readonly showOutsideDays = input(true, { transform: booleanAttribute });
   /** Always six weeks: the height holds still from month to month. */
@@ -149,6 +158,10 @@ export class ScCalendar implements FormValueControl<ScCalendarValue> {
   readonly touched = input(false, { transform: booleanAttribute });
   /** Focus left it (Signal Forms marks it touched). */
   readonly touch = output<void>();
+
+  private readonly system = computed(() =>
+    ɵresolveCalendarSystem(this.locale, this.calendarSystem()),
+  );
 
   /** Your content for a day (`ng-template scCalendarDay`). */
   readonly dayTemplate = contentChild(ScCalendarDay);
@@ -178,7 +191,7 @@ export class ScCalendar implements FormValueControl<ScCalendarValue> {
         : Array.isArray(value)
           ? (value as readonly Temporal.PlainDate[])[0]
           : (value as ScCalendarRange | null)?.from;
-    return this.clamp(first ?? Temporal.Now.plainDateISO());
+    return this.clamp(iso(first ?? Temporal.Now.plainDateISO()));
   });
   /** The focused day — the Tab stop. */
   readonly focused = linkedSignal<Temporal.PlainDate>(() => this.initial());
@@ -186,7 +199,10 @@ export class ScCalendar implements FormValueControl<ScCalendarValue> {
   readonly first = linkedSignal<Temporal.PlainDate, Temporal.PlainYearMonth>({
     source: () => this.initial(),
     computation: (initial, previous) => {
-      const month = initial.toPlainYearMonth();
+      const month = this.ɵmonthOf(initial);
+      // Another calendar's months: the one of the day in focus.
+      if (previous && previous.value.calendarId !== month.calendarId)
+        return this.ɵmonthOf(untracked(() => this.focused()));
       if (!previous) return month;
       const last = previous.value.add({ months: this.numberOfMonths() - 1 });
       const shown =
@@ -235,25 +251,18 @@ export class ScCalendar implements FormValueControl<ScCalendarValue> {
     if (view === 'month') return year(first.year);
     const months = this.months();
     const last = months[months.length - 1];
-    const label = (month: Temporal.PlainYearMonth) =>
-      month.toPlainDate({ day: 1 }).toLocaleString(locale, {
-        month: 'long',
-        year: 'numeric',
-      });
-    if (months.length === 1) return label(first);
+    if (months.length === 1) return this.monthHeading(first);
     // "October – November 2026"; across a year, both years.
     const firstLabel =
       first.year === last.year
-        ? first
-            .toPlainDate({ day: 1 })
-            .toLocaleString(locale, { month: 'long' })
-        : label(first);
-    return `${firstLabel} – ${label(last)}`;
+        ? this.ɵformat(first.toPlainDate({ day: 1 }), { month: 'long' })
+        : this.monthHeading(first);
+    return `${firstLabel} – ${this.monthHeading(last)}`;
   });
 
   /** The year view's first year: twelve at a time. */
   readonly decadeStart = linkedSignal(
-    () => Math.floor(this.focused().year / 12) * 12,
+    () => Math.floor(this.ɵinSystem(this.focused()).year / 12) * 12,
   );
 
   private readonly class = computed(() =>
@@ -269,9 +278,31 @@ export class ScCalendar implements FormValueControl<ScCalendarValue> {
   );
 
   monthHeading(month: Temporal.PlainYearMonth): string {
-    return month.toPlainDate({ day: 1 }).toLocaleString(this.displayLocale(), {
+    return this.ɵformat(month.toPlainDate({ day: 1 }), {
       month: 'long',
       year: 'numeric',
+    });
+  }
+
+  /** A day in the calendar shown: its year, month and day there. */
+  ɵinSystem(date: Temporal.PlainDate): Temporal.PlainDate {
+    const system = this.system();
+    return date.withCalendar(system === 'gregory' ? 'iso8601' : system);
+  }
+
+  /** The month a day is in, in the calendar shown. */
+  ɵmonthOf(date: Temporal.PlainDate): Temporal.PlainYearMonth {
+    return this.ɵinSystem(date).toPlainYearMonth();
+  }
+
+  /** A day in words, those of the calendar shown. */
+  ɵformat(
+    date: Temporal.PlainDate,
+    options: Intl.DateTimeFormatOptions,
+  ): string {
+    return date.toLocaleString(this.displayLocale(), {
+      ...options,
+      calendar: this.system(),
     });
   }
 
@@ -293,15 +324,15 @@ export class ScCalendar implements FormValueControl<ScCalendarValue> {
   isSelected(date: Temporal.PlainDate): boolean {
     const value = this.value();
     if (!value) return false;
-    if (value instanceof Temporal.PlainDate) return value.equals(date);
+    if (value instanceof Temporal.PlainDate) return same(value, date);
     if (Array.isArray(value)) {
       return (value as readonly Temporal.PlainDate[]).some((d) =>
-        d.equals(date),
+        same(d, date),
       );
     }
     const { from, to } = value as ScCalendarRange;
     if (!from) return false;
-    if (!to) return from.equals(date);
+    if (!to) return same(from, date);
     return between(date, from, to, true);
   }
 
@@ -313,12 +344,12 @@ export class ScCalendar implements FormValueControl<ScCalendarValue> {
     const range = this.value() as ScCalendarRange | null;
     if (!range?.from) return null;
     if (range.to) {
-      if (date.equals(range.from)) return 'start';
-      if (date.equals(range.to)) return 'end';
+      if (same(date, range.from)) return 'start';
+      if (same(date, range.to)) return 'end';
       return between(date, range.from, range.to, false) ? 'middle' : null;
     }
     const hovered = this.hovered();
-    if (date.equals(range.from)) return 'start';
+    if (same(date, range.from)) return 'start';
     if (!hovered) return null;
     const [a, b] =
       Temporal.PlainDate.compare(hovered, range.from) < 0
@@ -345,8 +376,8 @@ export class ScCalendar implements FormValueControl<ScCalendarValue> {
     } else if (mode === 'multiple') {
       const days = (this.value() as readonly Temporal.PlainDate[]) ?? [];
       this.value.set(
-        days.some((d) => d.equals(date))
-          ? days.filter((d) => !d.equals(date))
+        days.some((d) => same(d, date))
+          ? days.filter((d) => !same(d, date))
           : [...days, date],
       );
     } else {
@@ -395,18 +426,19 @@ export class ScCalendar implements FormValueControl<ScCalendarValue> {
     }
     const step = view === 'month' ? { years: by } : { months: by };
     this.first.update((first) => first.add(step));
-    this.focused.update((date) => this.clamp(date.add(step)));
+    this.focused.update((date) => this.clamp(this.ɵadd(date, step)));
   }
 
   /** A month picked in the month view: its days. */
   pickMonth(month: Temporal.PlainYearMonth): void {
-    this.moveTo(this.focused().with({ year: month.year, month: month.month }));
+    const day = this.ɵinSystem(this.focused());
+    this.moveTo(iso(day.with({ year: month.year, month: month.month })));
     this.view.set('day');
   }
 
   /** A year picked in the year view: its months. */
   pickYear(year: number): void {
-    this.moveTo(this.focused().with({ year }));
+    this.moveTo(iso(this.ɵinSystem(this.focused()).with({ year })));
     this.view.set('month');
   }
 
@@ -417,7 +449,7 @@ export class ScCalendar implements FormValueControl<ScCalendarValue> {
   moveTo(date: Temporal.PlainDate, focus = false): void {
     const target = this.clamp(date);
     this.focused.set(target);
-    const month = target.toPlainYearMonth();
+    const month = this.ɵmonthOf(target);
     const months = this.months();
     const first = months[0];
     const last = months[months.length - 1];
@@ -456,8 +488,8 @@ export class ScCalendar implements FormValueControl<ScCalendarValue> {
       ArrowDown: () => date.add({ days: 7 }),
       Home: () => date.subtract({ days: intoWeek }),
       End: () => date.add({ days: 6 - intoWeek }),
-      PageUp: () => date.subtract(page),
-      PageDown: () => date.add(page),
+      PageUp: () => this.ɵadd(date, page, -1),
+      PageDown: () => this.ɵadd(date, page),
     };
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
@@ -478,15 +510,32 @@ export class ScCalendar implements FormValueControl<ScCalendarValue> {
     }
   }
 
+  /** Months and years further (`-1`: back), of the calendar shown. */
+  ɵadd(
+    date: Temporal.PlainDate,
+    step: Temporal.DurationLike,
+    way: 1 | -1 = 1,
+  ): Temporal.PlainDate {
+    const from = this.ɵinSystem(date);
+    return iso(way === 1 ? from.add(step) : from.subtract(step));
+  }
+
   /** Within min and max. */
   private clamp(date: Temporal.PlainDate): Temporal.PlainDate {
     const min = this.minDate();
     const max = this.maxDate();
-    if (min && Temporal.PlainDate.compare(date, min) < 0) return min;
-    if (max && Temporal.PlainDate.compare(date, max) > 0) return max;
+    if (min && Temporal.PlainDate.compare(date, min) < 0) return iso(min);
+    if (max && Temporal.PlainDate.compare(date, max) > 0) return iso(max);
     return date;
   }
 }
+
+/** The day as the app has it: an ISO date, whatever calendar is shown. */
+const iso = (date: Temporal.PlainDate) => date.withCalendar('iso8601');
+
+/** The same day, in any calendar. */
+const same = (a: Temporal.PlainDate, b: Temporal.PlainDate) =>
+  Temporal.PlainDate.compare(a, b) === 0;
 
 /** `date` between `a` and `b` (ends counted, or not). */
 function between(

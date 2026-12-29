@@ -6,7 +6,7 @@ Days, months and years in the app's language — every word from `Intl`, the wee
 
 ```
 div[scCalendar] (mode, [(value)] / [formField], minDate, maxDate, unavailable,
-│                    firstDayOfWeek, numberOfMonths, showOutsideDays, fixedWeeks,
+│                    firstDayOfWeek, calendarSystem, numberOfMonths, showOutsideDays, fixedWeeks,
 │                    showWeekNumbers, weekdayFormat, startView, disabled)
 │  heading() · view() · focused() · previous() · next() · zoomOut() · goToToday() · clear()
 ├── div[scCalendarHeader]
@@ -66,6 +66,9 @@ Empty, it is `null` (Signal Forms' empty: `required` works). A `[formField]`: `d
 - The locale is `LOCALE_ID` (the app's, or one provided for a section): the day and month names, the heading, each day's full date — all from `Intl`.
 - `firstDayOfWeek` (`'mon'` … `'sun'`, `ScFirstDayOfWeek`: Unicode's names, as `Intl.Locale` takes them). The week's first day, in order: the user's choice first (`injectFirstDayOfWeek()`: always a day — theirs, kept as the cookie `sc-first-day-of-week` once they pick — the user's other tabs follow at once — else the locale's), then the part's `firstDayOfWeek`, then the locale's (`Intl`, with the app's own set on its i18n locale), then Sunday (`en-US`, where the browser has none — Firefox). The pickers' calendars alike.
 
+- `calendarSystem` — whose months and years it shows: the locale's own when left out (`Intl`: Persian in `fa`, Buddhist in `th`, the Gregorian in most), or the one you name: `gregory`, `buddhist`, `coptic`, `ethiopic`, `hebrew`, `indian`, `islamic-civil`, `islamic-tbla`, `islamic-umalqura` (Hijri, Saudi Arabia's), `persian`, `roc` (`ScCalendarSystem`). Its months have their own lengths, a year twelve or thirteen of them, and the keys count in them. The value, `minDate`, `maxDate`, `unavailable` and a day's template stay ISO dates; week numbers are ISO's. The Chinese and Japanese calendars aren't there: `Intl` writes their years as names, not numbers.
+- Write the picked day in the same calendar: `formatDate(date(), { calendar: 'islamic-umalqura', dateStyle: 'medium' })` (`injectFormatDate()`).
+
 ## Keyboard
 
 One Tab stop: the focused day.
@@ -90,4 +93,4 @@ Focus crosses months by itself: the shown months follow it.
 
 ## Not here
 
-Non-Gregorian calendars, picking a time, range length limits, sliding between months.
+Picking a time, range length limits, sliding between months.

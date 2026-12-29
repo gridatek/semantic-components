@@ -36,9 +36,7 @@ import { ScCalendar } from './calendar';
                 [attr.tabindex]="tabIndex(year)"
                 [attr.aria-selected]="year === focusedYear()"
                 [attr.aria-disabled]="isOut(year) || null"
-                [attr.aria-current]="
-                  year === calendar.today().year ? 'date' : null
-                "
+                [attr.aria-current]="year === currentYear() ? 'date' : null"
                 [class]="cellClass(year)"
                 (click)="pick(year)"
               >
@@ -59,7 +57,13 @@ export class ScCalendarYears {
 
   private readonly calendar = inject(forwardRef(() => ScCalendar));
 
-  private readonly focusedYear = computed(() => this.calendar.focused().year);
+  /** The years of the calendar shown: the focused day's, today's. */
+  private readonly focusedYear = computed(() =>
+    this.yearOf(this.calendar.focused()),
+  );
+  private readonly currentYear = computed(() =>
+    this.yearOf(this.calendar.today()),
+  );
 
   private readonly rows = computed(() => {
     const start = this.calendar.decadeStart();
@@ -79,7 +83,13 @@ export class ScCalendarYears {
   private isOut(year: number): boolean {
     const min = this.calendar.minDate();
     const max = this.calendar.maxDate();
-    return (!!min && year < min.year) || (!!max && year > max.year);
+    return (
+      (!!min && year < this.yearOf(min)) || (!!max && year > this.yearOf(max))
+    );
+  }
+
+  private yearOf(date: Temporal.PlainDate): number {
+    return this.calendar.ɵinSystem(date).year;
   }
 
   private pick(year: number): void {
@@ -102,13 +112,13 @@ export class ScCalendarYears {
     const focused = this.calendar.focused();
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      this.pick(focused.year);
+      this.pick(this.focusedYear());
       return;
     }
     const step = by[event.key];
     if (step === undefined) return;
     event.preventDefault();
-    this.calendar.moveTo(focused.add({ years: step }), true);
+    this.calendar.moveTo(this.calendar.ɵadd(focused, { years: step }), true);
   }
 
   private cellClass(year: number): string {
@@ -117,9 +127,7 @@ export class ScCalendarYears {
       'flex h-[calc(var(--cell-size)*1.5)] min-w-0 flex-1 cursor-pointer items-center justify-center rounded-(--cell-radius) text-sm outline-none select-none',
       'hover:bg-muted hover:text-foreground',
       'focus-visible:ring-ring/50 focus-visible:ring-3',
-      year === this.calendar.today().year &&
-        !picked &&
-        'bg-muted text-foreground',
+      year === this.currentYear() && !picked && 'bg-muted text-foreground',
       picked &&
         'bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground',
       this.isOut(year) &&

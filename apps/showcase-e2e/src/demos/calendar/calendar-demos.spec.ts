@@ -493,3 +493,107 @@ test("The user's numbering system: the months view's year and the years view's s
   });
   expect(from).toBeLessThan(to);
 });
+
+test.describe('Other calendars', () => {
+  const days = (page: Page) =>
+    page.locator('[data-slot="calendar-cell"]:not([data-outside])');
+  const choose = (page: Page, name: string) =>
+    page.getByLabel('Calendar', { exact: true }).selectOption({ label: name });
+
+  test('Hijri: its months, its days, its keys; the value an ISO date', async ({
+    page,
+  }) => {
+    await page.goto(demo('systems'));
+    await expect(heading(page)).toContainText('Rajab 1448');
+    // Rajab 1448: 30 days from December 10, 2026.
+    await expect(days(page)).toHaveCount(30);
+    await expect(days(page).first()).toHaveAttribute('data-date', '2026-12-10');
+    await expect(days(page).first().locator('[aria-hidden]')).toHaveText('1');
+    const date = day(page, '2026-12-30');
+    await expect(date).toHaveAttribute('aria-selected', 'true');
+    await expect(date).toContainText('21');
+    await expect(date).toContainText('Rajab 21, 1448');
+    // Its keys count in its months: the 22nd, then the 22nd of the next one.
+    await date.focus();
+    await press(page, 'ArrowRight');
+    expect(await focusedDate(page)).toBe('2026-12-31');
+    await press(page, 'PageDown');
+    expect(await focusedDate(page)).toBe('2027-01-30');
+    await expect(days(page).first()).toHaveAttribute('data-date', '2027-01-09');
+    await press(page, 'Enter');
+    await expect(picked(page)).toHaveText('2027-01-30');
+  });
+
+  test('Hijri: its years, twelve at a time, and the months of one', async ({
+    page,
+  }) => {
+    await page.goto(demo('systems'));
+    const zoom = page.locator('button[scCalendarHeading]');
+    await zoom.click();
+    await expect(heading(page)).toHaveText('1448');
+    const months = page.locator('[data-slot="calendar-cell-month"]');
+    await expect(months).toHaveCount(12);
+    await expect(months.first()).toContainText('Muharram 1448');
+    await zoom.click();
+    const years = page.locator('[data-slot="calendar-cell-year"]');
+    await expect(years.first()).toHaveText('1440');
+    await expect(years.last()).toHaveText('1451');
+    await years.filter({ hasText: '1447' }).click();
+    await expect(heading(page)).toHaveText('1447');
+    // Ramadan 1447: from February 18, 2026.
+    await months.nth(8).click();
+    await expect(heading(page)).toContainText('Ramadan 1447');
+    await expect(days(page).first()).toHaveAttribute('data-date', '2026-02-18');
+  });
+
+  test('changed while shown: the day picked stays in sight', async ({
+    page,
+  }) => {
+    await page.goto(demo('systems'));
+    for (const [name, title, number] of [
+      ['Persian', 'Dey 1405', '9'],
+      ['Hebrew', 'Tevet 5787', '20'],
+      ['Buddhist', 'December 2569', '30'],
+      ['Gregorian', 'December 2026', '30'],
+    ]) {
+      await choose(page, name);
+      await expect(heading(page)).toContainText(title);
+      await expect(day(page, '2026-12-30').locator('[aria-hidden]')).toHaveText(
+        number,
+      );
+      await expect(day(page, '2026-12-30')).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+    }
+    await expect(picked(page)).toHaveText('2026-12-30');
+  });
+
+  test('Hebrew: a leap year has thirteen months', async ({ page }) => {
+    await page.goto(demo('systems'));
+    await choose(page, 'Hebrew');
+    await expect(heading(page)).toContainText('Tevet 5787');
+    await page.locator('button[scCalendarHeading]').click();
+    const months = page.locator('[data-slot="calendar-cell-month"]');
+    await expect(months).toHaveCount(13);
+    // The last, alone in its row, as wide as the others.
+    const widths = await months.evaluateAll((cells) =>
+      cells.map((cell) => (cell as HTMLElement).offsetWidth),
+    );
+    expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1);
+  });
+
+  test('Persian: a locale has its own calendar, unless told', async ({
+    page,
+  }) => {
+    await page.goto(demo('persian'));
+    await expect(heading(page)).toContainText('دی');
+    await expect(heading(page)).toContainText('۱۴۰۵');
+    await expect(days(page)).toHaveCount(30);
+    await expect(days(page).first()).toHaveAttribute('data-date', '2026-12-22');
+    await expect(days(page).first().locator('[aria-hidden]')).toHaveText('۱');
+    await expect(day(page, '2026-12-30').locator('[aria-hidden]')).toHaveText(
+      '۹',
+    );
+  });
+});

@@ -800,7 +800,7 @@ Restyled 2026-11-06 (the parts stay): shadcn's Calendar (react-day-picker) in ea
 
 - **The `calendar` preset key**: the root — padding, `--cell-size` (6 to 8 spacing units) and `--cell-radius` (`radius-md`, `4xl` in maia and luma, `2xl` rhea, 0 sera, none in lyra) — from each style's `calendar.tsx`; the cells, the weekdays, the month and year views (as wide as a week) and the arrows (ghost, a cell square) take them. Today, hover and the range's middle in `muted`, as shadcn's.
 - **No background in a card's content or a popover**: `data-slot="card-body"` and `data-slot="popover"` added for it (docs/principles/data-slot-pattern.md).
-- **shadcn's examples added**: Demo (the Usage), Basic, Booked dates (`unavailable`), Custom days (a price, bigger cells), Presets and Time (composed in a Card), Week numbers, RTL. Its Caption (month and year dropdowns) is our heading's zoom instead — "Months and years", `startView="month"` (the user, 2026-11-06: dropdowns are hard to use). Its Hijri example is left for later (other calendar systems: docs/todo.md).
+- **shadcn's examples added**: Demo (the Usage), Basic, Booked dates (`unavailable`), Custom days (a price, bigger cells), Presets and Time (composed in a Card), Week numbers, RTL. Its Caption (month and year dropdowns) is our heading's zoom instead — "Months and years", `startView="month"` (the user, 2026-11-06: dropdowns are hard to use). Its Hijri example (react-day-picker's `/persian` build, a component of its own there) is an input here, `calendarSystem`, the locale's calendar by default (2026-12-30).
 
 ## Progress: restyled
 
