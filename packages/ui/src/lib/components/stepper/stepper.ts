@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
+import { ɵinDocumentOrder } from '../../utils';
 import type { ScStepperItem } from './stepper-item';
 import type { ScStepperOrientation } from './stepper-types';
 
@@ -48,10 +49,7 @@ export class ScStepper {
   private readonly items = signal<readonly ScStepperItem[]>([]);
   /** The steps, in page order (they register themselves). */
   readonly steps = computed(() =>
-    [...this.items()].sort((a, b) =>
-      // 4: b follows a (Node.DOCUMENT_POSITION_FOLLOWING, no Node global on the server).
-      a.element.compareDocumentPosition(b.element) & 4 ? -1 : 1,
-    ),
+    [...this.items()].sort((a, b) => ɵinDocumentOrder(a.element, b.element)),
   );
   readonly stepCount = computed(() => this.steps().length);
   readonly isFirstStep = computed(() => this.selectedIndex() === 0);

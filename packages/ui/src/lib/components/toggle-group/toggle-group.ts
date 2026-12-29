@@ -4,7 +4,6 @@ import {
   Directive,
   ElementRef,
   Injector,
-  afterNextRender,
   booleanAttribute,
   computed,
   inject,
@@ -16,7 +15,7 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
-import { ɵinDocumentOrder } from '../../utils';
+import { ɵinDocumentOrder, ɵsortOnceRendered } from '../../utils';
 import type { ScToggleVariants } from '../toggle/toggle';
 
 /** What the group needs from its items: to focus one, and know its value. */
@@ -78,10 +77,9 @@ export class ScToggleGroup<T = unknown> implements FormValueControl<T[]> {
   readonly touch = output<void>();
 
   private readonly items = signal<readonly ScToggleGroupItemRef[]>([]);
-  private readonly injector = inject(Injector);
   private readonly keys = new FocusKeyManager(
     this.items,
-    this.injector,
+    inject(Injector),
   ).skipPredicate((item: ScToggleGroupItemRef) => item.isDisabled());
   private readonly activeItem = signal<ScToggleGroupItemRef | null>(null);
 
@@ -131,19 +129,9 @@ export class ScToggleGroup<T = unknown> implements FormValueControl<T[]> {
     return [...items].sort((a, b) => ɵinDocumentOrder(a.element, b.element));
   }
 
-  private sortPending = false;
-
-  private sortOnceRendered(): void {
-    if (this.sortPending) return;
-    this.sortPending = true;
-    afterNextRender(
-      () => {
-        this.sortPending = false;
-        this.items.update((items) => this.inPageOrder(items));
-      },
-      { injector: this.injector },
-    );
-  }
+  private readonly sortOnceRendered = ɵsortOnceRendered(() =>
+    this.items.update((items) => this.inPageOrder(items)),
+  );
 
   unregister(item: ScToggleGroupItemRef): void {
     this.items.update((items) => items.filter((i) => i !== item));

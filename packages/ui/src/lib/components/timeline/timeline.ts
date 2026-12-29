@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
-import { ɵwarnIfUnnamed } from '../../utils';
+import { ɵinDocumentOrder, ɵwarnIfUnnamed } from '../../utils';
 
 /** Which way the events run. */
 export type ScTimelineOrientation = 'vertical' | 'horizontal';
@@ -70,8 +70,7 @@ export class ScTimeline {
    */
   readonly entries = computed(() =>
     [...this.registered()].sort((a, b) =>
-      // 4: b follows a (Node.DOCUMENT_POSITION_FOLLOWING, a browser global).
-      a.element.compareDocumentPosition(b.element) & 4 ? -1 : 1,
+      ɵinDocumentOrder(a.element, b.element),
     ),
   );
   /** The event focused last. */

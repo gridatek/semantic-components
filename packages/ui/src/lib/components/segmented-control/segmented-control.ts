@@ -16,6 +16,7 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
+import { ɵinDocumentOrder } from '../../utils';
 import { ɵregisterFieldControl } from '../field';
 
 /** An item, as its control reaches it. */
@@ -150,12 +151,7 @@ export class ScSegmentedControl<
   /** An item joins, in document order. */
   register(item: ScSegmentedControlItemRef<T>): () => void {
     this.items.update((items) =>
-      [...items, item].sort((a, b) =>
-        a.element.compareDocumentPosition(b.element) &
-        Node.DOCUMENT_POSITION_FOLLOWING
-          ? -1
-          : 1,
-      ),
+      [...items, item].sort((a, b) => ɵinDocumentOrder(a.element, b.element)),
     );
     return () => this.items.update((items) => items.filter((i) => i !== item));
   }
