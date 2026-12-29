@@ -6,6 +6,7 @@ import { PageDescription } from '../../../components/page-description/page-descr
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
 import { DisabledToolbarDemoContainer } from './demos/disabled-toolbar-demo-container';
+import { GhostToolbarDemoContainer } from './demos/ghost-toolbar-demo-container';
 import { InputToolbarDemoContainer } from './demos/input-toolbar-demo-container';
 import { MenuToolbarDemoContainer } from './demos/menu-toolbar-demo-container';
 import { RtlToolbarDemoContainer } from './demos/rtl-toolbar-demo-container';
@@ -25,6 +26,7 @@ import { VerticalToolbarDemoContainer } from './demos/vertical-toolbar-demo-cont
     TooltipToolbarDemoContainer,
     InputToolbarDemoContainer,
     VerticalToolbarDemoContainer,
+    GhostToolbarDemoContainer,
     DisabledToolbarDemoContainer,
     RtlToolbarDemoContainer,
     TocHeading,
@@ -94,6 +96,7 @@ import { VerticalToolbarDemoContainer } from './demos/vertical-toolbar-demo-cont
         <app-tooltip-toolbar-demo-container />
         <app-input-toolbar-demo-container />
         <app-vertical-toolbar-demo-container />
+        <app-ghost-toolbar-demo-container />
         <app-disabled-toolbar-demo-container />
         <app-rtl-toolbar-demo-container />
       </section>
@@ -131,7 +134,7 @@ export default class ToolbarPage {
       name: 'ScToolbar',
       selector: 'div[scToolbar]',
       description:
-        'Angular Aria\'s Toolbar: role="toolbar", one Tab stop, the arrows between its widgets; orientation, loopFocus (wraps, on by default), disabled, softDisabled (disabled widgets stay focusable, on by default). The style\'s frame.',
+        'Angular Aria\'s Toolbar: role="toolbar", one Tab stop, the arrows between its widgets; orientation, loopFocus (wraps, on by default), disabled, softDisabled (disabled widgets stay focusable, on by default). The style\'s frame, and none with variant="ghost": in a box that has its own.',
     },
     {
       name: 'ScToolbarWidget',

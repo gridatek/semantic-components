@@ -4,6 +4,10 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Added
+
+- Toolbar: `variant="ghost"`, without a frame, for a toolbar in a box that has its own.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added

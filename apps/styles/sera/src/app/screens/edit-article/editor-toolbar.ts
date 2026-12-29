@@ -117,8 +117,9 @@ const BLOCK_LABEL: Partial<Record<ScEditorBlockType, string>> = {
   template: `
     <div
       scToolbar
+      variant="ghost"
       aria-label="Formatting"
-      class="w-full flex-nowrap justify-start gap-0 border-b bg-transparent p-2 shadow-none ring-0"
+      class="w-full flex-nowrap justify-start gap-0 border-b p-2"
     >
       <div scToolbarWidgetGroup>
         <div scMenuProvider>
