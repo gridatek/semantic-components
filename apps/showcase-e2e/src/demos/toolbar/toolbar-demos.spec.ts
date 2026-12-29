@@ -126,3 +126,25 @@ test('Usage: a separator is as tall as its row (the toolbar has no set height)',
   // Shown: a line across most of the row's height, not zero.
   expect(line?.height ?? 0).toBeGreaterThan((row?.height ?? 0) / 2);
 });
+
+test('In a box: a ghost toolbar draws no frame; the others do', async ({
+  page,
+}) => {
+  await page.goto(demo('toolbar-usage').replace('-toolbar-demo', '-demo'));
+  const framed = page.getByRole('toolbar').first();
+  await expect(framed).not.toHaveCSS('box-shadow', 'none');
+
+  await page.goto(demo('ghost'));
+  const ghost = page.getByRole('toolbar', { name: 'Text formatting' });
+  await expect(ghost).toHaveCSS('border-bottom-width', '1px');
+  await expect(ghost).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  // The ring and the shadow, whatever empty layers the browser writes.
+  await expect
+    .poll(async () =>
+      (
+        await ghost.evaluate((element) => getComputedStyle(element).boxShadow)
+      ).replace(/rgba\(0, 0, 0, 0\) 0px 0px 0px 0px(, )?/g, ''),
+    )
+    .toMatch(/^(none)?$/);
+  await expect(ghost).toHaveCSS('border-top-left-radius', '0px');
+});

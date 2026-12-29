@@ -22,6 +22,7 @@ import {
   ScLabel,
   ScSeparator,
   ScToaster,
+  ScTypeset,
 } from '@semantic-components/ui';
 import {
   ScEditor,
@@ -75,6 +76,7 @@ import { EditorToolbar } from './editor-toolbar';
     ScInput,
     ScLabel,
     ScSeparator,
+    ScTypeset,
     SiXIcon,
   ],
   // The editor's features, for the editor and the preview.
@@ -139,14 +141,12 @@ import { EditorToolbar } from './editor-toolbar';
             <span class="sr-only">Close</span>
           </button>
           <div scDialogHeader>
-            <p scDialogDescription>Preview · {{ byline() }}</p>
-            <h2
-              scDialogTitle
-              class="font-heading text-3xl leading-tight tracking-wide uppercase"
-            >
-              {{ articleForm.title().value() || 'Untitled Article' }}
-            </h2>
+            <h2 scDialogTitle>Preview</h2>
+            <p scDialogDescription>{{ byline() }}</p>
           </div>
+          <h1 scTypeset>
+            {{ articleForm.title().value() || 'Untitled Article' }}
+          </h1>
           <div [scEditorView]="articleForm.body().value()"></div>
         </div>
       </ng-template>

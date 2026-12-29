@@ -8279,6 +8279,13 @@ export const demosRoutes: Route[] = [
           ),
       },
       {
+        path: 'ghost-toolbar-demo',
+        loadComponent: () =>
+          import('../pages/docs/toolbar/demos/ghost-toolbar-demo').then(
+            (m) => m.GhostToolbarDemo,
+          ),
+      },
+      {
         path: 'disabled-toolbar-demo',
         loadComponent: () =>
           import('../pages/docs/toolbar/demos/disabled-toolbar-demo').then(
