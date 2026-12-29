@@ -142,7 +142,7 @@ test.describe('Page meta tags', () => {
     await page.goto('/');
     await expect(meta(page, 'name', 'description')).toHaveAttribute(
       'content',
-      /^Accessible components for modern Angular/,
+      /^Accessible components for Angular/,
     );
 
     await page.evaluate(() => {
