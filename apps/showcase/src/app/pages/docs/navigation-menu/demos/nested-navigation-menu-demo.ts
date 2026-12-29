@@ -40,8 +40,8 @@ import {
           <div scNavigationMenuContent>
             <ul class="w-36 sm:w-48">
               <li>
-                <a scNavigationMenuLink routerLink="/docs/components/button">
-                  Button
+                <a scNavigationMenuLink routerLink="/docs/components/badge">
+                  Badge
                 </a>
               </li>
               <li>

@@ -321,7 +321,7 @@ test('Nested: a menu in a panel, its own panels at the side; the keyboard goes t
   const forms = trigger(page, 'Forms');
   await focus(components);
   await press(page, 'ArrowDown');
-  await expect(page.getByRole('link', { name: 'Button' })).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Badge' })).toBeFocused();
   // Down the whole panel: the nested items are on the way.
   await press(page, 'ArrowDown');
   await expect(forms).toBeFocused();
@@ -361,18 +361,20 @@ test('Nested: the pointer in the inner panel keeps both; a link followed closes 
   await expect(components).toHaveAttribute('aria-expanded', 'true');
   await expect(overlays).toHaveAttribute('aria-expanded', 'true');
   // Back on the outer panel: the inner one goes.
-  await page.getByRole('link', { name: 'Button' }).hover();
+  await page.getByRole('link', { name: 'Badge' }).hover();
   await expect(overlays).toHaveAttribute('aria-expanded', 'false');
   await expect(components).toHaveAttribute('aria-expanded', 'true');
 
   await overlays.click();
   // Stays on this page: what closes the menus is the link, not the page going.
+  // Ctrl, as the router leaves such a click to the browser, stopped here.
   await dialog.evaluate((link) =>
     link.addEventListener('click', (event) => event.preventDefault(), {
       capture: true,
     }),
   );
-  await dialog.click();
+  await dialog.click({ modifiers: ['ControlOrMeta'] });
+  await expect(page).toHaveURL(demo('nested'));
   await expect(overlays).toHaveAttribute('aria-expanded', 'false');
   await expect(components).toHaveAttribute('aria-expanded', 'false');
 });
