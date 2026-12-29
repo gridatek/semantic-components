@@ -4,6 +4,8 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+## 0.86.0 (2026-12-29)
+
 ### Added
 
 - A fifth ink colour, purple, in the PDF Viewer and the Signature Pad: `--sc-ink-5`.
