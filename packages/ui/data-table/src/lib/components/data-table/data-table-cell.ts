@@ -25,7 +25,7 @@ import type { ScDataTableCellColumn } from './data-table-types';
   hostDirectives: [{ directive: ScTableCell, inputs: ['class'] }],
   host: {
     // Its focus ring, in a tree grid (the only cells that take focus).
-    class: `${dataTablePinnedClasses} focus-visible:outline-ring/50 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2`,
+    class: `${dataTablePinnedClasses} focus-visible:outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2`,
     '[attr.tabindex]': 'tabIndex()',
     '[attr.data-pinned]': 'pinning.pinned() || null',
     '[style.inset-inline-start.px]': 'pinning.offsetStart()',

@@ -10,6 +10,7 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ### Fixed
 
+- The row in focus in a tree table shows it: its focus ring was never drawn.
 - In a tree table, the arrows, Home and End in a cell's text field move its caret, not the row.
 
 ## 0.86.0 (2026-12-29)

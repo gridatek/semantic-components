@@ -262,6 +262,18 @@ test.describe('Cell by cell', () => {
     await expect(src).toHaveAttribute('aria-expanded', 'false');
   });
 
+  test('the row and the cell in focus show it', async ({ page }) => {
+    await page.goto(demo('cells'));
+    const src = row(page, 'src');
+    await src.focus();
+    await press(page, 'ArrowRight');
+    await expect(src).toHaveCSS('outline-style', 'solid');
+    await expect(src).toHaveCSS('outline-width', '2px');
+    await press(page, 'ArrowRight');
+    await expect(cell(page, 'src', 0)).toHaveCSS('outline-style', 'solid');
+    await expect(cell(page, 'src', 0)).toHaveCSS('outline-width', '2px');
+  });
+
   test('one tab stop: the cell in focus, or its row', async ({ page }) => {
     await page.goto(demo('cells'));
     const stops = page.locator('tbody [tabindex="0"]');
