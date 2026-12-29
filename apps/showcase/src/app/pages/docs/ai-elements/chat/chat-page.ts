@@ -64,9 +64,9 @@ import { RtlChatDemoContainer } from './demos/rtl-chat-demo-container';
           The demo has no model: each agent turn is scripted — reasoning, a
           command and a reply — and played on timers. The field holds the next
           scripted question; anything else gets a fallback reply, and Reset
-          starts over. The reply is built from blocks (paragraphs, list items,
-          code), streamed a word at a time: the library has no Markdown
-          renderer.
+          starts over. The reply is
+          <a scLink routerLink="/docs/components/markdown">Markdown</a>,
+          streamed a word at a time.
         </p>
       </section>
 

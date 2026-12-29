@@ -4,6 +4,10 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Added
+
+- Markdown (`ui/markdown`): a model's reply as it streams, a comment or a release note as elements, set by Typeset, its code in Code Blocks. What is half written is finished; HTML in it is shown as text.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added

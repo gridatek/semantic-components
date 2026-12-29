@@ -29,6 +29,7 @@
     "barcode-detector": ">=3.2.6",
     "libphonenumber-js": ">=1.13.19",
     "embla-carousel": ">=8.6.0",
+    "marked": ">=17.0.6",
     "pdfjs-dist": ">=6.5.438",
     "emojibase": ">=18.0.0",
     "emojibase-data": ">=18.0.0",
@@ -74,6 +75,9 @@
       "optional": true
     },
     "embla-carousel": {
+      "optional": true
+    },
+    "marked": {
       "optional": true
     },
     "pdfjs-dist": {

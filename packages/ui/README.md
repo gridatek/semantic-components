@@ -44,6 +44,7 @@ library is an optional peer: install it only for the entry point you use.
 | `@semantic-components/ui/editor/tables`      | `@tiptap/extension-table`                                                                           |
 | `@semantic-components/ui/emoji-picker`       | `emojibase-data`                                                                                    |
 | `@semantic-components/ui/i18n`               | `@angular/localize`                                                                                 |
+| `@semantic-components/ui/markdown`           | `marked`, and what `code-block` needs                                                               |
 | `@semantic-components/ui/pdf-viewer`         | `pdfjs-dist`                                                                                        |
 | `@semantic-components/ui/phone-input`        | `libphonenumber-js`                                                                                 |
 | `@semantic-components/ui/qr-code`            | `uqr`                                                                                               |

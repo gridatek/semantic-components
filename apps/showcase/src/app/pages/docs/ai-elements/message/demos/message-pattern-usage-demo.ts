@@ -10,7 +10,6 @@ import {
   ScBubble,
   ScBubbleContent,
   ScButton,
-  ScKbd,
   ScMessage,
   ScMessageContent,
   ScMessageFooter,
@@ -19,10 +18,7 @@ import {
   ScTooltipProvider,
   ScTooltipTrigger,
 } from '@semantic-components/ui';
-import {
-  ScCodeBlock,
-  ScCodeBlockContent,
-} from '@semantic-components/ui/code-block';
+import { ScMarkdown } from '@semantic-components/ui/markdown';
 import {
   SiCheckIcon,
   SiCopyIcon,
@@ -36,13 +32,11 @@ import {
 @Component({
   selector: 'app-message-pattern-usage-demo',
   imports: [
-    ScKbd,
     NgTemplateOutlet,
     ScBubble,
     ScBubbleContent,
     ScButton,
-    ScCodeBlock,
-    ScCodeBlockContent,
+    ScMarkdown,
     ScMessage,
     ScMessageContent,
     ScMessageFooter,
@@ -82,30 +76,7 @@ import {
 
       <div scMessage>
         <div scMessageContent class="gap-2">
-          <div class="flex flex-col gap-3">
-            <p>
-              Install Dialog, then open it from the gear button in
-              <code class="bg-muted rounded px-1 py-0.5 font-mono text-[0.9em]"
-                >site-header.ts</code
-              >.
-            </p>
-            <div scCodeBlock size="sm">
-              <pre
-                scCodeBlockContent
-                language="bash"
-                [code]="'ng add @semantic-components/ui'"
-              ></pre>
-            </div>
-            <p>
-              Put
-              <code class="bg-muted rounded px-1 py-0.5 font-mono text-[0.9em]"
-                >scDialogTrigger</code
-              >
-              on the button and the settings form in the dialog. Focus moves
-              into the dialog when it opens, and <kbd scKbd>Escape</kbd> closes
-              it.
-            </p>
-          </div>
+          <div [scMarkdown]="reply"></div>
           <div scMessageFooter class="px-0">
             <!-- The name follows the state: Copy, then Copied. -->
             <div scTooltipProvider>
@@ -201,6 +172,13 @@ import {
   encapsulation: ViewEncapsulation.None,
 })
 export class MessagePatternUsageDemo {
+  private readonly reply = `Install Dialog, then open it from the gear button in \`site-header.ts\`.
+
+\`\`\`bash
+ng add @semantic-components/ui
+\`\`\`
+
+Put \`scDialogTrigger\` on the button and the settings form in the dialog. Focus moves into the dialog when it opens, and goes back to the button when it closes.`;
   private readonly copied = signal(false);
   private readonly feedback = signal<'like' | 'dislike' | null>(null);
   private timer: ReturnType<typeof setTimeout> | undefined;
@@ -211,9 +189,7 @@ export class MessagePatternUsageDemo {
 
   /** Writes the reply to the clipboard; a check for two seconds. */
   private copy(): void {
-    void navigator.clipboard?.writeText(
-      'Install Dialog, then open it from the gear button in site-header.ts.',
-    );
+    void navigator.clipboard?.writeText(this.reply);
     this.copied.set(true);
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.copied.set(false), 2000);

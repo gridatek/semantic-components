@@ -3875,6 +3875,67 @@ export const demosRoutes: Route[] = [
     ],
   },
   {
+    path: 'demos/markdown',
+    children: [
+      {
+        path: 'markdown-usage-demo',
+        loadComponent: () =>
+          import('../pages/docs/markdown/demos/markdown-usage-demo').then(
+            (m) => m.MarkdownUsageDemo,
+          ),
+      },
+      {
+        path: 'streaming-markdown-demo',
+        loadComponent: () =>
+          import('../pages/docs/markdown/demos/streaming-markdown-demo').then(
+            (m) => m.StreamingMarkdownDemo,
+          ),
+      },
+      {
+        path: 'code-markdown-demo',
+        loadComponent: () =>
+          import('../pages/docs/markdown/demos/code-markdown-demo').then(
+            (m) => m.CodeMarkdownDemo,
+          ),
+      },
+      {
+        path: 'tasks-markdown-demo',
+        loadComponent: () =>
+          import('../pages/docs/markdown/demos/tasks-markdown-demo').then(
+            (m) => m.TasksMarkdownDemo,
+          ),
+      },
+      {
+        path: 'bubble-markdown-demo',
+        loadComponent: () =>
+          import('../pages/docs/markdown/demos/bubble-markdown-demo').then(
+            (m) => m.BubbleMarkdownDemo,
+          ),
+      },
+      {
+        path: 'untrusted-markdown-demo',
+        loadComponent: () =>
+          import('../pages/docs/markdown/demos/untrusted-markdown-demo').then(
+            (m) => m.UntrustedMarkdownDemo,
+          ),
+      },
+      {
+        path: 'images-markdown-demo',
+        loadComponent: () =>
+          import('../pages/docs/markdown/demos/images-markdown-demo').then(
+            (m) => m.ImagesMarkdownDemo,
+          ),
+      },
+      {
+        path: 'rtl-markdown-demo',
+        loadComponent: () =>
+          import('../pages/docs/markdown/demos/rtl-markdown-demo').then(
+            (m) => m.RtlMarkdownDemo,
+          ),
+      },
+    ],
+  },
+  {
     path: 'demos/marquee',
     children: [
       {

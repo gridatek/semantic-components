@@ -1,6 +1,6 @@
 # Typeset
 
-Styles for content you don't write the markup of — rendered markdown, a chat answer — in a typeset container, and the same look for a heading, a paragraph or a quote on its own. One CSS file, started from shadcn's and tuned by variables; components inside keep their look, your classes win.
+Styles for content you don't write the markup of — rendered markdown (our Markdown, `ui/markdown`, is set by it), a chat answer — in a typeset container, and the same look for a heading, a paragraph or a quote on its own. One CSS file, started from shadcn's and tuned by variables; components inside keep their look, your classes win.
 
 ## Setup
 

@@ -62,6 +62,7 @@
     "emojibase-data": "^18.0.0",
     "express": "^5.3.0",
     "libphonenumber-js": "^1.13.19",
+    "marked": "^17.0.6",
     "pdfjs-dist": "^6.5.438",
     "rxjs": "^7.8.2",
     "shadcn": "^4.24.1",
