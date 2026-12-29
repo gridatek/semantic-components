@@ -15,11 +15,17 @@ import {
   SiChevronDownIcon,
   SiCopyIcon,
 } from '@semantic-icons/lucide-icons';
+// The repository's, not a project's.
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { dependencies } from '../../../../../../package.json';
 import { DocCode } from '../../components/doc-code/doc-code';
 import { PackageManagerInstall } from '../../components/package-manager-install/package-manager-install';
 import { PageDescription } from '../../components/page-description/page-description';
 import { TocHeading } from '../../components/toc/toc-heading';
 import { ButtonUsageDemoContainer } from '../docs/button/demos/button-usage-demo-container';
+
+/** `^1.2.3` → `1.2.3`. */
+const minimum = (range: string) => range.replace(/^[\^~]/, '');
 
 @Component({
   selector: 'app-get-started-page',
@@ -49,161 +55,92 @@ import { ButtonUsageDemoContainer } from '../docs/button/demos/button-usage-demo
       <div class="space-y-2">
         <h1 scTypeset>Get started</h1>
         <p appPageDescription class="text-muted-foreground">
-          Everything an Angular app needs for the components: Angular Aria and
-          the CDK, Tailwind CSS, the utilities and the font, then the packages
-          and your styles.css.
+          Everything an Angular app needs for the components: one install
+          command, Tailwind CSS&apos;s plugin and your styles.css — then, for
+          the date components, a polyfill.
         </p>
       </div>
 
       <section class="space-y-4">
-        <h2 scTypeset appToc>1. Install Angular Aria and CDK</h2>
-        <p>Semantic Components depends on Angular Aria and Angular CDK.</p>
-        <app-package-manager-install packages="@angular/aria @angular/cdk" />
+        <h2 scTypeset appToc id="what-you-need">What you need</h2>
+        <ul aria-labelledby="what-you-need" class="list-disc space-y-2 ps-6">
+          <li>
+            <strong>Angular {{ angular }} or later</strong>, in a zoneless app:
+            the default of a new one.
+          </li>
+          <li>
+            <strong>Tailwind CSS {{ tailwind }} or later</strong>, its PostCSS
+            plugin as new: step 1 installs both.
+          </li>
+          <li>
+            <strong>Signal Forms</strong>, for your forms: no ngModel, no
+            reactive forms. See
+            <a scLink routerLink="/docs/guides/forms">Forms</a>.
+          </li>
+        </ul>
+      </section>
+
+      <section class="space-y-4">
+        <h2 scTypeset appToc>1. Install the packages</h2>
+        <p>In your Angular project&apos;s root directory:</p>
+        <app-package-manager-install
+          packages="@semantic-components/ui @semantic-components/styles @angular/aria @angular/cdk tailwindcss@latest @tailwindcss/postcss@latest postcss shadcn class-variance-authority cn tw-animate-css @fontsource-variable/geist @semantic-icons/lucide-icons"
+        />
+        <ul class="list-disc space-y-2 ps-6">
+          <li>
+            <strong>The library</strong>: the components, and their classes in
+            shadcn&apos;s styles.
+          </li>
+          <li>
+            <strong>Angular Aria and the CDK</strong>, which the components are
+            built on.
+          </li>
+          <li>
+            <strong>Tailwind CSS and its PostCSS plugin.</strong> Already
+            installed? Run the command all the same: it updates both. The plugin
+            makes the CSS with a Tailwind of its own, and an older one leaves
+            out the classes it doesn&apos;t know, without a word.
+          </li>
+          <li>
+            <strong>Utilities</strong> for classes and animations, and
+            <strong>Geist</strong>, the theme&apos;s font, as in shadcn/ui.
+          </li>
+          <li>
+            <strong>Icons</strong>
+            (<code scTypeset>&#64;semantic-icons/lucide-icons</code>): the
+            examples&apos;, to copy them as they are. The components draw none:
+            icons are in your templates, so you can use any library.
+          </li>
+        </ul>
       </section>
 
       <section class="space-y-4">
         <h2 scTypeset appToc>2. Set up Tailwind CSS</h2>
         <p>
-          The latest Tailwind CSS v4 is required, and its PostCSS plugin as new:
-          the plugin makes the CSS with a Tailwind of its own, and an older one
-          leaves out the classes it doesn't know, without a word. Already
-          installed? Run the command of step 2.1 all the same: it updates both.
+          Add its plugin to a
+          <code scTypeset>.postcssrc.json</code>
+          file in the root of the project:
         </p>
-
-        <div class="space-y-4 pl-4">
-          <div class="space-y-3">
-            <h3 class="text-lg font-medium tracking-tight">
-              2.1 Install Tailwind CSS
-            </h3>
-            <p>
-              Next, open a terminal in your Angular project's root directory and
-              run the following command to install Tailwind CSS and its peer
-              dependencies:
-            </p>
-            <app-package-manager-install
-              packages="tailwindcss@latest @tailwindcss/postcss@latest postcss"
-            />
-          </div>
-
-          <div class="space-y-3">
-            <h3 class="text-lg font-medium tracking-tight">
-              2.2 Configure PostCSS Plugins
-            </h3>
-            <p>
-              Next, add a
-              <code scTypeset>.postcssrc.json</code>
-              file in the file root of the project. Add the
-              <code scTypeset>&#64;tailwindcss/postcss</code>
-              plugin into your PostCSS configuration.
-            </p>
-            <div scCodeBlock>
-              <div scCodeBlockHeader>
-                <div scCodeBlockTitle>.postcssrc.json</div>
-                <div scCodeBlockActions>
-                  <button
-                    [scCodeBlockCopy]="postcssCode"
-                    #copy3="scCodeBlockCopy"
-                  >
-                    @if (copy3.copied()) {
-                      <svg siCheckIcon></svg>
-                    } @else {
-                      <svg siCopyIcon></svg>
-                    }
-                    <span class="sr-only">Copy to clipboard</span>
-                  </button>
-                </div>
-              </div>
-              <pre
-                scCodeBlockContent
-                [code]="postcssCode"
-                language="json"
-              ></pre>
+        <div scCodeBlock>
+          <div scCodeBlockHeader>
+            <div scCodeBlockTitle>.postcssrc.json</div>
+            <div scCodeBlockActions>
+              <button [scCodeBlockCopy]="postcssCode" #copy3="scCodeBlockCopy">
+                @if (copy3.copied()) {
+                  <svg siCheckIcon></svg>
+                } @else {
+                  <svg siCopyIcon></svg>
+                }
+                <span class="sr-only">Copy to clipboard</span>
+              </button>
             </div>
           </div>
+          <pre scCodeBlockContent [code]="postcssCode" language="json"></pre>
         </div>
       </section>
 
       <section class="space-y-4">
-        <h2 scTypeset appToc>3. Install utilities</h2>
-        <p>
-          Install the required utility libraries for class management and
-          animations.
-        </p>
-        <app-package-manager-install
-          packages="shadcn class-variance-authority cn tw-animate-css"
-        />
-      </section>
-
-      <section class="space-y-4">
-        <h2 scTypeset appToc>4. Install the font</h2>
-        <p>The theme's font is Geist, as in shadcn/ui:</p>
-        <app-package-manager-install packages="@fontsource-variable/geist" />
-        <p>
-          Your
-          <code scTypeset>styles.css</code>
-          imports it (it's in the file to copy, step 8):
-          <code scTypeset>&#64;import '&#64;fontsource-variable/geist';</code>
-        </p>
-      </section>
-
-      <section class="space-y-4">
-        <h2 scTypeset appToc>5. Install icons</h2>
-        <p>
-          The examples use
-          <code scTypeset>&#64;semantic-icons/lucide-icons</code>
-          — install it to copy them as they are.
-        </p>
-        <app-package-manager-install packages="@semantic-icons/lucide-icons" />
-        <p>
-          The components themselves draw no icons: they're in your templates, so
-          you can swap them for any library.
-        </p>
-      </section>
-
-      <section class="space-y-4">
-        <h2 scTypeset appToc>6. Polyfill Temporal</h2>
-        <p>
-          The date components use the browser's
-          <a
-            href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Temporal"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-foreground underline underline-offset-4"
-          >
-            Temporal API</a
-          >. Until every browser has it (Safari doesn't yet), add a polyfill to
-          your app: it fills in the global only where it's missing. Without a
-          date component, you don't need it.
-        </p>
-        <app-package-manager-install packages="temporal-polyfill" />
-        <p>
-          Then list it in your build's
-          <code scTypeset>polyfills</code>
-          (<code scTypeset>angular.json</code>):
-          <code scTypeset>"polyfills": ["temporal-polyfill/global"]</code>. Once
-          all browsers ship Temporal, remove both — your code stays as it is.
-        </p>
-        <p>
-          That list is for the browser only. If a Node without Temporal renders
-          your pages, on a server or ahead of time, import the polyfill in
-          <code scTypeset>main.server.ts</code>
-          too, first:
-          <code scTypeset>import 'temporal-polyfill/global';</code>
-        </p>
-      </section>
-
-      <section class="space-y-4">
-        <h2 scTypeset appToc>7. Install the packages</h2>
-        <p>
-          The components, and their classes in shadcn's styles (the styles):
-        </p>
-        <app-package-manager-install
-          packages="@semantic-components/ui @semantic-components/styles"
-        />
-      </section>
-
-      <section class="space-y-4">
-        <h2 scTypeset appToc>8. Configure styles</h2>
+        <h2 scTypeset appToc>3. Add the styles</h2>
         <p>
           As in shadcn/ui, the theme is your app's. Copy this into your
           <code scTypeset>styles.css</code>: shadcn's nova theme (its CSS
@@ -279,6 +216,38 @@ import { ButtonUsageDemoContainer } from '../docs/button/demos/button-usage-demo
       </section>
 
       <section class="space-y-4">
+        <h2 scTypeset appToc>4. For dates, polyfill Temporal</h2>
+        <p>
+          The date components use the browser's
+          <a
+            href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Temporal"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-foreground underline underline-offset-4"
+          >
+            Temporal API</a
+          >. Until every browser has it (Safari doesn't yet), add a polyfill to
+          your app: it fills in the global only where it's missing. Without a
+          date component, you don't need it.
+        </p>
+        <app-package-manager-install packages="temporal-polyfill" />
+        <p>
+          Then list it in your build's
+          <code scTypeset>polyfills</code>
+          (<code scTypeset>angular.json</code>):
+          <code scTypeset>"polyfills": ["temporal-polyfill/global"]</code>. Once
+          all browsers ship Temporal, remove both — your code stays as it is.
+        </p>
+        <p>
+          That list is for the browser only. If a Node without Temporal renders
+          your pages, on a server or ahead of time, import the polyfill in
+          <code scTypeset>main.server.ts</code>
+          too, first:
+          <code scTypeset>import 'temporal-polyfill/global';</code>
+        </p>
+      </section>
+
+      <section class="space-y-4">
         <h2 scTypeset appToc>Usage</h2>
         <p>Import and use components in your Angular templates:</p>
         <app-button-usage-demo-container />
@@ -300,6 +269,11 @@ import { ButtonUsageDemoContainer } from '../docs/button/demos/button-usage-demo
   encapsulation: ViewEncapsulation.None,
 })
 export default class GetStartedPage {
+  // The versions the library is made with are the ones it asks for
+  // (peer-dependencies.spec.ts): read here, never out of date.
+  private readonly angular = minimum(dependencies['@angular/core']);
+  private readonly tailwind = minimum(dependencies.tailwindcss);
+
   private readonly postcssCode = `{
   "plugins": {
     "@tailwindcss/postcss": {}
