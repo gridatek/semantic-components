@@ -26,6 +26,15 @@ export class ScControlGroup {
   readonly orientation = input<ScControlGroupOrientation>('horizontal');
 
   private readonly class = computed(() =>
-    cn(this.styles({ orientation: this.orientation() }), this.classInput()),
+    cn(
+      this.styles({ orientation: this.orientation() }),
+      // A Separator between two borderless buttons: the colour of a control's
+      // border, a pixel short at both ends (shadcn's ButtonGroupSeparator).
+      '*:data-[slot=separator]:relative *:data-[slot=separator]:bg-input',
+      this.orientation() === 'horizontal'
+        ? '*:data-[slot=separator]:my-px'
+        : '*:data-[slot=separator]:mx-px *:data-[slot=separator]:w-auto',
+      this.classInput(),
+    ),
   );
 }

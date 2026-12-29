@@ -23,20 +23,16 @@ test.describe('Control Group Page', () => {
     for (const [part, inputs] of [
       ['ScControlGroup', ['orientation', 'class']],
       ['ScControlGroupText', ['class']],
-      ['ScControlGroupSeparator', ['orientation', 'class']],
     ] as const) {
       const table = page.getByRole('region', { name: `${part} inputs` });
       await expect(table.getByRole('row').locator('td:first-child')).toHaveText(
         [...inputs],
       );
     }
+    // Its separator is the library's own.
     await expect(
-      page
-        .getByRole('region', { name: 'ScControlGroupSeparator inputs' })
-        .getByRole('row', { name: /^orientation/ })
-        .locator('td')
-        .nth(2),
-    ).toHaveText("'vertical'");
+      page.getByRole('region', { name: /Separator inputs/ }),
+    ).toHaveCount(0);
   });
 
   test('the page fits a phone, its tables scrolling in their own box @mobile', async ({

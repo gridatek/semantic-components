@@ -16,7 +16,7 @@ This is shadcn's [Button Group](https://ui.shadcn.com/docs/components/button-gro
 ## Anatomy
 
 ```ts
-import { ScControlGroup, ScControlGroupSeparator, ScControlGroupText } from '@semantic-components/ui';
+import { ScControlGroup, ScControlGroupText } from '@semantic-components/ui';
 ```
 
 ```html
@@ -52,14 +52,9 @@ Text beside the controls, in the style's look (`injectStyle().controlGroupText`)
 | ------- | -------- | ------- | -------------------------------------------------------- |
 | `class` | `string` | `''`    | Classes merged over the style (`cn`: a later class wins) |
 
-### ScControlGroupSeparator — `div[scControlGroupSeparator]`
+### A separator
 
-A line between two buttons of the same look — secondary ones, which have no border (the Button page's Group Separator and Split Button). `role="separator"`, `aria-orientation`; the same classes in every style.
-
-| Input         | Type                         | Default      | Description                                                          |
-| ------------- | ---------------------------- | ------------ | -------------------------------------------------------------------- |
-| `orientation` | `'horizontal' \| 'vertical'` | `'vertical'` | Vertical between buttons side by side; horizontal in a stacked group |
-| `class`       | `string`                     | `''`         | Classes merged over the style (`cn`: a later class wins)             |
+Between two buttons of the same look — secondary ones, which have no border — the library's Separator: `<div scSeparator orientation="vertical"></div>` in a row, `<div scSeparator></div>` in a stacked group. The group gives it a border's colour and its place (the Button page's Group Separator and Split Button).
 
 ## Examples
 

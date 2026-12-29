@@ -122,7 +122,7 @@ Buttons joined with a Control Group (`scControlGroup`, shadcn's Button Group): t
 
 - **Vertical Group** — `orientation="vertical"`: stacked.
 - **Group Sizes** — the buttons' own `size`, the same for all.
-- **Group Separator** — `<div scControlGroupSeparator></div>` between two borderless (secondary) buttons.
+- **Group Separator** — `<div scSeparator orientation="vertical"></div>` between two borderless (secondary) buttons.
 - **Split Button** — an action and an icon button, a separator between.
 - **Group with Menu**, **Group with Popover** — the second button a menu's or a popover's trigger.
 

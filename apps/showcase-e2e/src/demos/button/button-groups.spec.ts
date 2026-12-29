@@ -55,6 +55,9 @@ test('Group Separator: a line between two borderless buttons', async ({
   const separator = group.getByRole('separator');
   await expect(separator).toHaveAttribute('aria-orientation', 'vertical');
   await expect(separator).toHaveCSS('width', '1px');
+  // The group places it: a pixel short of the buttons at both ends.
+  await expect(separator).toHaveCSS('margin', '1px 0px');
+  await expect(separator).toHaveCSS('height', '26px');
   await expectInlineOrder([
     group.getByRole('button', { name: 'Copy' }),
     separator,
