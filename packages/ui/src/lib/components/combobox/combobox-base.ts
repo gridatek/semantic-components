@@ -117,6 +117,11 @@ export abstract class ScComboboxBase<T = unknown> {
    * empty until then, so a list opened on a selected value shows them all.
    */
   readonly query = signal('');
+  /**
+   * What was typed on the closed trigger, until the search it opens takes it;
+   * null when nothing waits.
+   */
+  readonly ɵtyped = signal<string | null>(null);
 
   readonly hasValue = computed(() => this.selected().length > 0);
   /** Invalid, once touched: shown on the input or the trigger. */
@@ -204,6 +209,7 @@ export abstract class ScComboboxBase<T = unknown> {
       const text = this.multiple ? '' : this.selectedLabel();
       untracked(() => {
         this.query.set('');
+        this.ɵtyped.set(null);
         if (this.field() && this.inputValue() !== text) {
           this.inputValue.set(text);
         }

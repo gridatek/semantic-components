@@ -4,6 +4,10 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Added
+
+- Combobox: with the search inside the popup, typing on the closed trigger opens the popup and searches for what you type.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added

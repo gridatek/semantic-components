@@ -108,7 +108,8 @@ import { RtlComboboxDemoContainer } from './demos/rtl-combobox-demo-container';
           </li>
           <li>
             With the search inside the popup, the trigger opens a dialog; focus
-            goes to the search, and back to the trigger on
+            goes to the search — a character typed on the trigger too — and back
+            to the trigger on
             <kbd scKbd>Escape</kbd> or a pick. In a field, the trigger is named
             by the label and the value it shows, the dialog by the label;
             without one, name them (aria-labelledby with the value&apos;s id on

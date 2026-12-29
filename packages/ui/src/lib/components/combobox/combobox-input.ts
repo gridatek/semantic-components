@@ -77,9 +77,14 @@ export class ScComboboxInput {
       bindInput(this.combobox.alwaysExpanded, true);
       this.root.search.set(this);
       destroyRef.onDestroy(() => this.root.search.set(undefined));
-      // Each opening starts with an empty search, focus in it.
+      // Each opening starts with an empty search — or what was typed on the
+      // trigger to open it — and focus in it.
       afterNextRender(() => {
-        this.combobox.value.set('');
+        const typed = this.root.ɵtyped() ?? '';
+        this.root.ɵtyped.set(null);
+        this.root.query.set(typed);
+        this.combobox.value.set(typed);
+        this.element.value = typed;
         this.element.focus();
       });
       return;

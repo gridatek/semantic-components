@@ -105,6 +105,7 @@ The options' texts are only known once the list has opened. `itemToStringLabel` 
 | Chips' input, empty     | Backspace           | Removes the last chip                                                             |
 | Chips' input, at start  | ← (→ right to left) | To the last chip's remove button; ← / → between them, Backspace or Delete removes |
 | Trigger (search inside) | Enter, Space, ↓     | Opens the popup, focus in the search; Escape or a pick, back on it                |
+| Trigger (search inside) | a character         | Opens the popup, the character in its search                                      |
 
 ## Signal Forms
 

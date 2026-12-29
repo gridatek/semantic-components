@@ -38,6 +38,7 @@ import { ScComboboxBase } from './combobox-base';
     '(mousedown)': 'besideInput() && $event.preventDefault()',
     '(click)': 'root.toggle()',
     '(keydown.arrowdown)': 'onArrowDown($event)',
+    '(keydown)': 'onKeydown($event)',
     '(focusout)': 'onFocusout()',
   },
 })
@@ -123,6 +124,26 @@ export class ScComboboxTrigger {
     if (this.besideInput() || this.root.open()) return;
     event.preventDefault();
     this.root.show();
+  }
+
+  /**
+   * Type-ahead: a character on the closed trigger opens the popup, and goes in
+   * its search — as those typed after it, until the search has focus.
+   */
+  private onKeydown(event: KeyboardEvent): void {
+    if (this.besideInput()) return;
+    if (event.key.length !== 1) return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const typed = this.root.ɵtyped();
+    if (typed === null) {
+      // Space presses the button; open, the search has the keys.
+      if (event.key === ' ' || this.root.open()) return;
+      this.root.show();
+      // Disabled, or read-only.
+      if (!this.root.open()) return;
+    }
+    event.preventDefault();
+    this.root.ɵtyped.set((typed ?? '') + event.key);
   }
 
   /** The field itself: touched when left, unless for its popup. */
