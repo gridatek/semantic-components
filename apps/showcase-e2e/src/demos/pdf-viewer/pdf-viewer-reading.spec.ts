@@ -362,11 +362,11 @@ test.describe('PDF Viewer reading', () => {
  * would. A document let go meanwhile gets the answers after it's gone. Fires
  * `pdf-pages-asked` on the window as a request is held.
  */
-function busyWorker(
+async function busyWorker(
   page: Page,
   { ms = 1000, firstPage = false } = {},
 ): Promise<void> {
-  return page.addInitScript(
+  await page.addInitScript(
     ({ ms, firstPage }) => {
       const send = Worker.prototype.postMessage;
       const held: (() => void)[] = [];

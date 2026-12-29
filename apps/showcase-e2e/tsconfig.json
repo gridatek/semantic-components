@@ -5,6 +5,8 @@
     "outDir": "../../dist/out-tsc",
     "sourceMap": false,
     "module": "commonjs",
+    "moduleResolution": "bundler",
+    "lib": ["es2022", "dom", "esnext.temporal", "esnext.intl"],
     "strict": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,

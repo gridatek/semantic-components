@@ -5,5 +5,12 @@
   "sourceRoot": "apps/dashboard-e2e/src",
   "implicitDependencies": ["dashboard"],
   "// targets": "to see all targets run: nx show project dashboard-e2e --web",
-  "targets": {}
+  "targets": {
+    "check-types": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/dashboard-e2e/tsconfig.json --noEmit"
+      }
+    }
+  }
 }

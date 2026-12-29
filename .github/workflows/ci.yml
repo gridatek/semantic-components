@@ -46,6 +46,10 @@ jobs:
       - name: Translations
         run: npx nx affected -t check-i18n
 
+      # The e2e tests' types: Playwright runs them without checking.
+      - name: Test types
+        run: npx nx affected -t check-types
+
       - name: First load
         run: npx nx affected -t check-first-load
 
