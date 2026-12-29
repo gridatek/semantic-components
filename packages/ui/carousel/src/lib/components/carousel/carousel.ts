@@ -2,6 +2,7 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
+  type InputSignal,
   afterNextRender,
   computed,
   contentChild,
@@ -50,10 +51,16 @@ export class ScCarousel {
 
   readonly classInput = input<string>('', { alias: 'class' });
   readonly orientation = input<ScCarouselOrientation>('horizontal');
+  // Their types written out, here and below: inferred, they name Embla's files by
+  // a path that isn't there in an app.
   /** Embla's options: a change starts it again with them. */
-  readonly options = input<ScCarouselOptions>({});
+  readonly options: InputSignal<ScCarouselOptions> = input<ScCarouselOptions>(
+    {},
+  );
   /** Embla's plugins (autoplay…), none by default: a change starts it again with them. */
-  readonly plugins = input<ScCarouselPlugin[]>([]);
+  readonly plugins: InputSignal<ScCarouselPlugin[]> = input<ScCarouselPlugin[]>(
+    [],
+  );
   /** The slide position shown (Embla's scroll snap). */
   readonly activeIndex = model(0);
 

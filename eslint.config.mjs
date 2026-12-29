@@ -49,7 +49,47 @@ export default [
               message:
                 'Use Signal Forms from `@angular/forms/signals` instead of template-driven or reactive forms.',
             },
+            {
+              name: '@angular/common',
+              importNames: ['NgClass', 'NgStyle'],
+              message: 'Use `[class]` and `[style]` bindings.',
+            },
           ],
+        },
+      ],
+      // The Angular rules of .claude/CLAUDE.md that a linter can see.
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "Decorator > CallExpression[callee.name='Injectable']",
+          message:
+            'Use `@Service()`, or `@Service({ autoProvided: false })` for a service a component provides.',
+        },
+        {
+          selector:
+            'Decorator > CallExpression[callee.name=/^Host(Binding|Listener)$/]',
+          message: "Put it in the decorator's `host` object.",
+        },
+        {
+          selector:
+            "Decorator > CallExpression[callee.name=/^(Component|Directive|Pipe)$/] > ObjectExpression > Property[key.name='standalone']",
+          message: 'Standalone is the default: remove it.',
+        },
+        {
+          selector:
+            "Decorator > CallExpression[callee.name='Component'] > ObjectExpression > Property[key.name='changeDetection']",
+          message: '`OnPush` is the default: remove it.',
+        },
+        {
+          selector:
+            "Decorator > CallExpression[callee.name='Component'] > ObjectExpression:not(:has(> Property[key.name='encapsulation'][value.property.name='None']))",
+          message: 'Set `encapsulation: ViewEncapsulation.None`.',
+        },
+        {
+          selector:
+            'MethodDefinition[key.name=/^ng(OnInit|OnChanges|OnDestroy|DoCheck|After(Content|View)(Init|Checked))$/]',
+          message:
+            'No lifecycle hooks: the constructor, `computed()` / `effect()`, `afterNextRender()` or `DestroyRef`.',
         },
       ],
     },
