@@ -4,6 +4,10 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Fixed
+
+- Switch: in mira, the thumb is centred in its track. It was a pixel closer to the top.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added
