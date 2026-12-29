@@ -30,8 +30,8 @@ export class ScPdfViewerThumbnail {
   private readonly pdfViewer = inject(SC_PDF_VIEWER);
 
   readonly page = input.required<number>({ alias: 'scPdfViewerThumbnail' });
-  /** Width in CSS pixels. */
-  readonly width = input(150);
+  /** The width it is drawn at, in CSS pixels. */
+  readonly renderWidth = input(150);
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly src = signal<string | null>(null);
@@ -67,7 +67,7 @@ export class ScPdfViewerThumbnail {
       let current = true;
       onCleanup(() => (current = false));
       this.pdfViewer
-        .renderThumbnail(this.page(), this.width())
+        .renderThumbnail(this.page(), this.renderWidth())
         .then((url) => current && this.src.set(url));
     });
   }

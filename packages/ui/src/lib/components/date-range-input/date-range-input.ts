@@ -20,8 +20,8 @@ import {
 import { ɵregisterFieldControl } from '../field';
 
 /**
- * A range of days, typed: your two `scDateInput`s — `part="start"` and
- * `part="end"`, named by you — and what you put between them, in one box. Its
+ * A range of days, typed: your two `scDateInput`s — `rangeDay="start"` and
+ * `rangeDay="end"`, named by you — and what you put between them, in one box. Its
  * value is `{ from, to }`: each end writes its side once whole. A
  * `[formField]`. An end on the wrong side, or a day outside the limits, is
  * marked invalid. In a Date Range Picker, the value and the limits are the

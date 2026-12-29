@@ -99,7 +99,7 @@ import { UnavailableDateInputDemoContainer } from './demos/unavailable-date-inpu
           → 2027). A whole date pasted — <code scTypeset>2026-11-02</code>, or
           in the locale&apos;s order — fills every part. In a Date Picker it is
           the picker&apos;s day, a range&apos;s end with
-          <code scTypeset>part</code>, and takes the picker&apos;s limits.
+          <code scTypeset>rangeDay</code>, and takes the picker&apos;s limits.
         </p>
       </section>
 
@@ -279,7 +279,7 @@ export default class DateInputPage {
       description: 'Days that can’t be picked: marked invalid.',
     },
     {
-      name: 'part',
+      name: 'rangeDay',
       type: "'start' | 'end'",
       default: '—',
       description: 'In a Date Picker’s range: the end it is.',

@@ -460,7 +460,7 @@ export class FilteringTablePage {
             <div scNativeSelectContainer class="w-20">
               <select
                 scNativeSelect
-                size="sm"
+                controlSize="sm"
                 id="page-size"
                 [value]="table.atoms.pagination.get().pageSize"
                 (change)="table.setPageSize(+$any($event.target).value)"

@@ -28,9 +28,9 @@ import {
         [unavailable]="closed"
         [(value)]="stay"
       >
-        <div scDateInput part="start" aria-label="Check-in"></div>
+        <div scDateInput rangeDay="start" aria-label="Check-in"></div>
         <span aria-hidden="true" class="text-muted-foreground">–</span>
-        <div scDateInput part="end" aria-label="Check-out"></div>
+        <div scDateInput rangeDay="end" aria-label="Check-out"></div>
       </div>
       <p scFieldDescription>In 2026; we are closed on Mondays.</p>
     </div>

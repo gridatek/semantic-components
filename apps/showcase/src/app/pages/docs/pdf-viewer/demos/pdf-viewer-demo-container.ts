@@ -554,7 +554,7 @@ const INK_COLORS = [
           <div scNativeSelectContainer>
             <select
               scNativeSelect
-              size="sm"
+              controlSize="sm"
               scPdfViewerZoomSelect
               aria-label="Zoom"
               #zoom="scPdfViewerZoomSelect"

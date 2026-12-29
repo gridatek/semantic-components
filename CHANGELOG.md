@@ -4,6 +4,10 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Changed
+
+- Inputs no longer take the name of an HTML attribute, which the browser read too: `size` is `controlSize` on `scSwitch` and `scNativeSelect`, `part` is `rangeDay` on a range's `scDateInput`, and `width` is `renderWidth` on `scPdfViewerThumbnail`.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added

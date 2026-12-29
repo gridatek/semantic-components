@@ -23,7 +23,7 @@ import { SiChevronDownIcon } from '@semantic-icons/lucide-icons';
         <div scNativeSelectContainer>
           <select
             scNativeSelect
-            [size]="size"
+            [controlSize]="size"
             [attr.aria-label]="size === 'sm' ? 'Small' : 'Default'"
           >
             <option scNativeSelectOption value="">

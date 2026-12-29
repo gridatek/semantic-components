@@ -147,7 +147,7 @@ export default class SwitchPage {
       name: 'ScSwitch',
       selector: 'input[scSwitch]',
       description:
-        "A native checkbox with role=\"switch\", its track and thumb drawn by itself in the style's look: checked (two-way, or a [formField]); size ('default', 'sm'); invalid once touched.",
+        "A native checkbox with role=\"switch\", its track and thumb drawn by itself in the style's look: checked (two-way, or a [formField]); controlSize ('default', 'sm'); invalid once touched.",
     },
   ];
 }

@@ -20,7 +20,7 @@ It writes its own parts from the locale (`Intl.DateTimeFormat#formatToParts`): t
 
 `Temporal.PlainDate | null`, through `[formField]` or `[(value)]`: `null` until every part is filled, and again when one is emptied (the other parts are kept). The day stays within its month (January 31, then February: the 28th). A year of one or two digits, when left, is this century's (`27` → 2027). A whole date pasted — `2026-11-02`, or its numbers in the locale's order — fills every part.
 
-In a date picker it is the picker's day — a range's end with `part="start"` / `part="end"` — and takes the picker's limits; put `[formField]` on the picker.
+In a date picker it is the picker's day — a range's end with `rangeDay="start"` / `rangeDay="end"` — and takes the picker's limits; put `[formField]` on the picker.
 
 ## Keyboard
 
@@ -46,7 +46,7 @@ Digits and separators are read from the input events (`beforeinput`), not the ke
 | `value`                                                      | `Temporal.PlainDate \| null` (model)    | `null`                   |
 | `minDate` / `maxDate`                                        | `Temporal.PlainDate`: outside, invalid  | — (in a picker: its own) |
 | `unavailable`                                                | `(date: Temporal.PlainDate) => boolean` | `() => false`            |
-| `part`                                                       | `'start' \| 'end'`                      | — (in a picker's range)  |
+| `rangeDay`                                                   | `'start' \| 'end'`                      | — (in a picker's range)  |
 | `disabled` / `readonly` / `required` / `invalid` / `touched` | `boolean` (bound by `[formField]`)      | `false`                  |
 | `id` / `aria-labelledby` / `aria-describedby` / `class`      | `string`                                | the field's              |
 

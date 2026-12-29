@@ -29,7 +29,7 @@ export type ScSwitchSize = 'default' | 'sm';
     type: 'checkbox',
     'data-slot': 'switch',
     role: 'switch',
-    '[attr.data-size]': 'size()',
+    '[attr.data-size]': 'controlSize()',
     '[id]': 'id()',
     '[attr.aria-describedby]': 'ariaDescribedBy()',
     '[attr.aria-invalid]': 'ariaInvalid()',
@@ -52,7 +52,8 @@ export class ScSwitch implements FormCheckboxControl {
   readonly ariaDescribedByInput = input('', { alias: 'aria-describedby' });
   /** On: two-way, or a [formField]. */
   readonly checked = model(false);
-  readonly size = input<ScSwitchSize>('default');
+  /** `default`, or `sm`: smaller. */
+  readonly controlSize = input<ScSwitchSize>('default');
 
   // Bound by the Field directive (FormCheckboxControl).
   readonly disabled = input(false, { transform: booleanAttribute });
