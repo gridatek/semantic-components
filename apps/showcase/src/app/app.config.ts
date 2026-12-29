@@ -12,6 +12,7 @@ import {
   TitleStrategy,
   provideRouter,
   withInMemoryScrolling,
+  withPreloading,
   withRouterConfig,
 } from '@angular/router';
 import {
@@ -22,6 +23,7 @@ import {
 import { withCodeHighlighter } from '@semantic-components/ui/code-block';
 import { withPhoneInput } from '@semantic-components/ui/phone-input';
 import { appRoutes } from './app-routes';
+import { MarkedPagesPreloading } from './services/marked-pages-preloading';
 import { PageMetaTitleStrategy } from './services/page-meta';
 import { STYLES, provideStyleSheets, styleFrom } from './styles';
 
@@ -72,6 +74,8 @@ export const appConfig: ApplicationConfig = {
         // contents scrolls there once the headings have ids.
         anchorScrolling: 'enabled',
       }),
+      // The pages the header links to, ready before the click.
+      withPreloading(MarkedPagesPreloading),
     ),
   ],
 };

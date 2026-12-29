@@ -19,6 +19,8 @@ export const overviewRoutes: Route[] = [
       {
         path: 'get-started',
         title: 'Get started - Semantic Components',
+        // The header's "Documentation" (app-routes.ts).
+        data: { preload: true },
         loadComponent: () => import('../pages/overview/get-started-page'),
       },
       {
