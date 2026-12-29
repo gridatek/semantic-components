@@ -18,6 +18,14 @@ const STYLE_NAMES = [
 ] as const;
 
 /**
+ * WebKit's projects: a check waits up to 20 s, not 5. Under load on CI it has
+ * drawn no frame for 8 s, and what waits for one comes that late (a closed
+ * dialog leaves once its animation has run). Nothing to see is stuck meanwhile:
+ * no frame, nothing drawn. Chromium and Firefox keep the 5 s.
+ */
+const SLOW_FRAMES = { expect: { timeout: 20_000 } };
+
+/**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
@@ -83,6 +91,7 @@ export default defineConfig({
         // Firefox and WebKit, twice the time: a docs page's axe run takes
         // 10–30 s on a 12-core machine, more on CI's 4 cores.
         ...(suffix && { timeout: 60_000 }),
+        ...(suffix === '-webkit' && SLOW_FRAMES),
         use: {
           ...device,
           // Firefox's bounce-tracker guess: localhost sets its cookies (a
@@ -116,6 +125,7 @@ export default defineConfig({
       testDir: './src',
       testMatch: /(demos|pages|mobile)[/\\].*\.spec\.ts$/,
       use: { ...device },
+      ...(name === 'mobile-webkit' && SLOW_FRAMES),
       grep: /@mobile/,
     })),
   ],
