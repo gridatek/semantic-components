@@ -4,49 +4,7 @@ Ready to paste into https://github.com/angular/angular/issues/new?template=1-bug
 
 ---
 
-## 1. aria/combobox: keys pressed within the same frame are coalesced — only the last one reaches the popup
-
-**Which @angular/\* package(s) are the source of the bug?** aria
-
-**Is this a regression?** No
-
-**Description**
-
-`ComboboxPattern` stores each relayed keydown in a signal (`keyboardEventRelay`) and dispatches it to the popup from an `afterRenderEffect` (`keyboardEventRelayEffect`). If several keys arrive before the next render, the signal is overwritten and only the last event is relayed.
-
-Visible with fast input: scripted typing, barcode scanners, or quick type-ahead. E.g. opening a select-like combobox and typing `tr` immediately: the `t` is dropped and type-ahead matches on `r`. Pressing `ArrowDown` twice in the same task moves the active option once.
-
-**Minimal reproduction**
-
-```html
-<div ngCombobox #cb="ngCombobox" tabindex="0">Pick</div>
-<ng-template ngComboboxPopup [combobox]="cb" popupType="listbox">
-  <div ngComboboxWidget ngListbox #lb="ngListbox" focusMode="activedescendant" [activeDescendant]="lb.activeDescendant()">
-    <div ngOption value="a">Apple</div>
-    <div ngOption value="b">Banana</div>
-    <div ngOption value="c">Cherry</div>
-  </div>
-</ng-template>
-```
-
-```ts
-// With the popup open and focus on the trigger:
-const el = document.querySelector('[ngCombobox]')!;
-el.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
-el.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
-// Expected: active option moved twice. Actual: moved once.
-```
-
-**Expected:** every relayed key is applied, in order.
-**Actual:** only the last key per render is applied.
-
-**Suggestion:** relay synchronously in the keydown handler, or queue events (e.g. an array drained by the effect) instead of keeping only the latest.
-
-**Version:** @angular/aria 22.2.1, Chromium.
-
----
-
-## 2. aria/menu: MenuBar has no Escape handling for a menu opened from the bar
+## 1. aria/menu: MenuBar has no Escape handling for a menu opened from the bar
 
 **Which @angular/\* package(s) are the source of the bug?** aria
 
@@ -80,7 +38,7 @@ Click "File" (menu opens, focus on the bar item), press Escape.
 
 ---
 
-## 3. aria/menu: Tab does not close the menu; in a menubar focus is pulled back to the bar item
+## 2. aria/menu: Tab does not close the menu; in a menubar focus is pulled back to the bar item
 
 **Which @angular/\* package(s) are the source of the bug?** aria
 

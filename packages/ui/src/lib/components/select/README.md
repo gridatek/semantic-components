@@ -98,7 +98,3 @@ Every part's classes are the style's (`injectStyle().select`): shadcn's Select o
 
 - Several values: the Multiselect.
 - Base UI's Backdrop and Arrow: shadcn uses neither.
-
-## Known issue
-
-`@angular/aria` forwards keys from the trigger to the list once per render: keys arriving within the same frame are coalesced. Normal typing is unaffected; scripted input or barcode scanners can lose keystrokes.
