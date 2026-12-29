@@ -31,7 +31,7 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm i
+        run: npm ci
 
       - name: Sync custom style
         run: npx nx sync-custom-style
@@ -43,7 +43,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git restore package-lock.json
           git add -A
           if git diff --cached --quiet; then
             echo "No changes to sync."

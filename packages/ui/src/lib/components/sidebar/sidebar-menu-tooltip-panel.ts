@@ -1,4 +1,10 @@
-import { Component, computed, input, output } from '@angular/core';
+import {
+  Component,
+  ViewEncapsulation,
+  computed,
+  input,
+  output,
+} from '@angular/core';
 import {
   SC_TOOLTIP_CONTEXT,
   ScTooltip,
@@ -22,6 +28,7 @@ import {
     },
   ],
   template: ` <div scTooltip>{{ text() }}<span scTooltipArrow></span></div> `,
+  encapsulation: ViewEncapsulation.None,
 })
 export class ScSidebarMenuTooltipPanel implements ScTooltipContext {
   readonly text = input('');

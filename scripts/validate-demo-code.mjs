@@ -84,3 +84,7 @@ for (const containerPath of containerFiles) {
 }
 
 console.log('Total mismatches: ' + mismatches);
+if (mismatches) {
+  console.log('Run: npx nx sync-demo-code');
+  process.exitCode = 1;
+}
