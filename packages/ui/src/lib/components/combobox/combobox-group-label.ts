@@ -25,7 +25,7 @@ export class ScComboboxGroupLabel {
 
   constructor() {
     const group = inject(ScComboboxGroup, { optional: true });
-    group?.labelId.set(this.id);
-    inject(DestroyRef).onDestroy(() => group?.labelId.set(null));
+    group?.ɵlabelId.set(this.id);
+    inject(DestroyRef).onDestroy(() => group?.ɵlabelId.set(null));
   }
 }

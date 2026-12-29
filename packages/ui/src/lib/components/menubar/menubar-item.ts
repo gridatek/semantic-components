@@ -46,7 +46,7 @@ import { ScMenubar } from './menubar';
         [cdkConnectedOverlayViewportMargin]="5"
         cdkAttachPopoverAsChild
       >
-        <ng-container [ngTemplateOutlet]="portal.templateRef" />
+        <ng-container [ngTemplateOutlet]="content()" />
       </ng-template>
     }
   `,
@@ -60,6 +60,9 @@ export class ScMenubarItem {
   readonly overlayOrigin = inject(CdkOverlayOrigin);
   private readonly menuItem = inject(MenuItem);
   private readonly submenuPortal = contentChild(ScMenuPortal);
+  private readonly content = computed(
+    () => this.submenuPortal()?.ɵtemplateRef ?? null,
+  );
   private readonly connectedOverlay = viewChild(CdkConnectedOverlay);
 
   private readonly scMenubar = inject(ScMenubar);

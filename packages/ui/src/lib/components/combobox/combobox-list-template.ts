@@ -9,5 +9,5 @@ import { Directive, TemplateRef, inject } from '@angular/core';
   selector: 'ng-template[scComboboxListTemplate]',
 })
 export class ScComboboxListTemplate {
-  readonly templateRef = inject(TemplateRef);
+  readonly ɵtemplateRef = inject(TemplateRef);
 }

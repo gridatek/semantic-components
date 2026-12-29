@@ -37,7 +37,7 @@ export class ScQuestionnaireChoiceInput {
 
   /** Its key, by its place among the question's choices. */
   private readonly shortcut = computed(() => {
-    const index = this.item.choiceInputs().indexOf(this.element);
+    const index = this.item.ɵchoiceInputs().indexOf(this.element);
     return this.questionnaire.shortcutKeys()[index] ?? null;
   });
 
@@ -49,7 +49,7 @@ export class ScQuestionnaireChoiceInput {
   );
 
   constructor() {
-    inject(DestroyRef).onDestroy(this.item.registerChoice(this.element));
+    inject(DestroyRef).onDestroy(this.item.ɵregisterChoice(this.element));
     effect(() => {
       this.choice?.shortcut.set(this.shortcut());
       this.choice?.type.set(

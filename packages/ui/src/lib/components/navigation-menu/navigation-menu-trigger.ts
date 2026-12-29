@@ -20,7 +20,7 @@ import { ScNavigationMenuItem } from './navigation-menu-item';
   host: {
     type: 'button',
     '[attr.aria-expanded]': 'item.open()',
-    '[attr.aria-controls]': 'item.contentId',
+    '[attr.aria-controls]': 'contentId',
     '[class]': 'class()',
     '(click)': 'menu.toggle(item.value())',
   },
@@ -28,6 +28,7 @@ import { ScNavigationMenuItem } from './navigation-menu-item';
 export class ScNavigationMenuTrigger {
   private readonly menu = inject(ScNavigationMenu);
   private readonly item = inject(ScNavigationMenuItem);
+  private readonly contentId = this.item.ɵcontentId;
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly class = computed(() =>
@@ -35,7 +36,7 @@ export class ScNavigationMenuTrigger {
   );
 
   constructor() {
-    this.item.setTrigger(inject(ElementRef).nativeElement);
-    inject(DestroyRef).onDestroy(() => this.item.setTrigger(null));
+    this.item.ɵsetTrigger(inject(ElementRef).nativeElement);
+    inject(DestroyRef).onDestroy(() => this.item.ɵsetTrigger(null));
   }
 }

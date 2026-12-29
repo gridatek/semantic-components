@@ -131,8 +131,8 @@ export class ScCarousel {
     destroyRef.onDestroy(() => this.apiSignal()?.destroy());
   }
 
-  /** @internal A slide, from its directive: until it goes. */
-  register(slide: HTMLElement): () => void {
+  /** A slide, from its directive: until it goes. */
+  ɵregister(slide: HTMLElement): () => void {
     this.items.update((items) => [...items, slide]);
     return () => this.items.update((items) => items.filter((i) => i !== slide));
   }

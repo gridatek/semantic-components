@@ -42,6 +42,6 @@ export class ScDrawerHandle {
   );
 
   private onClick(): void {
-    if (this.isButton) this.drawer.nextSnapPoint();
+    if (this.isButton) this.drawer.ɵnextSnapPoint();
   }
 }

@@ -41,7 +41,7 @@ export function ɵweekStart(
 }
 
 /**
- * @internal The day the user chose, kept (`sc-first-day-of-week`, a cookie
+ * The day the user chose, kept (`sc-first-day-of-week`, a cookie
  * the server reads); nothing kept until they choose, so the locale's day
  * follows the language meanwhile. Apps use `injectFirstDayOfWeek()`.
  */
@@ -49,11 +49,11 @@ export const ɵFIRST_DAY_OF_WEEK = definePreference({
   attribute: 'data-first-day-of-week',
   values: SC_DAYS_OF_WEEK,
   storageKey: 'sc-first-day-of-week',
-  storageKeyName: 'firstDayOfWeek',
+  ɵstorageKeyName: 'firstDayOfWeek',
   global: true,
 });
 
-/** @internal The user's day, or undefined: not chosen yet. */
+/** The user's day, or undefined: not chosen yet. */
 export function ɵchosenFirstDayOfWeek(): Signal<ScFirstDayOfWeek | undefined> {
   return injectPreference(ɵFIRST_DAY_OF_WEEK).value;
 }

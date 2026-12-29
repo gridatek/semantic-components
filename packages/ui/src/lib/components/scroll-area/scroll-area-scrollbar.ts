@@ -53,12 +53,12 @@ export class ScScrollAreaScrollbar {
   );
 
   /** The thumb's length (px). */
-  readonly thumbLength = computed(() =>
+  readonly ɵthumbLength = computed(() =>
     Math.max(MIN_THUMB, this.track() * this.area.shown(this.orientation())),
   );
 
   /** The thumb's distance from the track's start, in the reading direction (px). */
-  readonly thumbOffset = computed(() => {
+  readonly ɵthumbOffset = computed(() => {
     const axis = this.orientation();
     const max = this.area.maxScroll(axis);
     if (!max) return 0;
@@ -66,7 +66,7 @@ export class ScScrollAreaScrollbar {
   });
 
   private readonly room = computed(() =>
-    Math.max(0, this.track() - this.thumbLength()),
+    Math.max(0, this.track() - this.ɵthumbLength()),
   );
 
   /** Shown while the pointer is over the area or it scrolls (Base UI's). */
@@ -113,14 +113,14 @@ export class ScScrollAreaScrollbar {
   }
 
   /** Pointer distance from the track's start, in the reading direction. */
-  pointerOffset(event: PointerEvent): number {
+  ɵpointerOffset(event: PointerEvent): number {
     const r = this.element.getBoundingClientRect();
     if (this.orientation() === 'vertical') return event.clientY - r.top;
     return this.area.isRtl() ? r.right - event.clientX : event.clientX - r.left;
   }
 
   /** Scrolls to where the thumb's start would be at `offset` on the track. */
-  scrollToThumb(offset: number): void {
+  ɵscrollToThumb(offset: number): void {
     const room = this.room();
     if (room <= 0) return;
     const axis = this.orientation();
@@ -129,6 +129,6 @@ export class ScScrollAreaScrollbar {
 
   private onTrackPress(event: PointerEvent): void {
     if (event.button !== 0 || event.target !== this.element) return;
-    this.scrollToThumb(this.pointerOffset(event) - this.thumbLength() / 2);
+    this.ɵscrollToThumb(this.ɵpointerOffset(event) - this.ɵthumbLength() / 2);
   }
 }

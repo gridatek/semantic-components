@@ -175,13 +175,13 @@ export class ScCommand {
   }
 
   /**
-   * @internal Registers an item, in the page's order. An item created with a
+   * Registers an item, in the page's order. An item created with a
    * new view (a page switched, results arrived) registers before the view is
    * in the page, and two detached elements have no order — browsers answer
    * at random (WebKit) or by memory address: added last for now (creation
    * order, the template's), sorted once rendered.
    */
-  register(item: ScCommandItem): void {
+  ɵregister(item: ScCommandItem): void {
     if (!item.element.isConnected) {
       this.itemsSignal.update((items) => [...items, item]);
       this.sortOnceRendered();
@@ -194,8 +194,7 @@ export class ScCommand {
     this.itemsSignal.update(byPageOrder),
   );
 
-  /** @internal */
-  unregister(item: ScCommandItem): void {
+  ɵunregister(item: ScCommandItem): void {
     this.itemsSignal.update((items) => items.filter((i) => i !== item));
   }
 

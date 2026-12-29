@@ -64,7 +64,7 @@ export class ScTocLink {
   constructor() {
     const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
-    destroyRef.onDestroy(this.toc.addLink({ target: this.target, element }));
+    destroyRef.onDestroy(this.toc.ɵaddLink({ target: this.target, element }));
     const subscription = this.location.onUrlChange(() =>
       this.path.set(this.location.path()),
     );

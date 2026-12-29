@@ -176,8 +176,8 @@ export class ScNavigationMenu implements ScNavigationMenuLinkHost {
     });
   }
 
-  /** @internal An item, from its directive: until it goes. */
-  register(item: ScNavigationMenuItemRef): () => void {
+  /** An item, from its directive: until it goes. */
+  ɵregister(item: ScNavigationMenuItemRef): () => void {
     this.itemsSignal.update((items) => [...items, item]);
     return () =>
       this.itemsSignal.update((items) => items.filter((i) => i !== item));

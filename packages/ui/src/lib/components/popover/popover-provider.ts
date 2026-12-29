@@ -74,7 +74,7 @@ export type ScPopoverModal = boolean | 'trap-focus';
         (detach)="onDetach()"
       >
         <div [scFocusTrap]="modal() !== false" class="contents">
-          <ng-container [ngTemplateOutlet]="portal().templateRef" />
+          <ng-container [ngTemplateOutlet]="content()" />
         </div>
       </ng-template>
     }
@@ -112,12 +112,13 @@ export class ScPopoverProvider {
 
   readonly id = inject(_IdGenerator).getId('sc-popover-');
   /** Its title's and description's ids, registered by those parts. */
-  readonly titleId = signal<string | null>(null);
-  readonly descriptionId = signal<string | null>(null);
+  readonly ɵtitleId = signal<string | null>(null);
+  readonly ɵdescriptionId = signal<string | null>(null);
 
   /** Its trigger, when it has one (a date picker anchors on an input group). */
   readonly trigger = contentChild(ScPopoverTrigger);
   private readonly portal = contentChild.required(ScPopoverPortal);
+  private readonly content = computed(() => this.portal().ɵtemplateRef);
 
   private readonly origin = computed(
     () => this.originInput() ?? this.trigger()?.overlayOrigin,
@@ -150,7 +151,7 @@ export class ScPopoverProvider {
   /** Hover opening (the trigger's `openOnHover`). */
   readonly timing = new ScOpenDelay(this.open);
   /** Opened by the pointer's hover: leaving closes it. */
-  openedByHover = false;
+  ɵopenedByHover = false;
 
   private readonly class = computed(() => cn('contents', this.classInput()));
 

@@ -49,7 +49,7 @@ export class ScStepper {
   private readonly items = signal<readonly ScStepperItem[]>([]);
   /** The steps, in page order (they register themselves). */
   readonly steps = computed(() =>
-    [...this.items()].sort((a, b) => ɵinDocumentOrder(a.element, b.element)),
+    [...this.items()].sort((a, b) => ɵinDocumentOrder(a.ɵelement, b.ɵelement)),
   );
   readonly stepCount = computed(() => this.steps().length);
   readonly isFirstStep = computed(() => this.selectedIndex() === 0);
@@ -65,8 +65,8 @@ export class ScStepper {
     cn('flex flex-col gap-6', this.classInput()),
   );
 
-  /** @internal A step, from its directive: until it goes. */
-  register(item: ScStepperItem): () => void {
+  /** A step, from its directive: until it goes. */
+  ɵregister(item: ScStepperItem): () => void {
     this.items.update((items) => [...items, item]);
     return () => this.items.update((items) => items.filter((i) => i !== item));
   }

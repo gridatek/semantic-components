@@ -157,7 +157,7 @@ export class ScDateTimePicker implements ScTimeColumnsHost {
       day: value.day,
     });
     // On to the time.
-    this.timeColumns()?.focusFirst();
+    this.timeColumns()?.ɵfocusFirst();
   }
 
   /** A time's part picked in its column: set, as typed. */

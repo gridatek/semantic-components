@@ -57,7 +57,7 @@ export class ScResizablePanel {
   );
 
   /** A size it may take: within its limits, or shut. */
-  constrain(size: number): number {
+  ɵconstrain(size: number): number {
     if (this.collapsible() && size < this.minSize() / 2)
       return this.collapsedSize();
     return Math.min(this.maxSize(), Math.max(this.minSize(), size));

@@ -284,7 +284,7 @@ export class ScChartTreemap implements ScChartSeriesLabels {
     this.state.activeIndex.set(index);
   }
 
-  labelPoints(
+  ɵlabelPoints(
     position: ScChartLabelPosition,
     offset: number,
   ): ScChartLabelPoint[] {

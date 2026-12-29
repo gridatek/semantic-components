@@ -17,7 +17,7 @@ export interface ScChartLabelPoint {
 
 /** What a series tells its labels (`scChartLabels`, inside it). */
 export interface ScChartSeriesLabels {
-  labelPoints(
+  ɵlabelPoints(
     position: ScChartLabelPosition,
     offset: number,
   ): readonly ScChartLabelPoint[];

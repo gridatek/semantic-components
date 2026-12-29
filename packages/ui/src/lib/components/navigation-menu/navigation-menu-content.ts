@@ -22,7 +22,7 @@ import { ScNavigationMenuItem } from './navigation-menu-item';
 @Directive({
   selector: 'div[scNavigationMenuContent]',
   host: {
-    '[id]': 'item.contentId',
+    '[id]': 'contentId',
     '[attr.data-state]': 'item.open() ? "open" : "closed"',
     '[attr.data-side]': 'item.side()',
     '[class]': 'class()',
@@ -32,6 +32,7 @@ import { ScNavigationMenuItem } from './navigation-menu-item';
 export class ScNavigationMenuContent {
   private readonly menu = inject(ScNavigationMenu);
   private readonly item = inject(ScNavigationMenuItem);
+  private readonly contentId = this.item.ɵcontentId;
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly class = computed(() => {
@@ -66,7 +67,7 @@ export class ScNavigationMenuContent {
 
   constructor() {
     const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-    this.item.setContent(element);
+    this.item.ɵsetContent(element);
     // ↓ on the trigger: the first link, once this panel is shown.
     afterRenderEffect(() => {
       if (!this.item.open() || this.menu.focusOnOpen() !== this.item.value())
@@ -76,6 +77,6 @@ export class ScNavigationMenuContent {
         .querySelector<HTMLElement>('a[href], button:not([disabled])')
         ?.focus();
     });
-    inject(DestroyRef).onDestroy(() => this.item.setContent(null));
+    inject(DestroyRef).onDestroy(() => this.item.ɵsetContent(null));
   }
 }

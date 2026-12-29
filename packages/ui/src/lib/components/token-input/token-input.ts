@@ -39,7 +39,7 @@ export interface ScTokenInputEditorHost {
   /** The caret, read from the page now. */
   readCaret(): number | null;
   /** Where the character at `offset` is drawn, in the viewport. */
-  rectAt(offset: number): DOMRect | null;
+  ɵrectAt(offset: number): DOMRect | null;
   focus(): void;
   /** The value shown now: a change of its own, before the next key. */
   refresh(): void;

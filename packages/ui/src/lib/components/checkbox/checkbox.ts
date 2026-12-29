@@ -87,7 +87,7 @@ export class ScCheckbox implements FormCheckboxControl {
   private readonly isChecked = computed(() => {
     if (!this.inGroup()) return this.checked();
     return this.parent()
-      ? this.group!.allTicked()
+      ? this.group!.ɵallTicked()
       : this.group!.has(this.valueInput());
   });
 
@@ -95,7 +95,7 @@ export class ScCheckbox implements FormCheckboxControl {
   // (a nested group partly ticked, as Base UI's nested parent).
   private readonly isIndeterminate = computed(
     () =>
-      (this.inGroup() && this.parent() && this.group!.someTicked()) ||
+      (this.inGroup() && this.parent() && this.group!.ɵsomeTicked()) ||
       this.indeterminate(),
   );
 
@@ -136,7 +136,7 @@ export class ScCheckbox implements FormCheckboxControl {
   private onChange(): void {
     const ticked = this.element.checked;
     if (this.inGroup()) {
-      if (this.parent()) this.group!.setAll(ticked);
+      if (this.parent()) this.group!.ɵsetAll(ticked);
       else this.group!.set(this.valueInput(), ticked);
     } else {
       this.checked.set(ticked);

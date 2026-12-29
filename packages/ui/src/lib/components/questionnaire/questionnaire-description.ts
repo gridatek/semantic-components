@@ -26,7 +26,7 @@ export class ScQuestionnaireDescription {
 
   constructor() {
     inject(DestroyRef).onDestroy(
-      inject(ScQuestionnaireItem).registerDescription(this.id),
+      inject(ScQuestionnaireItem).ɵregisterDescription(this.id),
     );
   }
 }

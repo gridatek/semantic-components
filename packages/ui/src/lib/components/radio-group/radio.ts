@@ -92,8 +92,8 @@ export class ScRadio {
     // value, named as the group (one Tab stop, the arrows move the choice).
     effect(() => {
       const group = this.radioGroup;
-      if (!group?.holdsChoice()) return;
-      this.element.name = group.radioName();
+      if (!group?.ɵholdsChoice()) return;
+      this.element.name = group.ɵradioName();
       this.element.checked = Object.is(group.value(), this.value());
     });
   }
@@ -119,11 +119,11 @@ export class ScRadio {
     )[event.key];
     if (!step) return;
     event.preventDefault();
-    group.focusSibling(this.element, step);
+    group.ɵfocusSibling(this.element, step);
   }
 
   private onChange(): void {
-    if (this.element.checked && this.radioGroup?.holdsChoice()) {
+    if (this.element.checked && this.radioGroup?.ɵholdsChoice()) {
       this.radioGroup.select(this.value());
     }
   }

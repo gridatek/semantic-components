@@ -33,12 +33,12 @@ const SETTLE =
     role: 'dialog',
     '[attr.aria-modal]': 'drawer.modal() === true ? "true" : null',
     '[id]': 'drawer.id',
-    '[attr.aria-labelledby]': 'labelledByInput() || drawer.titleId()',
-    '[attr.aria-describedby]': 'drawer.descriptionId()',
-    '[attr.data-swipe-direction]': 'drawer.physicalDirection()',
+    '[attr.aria-labelledby]': 'labelledByInput() || titleId()',
+    '[attr.aria-describedby]': 'descriptionId()',
+    '[attr.data-swipe-direction]': 'physicalDirection()',
     '[attr.data-swipe-axis]': 'drawer.axis()',
-    '[attr.data-snap-points]': 'drawer.hasSnapPoints() ? "" : null',
-    '[attr.data-nested-drawer-open]': 'drawer.nestedOpen() ? "" : null',
+    '[attr.data-snap-points]': 'hasSnapPoints() ? "" : null',
+    '[attr.data-nested-drawer-open]': 'nestedOpen() ? "" : null',
     '[attr.data-swiping]': 'dragging() ? "" : null',
     '[attr.dir]': 'direction',
     '[attr.lang]': 'lang',
@@ -57,6 +57,11 @@ const SETTLE =
 export class ScDrawer {
   private readonly styles = injectStyle().drawer;
   private readonly drawer = inject(ScDrawerProvider);
+  private readonly physicalDirection = this.drawer.ɵphysicalDirection;
+  private readonly hasSnapPoints = this.drawer.ɵhasSnapPoints;
+  private readonly nestedOpen = this.drawer.ɵnestedOpen.asReadonly();
+  private readonly titleId = this.drawer.ɵtitleId.asReadonly();
+  private readonly descriptionId = this.drawer.ɵdescriptionId.asReadonly();
   private readonly element =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   // Created as it opens: its provider's direction and language then.
@@ -75,14 +80,14 @@ export class ScDrawer {
   /** Where it rests: hidden by its snap point (px), 0 without snap points. */
   private readonly snapOffset = computed(() => {
     const point = this.drawer.snapPoint();
-    if (!this.drawer.hasSnapPoints() || point === null) return 0;
-    return Math.max(0, window.innerHeight - this.drawer.snapHeight(point));
+    if (!this.hasSnapPoints() || point === null) return 0;
+    return Math.max(0, window.innerHeight - this.drawer.ɵsnapHeight(point));
   });
 
   private readonly transform = computed(() => {
     const distance = this.snapOffset() + this.offset();
     if (!distance) return null;
-    const d = this.drawer.physicalDirection();
+    const d = this.physicalDirection();
     const sign = d === 'down' || d === 'right' ? 1 : -1;
     return this.drawer.axis() === 'y'
       ? `translate3d(0, ${sign * distance}px, 0)`
@@ -102,11 +107,11 @@ export class ScDrawer {
         left: 'inset-y-0 left-0 w-3/4 sm:w-96 origin-left slide-in-from-left slide-out-to-left after:inset-y-0 after:right-full after:w-12',
         right:
           'inset-y-0 right-0 w-3/4 sm:w-96 origin-right slide-in-from-right slide-out-to-right after:inset-y-0 after:left-full after:w-12',
-      })[this.drawer.physicalDirection()],
+      })[this.physicalDirection()],
   );
   // Snap points: the screen's height, shown in part.
   private readonly height = computed(() =>
-    this.drawer.hasSnapPoints()
+    this.hasSnapPoints()
       ? 'h-dvh'
       : this.drawer.axis() === 'y'
         ? 'max-h-[calc(100dvh-6rem)]'
@@ -137,7 +142,7 @@ export class ScDrawer {
   /** The distance a pointer has moved towards the edge. */
   private towardsEdge(event: PointerEvent): number {
     if (!this.start) return 0;
-    switch (this.drawer.physicalDirection()) {
+    switch (this.physicalDirection()) {
       case 'down':
         return event.clientY - this.start.y;
       case 'up':
@@ -150,7 +155,7 @@ export class ScDrawer {
   }
 
   private onPointerDown(event: PointerEvent): void {
-    if (event.button !== 0 || this.drawer.nestedOpen()) return;
+    if (event.button !== 0 || this.nestedOpen()) return;
     const target = event.target as HTMLElement;
     if (target.closest('[data-swipe-ignore]')) return;
     if (target.closest('input, textarea, select, [contenteditable]')) return;
@@ -195,7 +200,7 @@ export class ScDrawer {
       first && last && last.at > first.at
         ? (last.offset - first.offset) / (last.at - first.at)
         : 0;
-    if (this.drawer.hasSnapPoints()) this.release(moved, velocity);
+    if (this.hasSnapPoints()) this.release(moved, velocity);
     else if (moved > this.size() / 2 || (velocity > FLICK && moved > SLOP))
       // From where it was let go: the leave animation starts there.
       this.drawer.close();
@@ -206,16 +211,16 @@ export class ScDrawer {
   private release(moved: number, velocity: number): void {
     const points = this.drawer.snapPoints() ?? [];
     const shown =
-      this.drawer.snapHeight(this.drawer.snapPoint() ?? points[0]) - moved;
+      this.drawer.ɵsnapHeight(this.drawer.snapPoint() ?? points[0]) - moved;
     const projected = shown - velocity * 200;
-    const lowest = this.drawer.snapHeight(points[0]);
+    const lowest = this.drawer.ɵsnapHeight(points[0]);
     if (projected < lowest / 2) {
       this.drawer.close();
       return;
     }
     const nearest = points.reduce((best, p) =>
-      Math.abs(this.drawer.snapHeight(p) - projected) <
-      Math.abs(this.drawer.snapHeight(best) - projected)
+      Math.abs(this.drawer.ɵsnapHeight(p) - projected) <
+      Math.abs(this.drawer.ɵsnapHeight(best) - projected)
         ? p
         : best,
     );
@@ -234,8 +239,8 @@ export class ScDrawer {
   private roomAbove(): number {
     const points = this.drawer.snapPoints();
     if (!points?.length) return 0;
-    const top = this.drawer.snapHeight(points[points.length - 1]);
-    const at = this.drawer.snapHeight(this.drawer.snapPoint() ?? points[0]);
+    const top = this.drawer.ɵsnapHeight(points[points.length - 1]);
+    const at = this.drawer.ɵsnapHeight(this.drawer.snapPoint() ?? points[0]);
     return Math.max(0, top - at);
   }
 }

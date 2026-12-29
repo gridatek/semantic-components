@@ -947,7 +947,7 @@ export class ScPdfViewer {
           first = false;
           return;
         }
-        untracked(() => this.findOptionChanged(type));
+        untracked(() => this.ɵfindOptionChanged(type));
       });
     }
 
@@ -1501,8 +1501,8 @@ export class ScPdfViewer {
 
   /** The document's page labels, by its own page number (they follow their pages). */
   private documentPageLabels: string[] | null = null;
-  /** @internal Counts page edits: a page number may show another page since. */
-  readonly pageEdits = signal(0);
+  /** Counts page edits: a page number may show another page since. */
+  readonly ɵpageEdits = signal(0);
   /** Cut pages, kept for a paste: what frees them if none comes. */
   private cutCleanup: (() => void) | null = null;
 
@@ -1550,7 +1550,7 @@ export class ScPdfViewer {
     }
     const total = doc.pagesMapper.pagesNumber;
     this.totalPages.set(total);
-    this.pageEdits.update((count) => count + 1);
+    this.ɵpageEdits.update((count) => count + 1);
     const labels = this.documentPageLabels;
     this.pageLabels.set(
       labels ? this.pageOrder(doc).map((id) => labels[id - 1]) : null,
@@ -2043,10 +2043,10 @@ export class ScPdfViewer {
   readonly currentView = signal<string | null>(null);
 
   /**
-   * @internal The canvas hands over pdf.js's viewer: its events feed the
+   * The canvas hands over pdf.js's viewer: its events feed the
    * viewer's state, as pdf.js's application listens to them (`web/app.js`).
    */
-  attachEngine(engine: ScPdfEngine): void {
+  ɵattachEngine(engine: ScPdfEngine): void {
     this.detachEngine?.();
     const off = [
       engine.on<{ pageNumber: number }>('pagechanging', ({ pageNumber }) => {
@@ -2136,8 +2136,8 @@ export class ScPdfViewer {
     this.showDocument();
   }
 
-  /** @internal The canvas is gone: so is pdf.js's viewer. */
-  releaseEngine(engine: ScPdfEngine): void {
+  /** The canvas is gone: so is pdf.js's viewer. */
+  ɵreleaseEngine(engine: ScPdfEngine): void {
     if (this.engine() !== engine) return;
     this.releasing = engine.destroy();
     this.detachEngine?.();
@@ -2268,8 +2268,8 @@ export class ScPdfViewer {
     return index < entries.length - 1;
   });
 
-  /** @internal What pdf.js's link service records before a jump. */
-  readonly historyAdapter = {
+  /** What pdf.js's link service records before a jump. */
+  readonly ɵhistoryAdapter = {
     pushCurrentPosition: () => this.remember(this.here()),
     push: ({
       explicitDest,
@@ -2458,8 +2458,8 @@ export class ScPdfViewer {
     this.engine()?.eventBus.dispatch('findbarclose', { source: this });
   }
 
-  /** @internal An option changed: the search again, as pdf.js's find bar. */
-  findOptionChanged(type: string): void {
+  /** An option changed: the search again, as pdf.js's find bar. */
+  ɵfindOptionChanged(type: string): void {
     if (this.findQuery()) this.dispatchFind(type);
   }
 
@@ -2571,8 +2571,8 @@ export class ScPdfViewer {
   /** pdf.js has told its editors' settings: it takes ours from then on. */
   private editorParamsKnown = false;
 
-  /** @internal The dialogs and bar pdf.js's editors ask for: the viewer's. */
-  readonly editorManagers = editorManagers({
+  /** The dialogs and bar pdf.js's editors ask for: the viewer's. */
+  readonly ɵeditorManagers = editorManagers({
     editAltText: (uiManager, editor) => this.openAltText(uiManager, editor),
     getSignature: (editor) => this.getSignature(editor),
     setCommentsUiManager: (uiManager) => (this.commentsUiManager = uiManager),
@@ -2782,8 +2782,8 @@ export class ScPdfViewer {
 
   // ── Annotations being edited (your annotation toolbar) ──────────────
 
-  /** @internal pdf.js's editor of an annotation. */
-  annotationEditor(id: string): ScPdfJsEditor | undefined {
+  /** pdf.js's editor of an annotation. */
+  ɵannotationEditor(id: string): ScPdfJsEditor | undefined {
     return this.uiManager?.getEditor(id);
   }
 

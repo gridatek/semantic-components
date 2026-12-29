@@ -27,7 +27,7 @@ import { ScToggleGroup, type ScToggleGroupItemRef } from './toggle-group';
     '[attr.data-spacing]': 'group.spacing()',
     '[attr.aria-pressed]': 'isPressed()',
     '[attr.data-state]': 'isPressed() ? "on" : "off"',
-    '[attr.tabindex]': 'group.tabStop() === this ? 0 : -1',
+    '[attr.tabindex]': 'isTabStop() ? 0 : -1',
     '[disabled]': 'isDisabled()',
     '[class]': 'class()',
     '(click)': 'onClick()',
@@ -53,6 +53,7 @@ export class ScToggleGroupItem implements ScToggleGroupItemRef {
   readonly size = input<ScToggleVariants['size']>('default');
 
   private readonly isPressed = computed(() => this.group.has(this.value()));
+  private readonly isTabStop = computed(() => this.group.ɵtabStop() === this);
 
   readonly isDisabled = computed(
     () => this.disabledInput() || this.group.disabled(),
@@ -71,7 +72,7 @@ export class ScToggleGroupItem implements ScToggleGroupItemRef {
 
   constructor() {
     this.group.register(this);
-    inject(DestroyRef).onDestroy(() => this.group.unregister(this));
+    inject(DestroyRef).onDestroy(() => this.group.ɵunregister(this));
   }
 
   focus(): void {

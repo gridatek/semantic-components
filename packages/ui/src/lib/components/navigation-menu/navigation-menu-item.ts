@@ -39,7 +39,7 @@ export class ScNavigationMenuItem implements ScNavigationMenuItemRef {
   private readonly id = inject(_IdGenerator).getId('sc-navigation-menu-item-');
   readonly value = computed(() => this.valueInput() ?? this.id);
   /** Its panel's id, for its trigger's `aria-controls`. */
-  readonly contentId = `${this.id}-content`;
+  readonly ɵcontentId = `${this.id}-content`;
 
   readonly open = computed(() => this.menu.value() === this.value());
 
@@ -59,16 +59,14 @@ export class ScNavigationMenuItem implements ScNavigationMenuItemRef {
   private readonly class = computed(() => cn('relative', this.classInput()));
 
   constructor() {
-    inject(DestroyRef).onDestroy(this.menu.register(this));
+    inject(DestroyRef).onDestroy(this.menu.ɵregister(this));
   }
 
-  /** @internal */
-  setTrigger(element: HTMLElement | null): void {
+  ɵsetTrigger(element: HTMLElement | null): void {
     this.triggerElement.set(element);
   }
 
-  /** @internal */
-  setContent(element: HTMLElement | null): void {
+  ɵsetContent(element: HTMLElement | null): void {
     this.contentElement.set(element);
   }
 }

@@ -24,7 +24,7 @@ export const SC_TOKEN_INPUT_TOKEN = new InjectionToken<ScTokenInputTokenRef>(
   selector: 'ng-template[scTokenInputToken]',
 })
 export class ScTokenInputToken {
-  readonly templateRef =
+  readonly ɵtemplateRef =
     inject<TemplateRef<ScTokenInputTokenContext>>(TemplateRef);
 
   static ngTemplateContextGuard(

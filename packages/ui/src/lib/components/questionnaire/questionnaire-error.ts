@@ -30,6 +30,6 @@ export class ScQuestionnaireError {
   );
 
   constructor() {
-    inject(DestroyRef).onDestroy(this.item.registerError(this.id));
+    inject(DestroyRef).onDestroy(this.item.ɵregisterError(this.id));
   }
 }

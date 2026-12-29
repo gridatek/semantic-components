@@ -498,7 +498,7 @@ export class ScSchedulerTimeGrid {
     if (drag.mode === 'move') {
       const days = column - drag.column;
       const minutes = this.snap(minute - drag.minute, 'round');
-      this.scheduler.preview.set({
+      this.scheduler.ɵpreview.set({
         id: original.id,
         start: original.start.add({ days, minutes }),
         end: original.end.add({ days, minutes }),
@@ -511,7 +511,11 @@ export class ScSchedulerTimeGrid {
       minutes: this.scheduler.slotMinutes(),
     });
     if (Temporal.ZonedDateTime.compare(end, shortest) < 0) end = shortest;
-    this.scheduler.preview.set({ id: original.id, start: original.start, end });
+    this.scheduler.ɵpreview.set({
+      id: original.id,
+      start: original.start,
+      end,
+    });
   }
 
   private onPointerUp(): void {
@@ -519,10 +523,10 @@ export class ScSchedulerTimeGrid {
     this.drag = null;
     if (!drag) return;
     if (drag.mode !== 'pick') {
-      const preview = this.scheduler.preview();
+      const preview = this.scheduler.ɵpreview();
       if (!drag.started || !preview) return;
       this.swallowClick = true;
-      this.scheduler.change(preview.id, preview.start, preview.end);
+      this.scheduler.ɵchange(preview.id, preview.start, preview.end);
       return;
     }
     const slot = this.scheduler.slotMinutes();
@@ -538,11 +542,11 @@ export class ScSchedulerTimeGrid {
   private cancel(): void {
     this.drag = null;
     this.picked.set(null);
-    this.scheduler.preview.set(null);
+    this.scheduler.ɵpreview.set(null);
   }
 
   private pickRange(range: ScSchedulerTimeRange): void {
-    this.scheduler.pick({
+    this.scheduler.ɵpick({
       start: this.at(range.column, range.from),
       end: this.at(range.column, range.to),
       allDay: false,

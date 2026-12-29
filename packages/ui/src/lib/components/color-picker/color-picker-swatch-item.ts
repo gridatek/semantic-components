@@ -88,7 +88,7 @@ export class ScColorPickerSwatchItem {
     ɵwarnIfUnnamed('scColorPickerSwatchItem');
     const self = { element: this.element, checked: this.checked };
     this.group.register(self);
-    inject(DestroyRef).onDestroy(() => this.group.unregister(self));
+    inject(DestroyRef).onDestroy(() => this.group.ɵunregister(self));
   }
 
   private pick(): void {

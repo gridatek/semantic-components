@@ -11,9 +11,9 @@ export interface ScTooltipContext {
   /** The side of the trigger it is placed on. */
   readonly placedSide: Signal<string>;
   /** The pointer is on the tooltip: it stays open. */
-  keepOpen(): void;
+  ɵkeepOpen(): void;
   /** The pointer left it: closed after its grace. */
-  hideSoon(): void;
+  ɵhideSoon(): void;
 }
 
 export const SC_TOOLTIP_CONTEXT = new InjectionToken<ScTooltipContext>(

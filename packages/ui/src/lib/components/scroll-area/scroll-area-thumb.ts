@@ -14,8 +14,8 @@ import { ScScrollAreaState } from './scroll-area-state';
   host: {
     '[attr.data-orientation]': 'bar.orientation()',
     '[attr.data-scrolling]': 'area.scrolling() ? "" : null',
-    '[style.height.px]': 'vertical() ? bar.thumbLength() : null',
-    '[style.width.px]': 'vertical() ? null : bar.thumbLength()',
+    '[style.height.px]': 'vertical() ? length() : null',
+    '[style.width.px]': 'vertical() ? null : length()',
     '[style.transform]': 'transform()',
     '[class]': 'class()',
     '(pointerdown)': 'onPointerDown($event)',
@@ -28,6 +28,7 @@ export class ScScrollAreaThumb {
   private readonly styles = injectStyle().scrollArea;
   private readonly area = inject(ScScrollAreaState);
   private readonly bar = inject(ScScrollAreaScrollbar);
+  private readonly length = this.bar.ɵthumbLength;
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly vertical = computed(
@@ -37,7 +38,7 @@ export class ScScrollAreaThumb {
   private grip: number | null = null;
 
   private readonly transform = computed(() => {
-    const offset = this.bar.thumbOffset();
+    const offset = this.bar.ɵthumbOffset();
     if (this.vertical()) return `translate3d(0, ${offset}px, 0)`;
     // A right-to-left bar starts at the right: the thumb moves left.
     return `translate3d(${this.area.isRtl() ? -offset : offset}px, 0, 0)`;
@@ -51,12 +52,12 @@ export class ScScrollAreaThumb {
     if (event.button !== 0) return;
     event.preventDefault();
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-    this.grip = this.bar.pointerOffset(event) - this.bar.thumbOffset();
+    this.grip = this.bar.ɵpointerOffset(event) - this.bar.ɵthumbOffset();
   }
 
   private onPointerMove(event: PointerEvent): void {
     if (this.grip === null) return;
-    this.bar.scrollToThumb(this.bar.pointerOffset(event) - this.grip);
+    this.bar.ɵscrollToThumb(this.bar.ɵpointerOffset(event) - this.grip);
   }
 
   private onPointerUp(event: PointerEvent): void {

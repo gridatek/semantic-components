@@ -28,6 +28,6 @@ export class ScSelectGroupLabel {
   );
 
   constructor() {
-    effect(() => this.group?.labelId.set(this.id()));
+    effect(() => this.group?.ɵlabelId.set(this.id()));
   }
 }

@@ -24,7 +24,7 @@ export const SC_NUMBERING_SYSTEMS: readonly ScNumberingSystem[] = [
 ];
 
 /**
- * @internal The numbering system the user chose, kept
+ * The numbering system the user chose, kept
  * (`sc-numbering-system`, a cookie the server reads; other tabs follow);
  * nothing kept until they choose. Apps use `injectNumberingSystem()`.
  */
@@ -32,7 +32,7 @@ export const ɵNUMBERING_SYSTEM = definePreference({
   attribute: 'data-numbering-system',
   values: SC_NUMBERING_SYSTEMS,
   storageKey: 'sc-numbering-system',
-  storageKeyName: 'numberingSystem',
+  ɵstorageKeyName: 'numberingSystem',
   global: true,
 });
 

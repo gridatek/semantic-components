@@ -228,7 +228,7 @@ export class ScTokenInputEditor implements ScTokenInputEditorHost {
     return this.readRange()?.[1] ?? null;
   }
 
-  rectAt(offset: number): DOMRect | null {
+  ɵrectAt(offset: number): DOMRect | null {
     const { node, offset: at } = this.position(offset);
     const range = this.document.createRange();
     if (node.nodeType === TEXT && at < (node as Text).length) {
@@ -333,7 +333,7 @@ export class ScTokenInputEditor implements ScTokenInputEditorHost {
       ],
       parent: this.injector,
     });
-    const view = template.templateRef.createEmbeddedView(
+    const view = template.ɵtemplateRef.createEmbeddedView(
       { $implicit: token },
       injector,
     );

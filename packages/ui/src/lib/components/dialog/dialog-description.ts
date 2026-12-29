@@ -6,13 +6,13 @@ import { ScDialog } from './dialog';
 @Directive({
   selector: 'p[scDialogDescription]',
   host: {
-    '[id]': 'dialog.descriptionId',
+    '[id]': 'id',
     '[class]': 'class()',
   },
 })
 export class ScDialogDescription {
   private readonly styles = injectStyle().dialog;
-  private readonly dialog = inject(ScDialog);
+  private readonly id = inject(ScDialog).ɵdescriptionId;
   readonly classInput = input<string>('', { alias: 'class' });
 
   private readonly class = computed(() =>

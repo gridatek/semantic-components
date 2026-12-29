@@ -23,7 +23,7 @@ export class ScPopoverDescription {
 
   constructor() {
     const popover = inject(ScPopoverProvider);
-    popover.descriptionId.set(this.id);
-    inject(DestroyRef).onDestroy(() => popover.descriptionId.set(null));
+    popover.ɵdescriptionId.set(this.id);
+    inject(DestroyRef).onDestroy(() => popover.ɵdescriptionId.set(null));
   }
 }

@@ -21,14 +21,15 @@ import { ScAvatar } from './avatar';
   selector: 'img[scAvatarImage]',
   host: {
     '[class]': 'class()',
-    '[attr.data-loading]': 'avatar.imageStatus() === "loading" || null',
-    '[attr.data-error]': 'avatar.imageStatus() === "error" || null',
+    '[attr.data-loading]': 'status() === "loading" || null',
+    '[attr.data-error]': 'status() === "error" || null',
     '(load)': 'onLoad()',
     '(error)': 'onError()',
   },
 })
 export class ScAvatarImage {
   private readonly avatar = inject(ScAvatar);
+  private readonly status = this.avatar.ɵimageStatus.asReadonly();
   private readonly image =
     inject<ElementRef<HTMLImageElement>>(ElementRef).nativeElement;
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -49,14 +50,14 @@ export class ScAvatarImage {
     // this one): its load event has gone.
     const loaded =
       this.browser && this.image.complete && this.image.naturalWidth > 0;
-    this.avatar.imageStatus.set(loaded ? 'loaded' : 'loading');
+    this.avatar.ɵimageStatus.set(loaded ? 'loaded' : 'loading');
   }
 
   private onLoad(): void {
-    this.avatar.imageStatus.set('loaded');
+    this.avatar.ɵimageStatus.set('loaded');
   }
 
   private onError(): void {
-    this.avatar.imageStatus.set('error');
+    this.avatar.ɵimageStatus.set('error');
   }
 }

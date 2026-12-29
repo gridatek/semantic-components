@@ -21,7 +21,7 @@ import { ScPdfViewerPages } from './pdf-viewer-pages';
     '(dragover)': 'onDragOver($event)',
     '(dragleave)': 'onDragLeave()',
     '(drop)': 'onDrop($event)',
-    '(dragend)': 'pages.endDrag()',
+    '(dragend)': 'onDragEnd()',
   },
 })
 export class ScPdfViewerPageItem {
@@ -38,7 +38,7 @@ export class ScPdfViewerPageItem {
     () => this.pdfViewer.currentPage() === this.page(),
   );
   private readonly drop = computed(() => {
-    const target = this.pages.dropTarget();
+    const target = this.pages.ɵdropTarget();
     if (target?.page !== this.page()) return null;
     return target.after ? 'after' : 'before';
   });
@@ -51,8 +51,12 @@ export class ScPdfViewerPageItem {
     ),
   );
 
+  private onDragEnd(): void {
+    this.pages.ɵendDrag();
+  }
+
   private onDragStart(event: DragEvent): void {
-    this.pages.startDrag(this.page());
+    this.pages.ɵstartDrag(this.page());
     if (event.dataTransfer) {
       event.dataTransfer.effectAllowed = 'move';
       event.dataTransfer.setData('text/plain', this.pages.dragged().join(','));
@@ -63,15 +67,15 @@ export class ScPdfViewerPageItem {
     if (!this.pages.dragged().length) return;
     event.preventDefault();
     const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-    this.pages.dropTarget.set({
+    this.pages.ɵdropTarget.set({
       page: this.page(),
       after: event.clientY - rect.top > rect.height / 2,
     });
   }
 
   private onDragLeave(): void {
-    if (this.pages.dropTarget()?.page === this.page()) {
-      this.pages.dropTarget.set(null);
+    if (this.pages.ɵdropTarget()?.page === this.page()) {
+      this.pages.ɵdropTarget.set(null);
     }
   }
 

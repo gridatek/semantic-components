@@ -72,7 +72,7 @@ export type ScMenuItemVariant = 'default' | 'destructive';
             submenuSide() === 'start' ? submenuGaps().start : 0
           "
         >
-          <ng-container [ngTemplateOutlet]="portal.templateRef" />
+          <ng-container [ngTemplateOutlet]="content()" />
         </div>
       </ng-template>
     }
@@ -106,6 +106,9 @@ export class ScMenuItem {
   });
 
   private readonly submenuPortal = contentChild(ScMenuPortal);
+  private readonly content = computed(
+    () => this.submenuPortal()?.ɵtemplateRef ?? null,
+  );
   private readonly submenuOpen = computed(
     () => this.parentMenu.visible() && this.menuItem.expanded() !== false,
   );

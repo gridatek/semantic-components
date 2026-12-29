@@ -199,7 +199,7 @@ export class ScChartLine implements ScChartSeriesLabels {
     inject(DestroyRef).onDestroy(unregister);
   }
 
-  labelPoints(
+  ɵlabelPoints(
     position: ScChartLabelPosition,
     offset: number,
   ): ScChartLabelPoint[] {

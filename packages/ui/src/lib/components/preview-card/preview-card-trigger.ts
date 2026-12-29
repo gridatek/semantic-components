@@ -41,7 +41,7 @@ export class ScPreviewCardTrigger {
 
   private onPointerLeave(event: Event): void {
     if ((event as PointerEvent).pointerType === 'touch') return;
-    this.card.hideSoon();
+    this.card.ɵhideSoon();
   }
 
   private onFocus(event: Event): void {

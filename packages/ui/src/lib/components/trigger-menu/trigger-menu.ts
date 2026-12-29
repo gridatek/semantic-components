@@ -57,7 +57,7 @@ export interface ScTriggerMenuField {
   focused(): boolean;
   editable(): boolean;
   /** Where the character at `offset` is drawn, in the viewport. */
-  rectAt(offset: number): DOMRect | null;
+  ɵrectAt(offset: number): DOMRect | null;
   /**
    * The choice in place of `start` to `end` (the trigger and the query): a
    * token — or, in a text field, its text — and a space.
@@ -107,7 +107,7 @@ const FALLBACK: ConnectedPosition[] = [
         (positionChange)="onPositionChange($event)"
       >
         @if (portal(); as portal) {
-          <ng-container [ngTemplateOutlet]="portal.templateRef" />
+          <ng-container [ngTemplateOutlet]="content()" />
         }
       </ng-template>
     }
@@ -136,6 +136,9 @@ export class ScTriggerMenu<
   readonly side = signal<'top' | 'bottom'>('bottom');
 
   private readonly portal = contentChild(ScTriggerMenuPortal);
+  private readonly content = computed(
+    () => this.portal()?.ɵtemplateRef ?? null,
+  );
   /** Escape at this trigger: closed until Ctrl + Space. */
   private readonly dismissedAt = signal<number | null>(null);
   /** A token reverted here: its text, spaces and all, is the query. */
@@ -239,7 +242,7 @@ export class ScTriggerMenu<
     const element = field?.element();
     if (!match || !field || !element) return FALLBACK;
     field.text();
-    const at = field.rectAt(match.start);
+    const at = field.ɵrectAt(match.start);
     if (!at) return FALLBACK;
     const box = element.getBoundingClientRect();
     const rtl = this.dir?.value === 'rtl';
@@ -353,7 +356,7 @@ export class ScTriggerMenu<
       caret: () => root.ɵeditor()?.caret() ?? null,
       focused: () => !!root.ɵeditor()?.focused(),
       editable: () => root.editable(),
-      rectAt: (offset) => root.ɵeditor()?.rectAt(offset) ?? null,
+      ɵrectAt: (offset) => root.ɵeditor()?.ɵrectAt(offset) ?? null,
       insert: (start, end, token) => {
         root.ɵcaretBefore = end;
         root.ɵcommit(

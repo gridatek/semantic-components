@@ -15,8 +15,8 @@ import { ScSheetProvider } from './sheet-provider';
     role: 'dialog',
     'aria-modal': 'true',
     '[id]': 'sheet.id',
-    '[attr.aria-labelledby]': 'labelledByInput() || sheet.titleId()',
-    '[attr.aria-describedby]': 'sheet.descriptionId()',
+    '[attr.aria-labelledby]': 'labelledByInput() || titleId()',
+    '[attr.aria-describedby]': 'descriptionId()',
     '[attr.data-side]': 'sheet.physicalSide()',
     '[attr.dir]': 'direction',
     '[attr.lang]': 'lang',
@@ -29,6 +29,8 @@ import { ScSheetProvider } from './sheet-provider';
 export class ScSheet {
   private readonly styles = injectStyle().sheet;
   private readonly sheet = inject(ScSheetProvider);
+  private readonly titleId = this.sheet.ɵtitleId.asReadonly();
+  private readonly descriptionId = this.sheet.ɵdescriptionId.asReadonly();
   // Created as it opens: its provider's direction and language then.
   private readonly direction = this.sheet.direction();
   private readonly lang = this.sheet.lang();

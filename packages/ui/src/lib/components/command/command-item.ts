@@ -87,8 +87,8 @@ export class ScCommandItem implements Highlightable {
     afterNextRender(() =>
       this.text.set(this.element.textContent?.trim() ?? ''),
     );
-    this.command.register(this);
-    inject(DestroyRef).onDestroy(() => this.command.unregister(this));
+    this.command.ɵregister(this);
+    inject(DestroyRef).onDestroy(() => this.command.ɵunregister(this));
   }
 
   setActiveStyles(): void {

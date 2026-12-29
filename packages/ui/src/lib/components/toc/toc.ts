@@ -105,8 +105,8 @@ export class ScToc {
     });
   }
 
-  /** @internal Called by `scTocLink`; returns its removal. */
-  addLink(link: ScTocLinkRef): () => void {
+  /** Called by `scTocLink`; returns its removal. */
+  ɵaddLink(link: ScTocLinkRef): () => void {
     this.links.update((links) => [...links, link]);
     return () => this.links.update((links) => links.filter((l) => l !== link));
   }

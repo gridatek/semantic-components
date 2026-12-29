@@ -4,5 +4,5 @@ import { Directive, TemplateRef, inject } from '@angular/core';
   selector: 'ng-template[scDialogPortal]',
 })
 export class ScDialogPortal {
-  readonly templateRef = inject(TemplateRef);
+  readonly ɵtemplateRef = inject(TemplateRef);
 }

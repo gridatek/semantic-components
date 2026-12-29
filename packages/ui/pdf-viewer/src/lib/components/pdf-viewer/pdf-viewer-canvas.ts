@@ -151,12 +151,12 @@ export class ScPdfViewerCanvas {
           highlightColors: highlightColorsOption(container, pagesDark),
           container,
           viewer: this.viewer().nativeElement,
-          history: this.pdfViewer.historyAdapter,
+          history: this.pdfViewer.ɵhistoryAdapter,
           viewerAlert: this.alert().nativeElement,
-          managers: this.pdfViewer.editorManagers,
+          managers: this.pdfViewer.ɵeditorManagers,
         });
       });
-      untracked(() => this.pdfViewer.attachEngine(engine));
+      untracked(() => this.pdfViewer.ɵattachEngine(engine));
       const stopKeepingFocus = engine.on('pagechanging', () =>
         this.keepFocus(),
       );
@@ -171,7 +171,7 @@ export class ScPdfViewerCanvas {
       onCleanup(() => {
         stopKeepingFocus();
         stopNaming.forEach((stop) => stop());
-        this.pdfViewer.releaseEngine(engine);
+        this.pdfViewer.ɵreleaseEngine(engine);
         void engine.destroy();
       });
     });
@@ -179,7 +179,7 @@ export class ScPdfViewerCanvas {
     // The pages' names: yours, or none (see `pageName`).
     effect(() => {
       this.pagesShown();
-      this.pdfViewer.pageEdits();
+      this.pdfViewer.ɵpageEdits();
       this.pdfViewer.pageLabels();
       const name = this.pageName();
       const engine = this.pdfViewer.engine();

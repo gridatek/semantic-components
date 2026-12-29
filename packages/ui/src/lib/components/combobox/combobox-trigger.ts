@@ -57,7 +57,7 @@ export class ScComboboxTrigger {
   /** Its field's, when named by it: the label's `for`. */
   private field: ReturnType<typeof ɵregisterFieldControl> = null;
   private readonly fieldId = computed(() =>
-    !this.besideInput() && this.root.labelId() && this.field
+    !this.besideInput() && this.root.ɵlabelId() && this.field
       ? this.field.id()
       : null,
   );
@@ -81,31 +81,31 @@ export class ScComboboxTrigger {
       this.preset.combobox.trigger,
       this.preset.combobox.triggerIcon,
       // A clear button showing takes its place.
-      this.besideInput() && this.root.clearVisible() && 'hidden',
+      this.besideInput() && this.root.ɵclearVisible() && 'hidden',
       this.classInput(),
     ),
   );
 
   constructor() {
     const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-    this.root.triggerElement.set(element);
+    this.root.ɵtriggerElement.set(element);
     const label = inject(new HostAttributeToken('aria-label'), {
       optional: true,
     });
     const labelledBy = inject(new HostAttributeToken('aria-labelledby'), {
       optional: true,
     });
-    this.root.triggerLabel.set(label);
+    this.root.ɵtriggerLabel.set(label);
 
     // The field itself, in a scField, not named by you: a name made of the
     // field's label and the value it shows — the label alone would leave its
     // text out of its name.
     effect(() => {
       if (this.besideInput() || label || labelledBy) return;
-      const name = [this.root.labelId(), this.root.valueId()]
+      const name = [this.root.ɵlabelId(), this.root.ɵvalueId()]
         .filter(Boolean)
         .join(' ');
-      if (this.root.labelId()) element.setAttribute('aria-labelledby', name);
+      if (this.root.ɵlabelId()) element.setAttribute('aria-labelledby', name);
     });
 
     // Named by its field's label (not beside an input, nor a part of
@@ -113,10 +113,12 @@ export class ScComboboxTrigger {
     // a label's click would press the button — and a click on the label
     // focuses it without opening it.
     this.field = ɵregisterFieldControl({
-      when: () => !this.besideInput() && !!this.root.labelId(),
+      when: () => !this.besideInput() && !!this.root.ɵlabelId(),
       labelFor: () => this.fieldId(),
     });
-    inject(DestroyRef).onDestroy(() => this.root.triggerElement.set(undefined));
+    inject(DestroyRef).onDestroy(() =>
+      this.root.ɵtriggerElement.set(undefined),
+    );
   }
 
   private onArrowDown(event: Event): void {

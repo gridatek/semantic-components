@@ -47,15 +47,15 @@ export class ScCheckboxGroup<T = unknown> implements FormValueControl<T[]> {
   /** Invalid once touched, as the other controls. */
   readonly showInvalid = computed(() => this.touched() && this.invalid());
   /** Every one of allValues ticked. */
-  readonly allTicked = computed(
+  readonly ɵallTicked = computed(
     () =>
       this.allValues().length > 0 &&
       this.allValues().every((value) => this.has(value)),
   );
   /** Some of allValues ticked, not all: a parent shows a minus. */
-  readonly someTicked = computed(
+  readonly ɵsomeTicked = computed(
     () =>
-      !this.allTicked() && this.allValues().some((value) => this.has(value)),
+      !this.ɵallTicked() && this.allValues().some((value) => this.has(value)),
   );
 
   private readonly class = computed(() =>
@@ -74,7 +74,7 @@ export class ScCheckboxGroup<T = unknown> implements FormValueControl<T[]> {
   }
 
   /** Ticks all of allValues, or none of them (values outside them stay). */
-  setAll(ticked: boolean): void {
+  ɵsetAll(ticked: boolean): void {
     const all = this.allValues();
     const rest = this.value().filter((v) => !all.some((a) => Object.is(a, v)));
     this.value.set(ticked ? [...rest, ...all] : rest);

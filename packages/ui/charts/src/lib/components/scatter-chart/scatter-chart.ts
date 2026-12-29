@@ -191,7 +191,7 @@ export class ScChartScatter implements ScChartSeriesLabels {
     inject(DestroyRef).onDestroy(unregister);
   }
 
-  labelPoints(
+  ɵlabelPoints(
     position: ScChartLabelPosition,
     offset: number,
   ): ScChartLabelPoint[] {

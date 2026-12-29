@@ -38,8 +38,8 @@ export class ScComboboxChips {
   );
 
   constructor() {
-    this.root.chipsElement.set(this.element);
-    inject(DestroyRef).onDestroy(() => this.root.chipsElement.set(undefined));
+    this.root.ɵchipsElement.set(this.element);
+    inject(DestroyRef).onDestroy(() => this.root.ɵchipsElement.set(undefined));
   }
 
   /**
