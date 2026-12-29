@@ -123,12 +123,13 @@ The Select is a good example of how far this goes:
 This also composes across components. A button can be a drawer trigger, a tooltip trigger, and an icon button all at once:
 
 ```html
-<button scButton size="icon" scDrawerTrigger scTooltipTrigger="Open menu">
+<button scButton size="icon" scDrawerTrigger scTooltipTrigger>
   <svg siMenuIcon></svg>
+  <span class="sr-only">Open menu</span>
 </button>
 ```
 
-One element. Three responsibilities. No wrappers.
+One element. Three responsibilities. The tooltip's text is in its `scTooltip`, as above.
 
 Parts don't choose their containers either. The editor's search bar does the search — Ctrl / ⌘ + F, focus, Escape, its matches — but whether it is open is a signal you own, bound with `[(open)]`:
 

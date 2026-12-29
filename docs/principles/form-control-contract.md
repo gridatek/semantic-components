@@ -33,8 +33,7 @@ anything up.
 meant a radio group could not participate in a form. **That was wrong.** A
 native `<input type="radio">` with `[formField]` is handled by Signal Forms'
 built-in native-input support: value, checked reflection and disabled all work
-with no contract on our side. `apps/showcase/src/app/radio-form.spec.ts` pins
-this down.
+with no contract on our side. The Radio Group's e2e tests check it.
 
 The one thing that support does _not_ provide is `aria-invalid`, so `ScRadio`
 declares `invalid` and `touched` as inputs purely to surface that. It has no
@@ -73,7 +72,6 @@ same-element case.
       forbids outright (`Can't bind to 'invalid'`).
 - [x] **Write tests for the pull components first**, against the then-current
       implementation, so the refactor could be shown to preserve behaviour.
-      See `apps/showcase/src/app/text-control-form-state.spec.ts`.
 - [x] **Convert them to push.** `input`, `textarea` and `password-input` now
       declare the inputs; no component injects `FormField`.
 - [x] **Publish the password field state to `ScPasswordToggle`.** The toggle is
@@ -112,9 +110,9 @@ not a form control, nothing binds `[formField]` to it, so the `Field` directive
 would never populate the input. That is the same trap the password toggle's
 `disabled` fell into.
 
-`apps/showcase/src/app/field-errors.spec.ts` pins this down, including a control
-nested inside an input group rather than sitting as a direct child — the case
-where a downward query could plausibly miss.
+The query also finds a control nested inside an input group, or in a block
+(`@if`), rather than sitting as a direct child: the Field's e2e tests check the
+second (Conditional control).
 
 ## Gotchas to carry into the work
 

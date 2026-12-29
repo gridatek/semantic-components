@@ -11,7 +11,7 @@ In the look of the app's style (`field` key: each part's spacing and text, shadc
 - `ScLegend` - Legend element for fieldsets
 - `ScFieldGroup` - Container for multiple fields
 - `ScFieldContentWrapper` - The title and description beside a control, grouped (shadcn's FieldContent)
-- `ScFieldLabel` - Label element
+- `ScLabel` - The label ([Label](../label/README.md)): the field ties it to its control
 - `ScFieldTitle` - Alternative title element (non-label)
 - `ScFieldDescription` - Description/help text
 - `ScFieldSeparator` - Visual separator with optional content
@@ -33,13 +33,14 @@ In the look of the app's style (`field` key: each part's spacing and text, shadc
 
 ```typescript
 import { Component } from '@angular/core';
-import { ScField, ScFieldLabel, ScFieldDescription } from '@semantic-components/ui';
+import { ScField, ScFieldDescription, ScInput, ScLabel } from '@semantic-components/ui';
 
 @Component({
+  imports: [ScField, ScFieldDescription, ScInput, ScLabel],
   template: `
     <div scField>
-      <label scFieldLabel for="email">Email</label>
-      <input id="email" type="email" />
+      <label scLabel>Email</label>
+      <input scInput type="email" />
       <p scFieldDescription>We'll never share your email.</p>
     </div>
   `,
@@ -51,9 +52,9 @@ import { ScField, ScFieldLabel, ScFieldDescription } from '@semantic-components/
 ```typescript
 @Component({
   template: `
-    <div scField [orientation]="'horizontal'">
-      <label scFieldLabel for="username">Username</label>
-      <input id="username" type="text" />
+    <div scField orientation="horizontal">
+      <label scLabel>Username</label>
+      <input scInput />
     </div>
   `,
 })
@@ -64,10 +65,10 @@ import { ScField, ScFieldLabel, ScFieldDescription } from '@semantic-components/
 ```typescript
 @Component({
   template: `
-    <div scField [orientation]="'responsive'">
-      <label scFieldLabel for="name">Name</label>
+    <div scField orientation="responsive">
+      <label scLabel>Name</label>
       <div scFieldContentWrapper>
-        <input id="name" type="text" />
+        <input scInput />
         <p scFieldDescription>Enter your full name.</p>
       </div>
     </div>
@@ -114,13 +115,13 @@ export class MyComponent {
   template: `
     <div scFieldGroup>
       <div scField>
-        <label scFieldLabel for="firstName">First Name</label>
-        <input id="firstName" type="text" />
+        <label scLabel>First Name</label>
+        <input scInput />
       </div>
 
       <div scField>
-        <label scFieldLabel for="lastName">Last Name</label>
-        <input id="lastName" type="text" />
+        <label scLabel>Last Name</label>
+        <input scInput />
       </div>
     </div>
   `,
@@ -137,13 +138,13 @@ export class MyComponent {
 
       <div scFieldGroup>
         <div scField>
-          <label scFieldLabel for="name">Name</label>
-          <input id="name" type="text" />
+          <label scLabel>Name</label>
+          <input scInput />
         </div>
 
         <div scField>
-          <label scFieldLabel for="email">Email</label>
-          <input id="email" type="email" />
+          <label scLabel>Email</label>
+          <input scInput type="email" />
         </div>
       </div>
     </fieldset>
@@ -158,15 +159,15 @@ export class MyComponent {
   template: `
     <div scFieldGroup>
       <div scField>
-        <label scFieldLabel for="email">Email</label>
-        <input id="email" type="email" />
+        <label scLabel>Email</label>
+        <input scInput type="email" />
       </div>
 
       <div scFieldSeparator>or</div>
 
       <div scField>
-        <label scFieldLabel for="phone">Phone</label>
-        <input id="phone" type="tel" />
+        <label scLabel>Phone</label>
+        <input scInput type="tel" />
       </div>
     </div>
   `,
@@ -179,8 +180,8 @@ export class MyComponent {
 @Component({
   template: `
     <div scField [disabled]="true">
-      <label scFieldLabel for="readonly">Read-only Field</label>
-      <input id="readonly" type="text" disabled />
+      <label scLabel>Name</label>
+      <input scInput disabled />
       <p scFieldDescription>This field is disabled.</p>
     </div>
   `,
@@ -218,7 +219,7 @@ Automatically reads errors from the parent `ScField`'s `FormField`. No inputs re
 
 ### Other Components
 
-All other components (`ScFieldset`, `ScFieldGroup`, `ScFieldContentWrapper`, `ScFieldLabel`, `ScFieldTitle`, `ScFieldDescription`, `ScFieldSeparator`) accept a `class` input for additional styling.
+All other components (`ScFieldset`, `ScFieldGroup`, `ScFieldContentWrapper`, `ScFieldTitle`, `ScFieldDescription`, `ScFieldSeparator`) accept a `class` input for additional styling.
 
 ## Layout Orientations
 
@@ -249,8 +250,8 @@ A field holds a control and its text: a checkbox with no text (a table row's) ne
 </label>
 
 <div scField orientation="horizontal">
-  <input scCheckbox id="terms" [formField]="form.terms" />
-  <label scLabel for="terms">Accept terms and conditions</label>
+  <input scCheckbox [formField]="form.terms" />
+  <label scLabel>Accept terms and conditions</label>
   <p scFieldDescription>You agree to our terms of service.</p>
 </div>
 
@@ -306,7 +307,7 @@ Errors are automatically read from the parent `ScField`'s `FormField` directive 
 
 - Uses `role="group"` for field wrapper — not inside a label (a choice card), where the field is the label's control and its texts name it
 - Uses `role="alert"` for error messages
-- Supports proper label associations via `for` attribute
+- The field ties its label to its control: write no `for` and no `id`
 - Disabled state uses `data-disabled` attribute
 - Invalid state uses `data-invalid` attribute
 - Pending state (an async validator — a server call — is running) uses `data-pending` attribute
@@ -318,7 +319,7 @@ Some field components use `data-slot` for CSS-based layout detection by parent/s
 
 Active data-slots in field components:
 
-- `data-slot="field"` — used by `label.ts`, `checkbox-field.ts`, `radio-field.ts`, `switch-field.ts` for layout detection
+- `data-slot="field"` — used by `label.ts` for a choice card, and by `password-caps-lock.ts` to find its field
 - `data-slot="field-group"` — used by `field-group.ts` for nested group gap
 - `data-slot="field-content-wrapper"` — used by `field.ts` to adjust alignment
-- `data-slot="field-description"` — used by `checkbox-field.ts`, `radio-field.ts`, `switch-field.ts` for bold label and grid positioning
+- `data-slot="field-description"` — used by `field.ts` for a bolder label and its place in the grid

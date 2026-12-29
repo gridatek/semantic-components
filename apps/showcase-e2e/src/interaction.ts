@@ -19,8 +19,7 @@ export async function focus(locator: Locator): Promise<void> {
 
 /**
  * Presses a key, holding it long enough for a render to happen before the
- * next key. `@angular/aria` comboboxes relay keys to their popup once per
- * render, so keys pressed within the same frame would be coalesced.
+ * next key, as a hand would.
  */
 export async function press(page: Page, key: string): Promise<void> {
   await page.keyboard.press(key, { delay: 50 });

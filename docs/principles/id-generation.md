@@ -30,8 +30,8 @@ The generated DOM:
 
 ```html
 <div scField orientation="horizontal">
-  <input type="checkbox" id="sc-checkbox-field-0" />
-  <label for="sc-checkbox-field-0">Accept terms</label>
+  <input type="checkbox" id="sc-field-0" />
+  <label for="sc-field-0">Accept terms</label>
 </div>
 ```
 
@@ -42,12 +42,12 @@ The generated DOM:
 Each field component generates a unique ID using Angular CDK's `_IdGenerator` and provides it via the `SC_FIELD` token:
 
 ```typescript
-// checkbox-field.ts
+// field.ts
 @Component({
   providers: [{ provide: SC_FIELD, useExisting: ScField }],
 })
 export class ScField {
-  readonly id = input(inject(_IdGenerator).getId('sc-checkbox-field-'));
+  readonly id = input(inject(_IdGenerator).getId('sc-field-'));
 }
 ```
 
@@ -93,11 +93,11 @@ export class ScLabel {
 ```
 ScField
   │
-  ├─ generates id: "sc-checkbox-field-0"
+  ├─ generates id: "sc-field-0"
   └─ provides SC_FIELD ─┬─► ScLabel reads SC_FIELD
-                        │     └─ sets for="sc-checkbox-field-0"
+                        │     └─ sets for="sc-field-0"
                         └─► ScCheckbox reads SC_FIELD
-                              └─ sets id="sc-checkbox-field-0"
+                              └─ sets id="sc-field-0"
 ```
 
 Both the `<input>` and the `<label>` point to the same ID without any manual wiring.
@@ -106,18 +106,18 @@ Both the `<input>` and the `<label>` point to the same ID without any manual wir
 
 ### Control (e.g. ScCheckbox)
 
-| Priority         | Source                             | Example               |
-| ---------------- | ---------------------------------- | --------------------- |
-| 1. Explicit `id` | Consumer sets `id="terms"`         | `terms`               |
-| 2. Field's ID    | From parent field component        | `sc-checkbox-field-0` |
-| 3. Fallback      | Own auto-generated ID (standalone) | `sc-checkbox-1`       |
+| Priority         | Source                             | Example         |
+| ---------------- | ---------------------------------- | --------------- |
+| 1. Explicit `id` | Consumer sets `id="terms"`         | `terms`         |
+| 2. Field's ID    | From parent field component        | `sc-field-0`    |
+| 3. Fallback      | Own auto-generated ID (standalone) | `sc-checkbox-1` |
 
 ### Label (ScLabel)
 
-| Priority          | Source                      | Example               |
-| ----------------- | --------------------------- | --------------------- |
-| 1. Explicit `for` | Consumer sets `for="terms"` | `terms`               |
-| 2. Field's ID     | From `SC_FIELD` token       | `sc-checkbox-field-0` |
+| Priority          | Source                      | Example      |
+| ----------------- | --------------------------- | ------------ |
+| 1. Explicit `for` | Consumer sets `for="terms"` | `terms`      |
+| 2. Field's ID     | From `SC_FIELD` token       | `sc-field-0` |
 
 ## Consumer Override
 
