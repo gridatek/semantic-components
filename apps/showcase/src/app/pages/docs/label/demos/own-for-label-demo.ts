@@ -34,6 +34,14 @@ import {
   ScTokenInputEditor,
 } from '@semantic-components/ui';
 
+@Component({
+  selector: 'app-range-start',
+  imports: [ScDateInput],
+  template: `<div scDateInput part="start" aria-label="From"></div>`,
+  encapsulation: ViewEncapsulation.None,
+})
+class RangeStart {}
+
 /** An app providing the field context from before labels registered themselves. */
 @Directive({
   selector: '[appCustomField]',
@@ -56,6 +64,7 @@ class CustomField implements ScFieldContext {
   selector: 'app-own-for-label-demo',
   imports: [
     CustomField,
+    RangeStart,
     ScColorPicker,
     ScColorPickerInput,
     ScCombobox,
@@ -192,6 +201,13 @@ class CustomField implements ScFieldContext {
       <label scLabel>Dates</label>
       <div scDateRangeInput id="booking">
         <div scDateInput part="start" id="start" aria-label="From"></div>
+        <div scDateInput part="end" aria-label="To"></div>
+      </div>
+    </div>
+    <div scField>
+      <label scLabel>Trip</label>
+      <div scDateRangeInput id="trip">
+        <app-range-start />
         <div scDateInput part="end" aria-label="To"></div>
       </div>
     </div>

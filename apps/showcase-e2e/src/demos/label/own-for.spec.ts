@@ -43,6 +43,19 @@ test('A range with its own start id uses it for both labels', async ({
   }
 });
 
+test('A range label reaches the start inside a child component', async ({
+  page,
+}) => {
+  const range = page.locator('#trip');
+  const label = page.getByText('Trip', { exact: true });
+  const first = range.getByRole('spinbutton').first();
+  await expect(range).toHaveAccessibleName('Trip');
+  await expect(first).toHaveAttribute('id', 'trip-first');
+  await expect(label).toHaveAttribute('for', 'trip-first');
+  await label.click();
+  await expect(first).toBeFocused();
+});
+
 for (const [slot, label, name] of [
   ['select-trigger', 'Fruit', 'Fruit'],
   ['combobox-trigger', 'City', 'City Pick'],

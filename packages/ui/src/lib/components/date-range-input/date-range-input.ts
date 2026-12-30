@@ -58,10 +58,14 @@ export class ScDateRangeInput implements FormValueControl<ScCalendarRange | null
   /** Named by its field's label: the `for` at its start's first part (`<id>-first`). */
   private readonly field = ɵregisterFieldControl({
     id: () => this.id(),
-    labelFor: () =>
-      this.ends()
-        .find((end) => end.part() === 'start')
-        ?.ɵfirstPartId() ?? null,
+    labelFor: () => {
+      const start = this.ends().find((end) => end.part() === 'start');
+      if (start) return start.ɵfirstPartId();
+      // A component's template is outside the content query. Its start
+      // still inherits the range's id for the first segment.
+      const id = this.id();
+      return id ? `${id}-first` : null;
+    },
   });
   /** A Date Range Picker it is in: the value and the limits are its. */
   private readonly picker = inject(SC_DATE_INPUT_HOST, {
