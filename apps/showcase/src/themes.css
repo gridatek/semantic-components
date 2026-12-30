@@ -950,49 +950,49 @@
 /* Fonts, the text's and the headings' (styles.css reads them). */
 
 [data-theme][data-theme~='font-geist'] {
-  --sc-customize-font: 'Geist Variable';
+  --customize-font: 'Geist Variable';
 }
 
 [data-theme][data-theme~='font-inter'] {
-  --sc-customize-font: 'Inter Variable';
+  --customize-font: 'Inter Variable';
 }
 
 [data-theme][data-theme~='font-noto-sans'] {
-  --sc-customize-font: 'Noto Sans Variable';
+  --customize-font: 'Noto Sans Variable';
 }
 
 [data-theme][data-theme~='font-figtree'] {
-  --sc-customize-font: 'Figtree Variable';
+  --customize-font: 'Figtree Variable';
 }
 
 [data-theme][data-theme~='font-jetbrains-mono'] {
-  --sc-customize-font: 'JetBrains Mono Variable';
+  --customize-font: 'JetBrains Mono Variable';
 }
 
 [data-theme][data-theme~='font-playfair-display'] {
-  --sc-customize-font: 'Playfair Display Variable';
+  --customize-font: 'Playfair Display Variable';
 }
 
 [data-theme][data-theme~='heading-geist'] {
-  --sc-customize-heading-font: 'Geist Variable';
+  --customize-heading-font: 'Geist Variable';
 }
 
 [data-theme][data-theme~='heading-inter'] {
-  --sc-customize-heading-font: 'Inter Variable';
+  --customize-heading-font: 'Inter Variable';
 }
 
 [data-theme][data-theme~='heading-noto-sans'] {
-  --sc-customize-heading-font: 'Noto Sans Variable';
+  --customize-heading-font: 'Noto Sans Variable';
 }
 
 [data-theme][data-theme~='heading-figtree'] {
-  --sc-customize-heading-font: 'Figtree Variable';
+  --customize-heading-font: 'Figtree Variable';
 }
 
 [data-theme][data-theme~='heading-jetbrains-mono'] {
-  --sc-customize-heading-font: 'JetBrains Mono Variable';
+  --customize-heading-font: 'JetBrains Mono Variable';
 }
 
 [data-theme][data-theme~='heading-playfair-display'] {
-  --sc-customize-heading-font: 'Playfair Display Variable';
+  --customize-heading-font: 'Playfair Display Variable';
 }

@@ -33,13 +33,10 @@
   /* Not shadcn's: /customize's fonts (themes.css); Arabic, which they lack,
      falls to Noto Sans Arabic. */
   --font-heading:
-    var(
-      --sc-customize-heading-font,
-      var(--sc-customize-font, 'Geist Variable')
-    ),
+    var(--customize-heading-font, var(--customize-font, 'Geist Variable')),
     'Noto Sans Arabic Variable', sans-serif;
   --font-sans:
-    var(--sc-customize-font, 'Geist Variable'), 'Noto Sans Arabic Variable',
+    var(--customize-font, 'Geist Variable'), 'Noto Sans Arabic Variable',
     sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);

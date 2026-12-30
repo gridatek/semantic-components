@@ -41,13 +41,13 @@ export function stylesCode(
       ...fontLine(
         '--font-sans',
         variables(document, theme, false),
-        '--sc-customize-font',
+        '--customize-font',
         look.font,
       ),
       ...fontLine(
         '--font-heading',
         variables(document, theme, false),
-        '--sc-customize-heading-font',
+        '--customize-heading-font',
         look.heading,
       ),
     ]),
