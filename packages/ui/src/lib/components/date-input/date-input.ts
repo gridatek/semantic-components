@@ -48,7 +48,7 @@ export class ScDateInput
   /** In a date picker's range: the end it is. */
   readonly part = input<'start' | 'end' | undefined>(undefined);
   // TODO(angular): minDate / maxDate go once Signal Forms' min() / max()
-  // take Temporal dates (docs/todo.md, "Date bounds from the form").
+  // take Temporal dates (issue #1683).
   // Angular: https://github.com/angular/angular/issues/67643
   /** The first day; an earlier one is marked invalid (in a picker: the picker's). */
   readonly minDate = input<Temporal.PlainDate | undefined>(undefined);

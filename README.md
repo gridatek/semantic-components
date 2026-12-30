@@ -64,7 +64,7 @@ node scripts/showcase-config.mjs dev
 npx nx serve showcase
 ```
 
-The website then runs at http://localhost:4200. How the library is built, tested and released is in [docs](docs/README.md); its open work in [docs/todo.md](docs/todo.md).
+The website then runs at http://localhost:4200. How the library is built, tested and released is in [docs](docs/README.md); its open work in the [issues](https://github.com/gridatek/semantic-components/issues).
 
 ## License
 

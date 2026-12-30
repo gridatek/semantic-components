@@ -515,8 +515,7 @@ A key (`kbd[scKbd]`; restyled 2026-11-05): shadcn's Kbd. A shadcn component, so 
 **Taken:**
 
 - **Each style's look** as the `kbd` key (a string); the group stays in the part.
-- **The examples**: Group, Button, Input group, RTL — ours (Shortcuts, Arrow keys, Function keys…) folded into Usage. Symbols named in sr-only text.
-- **Not yet** the Tooltip example: our tooltip takes plain text (docs/todo.md).
+- **The examples**: Group, Button, Tooltip, Input group, RTL — ours (Shortcuts, Arrow keys, Function keys…) folded into Usage. Symbols named in sr-only text.
 
 ## Message
 
@@ -866,7 +865,7 @@ Something loading (`svg[scSpinner]`; restyled 2026-11-05): shadcn's Spinner. A s
 
 - **A named status, read out**: the spinner removes its icon's `aria-hidden` (it hid every spinner from screen readers until 2026-11-05). Named even beside words that say it, as shadcn's (the user's choice: one rule).
 - **No style key**: `size-4 animate-spin` in every style.
-- **The examples**; Input group's textarea stays enabled (a disabled group dims its words below 4.5:1 — docs/todo.md).
+- **The examples**; Input group's textarea stays enabled (a disabled group dimmed its words below 4.5:1: [#1676](https://github.com/gridatek/semantic-components/issues/1676)).
 
 ## Button: disabled yet reachable
 
@@ -971,7 +970,7 @@ A short label on hover or keyboard focus (`div[scTooltipProvider]`; rewritten an
 - **APG's description**: `aria-describedby` while open.
 - **A disabled button explained**: `scButton`'s `softDisabled` (Button: disabled yet reachable, below), not shadcn's span (mouse only).
 - **The arrow your part**; the `data-slot` is `tooltip` (Kbd's style reads it).
-- **Not** `trackCursorAxis`, detached handles, payloads, multiple triggers. The sidebar keeps a text `tooltip` of its own (docs/todo.md).
+- **Not** `trackCursorAxis`, detached handles, payloads, multiple triggers. The sidebar keeps a text `tooltip` of its own.
 
 ## Control Group
 
