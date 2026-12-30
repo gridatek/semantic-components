@@ -75,6 +75,9 @@ for (const { path, texts, select, submit } of [
 
     // Never touched: the submit alone says so.
     await page.getByRole('button', { name: submit }).click();
-    await expect(page.getByText('Some fields are missing')).toBeVisible();
+    // The toast's title: its announcement says it too.
+    await expect(
+      page.getByText('Some fields are missing', { exact: true }),
+    ).toBeVisible();
     await expect(control).toHaveAttribute('aria-invalid', 'true');
   });

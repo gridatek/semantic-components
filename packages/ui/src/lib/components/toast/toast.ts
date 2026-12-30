@@ -29,7 +29,8 @@ import {
     tabindex: '0',
     '[attr.role]': "urgent() ? 'alertdialog' : 'dialog'",
     'aria-modal': 'false',
-    '[attr.aria-labelledby]': 'layout.titleId() ?? layout.descriptionId()',
+    '[attr.aria-labelledby]':
+      'labelledByInput() || (layout.titleId() ?? layout.descriptionId())',
     '[attr.aria-describedby]':
       'layout.titleId() ? layout.descriptionId() : null',
     // Said by the stack's alert: not again by the region it is in.
@@ -57,6 +58,7 @@ export class ScToast {
   private readonly styles = injectStyle().toast;
 
   readonly classInput = input<string>('', { alias: 'class' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
 
   private readonly type = computed(() => this.context.toast().type);
 
