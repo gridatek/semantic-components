@@ -264,19 +264,10 @@ This approach is fully tree-shakable — only the icons you import end up in you
 ## Getting Started
 
 ```bash
-npm install @semantic-components/ui
+npx ng add @semantic-components/ui
 ```
 
-Add the styles to your global stylesheet:
-
-```css
-@import '@semantic-components/styles/reduced-motion.css';
-@import '@semantic-components/styles/typeset.css';
-@import '@semantic-components/styles/nova/typeset-variables.css';
-@source '../node_modules/@semantic-components/ui';
-```
-
-The `@import`s bring in the reduced-motion rules (the enter and exit animations keep their fades, lose their movement) and Typeset (headings, and rendered markdown in a `typeset` container); the theme itself (Tailwind, the CDK overlay styles, the CSS variables) is your own stylesheet, as in shadcn. The `@source` tells Tailwind v4 to scan the library's files so its utility classes are included in your build.
+It installs the packages, sets Tailwind CSS up and writes the theme in your global stylesheet, which stays yours, as in shadcn: Tailwind, the CDK's overlay styles, the CSS variables, the library's few stylesheets (reduced motion, Typeset, the scrollbars), and the `@source` lines that tell Tailwind to scan the library's files for their classes. [Get started](https://semantic-components.com/docs/overview/get-started) has the same by hand.
 
 Then import what you need directly in your standalone component:
 

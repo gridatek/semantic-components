@@ -45,9 +45,22 @@
         "command": "node scripts/add-import-extensions.mjs"
       }
     },
+    "build-schematics": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "options": {
+        "command": "node scripts/build-schematics.mjs"
+      }
+    },
+    "check-types": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p packages/ui/schematics/tsconfig.json --noEmit"
+      }
+    },
     "check-node-imports": {
       "executor": "nx:run-commands",
-      "dependsOn": ["add-import-extensions"],
+      "dependsOn": ["add-import-extensions", "build-schematics"],
       "options": {
         "command": "node scripts/check-node-imports.mjs"
       }

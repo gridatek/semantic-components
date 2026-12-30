@@ -75,12 +75,17 @@ git push --follow-tags
 
 It keeps one module per source file (`@nx/angular:ng-packagr-lite`), not one per entry point as `@nx/angular:package` would write. Bundlers split code by file, so what only lazy pages use stays with those pages. Built the other way, a small app's first load went from 430 kB to 534 kB.
 
-The relative imports have no extension, as in the sources. Bundlers complete them, but Node doesn't, and `ng test` loads npm packages with Node. So two targets follow the build:
+The relative imports have no extension, as in the sources. Bundlers complete them, but Node doesn't, and `ng test` loads npm packages with Node. The build leaves out `ng add` too: it isn't an entry point. So three targets follow it:
 
 - `add-import-extensions` completes them in `dist/packages/ui`.
-- `check-node-imports` runs it, then loads every entry point in Node. CI runs it, and so does a release before it bumps the versions.
+- `build-schematics` adds `ng add` (`packages/ui/schematics`): its code compiled, the theme it writes, and the versions it installs, read from the root's `package.json`.
+- `check-node-imports` runs both, then loads every entry point in Node. CI runs it, and so does a release before it bumps the versions.
 
-`nx build ui` alone doesn't complete them: publish with `nx release`.
+`nx build ui` alone does neither: publish with `nx release`.
+
+### Trying `ng add` Before a Release
+
+`ng-add.spec.ts` runs it on apps in memory. The CLI itself loads a library's schematics another way (`encapsulation` in `collection.json`: with its own copies of `@angular-devkit` and `@schematics/angular`, one module of them replaced), so after a change to what the code imports, run it for real: publish both packages to the local registry (`npx nx local-registry`), then `npx ng add @semantic-components/ui --registry http://localhost:4873` in a new app.
 
 ## Cross-Library Dependencies
 

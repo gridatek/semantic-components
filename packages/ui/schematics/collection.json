@@ -1,0 +1,11 @@
+{
+  "$schema": "../../../node_modules/@angular-devkit/schematics/collection-schema.json",
+  "encapsulation": true,
+  "schematics": {
+    "ng-add": {
+      "description": "Sets an app up for Semantic Components: the packages, Tailwind CSS, the theme.",
+      "factory": "./ng-add/index#ngAdd",
+      "schema": "./ng-add/schema.json"
+    }
+  }
+}
