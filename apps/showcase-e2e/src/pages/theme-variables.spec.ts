@@ -11,8 +11,8 @@ const THEMES = [
   'apps/dashboard/src/styles.css',
   'apps/styles/custom/src/styles.css',
   'apps/styles/sera/src/styles.css',
-  // The theme to copy, on the Get Started page.
-  'apps/showcase/src/app/pages/overview/get-started-page.ts',
+  // The theme `ng add` writes, and Get started shows.
+  'packages/ui/schematics/ng-add/theme.css',
 ];
 
 /** The variables each `selector { … }` block sets, in order; ours are marked. */
@@ -71,7 +71,7 @@ for (const file of THEMES) {
   });
 }
 
-test("the theme to copy has all the library's variables, as the showcase", () => {
+test("the theme of an app has all the library's variables, as the showcase", () => {
   const own = (file: string) =>
     [':root', '.dark'].map(
       (selector) =>
@@ -85,7 +85,5 @@ test("the theme to copy has all the library's variables, as the showcase", () =>
     );
   const showcase = own('apps/showcase/src/styles.css');
   expect(showcase[0].length).toBeGreaterThan(0);
-  expect(
-    own('apps/showcase/src/app/pages/overview/get-started-page.ts'),
-  ).toEqual(showcase);
+  expect(own('packages/ui/schematics/ng-add/theme.css')).toEqual(showcase);
 });

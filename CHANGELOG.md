@@ -4,6 +4,10 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 ## Unreleased
 
+### Added
+
+- `ng add @semantic-components/ui`: installs the packages, sets Tailwind CSS up and writes the theme in your stylesheet, in the style you choose; with `--temporal`, the polyfill for the date components.
+
 ## 0.86.0 (2026-12-29)
 
 ### Added

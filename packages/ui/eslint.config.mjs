@@ -9,7 +9,11 @@ export default [
       '@nx/dependency-checks': [
         'error',
         {
-          ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs,ts,cts,mts}'],
+          ignoredFiles: [
+            '{projectRoot}/eslint.config.{js,cjs,mjs,ts,cts,mts}',
+            // Run by the CLI, with its own copies of what they import.
+            '{projectRoot}/schematics/**/*',
+          ],
           // The data table's parts take the app's TanStack table without
           // importing TanStack: a peer for what they need, not for an import.
           // The barcode scanner loads barcode-detector with a dynamic import

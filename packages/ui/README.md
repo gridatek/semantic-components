@@ -2,6 +2,17 @@
 
 The Semantic Components library: components and utilities.
 
+## Install
+
+```sh
+npx ng add @semantic-components/ui
+```
+
+It installs what the components need, sets Tailwind CSS up and writes the theme in
+your stylesheet. It asks for the style (`--style=lyra`) and whether you use the date
+components (`--temporal`); in a workspace of several apps, name yours with
+`--project`. By hand: [Get started](https://semantic-components.com/docs/overview/get-started).
+
 ## Contents
 
 - **Components**: Button, Link, Dialog, Sidebar, and many more

@@ -10,15 +10,15 @@ A collection of accessible, customizable UI components for Angular applications,
 
 ## Quick start
 
-1. Install the components, their styles and what they build on:
+1. In your Angular project's folder:
 
    ```sh
-   npm install @semantic-components/ui @semantic-components/styles @angular/aria @angular/cdk class-variance-authority cn
+   npx ng add @semantic-components/ui
    ```
 
-2. Set up Tailwind CSS and copy the theme into your `styles.css`: [Get started](https://semantic-components.com/docs/overview/get-started) has each step and the file to copy.
+   It installs the components, their styles and what they build on, sets Tailwind CSS up and writes the theme in your stylesheet. By hand: [Get started](https://semantic-components.com/docs/overview/get-started) has each step.
 
-3. Use a component:
+2. Use a component:
 
    ```ts
    import { Component } from '@angular/core';
