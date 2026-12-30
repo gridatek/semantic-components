@@ -2580,6 +2580,13 @@ export const demosRoutes: Route[] = [
             (m) => m.TypedDateRangePickerDemo,
           ),
       },
+      {
+        path: 'separate-button-date-range-picker-demo',
+        loadComponent: () =>
+          import('../pages/docs/date-range-picker/demos/separate-button-date-range-picker-demo').then(
+            (m) => m.SeparateButtonDateRangePickerDemo,
+          ),
+      },
     ],
   },
   {

@@ -27,7 +27,7 @@ import { ScDateRangePicker } from './date-range-picker';
     'aria-haspopup': 'dialog',
     '[attr.aria-expanded]': 'popover.open()',
     '[attr.data-placeholder]': '!picker.hasValue() || null',
-    '[attr.aria-invalid]': '(!group && picker.showInvalid()) || null',
+    '[attr.aria-invalid]': '(isControl() && picker.showInvalid()) || null',
     '[disabled]': 'picker.disabled()',
     '[class]': 'class()',
     '(click)': 'popover.open.update((open) => !open)',
@@ -44,9 +44,13 @@ export class ScDateRangePickerTrigger {
   readonly labelledByInput = input('', { alias: 'aria-labelledby' });
   readonly ariaDescribedByInput = input('', { alias: 'aria-describedby' });
 
-  /** In a field, its control — in an input group, the typed input is. */
+  /** What takes the date — not a typed input beside it, nor its input group’s. */
+  private readonly isControl = computed(
+    () => !this.group && !this.picker.ɵtypedInputs(),
+  );
+  /** In a field, then: its control. */
   private readonly aria = ɵfieldTrigger({
-    when: !this.group,
+    when: this.isControl,
     id: this.idInput,
     labelledBy: this.labelledByInput,
     describedBy: this.ariaDescribedByInput,

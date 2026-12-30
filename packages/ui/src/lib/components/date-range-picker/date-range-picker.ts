@@ -12,6 +12,7 @@ import {
   linkedSignal,
   model,
   output,
+  signal,
   untracked,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
@@ -79,6 +80,9 @@ export class ScDateRangePicker
     forwardRef(() => ScDateRangePickerTrigger),
     { descendants: true, read: ElementRef<HTMLElement> },
   );
+
+  /** The inputs that type into it: one is the field’s control, not the trigger. */
+  readonly ɵtypedInputs = signal(0);
 
   /** Invalid, once touched. */
   readonly showInvalid = computed(() => this.invalid() && this.touched());

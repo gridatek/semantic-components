@@ -1,44 +1,76 @@
 import {
+  ElementRef,
   HostAttributeToken,
-  type Signal,
-  computed,
+  afterNextRender,
   inject,
+  linkedSignal,
 } from '@angular/core';
-import { type ScFieldContext, ɵregisterFieldControl } from './field-context';
+import { ɵregisterFieldControl } from './field-context';
 
 /**
  * Called in the constructor of a button that opens a picker and shows its
  * value (a date picker's): in a field, it is the field's control. Named by
  * the field's label and its own text — the label alone, which its `for` would
  * give, leaves the value out of its name: a screen reader never says the date
- * picked — and described by the field's description and errors. Yours win:
- * `id`, `aria-labelledby`, `aria-describedby`, an `aria-label`. `when` false
- * (beside a typed input, which is then the control): only yours.
+ * picked — and described by the field's description and errors. Yours win,
+ * however you write them (`x`, `[x]`, `[attr.x]`): `id`, `aria-labelledby`,
+ * `aria-describedby`, an `aria-label`. While `when` is false (beside a typed
+ * input, which is then the control): only yours.
+ *
+ * What it returns is for the host's bindings, called at each check: functions,
+ * not signals, as they read the element.
  */
 export function ɵfieldTrigger(options: {
-  when: boolean;
+  when: () => boolean;
   id: () => string;
   labelledBy: () => string;
   describedBy: () => string;
 }) {
-  const field: ScFieldContext | null = options.when
-    ? ɵregisterFieldControl({ labelFor: () => id() })
-    : null;
-  const labelled = inject(new HostAttributeToken('aria-label'), {
-    optional: true,
+  const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  const registered = ɵregisterFieldControl({
+    when: options.when,
+    labelFor: () => labelFor(),
   });
-  const id: Signal<string | null> = computed(
-    () => options.id() || field?.id() || null,
-  );
+  const field = () => (options.when() ? registered : null);
+  const id = keepYours(element, 'id');
+  const labelledBy = keepYours(element, 'aria-labelledby');
+  const describedBy = keepYours(element, 'aria-describedby');
+
+  const ownId = () => options.id() || field()?.id() || null;
+  /** The label's `for`: an `[attr.id]` of yours is known once rendered. */
+  const labelFor = linkedSignal(ownId);
+  afterNextRender({ read: () => labelFor.set(element.id || null) });
+
   return {
-    id,
-    labelledBy: computed(
-      () =>
-        options.labelledBy() ||
-        (field && !labelled ? `${field.id()}-label ${id()}` : null),
-    ),
-    describedBy: computed(
-      () => options.describedBy() || field?.descriptionIds().join(' ') || null,
-    ),
+    id: () => id(ownId()),
+    // After `id`: the element has its own.
+    labelledBy: () => {
+      const named = !!element.getAttribute('aria-label');
+      const label = named ? null : field()?.id();
+      return labelledBy(
+        options.labelledBy() || (label ? `${label}-label ${element.id}` : null),
+      );
+    },
+    describedBy: () =>
+      describedBy(
+        options.describedBy() || field()?.descriptionIds().join(' ') || null,
+      ),
+  };
+}
+
+/**
+ * An attribute the host binds, and you may too: `[attr.x]` writes yours on the
+ * element just before the host's bindings run, which would drop it. Returns
+ * what to bind: yours if it is there, else the value given.
+ */
+function keepYours(element: HTMLElement, name: string) {
+  // Hydrated: the server's HTML has the one written there, yours or not.
+  if (inject(new HostAttributeToken(name), { optional: true }) === null)
+    element.removeAttribute(name);
+  let written: string | null = null;
+  return (value: string | null): string | null => {
+    const current = element.getAttribute(name);
+    if (current !== null && current !== written) return current;
+    return (written = value);
   };
 }

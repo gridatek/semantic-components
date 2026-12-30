@@ -1,4 +1,10 @@
-import { InjectionToken, type Signal } from '@angular/core';
+import {
+  DestroyRef,
+  InjectionToken,
+  type Signal,
+  type WritableSignal,
+  inject,
+} from '@angular/core';
 import type { ScCalendarValue } from '../calendar';
 
 /**
@@ -22,9 +28,22 @@ export interface ScDateInputHost {
   canPick(date: Temporal.PlainDate): boolean;
   /** An input left. */
   readonly touch: { emit(): void };
+  /**
+   * A picker’s: how many inputs type into it. While there is one, it is the
+   * field’s control, not the picker’s trigger.
+   */
+  readonly ɵtypedInputs?: WritableSignal<number>;
 }
 
 /** The Date Picker or Date Range Input a date input belongs to. */
 export const SC_DATE_INPUT_HOST = new InjectionToken<ScDateInputHost>(
   'SC_DATE_INPUT_HOST',
 );
+
+/** Called in an input's constructor: its picker knows it is there. */
+export function ɵtypeInto(host: ScDateInputHost | null): void {
+  const inputs = host?.ɵtypedInputs;
+  if (!inputs) return;
+  inputs.update((count) => count + 1);
+  inject(DestroyRef).onDestroy(() => inputs.update((count) => count - 1));
+}

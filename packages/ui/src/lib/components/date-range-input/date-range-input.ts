@@ -16,6 +16,7 @@ import type { ScCalendarRange, ScCalendarValue } from '../calendar';
 import {
   SC_DATE_INPUT_HOST,
   type ScDateInputHost,
+  ɵtypeInto,
 } from '../date-input/date-input-host';
 import { ɵregisterFieldControl } from '../field';
 
@@ -160,6 +161,10 @@ export class ScDateRangeInput implements FormValueControl<ScCalendarRange | null
       this.classInput(),
     ),
   );
+
+  constructor() {
+    ɵtypeInto(this.picker);
+  }
 
   /** A day within the limits — the picker's, or its own — not unavailable. */
   canPick(date: Temporal.PlainDate): boolean {

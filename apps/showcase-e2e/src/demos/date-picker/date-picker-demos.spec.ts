@@ -188,6 +188,29 @@ test('In a field: named by its label and what it shows, described by the error; 
   await expect(trigger(page)).toHaveAccessibleDescription('');
 });
 
+test('In a field: yours win, however you bind them ([attr.aria-label], [attr.aria-describedby], [attr.id])', async ({
+  page,
+}) => {
+  await page.goto(demo('form'));
+  await expect(trigger(page)).toHaveAccessibleName(/^Arrival /);
+  // As `[attr.…]` writes them: on the element, before the trigger's own.
+  await trigger(page).evaluate((button) => {
+    button.setAttribute('id', 'yours');
+    button.setAttribute('aria-label', 'Arrival date');
+    button.setAttribute('aria-describedby', 'your-hint');
+    const hint = document.createElement('p');
+    hint.id = 'your-hint';
+    hint.textContent = 'Your hint.';
+    document.body.append(hint);
+  });
+  // The field's error would describe it.
+  await page.getByRole('button', { name: 'Book' }).click();
+  await expect(trigger(page)).toHaveAttribute('aria-invalid', 'true');
+  await expect(trigger(page)).toHaveAccessibleName('Arrival date');
+  await expect(trigger(page)).toHaveAccessibleDescription('Your hint.');
+  await expect(trigger(page)).toHaveAttribute('id', 'yours');
+});
+
 test('Locale: French, typed day first', async ({ page }) => {
   await page.goto(demo('locale'));
   const input = page.getByRole('group', { name: 'Date d’arrivée' });

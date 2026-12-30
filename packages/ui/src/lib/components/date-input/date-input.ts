@@ -16,7 +16,7 @@ import {
   type ScDateTimeFields,
   ScSegmentedInput,
 } from '../segmented-input/segmented-input';
-import { SC_DATE_INPUT_HOST } from './date-input-host';
+import { SC_DATE_INPUT_HOST, ɵtypeInto } from './date-input-host';
 
 /**
  * A date, typed part by part — day, month, year — in the order and with the
@@ -71,6 +71,11 @@ export class ScDateInput
   override readonly isDisabled = computed(
     () => this.disabled() || !!this.picker?.disabled(),
   );
+
+  constructor() {
+    super();
+    ɵtypeInto(this.picker);
+  }
 
   /** A date range input's end: the range is named by the field, not it. */
   protected override ɵnamedByField(): boolean {

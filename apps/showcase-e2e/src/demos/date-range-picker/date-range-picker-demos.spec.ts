@@ -176,6 +176,43 @@ test('In a field: named by its label and what it shows, described by the error; 
   await expect(trigger(page)).toHaveAccessibleDescription('');
 });
 
+test('In a field: yours win, however you bind them ([attr.aria-label], [attr.aria-describedby], [attr.id])', async ({
+  page,
+}) => {
+  await page.goto(demo('form'));
+  await expect(trigger(page)).toHaveAccessibleName(/^Stay /);
+  // As `[attr.…]` writes them: on the element, before the trigger's own.
+  await trigger(page).evaluate((button) => {
+    button.setAttribute('id', 'yours');
+    button.setAttribute('aria-label', 'Stay date');
+    button.setAttribute('aria-describedby', 'your-hint');
+    const hint = document.createElement('p');
+    hint.id = 'your-hint';
+    hint.textContent = 'Your hint.';
+    document.body.append(hint);
+  });
+  // The field's error would describe it.
+  await page.getByRole('button', { name: 'Book' }).click();
+  await expect(trigger(page)).toHaveAttribute('aria-invalid', 'true');
+  await expect(trigger(page)).toHaveAccessibleName('Stay date');
+  await expect(trigger(page)).toHaveAccessibleDescription('Your hint.');
+  await expect(trigger(page)).toHaveAttribute('id', 'yours');
+});
+
+test('Typed, its button beside it: the range is the field’s control, not the button', async ({
+  page,
+}) => {
+  await page.goto(demo('separate-button'));
+  const range = page.getByRole('group', { name: 'Stay', exact: true });
+  await expect(range).toBeVisible();
+  await expect(trigger(page)).toHaveAccessibleName('Choose dates');
+  await expect(trigger(page)).not.toHaveAttribute('id');
+  await page.getByText('Stay', { exact: true }).click();
+  await expect(range.getByRole('spinbutton').first()).toBeFocused();
+  await trigger(page).click();
+  await expect(day(page, '2026-10-14')).toBeFocused();
+});
+
 test('Duration: days by Intl, nights written by you; following the draft', async ({
   page,
 }) => {

@@ -16,6 +16,7 @@ import { DurationDateRangePickerDemoContainer } from './demos/duration-date-rang
 import { FormDateRangePickerDemoContainer } from './demos/form-date-range-picker-demo-container';
 import { PresetsDateRangePickerDemoContainer } from './demos/presets-date-range-picker-demo-container';
 import { RtlDateRangePickerDemoContainer } from './demos/rtl-date-range-picker-demo-container';
+import { SeparateButtonDateRangePickerDemoContainer } from './demos/separate-button-date-range-picker-demo-container';
 import { TypedDateRangePickerDemoContainer } from './demos/typed-date-range-picker-demo-container';
 
 @Component({
@@ -31,6 +32,7 @@ import { TypedDateRangePickerDemoContainer } from './demos/typed-date-range-pick
     ComponentBadges,
     BasicDateRangePickerDemoContainer,
     TypedDateRangePickerDemoContainer,
+    SeparateButtonDateRangePickerDemoContainer,
     PresetsDateRangePickerDemoContainer,
     ConfirmDateRangePickerDemoContainer,
     DurationDateRangePickerDemoContainer,
@@ -123,6 +125,7 @@ import { TypedDateRangePickerDemoContainer } from './demos/typed-date-range-pick
       <section class="space-y-8">
         <h2 scTypeset appToc>Examples</h2>
         <app-typed-date-range-picker-demo-container />
+        <app-separate-button-date-range-picker-demo-container />
         <app-presets-date-range-picker-demo-container />
         <app-confirm-date-range-picker-demo-container />
         <app-duration-date-range-picker-demo-container />
