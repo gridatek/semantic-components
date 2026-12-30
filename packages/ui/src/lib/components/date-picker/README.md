@@ -150,7 +150,7 @@ With `confirm`, in the calendar's footer. Apply keeps the draft and closes — d
 ## Accessibility
 
 - The trigger says it opens a dialog and whether it is open; the popover and the calendar are named by you.
-- In a `scField`, the trigger takes the field's id, and is named by its label (`scLabel`, no `for`) and its own text ("Arrival Oct 28, 2026"), described by its description and errors; a click on the label focuses it. Your `id`, `aria-label`, `aria-labelledby` or `aria-describedby` win, however you bind them. Beside a typed input, in an input group or not, the input is the field's control.
+- In a `scField`, the trigger takes the field's id, and is named by its label (`scLabel`, with a `for` of yours or none) and its own text ("Arrival Oct 28, 2026"), described by its description and errors; a click on the label focuses it. Your `id`, `aria-label`, `aria-labelledby` or `aria-describedby` win, however you bind them. Beside a typed input, in an input group or not, the input is the field's control.
 - `initialFocus` on the calendar puts focus on the selected day (or today) when it opens.
 - Closing with a pick or Escape puts focus back on the trigger; a click outside leaves focus where it landed (on the trigger, if it landed on nothing focusable).
 - An icon-only trigger needs an `sr-only` name.

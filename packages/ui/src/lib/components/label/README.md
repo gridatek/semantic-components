@@ -54,7 +54,7 @@ Around a field, it is a choice card — the whole card picks:
 
 - A real label: a press on it focuses or toggles its control. In a field it is linked by `for`; around a control, by wrapping it.
 - A field's group of controls (radios, checkboxes) is named by the label's id (`<field id>-label`), not by `for`.
-- A custom control is named the same way — with a `for` only at a button trigger: a press on the label focuses the control (a group's first focusable part), as a native label's would, without pressing it. A control of yours does it with `ɵregisterFieldControl()` in its constructor.
+- A custom control is named the same way — with a `for` only at a button trigger: a press on the label focuses the control (a group's first focusable part), as a native label's would, without pressing it. A control of yours does it with `ɵregisterFieldControl()` in its constructor. A `for` of yours at that same element changes nothing: it is still the field's label.
 - A field inside a label (a choice card) is not a `group`: its texts name the control.
 
 ## Not shadcn's

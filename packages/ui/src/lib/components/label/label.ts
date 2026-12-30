@@ -1,4 +1,5 @@
 import {
+  DestroyRef,
   Directive,
   ElementRef,
   computed,
@@ -48,11 +49,22 @@ export class ScLabel {
   readonly forInput = input<string>('', { alias: 'for' });
   readonly classInput = input<string>('', { alias: 'class' });
 
+  /** The field's custom control, if it is this label's: no `for` of yours, or one at it. */
+  private readonly customControl = computed(() => {
+    const control = this.field?.customControl();
+    const own = this.forInput();
+    return control && (!own || own === control.labelFor()) ? control : null;
+  });
+  /** The field's label — not one whose `for` is at something else in it. */
+  private readonly isFieldLabel = computed(
+    () => !!this.field && (!this.forInput() || !!this.customControl()),
+  );
+
   /** In a field, `<field id>-label`: what names a control that is not an input (a group). */
   private readonly id = computed(
     () =>
       this.idInput() ||
-      (this.field && !this.forInput() ? `${this.field.id()}-label` : null),
+      (this.isFieldLabel() ? `${this.field?.id()}-label` : null),
   );
 
   /**
@@ -69,14 +81,22 @@ export class ScLabel {
     return control.labelFor() ?? (this.div ? this.field.id() : null);
   });
 
+  constructor() {
+    const labelIds = this.field?.ɵlabelIds;
+    if (!labelIds) return;
+    const id = computed(() => (this.isFieldLabel() ? this.id() : null));
+    labelIds.update((ids) => [...ids, id]);
+    inject(DestroyRef).onDestroy(() =>
+      labelIds.update((ids) => ids.filter((other) => other !== id)),
+    );
+  }
+
   /**
    * A field's custom control: focused on a click, as a native label's — what
    * a `for` passes on (a press on a trigger, opening its list) cancelled.
    */
   private focusCustomControl(event: Event): void {
-    const control = this.forInput()
-      ? null
-      : this.field?.customControl()?.element;
+    const control = this.customControl()?.element;
     if (!control) return;
     event.preventDefault();
     const focusable = (element: HTMLElement) =>

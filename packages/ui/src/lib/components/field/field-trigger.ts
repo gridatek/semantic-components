@@ -1,7 +1,7 @@
 import {
   ElementRef,
   HostAttributeToken,
-  afterNextRender,
+  afterEveryRender,
   inject,
   linkedSignal,
 } from '@angular/core';
@@ -37,18 +37,22 @@ export function ɵfieldTrigger(options: {
   const describedBy = keepYours(element, 'aria-describedby');
 
   const ownId = () => options.id() || field()?.id() || null;
-  /** The label's `for`: an `[attr.id]` of yours is known once rendered. */
+  /** The label's `for`: the id it has — an `[attr.id]` of yours is seen once rendered. */
   const labelFor = linkedSignal(ownId);
-  afterNextRender({ read: () => labelFor.set(element.id || null) });
+  afterEveryRender({ read: () => labelFor.set(element.id || null) });
 
   return {
     id: () => id(ownId()),
     // After `id`: the element has its own.
     labelledBy: () => {
+      const labels = field()
+        ?.ɵlabelIds()
+        .map((labelId) => labelId())
+        .filter(Boolean);
       const named = !!element.getAttribute('aria-label');
-      const label = named ? null : field()?.id();
       return labelledBy(
-        options.labelledBy() || (label ? `${label}-label ${element.id}` : null),
+        options.labelledBy() ||
+          (labels?.length && !named ? [...labels, element.id].join(' ') : null),
       );
     },
     describedBy: () =>
@@ -61,16 +65,23 @@ export function ɵfieldTrigger(options: {
 /**
  * An attribute the host binds, and you may too: `[attr.x]` writes yours on the
  * element just before the host's bindings run, which would drop it. Returns
- * what to bind: yours if it is there, else the value given.
+ * what to bind: yours if it is there, else the value given. The one thing it
+ * can't see: yours written over the very same value, already there.
  */
 function keepYours(element: HTMLElement, name: string) {
   // Hydrated: the server's HTML has the one written there, yours or not.
   if (inject(new HostAttributeToken(name), { optional: true }) === null)
     element.removeAttribute(name);
+  /** The value given, while it is the one there. */
   let written: string | null = null;
   return (value: string | null): string | null => {
     const current = element.getAttribute(name);
-    if (current !== null && current !== written) return current;
+    if (current !== null && current !== written) {
+      written = null;
+      return current;
+    }
+    // Yours was the same, and is gone: to Angular nothing has changed.
+    if (current === null && value !== null) element.setAttribute(name, value);
     return (written = value);
   };
 }

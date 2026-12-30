@@ -30,6 +30,11 @@ export interface ScFieldContext {
    * part), or none; a click on the label focuses it.
    */
   customControl: WritableSignal<ScFieldCustomControl | null>;
+  /**
+   * The ids of its labels, as they are: yours, or `<field id>-label` — null
+   * for one whose `for` is at something else in the field.
+   */
+  readonly ɵlabelIds: WritableSignal<readonly Signal<string | null>[]>;
 }
 
 /** A field's custom control (see `ScFieldContext.customControl`). */

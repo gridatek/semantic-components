@@ -156,6 +156,8 @@ test('In a field: named by its label and what it shows, described by the error; 
   page,
 }) => {
   await page.goto(demo('form'));
+  // Tied by you, a `for` and an `id`: as well as by the field.
+  await expect(page.getByLabel('Stay')).toHaveAttribute('id', 'stay');
   // The label alone would leave the date out of its name: never read.
   await expect(trigger(page)).toHaveAccessibleName('Stay Pick dates');
   await expect(trigger(page)).toHaveAccessibleDescription('');

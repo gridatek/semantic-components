@@ -2,6 +2,7 @@ import { _IdGenerator } from '@angular/cdk/a11y';
 import {
   Directive,
   ElementRef,
+  type Signal,
   computed,
   contentChild,
   inject,
@@ -71,6 +72,8 @@ export class ScField implements ScFieldContext {
   readonly control = signal<unknown>(null);
   /** The custom control named by its label (see ScFieldContext). */
   readonly customControl = signal<ScFieldCustomControl | null>(null);
+  /** Its labels' ids (see ScFieldContext). */
+  readonly ɵlabelIds = signal<readonly Signal<string | null>[]>([]);
   readonly classInput = input<string>('', { alias: 'class' });
   readonly orientation = input<ScFieldVariants['orientation']>('vertical');
   readonly invalidInput = input<boolean>(false, { alias: 'invalid' });

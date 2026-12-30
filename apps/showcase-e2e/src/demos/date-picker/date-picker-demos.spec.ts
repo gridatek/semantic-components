@@ -211,6 +211,42 @@ test('In a field: yours win, however you bind them ([attr.aria-label], [attr.ari
   await expect(trigger(page)).toHaveAttribute('id', 'yours');
 });
 
+test('In a field: yours followed as they change, the field’s back once yours are gone', async ({
+  page,
+}) => {
+  await page.goto(demo('form'));
+  const label = page.getByText('Arrival', { exact: true });
+  await expect(trigger(page)).toHaveAccessibleName(/^Arrival /);
+  const [id, name] = await trigger(page).evaluate((button) => [
+    button.id,
+    button.getAttribute('aria-labelledby'),
+  ]);
+  // As `[attr.…]` writes them, then the page checked again.
+  const bind = async (values: Record<string, string | null>) => {
+    await trigger(page).evaluate((button, values) => {
+      for (const [name, value] of Object.entries(values))
+        if (value === null) button.removeAttribute(name);
+        else button.setAttribute(name, value);
+    }, values);
+    await trigger(page).press('Enter');
+    await expect(calendar(page)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(calendar(page)).toHaveCount(0);
+  };
+  for (const own of ['yours', 'yours-too']) {
+    await bind({ id: own });
+    await expect(trigger(page)).toHaveAttribute('id', own);
+    await expect(label).toHaveAttribute('for', own);
+    await expect(trigger(page)).toHaveAccessibleName(/^Arrival ./);
+  }
+  // The field's own values, written by you, then taken away.
+  await bind({ id, 'aria-labelledby': name });
+  await bind({ id: null, 'aria-labelledby': null });
+  await expect(trigger(page)).toHaveAttribute('id', id);
+  await expect(label).toHaveAttribute('for', id);
+  await expect(trigger(page)).toHaveAccessibleName(/^Arrival ./);
+});
+
 test('Locale: French, typed day first', async ({ page }) => {
   await page.goto(demo('locale'));
   const input = page.getByRole('group', { name: 'Date d’arrivée' });
