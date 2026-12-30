@@ -43,6 +43,6 @@ A short label shown when the pointer rests on a control or the keyboard reaches 
 
 ## Not shadcn's
 
-- **One way**: no text shortcut (`[scTooltipTrigger]="'…'"`, the old Tooltip's); the content is your markup. The sidebar's `tooltip` on its menu buttons is its own (docs/todo.md).
+- **One way**: no text shortcut (`[scTooltipTrigger]="'…'"`, the old Tooltip's); the content is your markup. The sidebar's `tooltip` on its menu buttons is its own.
 - **The arrow is your part** (shadcn's content draws it).
 - **Base UI's delay** (600 ms): shadcn's provider sets 0.

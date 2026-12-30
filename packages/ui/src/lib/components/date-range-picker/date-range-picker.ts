@@ -53,7 +53,7 @@ export class ScDateRangePicker
   /** The range: `[formField]` or `[(value)]` — `{ from, to }`, or `null`. */
   readonly value = model<ScCalendarRange | null>(null);
   // TODO(angular): the bounds go once Signal Forms' min() / max() take
-  // Temporal dates (docs/todo.md, "Date bounds from the form").
+  // Temporal dates (issue #1683).
   /** The first day that can be picked — give `minDate()` to the calendar. */
   readonly minDate = input<Temporal.PlainDate | undefined>(undefined);
   /** The last day that can be picked — give `maxDate()` to the calendar. */

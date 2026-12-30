@@ -37,5 +37,6 @@ How the library is built, and how to work on it. The user-facing documentation i
 
 ## The rest
 
-- [todo.md](todo.md) — open issues and larger items; tick an item when it's done.
+Open work, large or small, is in the [issues](https://github.com/gridatek/semantic-components/issues), not in a file here.
+
 - [why-semantic-components.md](why-semantic-components.md) — the article introducing the library; kept up to date with every API change.

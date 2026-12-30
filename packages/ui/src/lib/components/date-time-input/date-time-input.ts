@@ -53,7 +53,7 @@ export class ScDateTimeInput
     transform: booleanAttribute,
   });
   // TODO(angular): the bounds go once Signal Forms' min() / max() take
-  // Temporal values (docs/todo.md, "Date bounds from the form").
+  // Temporal values (issue #1683).
   /** The earliest date and time; an earlier one is marked invalid. */
   readonly minDateTime = input<Temporal.PlainDateTime | undefined>(undefined);
   /** The latest date and time; a later one is marked invalid. */
