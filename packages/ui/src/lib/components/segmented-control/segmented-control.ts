@@ -63,7 +63,7 @@ export class ScSegmentedControl<
 > implements FormValueControl<T | null> {
   private readonly directionality = inject(Directionality);
   private readonly styles = injectStyle().segmentedControl;
-  private readonly field = ɵregisterFieldControl();
+  private readonly field = ɵregisterFieldControl({ id: () => this.id() });
   private readonly ariaLabel = inject(new HostAttributeToken('aria-label'), {
     optional: true,
   });

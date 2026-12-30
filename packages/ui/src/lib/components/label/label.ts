@@ -39,9 +39,10 @@ import { SC_FIELD, type ScFieldLabel, ɵfieldLabelIds } from '../field';
 })
 export class ScLabel {
   private readonly styles = injectStyle().label;
+  private readonly element =
+    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   /** A `div`, for a control with no native element to tie to. */
-  private readonly div =
-    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.tagName === 'DIV';
+  private readonly div = this.element.tagName === 'DIV';
   private readonly field = inject(SC_FIELD, { optional: true });
   /** A field it wraps: a choice card. */
   private readonly wrapped = contentChild(SC_FIELD);
@@ -49,16 +50,26 @@ export class ScLabel {
   readonly forInput = input<string>('', { alias: 'for' });
   readonly classInput = input<string>('', { alias: 'class' });
 
-  /** The field's custom control, if it is this label's: no `for` of yours, or one at it. */
-  private readonly customControl = computed(() => {
-    const control = this.field?.customControl();
+  /** The field's label: no `for` of yours, or one at the field's control. */
+  private readonly isFieldLabel = computed(() => {
     const own = this.forInput();
-    return control && (!own || own === control.labelFor()) ? control : null;
+    const control = this.field?.customControl();
+    return (
+      !own ||
+      own === this.field?.id() ||
+      own === control?.id() ||
+      own === control?.labelFor()
+    );
   });
+  /** The field's custom control, if it is this label's. */
+  private readonly customControl = computed(() =>
+    this.isFieldLabel() ? this.field?.customControl() : null,
+  );
   /** What its field knows of it. */
   private readonly entry: ScFieldLabel = {
+    element: this.element,
     ownId: this.idInput,
-    isFieldLabel: computed(() => !this.forInput() || !!this.customControl()),
+    isFieldLabel: this.isFieldLabel,
   };
 
   /** In a field, `<field id>-label`: what names a control that is not an input (a group). */

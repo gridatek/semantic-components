@@ -46,7 +46,7 @@ export interface ScListboxItemHost<T> {
 })
 export abstract class ScListboxBase<T> {
   protected readonly listbox = inject<Listbox<T>>(Listbox);
-  private readonly field = ɵregisterFieldControl();
+  private readonly field = ɵregisterFieldControl({ id: () => this.id() });
   private readonly ariaLabel = inject(new HostAttributeToken('aria-label'), {
     optional: true,
   });

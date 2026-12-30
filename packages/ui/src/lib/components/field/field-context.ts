@@ -9,6 +9,7 @@ import {
   untracked,
 } from '@angular/core';
 import type { FormField } from '@angular/forms/signals';
+import { ɵinDocumentOrder } from '../../utils';
 
 // What every control reads of its field, apart from `ScField` itself: bundlers
 // split code by file, so a control in an app's first load would bring the
@@ -36,6 +37,7 @@ export interface ScFieldContext {
 
 /** A label in a field (see `ScFieldContext.ɵlabels`). */
 export interface ScFieldLabel {
+  element: HTMLElement;
   /** Its id, if it has one of yours. */
   ownId: () => string;
   /** The field's label — not one whose `for` is at something else in it. */
@@ -45,6 +47,8 @@ export interface ScFieldLabel {
 /** A field's custom control (see `ScFieldContext.customControl`). */
 export interface ScFieldCustomControl {
   element: HTMLElement;
+  /** Its id: the field's, or one of yours. */
+  id: () => string | null;
   /** The id of the native element the label's `for` points to, if any. */
   labelFor: () => string | null;
 }
@@ -52,16 +56,22 @@ export interface ScFieldCustomControl {
 export const SC_FIELD = new InjectionToken<ScFieldContext>('SC_FIELD');
 
 /**
- * The ids of a field's labels: yours, or `<field id>-label` — then
- * `<field id>-label-2`… for more than one, or when that one is taken: never
- * the same twice.
+ * The ids of a field's labels, as they come in the page: yours, or
+ * `<field id>-label` — then `<field id>-label-2`… for more than one, or when
+ * that one is taken (the control's, another label's): never the same twice.
  */
 export function ɵfieldLabelIds(
   field: ScFieldContext,
 ): Map<ScFieldLabel, string> {
-  const labels = field.ɵlabels();
+  // Sorted here, not as they register: one made with a new view (an `@if`) is
+  // not in the page yet then.
+  const labels = [...field.ɵlabels()].sort((a, b) =>
+    ɵinDocumentOrder(a.element, b.element),
+  );
+  const control = field.customControl();
   const taken = new Set([
-    field.customControl()?.labelFor(),
+    control?.id(),
+    control?.labelFor(),
     ...labels.map((label) => label.ownId()),
   ]);
   let count = 0;
@@ -84,19 +94,25 @@ export function ɵfieldLabelledBy(field: ScFieldContext | null): string | null {
 /**
  * Called in a custom control's constructor: in a field, registers its element
  * as the field's custom control — named by the field's label, which, clicked,
- * focuses it. `labelFor`: the id of a native element in it for the label's
+ * focuses it. `id`: its id, when it can have one of yours (the field's
+ * otherwise). `labelFor`: the id of a native element in it for the label's
  * `for` (a trigger button, a date's first part) — none for a group or a
  * listbox, which a `for` can't reach. `when`: only while it holds (a
  * combobox trigger beside an input, a date input that is a range's end, are
  * not the ones named). Returns the field.
  */
 export function ɵregisterFieldControl(
-  options: { when?: () => boolean; labelFor?: () => string | null } = {},
+  options: {
+    when?: () => boolean;
+    id?: () => string | null;
+    labelFor?: () => string | null;
+  } = {},
 ): ScFieldContext | null {
   const field = inject(SC_FIELD, { optional: true });
   if (!field) return null;
   const control: ScFieldCustomControl = {
     element: inject<ElementRef<HTMLElement>>(ElementRef).nativeElement,
+    id: options.id ?? (() => field.id()),
     labelFor: options.labelFor ?? (() => null),
   };
   const release = () => {

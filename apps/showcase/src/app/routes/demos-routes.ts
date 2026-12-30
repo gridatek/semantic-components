@@ -2410,6 +2410,13 @@ export const demosRoutes: Route[] = [
           ),
       },
       {
+        path: 'optional-date-picker-demo',
+        loadComponent: () =>
+          import('../pages/docs/date-picker/demos/optional-date-picker-demo').then(
+            (m) => m.OptionalDatePickerDemo,
+          ),
+      },
+      {
         path: 'stays-open-date-picker-demo',
         loadComponent: () =>
           import('../pages/docs/date-picker/demos/stays-open-date-picker-demo').then(
@@ -3781,6 +3788,13 @@ export const demosRoutes: Route[] = [
         loadComponent: () =>
           import('../pages/docs/label/demos/label-usage-demo').then(
             (m) => m.LabelUsageDemo,
+          ),
+      },
+      {
+        path: 'changing-labels-label-demo',
+        loadComponent: () =>
+          import('../pages/docs/label/demos/changing-labels-label-demo').then(
+            (m) => m.ChangingLabelsLabelDemo,
           ),
       },
       {

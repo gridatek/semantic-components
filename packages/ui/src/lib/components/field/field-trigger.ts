@@ -23,13 +23,14 @@ import { ɵfieldLabelledBy, ɵregisterFieldControl } from './field-context';
  */
 export function ɵfieldTrigger(options: {
   when: () => boolean;
-  id: () => string;
-  labelledBy: () => string;
-  describedBy: () => string;
+  id: () => string | null | undefined;
+  labelledBy: () => string | null | undefined;
+  describedBy: () => string | null | undefined;
 }) {
   const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   const registered = ɵregisterFieldControl({
     when: options.when,
+    id: () => labelFor(),
     labelFor: () => labelFor(),
   });
   const field = () => (options.when() ? registered : null);

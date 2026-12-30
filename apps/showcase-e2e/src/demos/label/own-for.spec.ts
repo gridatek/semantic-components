@@ -1,15 +1,19 @@
-import { expect, test } from '../../test';
+import { type Page, expect, test } from '../../test';
 
 /**
- * A field's `id` and its label's `for` written by hand: the same as without.
+ * A label's `for` written by hand, at its field's `id` or at its control's
+ * own: the same as without.
  */
 test.beforeEach(({ page }) => page.goto('/demos/label/own-for-label-demo'));
 
+/** The control or a part of it. */
+const focused = (page: Page, control: string) =>
+  page.locator(`${control}:focus-within`);
+
 test('An input: the field’s id is the input’s, alone', async ({ page }) => {
-  const input = page.getByRole('textbox');
+  const input = page.getByRole('textbox', { name: 'Email', exact: true });
   await expect(input).toHaveAttribute('id', 'email');
   await expect(page.locator('#email')).toHaveCount(1);
-  await expect(input).toHaveAccessibleName('Email');
   await page.getByText('Email', { exact: true }).click();
   await expect(input).toBeFocused();
 });
@@ -26,4 +30,51 @@ for (const [slot, label, name] of [
     await page.getByText(label, { exact: true }).click();
     await expect(trigger).toBeFocused();
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  });
+
+test('file-input-trigger: named by the label and its text', async ({
+  page,
+}) => {
+  await expect(
+    page.locator('[data-slot="file-input-trigger"]'),
+  ).toHaveAccessibleName('Proof Browse');
+});
+
+for (const [slot, label] of [
+  ['otp-input', 'Code'],
+  ['range-slider', 'Price'],
+  ['date-input', 'Birthday'],
+  ['date-range-input', 'Stay'],
+  ['listbox', 'Size'],
+  ['segmented-control', 'Plan'],
+  ['token-input-editor', 'Tags'],
+  ['color-picker', 'Brand'],
+])
+  test(`${slot}: named by the label, focused by a click on it`, async ({
+    page,
+  }) => {
+    const control = `[data-slot="${slot}"]`;
+    // The first with that label: at the field's id.
+    const field = page
+      .locator('[data-slot="field"]')
+      .filter({ has: page.getByText(label, { exact: true }) })
+      .first();
+    await expect(field.locator(control).first()).toHaveAccessibleName(label);
+    await field.getByText(label, { exact: true }).click();
+    await expect(focused(page, control)).toHaveCount(1);
+  });
+
+for (const [id, label] of [
+  ['own-date', 'Birthday'],
+  ['own-range', 'Stay'],
+  ['own-listbox', 'Size'],
+  ['own-segmented', 'Plan'],
+  ['own-token', 'Tags'],
+])
+  test(`#${id}: named by the label at its own id, focused by a click on it`, async ({
+    page,
+  }) => {
+    await expect(page.locator(`#${id}`)).toHaveAccessibleName(label);
+    await page.locator(`[data-slot="label"][for="${id}"]`).click();
+    await expect(focused(page, `#${id}`)).toHaveCount(1);
   });

@@ -40,9 +40,14 @@ export class ScDateRangePickerTrigger {
   readonly overlayOrigin = inject(CdkOverlayOrigin);
 
   readonly classInput = input<string>('', { alias: 'class' });
-  readonly idInput = input('', { alias: 'id' });
-  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
-  readonly ariaDescribedByInput = input('', { alias: 'aria-describedby' });
+  // Missing values too: what a plain button takes.
+  readonly idInput = input<string | null | undefined>('', { alias: 'id' });
+  readonly labelledByInput = input<string | null | undefined>('', {
+    alias: 'aria-labelledby',
+  });
+  readonly ariaDescribedByInput = input<string | null | undefined>('', {
+    alias: 'aria-describedby',
+  });
 
   /** What takes the date — not a typed input beside it, nor its input group’s. */
   private readonly isControl = computed(

@@ -100,12 +100,16 @@ export class ScComboboxTrigger {
     // The field itself, in a scField, not named by you: a name made of the
     // field's label and the value it shows — the label alone would leave its
     // text out of its name.
-    effect(() => {
+    effect((onCleanup) => {
       if (this.besideInput() || label || labelledBy) return;
-      const name = [this.root.labelId(), this.root.valueId()]
-        .filter(Boolean)
-        .join(' ');
-      if (this.root.labelId()) element.setAttribute('aria-labelledby', name);
+      const labels = this.root.labelId();
+      if (!labels) return;
+      element.setAttribute(
+        'aria-labelledby',
+        [labels, this.root.valueId()].filter(Boolean).join(' '),
+      );
+      // The field's labels gone, or an input beside it now: its own text.
+      onCleanup(() => element.removeAttribute('aria-labelledby'));
     });
 
     // Named by its field's label (not beside an input, nor a part of

@@ -95,7 +95,7 @@ const ELEMENT = 1;
 })
 export class ScTokenInputEditor implements ScTokenInputEditorHost {
   private readonly root = inject(ScTokenInput);
-  private readonly field = ɵregisterFieldControl();
+  private readonly field = ɵregisterFieldControl({ id: () => this.id() });
   private readonly ariaLabel = inject(new HostAttributeToken('aria-label'), {
     optional: true,
   });

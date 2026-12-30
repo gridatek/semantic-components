@@ -153,6 +153,7 @@ export const SC_SEGMENTED_INPUT_TEMPLATE = `
 export abstract class ScSegmentedInput<V> {
   protected readonly field = ɵregisterFieldControl({
     when: () => this.ɵnamedByField(),
+    id: () => this.id(),
     labelFor: () => this.ɵfirstPartId(),
   });
   private readonly ariaLabel = inject(new HostAttributeToken('aria-label'), {
