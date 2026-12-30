@@ -78,6 +78,11 @@ import { ThemeToggleDemoContainer } from '../docs/theming/demos/theme-toggle-dem
           <code scTypeset>setTheme('rose')</code>
           when the user picks (<code scTypeset>'default'</code>: none).
         </p>
+        <p>
+          Colors, radius and fonts to start from:
+          <a scLink routerLink="/customize">Customize</a> shows them on real
+          screens, and its Get Code writes the variables.
+        </p>
         <app-doc-code [code]="namedThemeCode" language="css" />
       </section>
 
