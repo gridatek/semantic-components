@@ -496,8 +496,8 @@ export class CalendarPage {
     );
     this.date.set(begins.toPlainDate());
     this.editing.set(false);
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: this.editingId()
         ? $localize`:@@calendar.eventUpdated:Event updated`
         : $localize`:@@calendar.eventAdded:Event added`,
@@ -508,8 +508,8 @@ export class CalendarPage {
     const id = this.editingId();
     this.events.update((events) => events.filter((e) => e.id !== id));
     this.editing.set(false);
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@calendar.eventDeleted:Event deleted`,
     });
   }

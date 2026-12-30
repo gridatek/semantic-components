@@ -35,6 +35,6 @@ export class PositionToastDemo {
   ];
 
   private show(position: ScToastPosition): void {
-    this.toaster.show({ position, description: `Shown at ${position}.` });
+    this.toaster.add({ position, description: `Shown at ${position}.` });
   }
 }

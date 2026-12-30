@@ -1,3 +1,5 @@
+import { Directionality } from '@angular/cdk/bidi';
+import { type ConnectedPosition, OverlayModule } from '@angular/cdk/overlay';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
@@ -9,16 +11,23 @@ import {
   input,
   linkedSignal,
   signal,
+  untracked,
   viewChildren,
 } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
+import {
+  buildOverlayPositionsWithFallback,
+  physicalSide,
+} from '../../utils/overlay-positions';
 import { SC_TOAST_CONTEXT, type ScToastContext } from './toast-context';
 import {
+  SC_TOAST_ANCHOR_GAP,
   SC_TOAST_GAP,
   SC_TOAST_LAYOUT,
   SC_TOAST_PEEK,
   type ScToastLayout,
+  toastGroup,
 } from './toast-layout';
 import type { ScToastData, ScToastPosition } from './toast-types';
 import { ScToaster } from './toaster';
@@ -42,6 +51,21 @@ const POSITIONS: Record<ScToastPosition, string> = {
   'bottom-end': 'bottom-0 end-0',
 };
 
+/** A toast beside its element. */
+interface ScAnchoredToast {
+  readonly toast: ScToastData;
+  readonly anchor: Element;
+  readonly open: boolean;
+  readonly positions: ConnectedPosition[];
+  readonly injector: Injector | undefined;
+}
+
+/** Whether the focus is in it, and came from the keyboard. */
+const keyboardFocus = (element: HTMLElement): boolean => {
+  const focused = document.activeElement;
+  return element.contains(focused) && !!focused?.matches(':focus-visible');
+};
+
 /** A value that keeps its last one once the toast is gone (while it leaves). */
 function lasting<T>(value: () => T | undefined, initial: T) {
   return linkedSignal<T | undefined, T>({
@@ -54,53 +78,93 @@ function lasting<T>(value: () => T | undefined, initial: T) {
  * The toasts, in an overlay the toaster creates: a column for each position
  * that has some, each toast written by your `scToastTemplate` (its root a
  * `scToast`). Stacked, the newest in front; spread out while hovered or
- * focused, their timers paused. One polite live region, so each new toast is
- * announced; your `hotkey` moves focus to it.
+ * focused, their timers paused. A toast with an `anchor` shows beside it
+ * instead. One polite live region, so each new toast is announced, and an
+ * alert for the urgent ones (`priority: 'high'`); F6 moves focus to it (the
+ * toaster's `hotkey`).
  */
 @Component({
   selector: 'div[scToastStack]',
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, OverlayModule],
   template: `
     @if (templateRef(); as templateRef) {
-      @for (column of columns(); track column.position) {
-        <div [class]="columnClass(column.position)">
-          <div
-            #list
-            tabindex="-1"
-            data-slot="toast-list"
-            [attr.data-expanded]="column.expanded"
-            [class]="listClass"
-            [style.height.px]="column.height"
-            (pointerenter)="sync(column.position, list, true, null)"
-            (pointerleave)="sync(column.position, list, false, null)"
-            (focusin)="sync(column.position, list, null, true)"
-            (focusout)="
-              sync(
-                column.position,
-                list,
-                null,
-                list.contains($any($event).relatedTarget)
-              )
-            "
-            (keydown.escape)="returnFocus()"
-          >
-            @for (toast of column.toasts; track toast.id) {
-              <ng-container
-                [ngTemplateOutlet]="templateRef"
-                [ngTemplateOutletContext]="{ $implicit: toast }"
-                [ngTemplateOutletInjector]="injectors().get(toast.id)"
-              />
-            }
+      <div
+        aria-live="polite"
+        aria-relevant="additions text"
+        [attr.role]="label() ? 'region' : null"
+        [attr.aria-label]="label()"
+      >
+        @for (column of columns(); track column.position) {
+          <div [class]="columnClass(column.position)">
+            <div
+              #list
+              tabindex="-1"
+              data-slot="toast-list"
+              [attr.data-expanded]="column.expanded"
+              [class]="listClass"
+              [style.height.px]="column.height"
+              (pointerenter)="hold(column.position)"
+              (pointerleave)="onPointerLeave(column.position, list)"
+              (focusin)="onFocusIn(column.position, $event)"
+              (focusout)="onFocusOut(column.position, list, $event)"
+              (keydown.escape)="returnFocus()"
+            >
+              @for (toast of column.toasts; track toast.id) {
+                <ng-container
+                  [ngTemplateOutlet]="templateRef"
+                  [ngTemplateOutletContext]="{ $implicit: toast }"
+                  [ngTemplateOutletInjector]="injectors().get(toast.id)"
+                />
+              }
+            </div>
           </div>
-        </div>
+        }
+
+        <!-- Beside their elements, in overlays: said from here. -->
+        @for (entry of anchored(); track entry.toast.id) {
+          @if (entry.open && entry.toast.priority === 'low') {
+            <p class="sr-only">
+              {{ entry.toast.title }} {{ entry.toast.description }}
+            </p>
+          }
+        }
+      </div>
+
+      <!-- What can't wait: said at once. -->
+      @for (toast of urgent(); track toast.id) {
+        <p class="sr-only" role="alert">
+          {{ toast.title }} {{ toast.description }}
+        </p>
+      }
+
+      @for (entry of anchored(); track entry.toast.id) {
+        <ng-template
+          cdkConnectedOverlay
+          [cdkConnectedOverlayOrigin]="entry.anchor"
+          [cdkConnectedOverlayOpen]="entry.open"
+          [cdkConnectedOverlayPositions]="entry.positions"
+          cdkConnectedOverlayPush
+          [cdkConnectedOverlayViewportMargin]="5"
+          [cdkConnectedOverlayDisableClose]="true"
+        >
+          <div
+            #box
+            (pointerenter)="hold(entry.toast.id)"
+            (pointerleave)="onPointerLeave(entry.toast.id, box)"
+            (focusin)="onFocusIn(entry.toast.id, $event)"
+            (focusout)="onFocusOut(entry.toast.id, box, $event)"
+          >
+            <ng-container
+              [ngTemplateOutlet]="templateRef"
+              [ngTemplateOutletContext]="{ $implicit: entry.toast }"
+              [ngTemplateOutletInjector]="entry.injector"
+            />
+          </div>
+        </ng-template>
       }
     }
   `,
   host: {
-    'aria-live': 'polite',
-    'aria-relevant': 'additions',
-    '[attr.role]': 'label() ? "region" : null',
-    '[attr.aria-label]': 'label()',
     '[class]': 'class()',
     '(document:keydown)': 'onHotkey($event)',
   },
@@ -110,6 +174,7 @@ export class ScToastStack {
   private readonly toaster = inject(ScToaster);
   private readonly injector = inject(Injector);
   private readonly styles = injectStyle().toast;
+  private readonly direction = inject(Directionality);
 
   readonly classInput = input<string>('', { alias: 'class' });
 
@@ -119,7 +184,7 @@ export class ScToastStack {
   private readonly label = computed(() => this.template()?.label());
 
   private readonly lists = viewChildren<ElementRef<HTMLElement>>('list');
-  /** Where focus was before the hotkey moved it here. */
+  /** Where focus was before it came here. */
   private previousFocus: HTMLElement | null = null;
 
   /** Each toast's height, spread out. */
@@ -146,7 +211,7 @@ export class ScToastStack {
 
   /** The positions that have toasts, each with its own (oldest first). */
   private readonly columns = computed(() => {
-    const toasts = this.toaster.toasts();
+    const toasts = this.toaster.toasts().filter((toast) => !toast.anchor);
     const held = this.toaster.ɵheld();
     return POSITION_ORDER.map((position) => {
       const column = toasts.filter((toast) => toast.position === position);
@@ -161,6 +226,31 @@ export class ScToastStack {
     }).filter((column) => column.toasts.length);
   });
 
+  private readonly urgent = computed(() =>
+    this.toaster.toasts().filter((toast) => toast.priority === 'high'),
+  );
+
+  /**
+   * The toasts beside an element. One that closed stays here, not open, until
+   * the next change: its overlay plays its exit animation.
+   */
+  private readonly anchored = linkedSignal<
+    readonly ScToastData[],
+    readonly ScAnchoredToast[]
+  >({
+    source: () => this.toaster.toasts(),
+    computation: (toasts, previous) => {
+      const shown = toasts.flatMap((toast) =>
+        toast.anchor ? [this.anchoredToast(toast, toast.anchor)] : [],
+      );
+      const ids = new Set(toasts.map((toast) => toast.id));
+      const gone = (previous?.value ?? [])
+        .filter((entry) => entry.open && !ids.has(entry.toast.id))
+        .map((entry) => ({ ...entry, open: false }));
+      return [...shown, ...gone];
+    },
+  });
+
   private readonly class = computed(() =>
     cn('pointer-events-none fixed inset-0 z-100', this.classInput()),
   );
@@ -170,6 +260,22 @@ export class ScToastStack {
     'focus-visible:ring-3 focus-visible:ring-ring/50',
     this.styles.list,
   );
+
+  private anchoredToast(toast: ScToastData, anchor: Element): ScAnchoredToast {
+    const direction = this.direction.value;
+    return {
+      toast,
+      anchor,
+      open: true,
+      positions: buildOverlayPositionsWithFallback(
+        physicalSide(toast.side ?? 'top', direction),
+        'center',
+        SC_TOAST_ANCHOR_GAP,
+        direction,
+      ),
+      injector: untracked(() => this.injectors().get(toast.id)),
+    };
+  }
 
   private columnClass(position: ScToastPosition): string {
     return cn(
@@ -183,20 +289,60 @@ export class ScToastStack {
     );
   }
 
-  /** Hovered or focused, the column spreads out and its timers pause. */
-  private sync(
-    position: ScToastPosition,
-    list: HTMLElement,
-    hovered: boolean | null,
-    focused: boolean | null,
-  ): void {
-    const isHovered = hovered ?? list.matches(':hover');
-    const isFocused = focused ?? list.contains(document.activeElement);
-    if (isHovered || isFocused) {
-      this.toaster.ɵhold(position);
-    } else {
-      this.toaster.ɵrelease(position);
+  /** Hovered or focused, a group spreads out and its timers pause. */
+  private hold(group: string): void {
+    this.toaster.ɵhold(group);
+  }
+
+  private onPointerLeave(group: string, element: HTMLElement): void {
+    if (!keyboardFocus(element)) this.toaster.ɵrelease(group);
+  }
+
+  /** From the keyboard only: a click focuses a toast too, and would hold it for good. */
+  private onFocusIn(group: string, event: FocusEvent): void {
+    const from = event.relatedTarget;
+    if (
+      from instanceof HTMLElement &&
+      !from.closest('[data-slot=toast-list]')
+    ) {
+      this.previousFocus = from;
     }
+    if (keyboardFocus(event.currentTarget as HTMLElement)) this.hold(group);
+  }
+
+  private onFocusOut(
+    group: string,
+    element: HTMLElement,
+    event: FocusEvent,
+  ): void {
+    if (element.contains(event.relatedTarget as Node | null)) return;
+    if (!element.matches(':hover')) this.toaster.ɵrelease(group);
+  }
+
+  /**
+   * Closes a toast from its own parts. Where the keyboard was on it, focus
+   * goes to the next one — or back where it was before.
+   */
+  private closeToast(id: string): void {
+    const focused = document.activeElement;
+    const toast = focused?.matches(':focus-visible')
+      ? focused.closest<HTMLElement>('[data-slot=toast]')
+      : null;
+    this.toaster.close(id);
+    if (!toast) return;
+
+    // Not those out of reach, nor on their way out.
+    const reachable = [
+      ...(toast
+        .closest('[data-slot=toast-list]')
+        ?.querySelectorAll<HTMLElement>(
+          '[data-slot=toast]:not([inert], .animate-out)',
+        ) ?? []),
+    ];
+    const index = reachable.indexOf(toast);
+    const next = reachable[index + 1] ?? reachable[index - 1];
+    if (next) next.focus({ preventScroll: true });
+    else this.returnFocus();
   }
 
   private onHotkey(event: KeyboardEvent): void {
@@ -212,18 +358,15 @@ export class ScToastStack {
     if (!pressed) return;
 
     event.preventDefault();
-    if (!list.contains(document.activeElement)) {
-      this.previousFocus = document.activeElement as HTMLElement | null;
-    }
-    list.focus();
+    list.focus({ preventScroll: true });
   }
 
-  /** Escape: back to where the hotkey came from. */
+  /** Back to where the focus came from. */
   private returnFocus(): void {
     const previous = this.previousFocus;
     this.previousFocus = null;
     if (previous?.isConnected) {
-      previous.focus();
+      previous.focus({ preventScroll: true });
     } else {
       (document.activeElement as HTMLElement | null)?.blur();
     }
@@ -252,8 +395,9 @@ export class ScToastStack {
   private injectorFor(initial: ScToastData): Injector {
     const id = initial.id;
     const position = initial.position;
+    const group = toastGroup(initial);
     const column = computed(() =>
-      this.toaster.toasts().filter((toast) => toast.position === position),
+      this.toaster.toasts().filter((toast) => toastGroup(toast) === group),
     );
     /** Its place from the front: 0 for the newest. */
     const place = computed(() => {
@@ -267,13 +411,14 @@ export class ScToastStack {
         () => this.toaster.toasts().find((toast) => toast.id === id),
         initial,
       ),
-      dismiss: () => this.toaster.dismiss(id),
+      close: () => this.closeToast(id),
     };
 
     const layout: ScToastLayout = {
       index: lasting(place, 0),
       expanded: computed(
         () =>
+          !!initial.anchor ||
           this.toaster.ɵconfig.layout === 'list' ||
           this.toaster.ɵheld().has(position),
       ),
@@ -296,6 +441,9 @@ export class ScToastStack {
         return front ? this.heights().get(front.id) : undefined;
       }, 0),
       fromBottom: position.startsWith('bottom'),
+      anchored: !!initial.anchor,
+      titleId: signal(null),
+      descriptionId: signal(null),
       measure: (height) => {
         if (this.heights().get(id) === height) return;
         const shown = new Set(this.toaster.toasts().map((toast) => toast.id));

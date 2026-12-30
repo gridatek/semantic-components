@@ -27,7 +27,7 @@ export class UpdateToastDemo {
 
   private start(): void {
     this.toastId.set(
-      this.toaster.show({ variant: 'loading', description: 'Uploading…' }),
+      this.toaster.add({ type: 'loading', description: 'Uploading…' }),
     );
   }
 
@@ -35,7 +35,7 @@ export class UpdateToastDemo {
     const id = this.toastId();
     if (!id) return;
     this.toaster.update(id, {
-      variant: 'success',
+      type: 'success',
       description: 'Upload complete.',
     });
     this.toastId.set(null);

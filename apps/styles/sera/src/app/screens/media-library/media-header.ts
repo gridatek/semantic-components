@@ -158,8 +158,8 @@ export class MediaHeader {
     input.value = '';
     if (added.length) {
       this.store.selectedId.set(added[0].id);
-      this.toaster.show({
-        variant: 'success',
+      this.toaster.add({
+        type: 'success',
         title:
           added.length === 1
             ? 'Asset uploaded'
@@ -168,8 +168,8 @@ export class MediaHeader {
       });
     }
     if (skipped.length) {
-      this.toaster.show({
-        variant: 'warning',
+      this.toaster.add({
+        type: 'warning',
         title: 'Not uploaded',
         description: `${skipped.join(', ')}: only images (JPEG, PNG, WEBP), MP4 and PDF.`,
       });

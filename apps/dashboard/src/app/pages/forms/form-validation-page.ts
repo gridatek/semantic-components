@@ -252,15 +252,16 @@ export class FormValidationPage {
   private send(event: Event): void {
     event.preventDefault();
     void submit(this.signupForm, async () => {
-      this.toaster.show({
-        variant: 'success',
+      this.toaster.add({
+        type: 'success',
         title: $localize`:@@forms.formValidation.accountCreated:Account created`,
       });
       return undefined;
     });
     if (this.signupForm().invalid())
-      this.toaster.show({
-        variant: 'error',
+      this.toaster.add({
+        type: 'error',
+        priority: 'high',
         title: $localize`:@@forms.formValidation.checkTheHighlightedFields:Check the highlighted fields`,
       });
   }

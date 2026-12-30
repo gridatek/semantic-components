@@ -30,8 +30,6 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideSemanticComponents(
       {
-        // Alt+T moves focus to the toasts (the toaster's template names it); Escape goes back.
-        toaster: { hotkey: ['altKey', 'KeyT'] },
         // Charts mirror themselves in right to left (the RTL examples).
         charts: { followDirection: true },
       },
@@ -49,7 +47,6 @@ export const appConfig: ApplicationConfig = {
     {
       provide: SC_CONFIG,
       useFactory: () => ({
-        toaster: { hotkey: ['altKey', 'KeyT'] },
         charts: { followDirection: true },
         preset: { style: STYLES[styleFrom(inject(ScStorage))] },
       }),

@@ -322,8 +322,8 @@ export class NotesPage {
     this.query.set('');
     this.selectedId.set(note.id);
     this.adding.set(false);
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@notes.noteAdded:Note added`,
     });
   }
@@ -338,8 +338,8 @@ export class NotesPage {
 
   private remove(id: number): void {
     this.store.remove(id);
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@notes.noteDeleted:Note deleted`,
     });
   }

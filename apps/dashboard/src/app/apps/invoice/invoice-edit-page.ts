@@ -335,7 +335,7 @@ export class InvoiceEditPage {
     const id = this.id() ?? this.store.nextId();
     const invoice: Invoice = { ...this.draft(), id };
     this.store.save(invoice);
-    this.toaster.show({ variant: 'success', title: `${id} saved` });
+    this.toaster.add({ type: 'success', title: `${id} saved` });
     void this.router.navigate(['/apps/invoice/detail', id]);
   }
 }

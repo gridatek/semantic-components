@@ -335,14 +335,14 @@ export class RolesPage {
   private setRole(id: number, role: Role): void {
     this.roleOf.update((roles) => ({ ...roles, [id]: role }));
     const person = PEOPLE.find((p) => p.id === id);
-    this.toaster.show({
+    this.toaster.add({
       title: $localize`:@@roles.isNow:${person?.name} is now ${role}`,
     });
   }
 
   private save(): void {
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@roles.permissionsSaved:Permissions saved`,
     });
   }

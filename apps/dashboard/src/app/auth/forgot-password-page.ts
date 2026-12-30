@@ -101,8 +101,8 @@ export class ForgotPasswordPage {
   private send(event: Event): void {
     event.preventDefault();
     if (this.resetForm().invalid()) return;
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@auth.forgotPassword.checkYourEmail:Check your email`,
       description: $localize`:@@auth.forgotPassword.weSentAResetLink:We sent a reset link to ${this.model().email}.`,
     });

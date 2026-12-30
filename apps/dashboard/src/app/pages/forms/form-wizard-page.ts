@@ -370,8 +370,8 @@ export class FormWizardPage {
   private finish(event: Event): void {
     event.preventDefault();
     if (this.wizardForm().invalid()) return;
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@forms.formWizard.isReady:${this.model().profile.company} is ready`,
       description: $localize`:@@forms.formWizard.yourWorkspaceWasCreated:Your workspace was created.`,
     });

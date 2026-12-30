@@ -659,8 +659,9 @@ export class BlogEditPage {
     event.preventDefault();
     if (this.postForm().invalid()) {
       this.postForm().markAsTouched();
-      this.toaster.show({
-        variant: 'error',
+      this.toaster.add({
+        type: 'error',
+        priority: 'high',
         title: $localize`:@@blog.edit.someFieldsAreMissing:Some fields are missing`,
         description: $localize`:@@blog.edit.aPostNeedsATitle:A post needs a title and a category.`,
       });
@@ -688,8 +689,8 @@ export class BlogEditPage {
       },
       comments: existing?.comments ?? [],
     } satisfies Omit<BlogPost, 'id' | 'slug'> & { id?: string });
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: existing
         ? $localize`:@@blog.edit.postSaved:Post saved`
         : $localize`:@@blog.edit.postCreated:Post created`,

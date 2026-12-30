@@ -255,7 +255,7 @@ export class TopEditorial {
       void this.router.navigate(['/articles', article.id]);
     } else if (action === 'unpublish') {
       this.store.setStatus(article.id, 'final-edit');
-      this.toaster.show({
+      this.toaster.add({
         title: 'Unpublished',
         description: `“${article.title}” is back in final edit.`,
         action: {
@@ -265,7 +265,7 @@ export class TopEditorial {
       });
     } else if (action === 'delete') {
       const restore = this.store.remove(article.id);
-      this.toaster.show({
+      this.toaster.add({
         title: 'Article deleted',
         description: `“${article.title}”`,
         action: { label: 'Undo', onClick: restore },

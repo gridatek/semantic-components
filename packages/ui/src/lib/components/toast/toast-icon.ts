@@ -3,13 +3,13 @@ import { cn } from 'cn';
 import { toastColors } from './toast-colors';
 import { SC_TOAST_CONTEXT } from './toast-context';
 
-/** Your icon for the toast (inside): in its variant's colour; a spinner turns while loading. */
+/** Your icon for the toast (inside): in its type's colour; a spinner turns while loading. */
 @Directive({
   selector: '[scToastIcon]',
   host: {
     'data-slot': 'toast-icon',
     'aria-hidden': 'true',
-    '[attr.data-variant]': 'context.toast().variant ?? "default"',
+    '[attr.data-type]': 'context.toast().type',
     '[class]': 'class()',
   },
 })
@@ -20,8 +20,8 @@ export class ScToastIcon {
   private readonly class = computed(() =>
     cn(
       "flex shrink-0 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
-      'data-[variant=loading]:[&_svg]:animate-spin',
-      toastColors[this.context.toast().variant ?? 'default'],
+      'data-[type=loading]:[&_svg]:animate-spin',
+      toastColors[this.context.toast().type],
       this.classInput(),
     ),
   );

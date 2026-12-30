@@ -6,7 +6,7 @@ import { type ScButtonVariants } from '../button/button';
 import { SC_TOAST_CONTEXT } from './toast-context';
 
 /**
- * Dismisses its toast, in your `scToastTemplate`: the style's button, ghost
+ * Closes its toast, in your `scToastTemplate`: the style's button, ghost
  * and icon-sized for the ✕, at the end of the row, muted until hovered, its
  * hit area a little larger than itself. A Dismiss of your own sets `variant`
  * and `size`. Write its icon and name it.
@@ -17,7 +17,7 @@ import { SC_TOAST_CONTEXT } from './toast-context';
     'data-slot': 'toast-close',
     '[attr.type]': 'type()',
     '[class]': 'class()',
-    '(click)': 'context.dismiss()',
+    '(click)': 'context.close()',
   },
 })
 export class ScToastClose {

@@ -6,7 +6,9 @@ import { DocCode } from '../../../components/doc-code/doc-code';
 import { PageDescription } from '../../../components/page-description/page-description';
 import { PartsTable } from '../../../components/parts-table/parts-table';
 import { TocHeading } from '../../../components/toc/toc-heading';
+import { AnchoredToastDemoContainer } from './demos/anchored-toast-demo-container';
 import { DurationToastDemoContainer } from './demos/duration-toast-demo-container';
+import { IdToastDemoContainer } from './demos/id-toast-demo-container';
 import { PositionToastDemoContainer } from './demos/position-toast-demo-container';
 import { PromiseToastDemoContainer } from './demos/promise-toast-demo-container';
 import { StackedToastDemoContainer } from './demos/stacked-toast-demo-container';
@@ -28,6 +30,8 @@ import { UpdateToastDemoContainer } from './demos/update-toast-demo-container';
     PositionToastDemoContainer,
     DurationToastDemoContainer,
     UpdateToastDemoContainer,
+    IdToastDemoContainer,
+    AnchoredToastDemoContainer,
     StackedToastDemoContainer,
     TocHeading,
     ComponentBadges,
@@ -64,18 +68,21 @@ import { UpdateToastDemoContainer } from './demos/update-toast-demo-container';
         <ul class="list-disc space-y-2 ps-6">
           <li>
             The stack is one polite live region: each new toast is announced as
-            it appears, without interrupting.
+            it appears, without interrupting. One with
+            <code scTypeset>priority: 'high'</code> is said at once: for what
+            can&apos;t wait, an error.
           </li>
           <li>
             A toast&apos;s timer pauses while its stack is hovered or focused,
-            so it can be read and its action reached; a duration of 0 keeps it
+            so it can be read and its action reached; a timeout of 0 keeps it
             until closed.
           </li>
           <li>
-            The toaster&apos;s hotkey moves focus to the toasts, and
-            <kbd scKbd>Escape</kbd>
-            back; write the keys in the template&apos;s label, the region&apos;s
-            name.
+            <kbd scKbd>F6</kbd> moves focus to the toasts and
+            <kbd scKbd>Tab</kbd> to each one; <kbd scKbd>Escape</kbd> closes the
+            one focused, and from the stack goes back. The toaster&apos;s hotkey
+            changes the key: write it in the template&apos;s label, the
+            region&apos;s name.
           </li>
           <li>
             The close button is icon-only: name it (a sr-only span). Swiping a
@@ -102,6 +109,8 @@ import { UpdateToastDemoContainer } from './demos/update-toast-demo-container';
         <app-doc-code [code]="offset" language="css" />
         <app-duration-toast-demo-container />
         <app-update-toast-demo-container />
+        <app-id-toast-demo-container />
+        <app-anchored-toast-demo-container />
         <app-stacked-toast-demo-container />
         <p>
           No right-to-left example here: the toasts are one stack for the whole
@@ -147,7 +156,7 @@ export default class ToastPage {
       '</ng-template>',
       '',
       '<!-- anywhere -->',
-      "inject(ScToaster).show({ title: '…', description: '…' });",
+      "inject(ScToaster).add({ title: '…', description: '…' });",
     ].join('\n'),
   };
 
@@ -165,7 +174,7 @@ export default class ToastPage {
       name: 'ScToaster',
       selector: 'service',
       description:
-        'show(config) returns its id; update(id, config), promise(promise, config), dismiss(id), dismissAll(); toasts. A config: title, description, variant (default, success, info, warning, error, loading), action { label, onClick }, duration (0 keeps it), position. Its settings in provideSemanticComponents({ toaster }): position, duration, visibleToasts, maxToasts, layout, hotkey.',
+        "add(config) returns its id, and changes the toast that has that id already; update(id, config), promise(promise, config), close(id), close() for all; toasts. A config: id, title, description, type (default, success, info, warning, error, loading), action { label, onClick }, timeout (0 keeps it), priority ('high': said at once), position, anchor (an element it shows beside, out of the stack) and side. Its settings in provideSemanticComponents({ toaster }): position, timeout, visibleToasts, maxToasts, layout, hotkey (F6).",
     },
     {
       name: 'ScToastTemplate',
@@ -177,19 +186,19 @@ export default class ToastPage {
       name: 'ScToast',
       selector: 'div[scToast]',
       description:
-        "The toast, the template's root: the style's look, data-variant, its place in the stack (the newest in front, spread out while hovered or focused); it slides in and out, and goes when swiped sideways.",
+        "The toast, the template's root: the style's look, data-type, its place in the stack (the newest in front, spread out while hovered or focused); it slides in and out, and goes when swiped sideways. With an anchor, a small one beside it. Focusable: a dialog named by its title, an alertdialog when urgent.",
     },
     {
       name: 'ScToastIcon',
       selector: '[scToastIcon]',
       description:
-        "Your icon, hidden from screen readers: in its variant's colour; it spins while loading.",
+        "Your icon, hidden from screen readers: in its type's colour; it spins while loading.",
     },
     {
       name: 'ScToastTitle, ScToastDescription',
       selector: '[scToastTitle], [scToastDescription]',
       description:
-        "The title, and the description under it, muted; both in the variant's colour for success, warning and error.",
+        "The title, and the description under it, muted; both in the type's colour for success, warning and error.",
     },
     {
       name: 'ScToastAction',

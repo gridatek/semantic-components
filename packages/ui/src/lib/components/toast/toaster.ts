@@ -3,12 +3,12 @@ import { Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { Service, inject, signal } from '@angular/core';
 import { SC_CONFIG } from '../../config/config';
+import { toastGroup } from './toast-layout';
 import { ScToastStack } from './toast-stack';
 import type { ScToastTemplate } from './toast-template';
 import {
   ScToastConfig,
   ScToastData,
-  ScToastPosition,
   ScToastPromiseConfig,
   ScToasterConfig,
 } from './toast-types';
@@ -27,19 +27,19 @@ export class ScToaster {
   /** Its settings: `provideSemanticComponents({ toaster })`, then the defaults. */
   readonly ɵconfig: Required<ScToasterConfig> = {
     position: 'bottom-end',
-    duration: 5000,
+    timeout: 5000,
     visibleToasts: 3,
     maxToasts: 5,
     layout: 'stacked',
-    hotkey: [],
+    hotkey: ['F6'],
     ...inject(SC_CONFIG).toaster,
   };
 
   /** How a toast looks: your `scToastTemplate`. */
   readonly ɵtemplate = signal<ScToastTemplate | null>(null);
 
-  private readonly heldSignal = signal<ReadonlySet<ScToastPosition>>(new Set());
-  /** The positions whose toasts are hovered or focused: expanded, their timers paused. */
+  private readonly heldSignal = signal<ReadonlySet<string>>(new Set());
+  /** The groups (`toastGroup`) hovered or focused: expanded, their timers paused. */
   readonly ɵheld = this.heldSignal.asReadonly();
 
   private readonly timers = new Map<string, ScToastTimer>();
@@ -49,21 +49,31 @@ export class ScToaster {
 
   private overlayRef: OverlayRef | null = null;
 
-  /** Shows a toast — as your `scToastTemplate` writes it. */
-  show(config: ScToastConfig): string {
+  /**
+   * Shows a toast — as your `scToastTemplate` writes it — and returns its id.
+   * With the `id` of a toast that shows, changes that one (`update`).
+   */
+  add(config: ScToastConfig): string {
     if (typeof ngDevMode !== 'undefined' && ngDevMode && !this.ɵtemplate()) {
       console.warn(
         'ScToaster: write how a toast looks once, in your app: <ng-template scToastTemplate let-toast>.',
       );
     }
+    if (config.id !== undefined && this.find(config.id)) {
+      this.update(config.id, config);
+      return config.id;
+    }
     this.ensureOverlay();
 
-    const toast = this.toastFrom(this.idGenerator.getId('sc-toast-'), config);
+    const toast = this.toastFrom(
+      config.id ?? this.idGenerator.getId('sc-toast-'),
+      config,
+    );
 
-    // Dismiss the oldest toast if the limit is exceeded
-    const current = this.toastsSignal();
-    if (current.length >= this.ɵconfig.maxToasts) {
-      this.dismiss(current[0].id);
+    // Past the limit, the oldest goes — of the stacks: one beside its element isn't theirs.
+    const current = this.toastsSignal().filter((t) => !t.anchor);
+    if (!toast.anchor && current.length >= this.ɵconfig.maxToasts) {
+      this.close(current[0].id);
     }
 
     this.toastsSignal.update((toasts) => [...toasts, toast]);
@@ -76,16 +86,16 @@ export class ScToaster {
    * its timer starts again, as if just shown. Nothing happens once it is gone.
    */
   update(id: string, config: ScToastConfig): void {
-    const current = this.toastsSignal().find((toast) => toast.id === id);
+    const current = this.find(id);
     if (!current) return;
 
     const toast = this.toastFrom(id, {
       ...current,
       ...config,
-      // A new variant without a duration takes that variant's own.
-      duration:
-        config.duration ??
-        (config.variant === undefined ? current.duration : undefined),
+      // A new type without a timeout takes that type's own.
+      timeout:
+        config.timeout ??
+        (config.type === undefined ? current.timeout : undefined),
     });
     this.toastsSignal.update((toasts) =>
       toasts.map((t) => (t.id === id ? toast : t)),
@@ -98,108 +108,110 @@ export class ScToaster {
    * toast when it settles. Returns `promise`.
    */
   promise<T>(promise: Promise<T>, config: ScToastPromiseConfig<T>): Promise<T> {
-    const id = this.show({ ...config.loading, variant: 'loading' });
+    const id = this.add({ ...config.loading, type: 'loading' });
     promise.then(
       (value) => {
         const success =
           typeof config.success === 'function'
             ? config.success(value)
             : config.success;
-        this.update(id, { ...success, variant: 'success' });
+        this.update(id, { ...success, type: 'success' });
       },
       (error: unknown) => {
         const failure =
           typeof config.error === 'function'
             ? config.error(error)
             : config.error;
-        this.update(id, { ...failure, variant: 'error' });
+        this.update(id, { ...failure, type: 'error' });
       },
     );
     return promise;
   }
 
   /**
-   * Holds a position's toasts while they are hovered or focused: their timers
-   * pause, and new ones there wait too.
+   * Holds a group's toasts (`toastGroup`) while they are hovered or focused:
+   * their timers pause, and new ones there wait too.
    */
-  ɵhold(position: ScToastPosition): void {
-    if (this.heldSignal().has(position)) return;
-    this.heldSignal.update((held) => new Set([...held, position]));
-    for (const toast of this.toastsAt(position)) {
+  ɵhold(group: string): void {
+    if (this.heldSignal().has(group)) return;
+    this.heldSignal.update((held) => new Set([...held, group]));
+    for (const toast of this.toastsIn(group)) {
       const timer = this.timers.get(toast.id);
       if (timer) this.stop(timer);
     }
   }
 
-  /** Lets a position's toasts go again: their timers resume. */
-  ɵrelease(position: ScToastPosition): void {
-    if (!this.heldSignal().has(position)) return;
+  /** Lets a group's toasts go again: their timers resume. */
+  ɵrelease(group: string): void {
+    if (!this.heldSignal().has(group)) return;
     this.heldSignal.update(
-      (held) => new Set([...held].filter((p) => p !== position)),
+      (held) => new Set([...held].filter((g) => g !== group)),
     );
-    for (const toast of this.toastsAt(position)) {
+    for (const toast of this.toastsIn(group)) {
       const timer = this.timers.get(toast.id);
       if (timer) this.run(toast.id, timer);
     }
   }
 
-  /**
-   * Dismiss a specific toast by ID
-   */
-  dismiss(id: string): void {
+  /** Closes a toast, by its id; all of them without one. */
+  close(id?: string): void {
+    if (id === undefined) {
+      for (const toast of this.toastsSignal()) this.clearTimer(toast.id);
+      this.toastsSignal.set([]);
+      this.heldSignal.set(new Set());
+      return;
+    }
     this.clearTimer(id);
-    const toast = this.toastsSignal().find((t) => t.id === id);
+    const toast = this.find(id);
 
     // Out of the list: Angular plays its exit animation, then removes it.
     this.toastsSignal.update((toasts) => toasts.filter((t) => t.id !== id));
 
-    // Its position is empty: nothing is hovered or focused there any more.
-    if (toast && !this.toastsAt(toast.position).length) {
-      this.ɵrelease(toast.position);
+    // Its group is empty: nothing is hovered or focused there any more.
+    if (toast && !this.toastsIn(toastGroup(toast)).length) {
+      this.ɵrelease(toastGroup(toast));
     }
   }
 
-  /**
-   * Dismiss all toasts
-   */
-  dismissAll(): void {
-    for (const id of [...this.timers.keys()]) this.clearTimer(id);
-    this.toastsSignal.set([]);
-    this.heldSignal.set(new Set());
+  private find(id: string): ScToastData | undefined {
+    return this.toastsSignal().find((toast) => toast.id === id);
   }
 
   private toastFrom(id: string, config: ScToastConfig): ScToastData {
-    const variant = config.variant ?? 'default';
+    const type = config.type ?? 'default';
     return {
       id,
       position: config.position ?? this.ɵconfig.position,
       title: config.title,
       description: config.description,
-      variant,
+      type,
+      priority: config.priority ?? 'low',
+      anchor: config.anchor,
+      side: config.side,
       action: config.action,
-      duration:
-        config.duration ?? (variant === 'loading' ? 0 : this.ɵconfig.duration),
+      timeout:
+        config.timeout ?? (type === 'loading' ? 0 : this.ɵconfig.timeout),
     };
   }
 
-  private toastsAt(position: ScToastPosition): ScToastData[] {
-    return this.toastsSignal().filter((toast) => toast.position === position);
+  private toastsIn(group: string): ScToastData[] {
+    return this.toastsSignal().filter((toast) => toastGroup(toast) === group);
   }
 
-  /** A new timer for the toast — waiting while its position is held. */
+  /** A new timer for the toast — waiting while its group is held. */
   private schedule(toast: ScToastData): void {
     this.clearTimer(toast.id);
-    if (!toast.duration || toast.duration <= 0) return;
+    if (toast.timeout <= 0) return;
 
-    const timer: ScToastTimer = { remaining: toast.duration, startedAt: 0 };
+    const timer: ScToastTimer = { remaining: toast.timeout, startedAt: 0 };
     this.timers.set(toast.id, timer);
-    if (!this.heldSignal().has(toast.position)) this.run(toast.id, timer);
+    if (!this.heldSignal().has(toastGroup(toast))) this.run(toast.id, timer);
   }
 
   private run(id: string, timer: ScToastTimer): void {
     if (timer.timeout) return;
     timer.startedAt = performance.now();
-    timer.timeout = setTimeout(() => this.dismiss(id), timer.remaining);
+    timer.timeout = setTimeout(() => this.close(id), timer.remaining);
   }
 
   private stop(timer: ScToastTimer): void {

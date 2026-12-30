@@ -4,7 +4,7 @@ import { injectStyle } from '../../config/style';
 import { type ScButtonVariants } from '../button/button';
 import { SC_TOAST_CONTEXT } from './toast-context';
 
-/** Runs its toast's action, then dismisses it. Write its text (`toast.action.label`). */
+/** Runs its toast's action, then closes it. Write its text (`toast.action.label`). */
 @Directive({
   selector: 'button[scToastAction]',
   host: {
@@ -32,6 +32,6 @@ export class ScToastAction {
 
   private run(): void {
     this.context.toast().action?.onClick();
-    this.context.dismiss();
+    this.context.close();
   }
 }

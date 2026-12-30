@@ -380,8 +380,8 @@ export class ShopPage {
 
   private addToCart(product: Product): void {
     this.cart.add(product);
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@ecommerce.shop.addedToTheCart:${product.name} added to the cart`,
     });
   }

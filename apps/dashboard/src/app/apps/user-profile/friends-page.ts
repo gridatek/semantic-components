@@ -151,7 +151,7 @@ export class FriendsPage {
 
   private unfriend(friend: Person): void {
     this.friends.update((all) => all.filter((p) => p.id !== friend.id));
-    this.toaster.show({
+    this.toaster.add({
       title: $localize`:@@userProfile.friends.removedFromFriends:${friend.name} removed from friends`,
     });
   }

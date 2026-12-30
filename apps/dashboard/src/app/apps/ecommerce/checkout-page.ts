@@ -614,8 +614,8 @@ export class CheckoutPage {
     const id = `#${3229 + Math.floor(this.cart.count())}`;
     this.cart.clear();
     this.placed.set(id);
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@ecommerce.checkout.orderPlaced:Order ${id} placed`,
     });
   }

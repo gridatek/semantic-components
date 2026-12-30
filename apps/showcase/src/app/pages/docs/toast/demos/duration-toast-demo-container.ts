@@ -36,10 +36,10 @@ export class DurationToastDemo {
   private readonly toastService = inject(ScToaster);
 
   private showToast(): void {
-    this.toastService.show({
+    this.toastService.add({
       title: 'Long toast',
       description: 'This toast will stay for 10 seconds.',
-      duration: 10000,
+      timeout: 10000,
     });
   }
 }`;

@@ -370,8 +370,8 @@ export class AiImagePage {
       ]);
       this.working.set(false);
       this.model.set({ prompt: '' });
-      this.toaster.show({
-        variant: 'success',
+      this.toaster.add({
+        type: 'success',
         title: $localize`:@@ai.image.fourPicturesReady:Four pictures ready`,
       });
     }, 1600);

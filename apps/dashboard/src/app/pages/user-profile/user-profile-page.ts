@@ -389,8 +389,8 @@ export class UserProfilePage {
     if (this.personalForm().invalid()) return;
     this.personal.set({ ...this.personalDraft() });
     this.editingPersonal.set(false);
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@userProfile.personalInformationSaved:Personal information saved`,
     });
   }
@@ -399,8 +399,8 @@ export class UserProfilePage {
     event.preventDefault();
     this.address.set({ ...this.addressDraft() });
     this.editingAddress.set(false);
-    this.toaster.show({
-      variant: 'success',
+    this.toaster.add({
+      type: 'success',
       title: $localize`:@@userProfile.addressSaved:Address saved`,
     });
   }

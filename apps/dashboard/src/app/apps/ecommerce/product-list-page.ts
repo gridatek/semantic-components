@@ -350,14 +350,14 @@ export class ProductListPage {
 
   private remove(product: Product): void {
     this.store.remove(product.id);
-    this.toaster.show({ title: `${product.name} deleted` });
+    this.toaster.add({ title: `${product.name} deleted` });
   }
 
   private removeSelected(): void {
     const ids = [...this.selected()];
     ids.forEach((id) => this.store.remove(id));
     this.selected.set(new Set());
-    this.toaster.show({
+    this.toaster.add({
       title: $localize`:@@ecommerce.productList.productsDeleted:${ids.length} products deleted`,
     });
   }
