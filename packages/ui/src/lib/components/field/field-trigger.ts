@@ -6,7 +6,7 @@ import {
   linkedSignal,
   untracked,
 } from '@angular/core';
-import { ɵfieldLabelIds, ɵregisterFieldControl } from './field-context';
+import { ɵfieldLabelledBy, ɵregisterFieldControl } from './field-context';
 
 /**
  * Called in the constructor of a button that opens a picker and shows its
@@ -51,12 +51,11 @@ export function ɵfieldTrigger(options: {
     },
     // After `id`: the label's `for` is the element's.
     labelledBy: () => {
-      const context = field();
-      const labels = context ? [...ɵfieldLabelIds(context).values()] : [];
+      const labels = ɵfieldLabelledBy(field());
       const named = !!element.getAttribute('aria-label');
       return labelledBy(
         options.labelledBy() ||
-          (labels.length && !named ? [...labels, labelFor()].join(' ') : null),
+          (labels && !named ? `${labels} ${labelFor()}` : null),
       );
     },
     describedBy: () =>
@@ -69,13 +68,13 @@ export function ɵfieldTrigger(options: {
 /**
  * An attribute the host binds, and you may too: `[attr.x]` writes yours on the
  * element just before the host's bindings run, which would drop it. Returns
- * what to bind: yours if it is there, else the value given.
+ * what to bind: yours if it is there (not empty), else the value given.
  */
 function keepYours(element: HTMLElement, name: string) {
   // Hydrated: the server's HTML has the one written there, yours or not.
   if (inject(new HostAttributeToken(name), { optional: true }) === null)
     element.removeAttribute(name);
-  let yours = element.hasAttribute(name);
+  let yours = !!element.getAttribute(name);
   /** What the host's binding wrote last. */
   let bound: string | null | undefined;
   /** How many of the writes to come are the host's. */
@@ -85,13 +84,16 @@ function keepYours(element: HTMLElement, name: string) {
     const current = element.getAttribute(name);
     // Counted, not compared: yours may say the same. (The server can't count.)
     const written = writes ? writes() > own : current !== (bound ?? null);
-    if (written) yours = current !== null;
+    if (written) yours = !!current;
     const next = yours ? current : value;
-    own = next === bound || (next === null && current === null) ? 0 : 1;
-    // Yours is gone, and to Angular nothing has changed: it won't write.
-    if (next === bound && next !== null && current === null) {
-      element.setAttribute(name, next);
-      own = 1;
+    if (next !== bound) {
+      // Angular writes it, once this returns (nothing to remove: no write).
+      own = next === null && current === null ? 0 : 1;
+    } else {
+      // Yours is gone, and to Angular nothing has changed: it won't.
+      own = next === current ? 0 : 1;
+      if (next === null) element.removeAttribute(name);
+      else if (own) element.setAttribute(name, next);
     }
     return (bound = next);
   };

@@ -12,6 +12,7 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 
 - Date Picker and Date Range Picker: in a field, a screen reader says the date picked, and the error. The trigger was named by its label alone, and wasn't described by the field's description and errors. The label needs no `for`, the trigger no `id`; yours still work.
 - Label: in a field, a `for` of yours at a select's or a combobox's trigger no longer leaves it without its name, and a click on the label focuses it instead of opening it.
+- Label: in a field, a label with an `id` of its own, or a second label, names the control too. Selects, comboboxes, file, date, OTP, token and color inputs, range sliders, listboxes and segmented controls looked for one fixed id.
 - Field: an `id` of yours on it is its control's alone. Written as a plain `id="…"`, it stayed on the field too.
 - Date Range Input: in a field, its start no longer has the same id as the range.
 

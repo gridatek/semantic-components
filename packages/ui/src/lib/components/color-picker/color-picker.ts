@@ -15,7 +15,7 @@ import {
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from 'cn';
-import { ɵregisterFieldControl } from '../field';
+import { ɵfieldLabelledBy, ɵregisterFieldControl } from '../field';
 import {
   SC_COLOR_CHANNELS,
   SC_COLOR_SPACE_FORMAT,
@@ -124,7 +124,7 @@ export class ScColorPicker implements FormValueControl<string> {
   private readonly labelledBy = computed(
     () =>
       this.labelledByInput() ||
-      (this.field && !this.ariaLabel ? `${this.field.id()}-label` : null),
+      (!this.ariaLabel ? ɵfieldLabelledBy(this.field) : null),
   );
   private readonly class = computed(() => cn('block', this.classInput()));
 

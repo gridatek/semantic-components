@@ -19,7 +19,7 @@ import {
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from 'cn';
-import { SC_FIELD } from '../field';
+import { SC_FIELD, ɵfieldLabelledBy } from '../field';
 import { ScPortalOutlet } from '../portal-outlet/portal-outlet';
 import { ScSelectPortal } from './select-portal';
 import {
@@ -123,9 +123,7 @@ export class ScSelect<T = string> implements FormValueControl<T> {
   readonly trigger = contentChild(SC_SELECT_TRIGGER);
   /** What names the trigger and the list: the trigger's own `aria-labelledby`, else its field's label. */
   readonly labelId = computed(
-    () =>
-      this.trigger()?.labelledByInput() ||
-      (this.field ? `${this.field.id()}-label` : null),
+    () => this.trigger()?.labelledByInput() || ɵfieldLabelledBy(this.field),
   );
   private readonly portal = contentChild.required(ScSelectPortal);
 

@@ -53,19 +53,33 @@ export const SC_FIELD = new InjectionToken<ScFieldContext>('SC_FIELD');
 
 /**
  * The ids of a field's labels: yours, or `<field id>-label` — then
- * `<field id>-label-2`… for more than one, never the same twice.
+ * `<field id>-label-2`… for more than one, or when that one is taken: never
+ * the same twice.
  */
 export function ɵfieldLabelIds(
   field: ScFieldContext,
 ): Map<ScFieldLabel, string> {
-  const ids = new Map<ScFieldLabel, string>();
+  const labels = field.ɵlabels();
+  const taken = new Set([
+    field.customControl()?.labelFor(),
+    ...field.descriptionIds(),
+    ...labels.map((label) => label.ownId()),
+  ]);
   let count = 0;
-  for (const label of field.ɵlabels()) {
-    if (!label.isFieldLabel()) continue;
-    const suffix = label.ownId() || ++count === 1 ? '' : `-${count}`;
-    ids.set(label, label.ownId() || `${field.id()}-label${suffix}`);
-  }
-  return ids;
+  const next = (): string => {
+    const id = `${field.id()}-label${++count === 1 ? '' : `-${count}`}`;
+    return taken.has(id) ? next() : id;
+  };
+  return new Map(
+    labels
+      .filter((label) => label.isFieldLabel())
+      .map((label) => [label, label.ownId() || next()]),
+  );
+}
+
+/** What names a field's custom control (`aria-labelledby`): its labels, if any. */
+export function ɵfieldLabelledBy(field: ScFieldContext | null): string | null {
+  return (field && [...ɵfieldLabelIds(field).values()].join(' ')) || null;
 }
 
 /**

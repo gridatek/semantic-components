@@ -18,7 +18,7 @@ import {
   type ScDateInputHost,
   ɵtypeInto,
 } from '../date-input/date-input-host';
-import { ɵregisterFieldControl } from '../field';
+import { ɵfieldLabelledBy, ɵregisterFieldControl } from '../field';
 
 /**
  * A range of days, typed: your two `scDateInput`s — `part="start"` and
@@ -134,7 +134,7 @@ export class ScDateRangeInput implements FormValueControl<ScCalendarRange | null
   private readonly labelledBy = computed(
     () =>
       this.labelledByInput() ||
-      (this.field && !this.ariaLabel ? `${this.field.id()}-label` : null),
+      (!this.ariaLabel ? ɵfieldLabelledBy(this.field) : null),
   );
 
   /** What its ends write into: this range, read and written — their leaving is the range's to say. */

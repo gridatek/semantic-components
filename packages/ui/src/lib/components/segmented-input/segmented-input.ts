@@ -16,7 +16,7 @@ import {
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
 import { injectDisplayLocale } from '../../utils';
-import { ɵregisterFieldControl } from '../field';
+import { ɵfieldLabelledBy, ɵregisterFieldControl } from '../field';
 
 /** A part of a date and time: what a segment edits. */
 export type ScDateTimePart =
@@ -212,7 +212,7 @@ export abstract class ScSegmentedInput<V> {
   private readonly labelledBy = computed(
     () =>
       this.labelledByInput() ||
-      (this.field && !this.ariaLabel ? `${this.field.id()}-label` : null),
+      (!this.ariaLabel ? ɵfieldLabelledBy(this.field) : null),
   );
   /** What describes its parts: yours, or its field's description and errors. */
   readonly ɵdescribedBy = computed(

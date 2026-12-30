@@ -16,7 +16,7 @@ import {
 } from '@angular/forms/signals';
 import { cn } from 'cn';
 import { bindInput, injectDisplayLocale, ɵinDocumentOrder } from '../../utils';
-import { ScField } from '../field';
+import { ScField, ɵfieldLabelledBy } from '../field';
 
 /** A range slider's orientation. */
 export type ScRangeSliderOrientation = 'horizontal' | 'vertical';
@@ -51,9 +51,7 @@ function toBound(value: unknown): number | undefined {
   host: {
     role: 'group',
     'data-slot': 'range-slider',
-    // Named by the label of the field it is in (`<field id>-label`).
-    '[attr.aria-labelledby]':
-      'labelledByInput() || (field ? field.id() + "-label" : null)',
+    '[attr.aria-labelledby]': 'labelledBy()',
     '[attr.aria-disabled]': 'disabled() || null',
     '[style.--sc-range-slider-from-value]': 'fractions()[0]',
     '[style.--sc-range-slider-to-value]': 'fractions()[1]',
@@ -114,6 +112,10 @@ export class ScRangeSlider implements FormValueControl<ScRangeSliderValue> {
   readonly format = input<Intl.NumberFormatOptions>({});
   readonly classInput = input<string>('', { alias: 'class' });
   readonly labelledByInput = input('', { alias: 'aria-labelledby' });
+  /** Yours, or the label of the field it is in. */
+  private readonly labelledBy = computed(
+    () => this.labelledByInput() || ɵfieldLabelledBy(this.field),
+  );
 
   /** Focus left the slider (Signal Forms marks the field touched). */
   readonly touch = output<void>();

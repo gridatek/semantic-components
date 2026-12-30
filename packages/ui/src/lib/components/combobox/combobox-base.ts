@@ -18,7 +18,7 @@ import {
   untracked,
 } from '@angular/core';
 import { cn } from 'cn';
-import { SC_FIELD } from '../field';
+import { SC_FIELD, ɵfieldLabelledBy } from '../field';
 
 /** What the root needs of its input: the Aria combobox on it, and its element. */
 export interface ScComboboxInputRef {
@@ -149,11 +149,11 @@ export abstract class ScComboboxBase<T = unknown> {
    * input's country picker: the label is the number's).
    */
   readonly namedByField = signal(true);
-  /** The field's label's id. */
+  /** In a field, which names it. */
+  readonly ɵinField = computed(() => !!this.formField && this.namedByField());
+  /** The field's labels' ids. */
   readonly labelId = computed(() =>
-    this.formField && this.namedByField()
-      ? `${this.formField.id()}-label`
-      : null,
+    this.ɵinField() ? ɵfieldLabelledBy(this.formField) : null,
   );
   /** The field's description and errors. */
   readonly descriptionIds = computed(() =>

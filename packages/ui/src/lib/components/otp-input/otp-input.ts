@@ -14,7 +14,7 @@ import {
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from 'cn';
-import { SC_FIELD } from '../field';
+import { SC_FIELD, ɵfieldLabelledBy } from '../field';
 import { ScOtpInputSlot } from './otp-input-slot';
 
 /** Which characters the code accepts. */
@@ -60,9 +60,7 @@ const accepted: Record<ScOtpInputValidationType, (char: string) => string> = {
     '[class]': 'class()',
     'data-slot': 'otp-input',
     role: 'group',
-    // Named by the label of the field it is in (`<field id>-label`).
-    '[attr.aria-labelledby]':
-      'labelledByInput() || (field ? field.id() + "-label" : null)',
+    '[attr.aria-labelledby]': 'labelledBy()',
     '[attr.data-complete]': 'complete() ? "" : null',
     '[attr.data-filled]': 'value() ? "" : null',
     '[attr.data-focused]': 'focused() ? "" : null',
@@ -122,6 +120,10 @@ export class ScOtpInput implements FormValueControl<string> {
   );
   readonly classInput = input<string>('', { alias: 'class' });
   readonly labelledByInput = input('', { alias: 'aria-labelledby' });
+  /** Yours, or the label of the field it is in. */
+  private readonly labelledBy = computed(
+    () => this.labelledByInput() || ɵfieldLabelledBy(this.field),
+  );
   private readonly class = computed(() =>
     cn(
       'flex w-fit items-center has-disabled:opacity-50',

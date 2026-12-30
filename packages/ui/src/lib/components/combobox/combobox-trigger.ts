@@ -57,7 +57,7 @@ export class ScComboboxTrigger {
   /** Its field's, when named by it: the label's `for`. */
   private field: ReturnType<typeof ɵregisterFieldControl> = null;
   private readonly fieldId = computed(() =>
-    !this.besideInput() && this.root.labelId() && this.field
+    !this.besideInput() && this.root.ɵinField() && this.field
       ? this.field.id()
       : null,
   );
@@ -113,7 +113,7 @@ export class ScComboboxTrigger {
     // a label's click would press the button — and a click on the label
     // focuses it without opening it.
     this.field = ɵregisterFieldControl({
-      when: () => !this.besideInput() && !!this.root.labelId(),
+      when: () => !this.besideInput() && this.root.ɵinField(),
       labelFor: () => this.fieldId(),
     });
     inject(DestroyRef).onDestroy(() => this.root.triggerElement.set(undefined));

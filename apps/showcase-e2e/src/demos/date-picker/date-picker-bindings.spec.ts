@@ -102,6 +102,36 @@ test('Labels tied by you, one or two: each read once, then the date', async ({
   await expect(trigger(page)).toHaveAccessibleName('Arrival Tomorrow');
 });
 
+test('Your id, the one its label would have: the label takes another', async ({
+  page,
+}) => {
+  await open(page, { id: 'arrival-label' });
+  await expect(trigger(page)).toHaveAttribute('id', 'arrival-label');
+  await expect(trigger(page)).toHaveAccessibleName('Arrival Tomorrow');
+  await expect.poll(() => wrongIds(page)).toEqual([]);
+});
+
+test('Empty: as if not bound', async ({ page }) => {
+  await open(page, { id: '', labelledBy: '', describedBy: '', label: '' });
+  for (const id of ['', 'one', '']) {
+    await bind(page, { id, labelledBy: '', describedBy: '', label: '' });
+    await expect(trigger(page)).toHaveAttribute('id', id || 'arrival');
+    await expect(trigger(page)).toHaveAccessibleName('Arrival Tomorrow');
+    await expect(trigger(page)).toHaveAccessibleDescription(
+      'Your first night.',
+    );
+    await expect.poll(() => wrongIds(page)).toEqual([]);
+  }
+});
+
+test('A typed input, two labels: named by both', async ({ page }) => {
+  await open(page, { typed: true, secondFor: 'arrival-first' });
+  await expect(page.locator('[data-slot="date-input"]')).toHaveAccessibleName(
+    'Arrival Date',
+  );
+  await expect.poll(() => wrongIds(page)).toEqual([]);
+});
+
 test('A typed input that comes and goes: the field’s control while it is there', async ({
   page,
 }) => {
