@@ -192,12 +192,13 @@ export class MyComponent {
 
 ### ScField
 
-| Input         | Type                                         | Default      | Description               |
-| ------------- | -------------------------------------------- | ------------ | ------------------------- |
-| `orientation` | `'vertical' \| 'horizontal' \| 'responsive'` | `'vertical'` | Layout orientation        |
-| `invalid`     | `boolean`                                    | `false`      | Whether field has errors  |
-| `disabled`    | `boolean`                                    | `false`      | Whether field is disabled |
-| `class`       | `string`                                     | `''`         | Additional CSS classes    |
+| Input         | Type                                         | Default      | Description                                   |
+| ------------- | -------------------------------------------- | ------------ | --------------------------------------------- |
+| `orientation` | `'vertical' \| 'horizontal' \| 'responsive'` | `'vertical'` | Layout orientation                            |
+| `invalid`     | `boolean`                                    | `false`      | Whether field has errors                      |
+| `disabled`    | `boolean`                                    | `false`      | Whether field is disabled                     |
+| `id`          | `string`                                     | generated    | Its control's id, not put on the field itself |
+| `class`       | `string`                                     | `''`         | Additional CSS classes                        |
 
 ### ScLegend
 

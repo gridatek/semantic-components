@@ -2,7 +2,6 @@ import { _IdGenerator } from '@angular/cdk/a11y';
 import {
   Directive,
   ElementRef,
-  type Signal,
   computed,
   contentChild,
   inject,
@@ -19,6 +18,7 @@ import {
   SC_FIELD_CHOICE,
   type ScFieldContext,
   type ScFieldCustomControl,
+  type ScFieldLabel,
 } from './field-context';
 
 const fieldVariants = cva('', {
@@ -72,8 +72,8 @@ export class ScField implements ScFieldContext {
   readonly control = signal<unknown>(null);
   /** The custom control named by its label (see ScFieldContext). */
   readonly customControl = signal<ScFieldCustomControl | null>(null);
-  /** Its labels' ids (see ScFieldContext). */
-  readonly ɵlabelIds = signal<readonly Signal<string | null>[]>([]);
+  /** The labels in it (see ScFieldContext). */
+  readonly ɵlabels = signal<readonly ScFieldLabel[]>([]);
   readonly classInput = input<string>('', { alias: 'class' });
   readonly orientation = input<ScFieldVariants['orientation']>('vertical');
   readonly invalidInput = input<boolean>(false, { alias: 'invalid' });
@@ -155,6 +155,11 @@ export class ScField implements ScFieldContext {
   /** A label holding its control and text: its text in the label's look. */
   private readonly isLabel =
     (this.elementRef.nativeElement as HTMLElement).tagName === 'LABEL';
+
+  constructor() {
+    // Written as a plain `id="…"`, it is on the field too: its control's alone.
+    this.elementRef.nativeElement.removeAttribute('id');
+  }
 
   private readonly class = computed(() =>
     cn(

@@ -1,11 +1,12 @@
 import {
+  DestroyRef,
   ElementRef,
   HostAttributeToken,
-  afterEveryRender,
   inject,
   linkedSignal,
+  untracked,
 } from '@angular/core';
-import { ɵregisterFieldControl } from './field-context';
+import { ɵfieldLabelIds, ɵregisterFieldControl } from './field-context';
 
 /**
  * Called in the constructor of a button that opens a picker and shows its
@@ -37,22 +38,25 @@ export function ɵfieldTrigger(options: {
   const describedBy = keepYours(element, 'aria-describedby');
 
   const ownId = () => options.id() || field()?.id() || null;
-  /** The label's `for`: the id it has — an `[attr.id]` of yours is seen once rendered. */
+  /** The label's `for`: the id it has, an `[attr.id]` of yours too. */
   const labelFor = linkedSignal(ownId);
-  afterEveryRender({ read: () => labelFor.set(element.id || null) });
 
   return {
-    id: () => id(ownId()),
-    // After `id`: the element has its own.
+    id: () => {
+      const actual = id(ownId());
+      // While rendering, not after: the server's HTML has it too. A label
+      // already rendered is rendered again.
+      untracked(() => labelFor.set(actual));
+      return actual;
+    },
+    // After `id`: the label's `for` is the element's.
     labelledBy: () => {
-      const labels = field()
-        ?.ɵlabelIds()
-        .map((labelId) => labelId())
-        .filter(Boolean);
+      const context = field();
+      const labels = context ? [...ɵfieldLabelIds(context).values()] : [];
       const named = !!element.getAttribute('aria-label');
       return labelledBy(
         options.labelledBy() ||
-          (labels?.length && !named ? [...labels, element.id].join(' ') : null),
+          (labels.length && !named ? [...labels, labelFor()].join(' ') : null),
       );
     },
     describedBy: () =>
@@ -65,23 +69,44 @@ export function ɵfieldTrigger(options: {
 /**
  * An attribute the host binds, and you may too: `[attr.x]` writes yours on the
  * element just before the host's bindings run, which would drop it. Returns
- * what to bind: yours if it is there, else the value given. The one thing it
- * can't see: yours written over the very same value, already there.
+ * what to bind: yours if it is there, else the value given.
  */
 function keepYours(element: HTMLElement, name: string) {
   // Hydrated: the server's HTML has the one written there, yours or not.
   if (inject(new HostAttributeToken(name), { optional: true }) === null)
     element.removeAttribute(name);
-  /** The value given, while it is the one there. */
-  let written: string | null = null;
+  let yours = element.hasAttribute(name);
+  /** What the host's binding wrote last. */
+  let bound: string | null | undefined;
+  /** How many of the writes to come are the host's. */
+  let own = 0;
+  const writes = countWrites(element, name);
   return (value: string | null): string | null => {
     const current = element.getAttribute(name);
-    if (current !== null && current !== written) {
-      written = null;
-      return current;
+    // Counted, not compared: yours may say the same. (The server can't count.)
+    const written = writes ? writes() > own : current !== (bound ?? null);
+    if (written) yours = current !== null;
+    const next = yours ? current : value;
+    own = next === bound || (next === null && current === null) ? 0 : 1;
+    // Yours is gone, and to Angular nothing has changed: it won't write.
+    if (next === bound && next !== null && current === null) {
+      element.setAttribute(name, next);
+      own = 1;
     }
-    // Yours was the same, and is gone: to Angular nothing has changed.
-    if (current === null && value !== null) element.setAttribute(name, value);
-    return (written = value);
+    return (bound = next);
+  };
+}
+
+/** How many times an attribute was written since the last call, the same value too. */
+function countWrites(element: HTMLElement, name: string) {
+  if (typeof MutationObserver === 'undefined') return null;
+  let count = 0;
+  const observer = new MutationObserver((records) => (count += records.length));
+  observer.observe(element, { attributeFilter: [name] });
+  inject(DestroyRef).onDestroy(() => observer.disconnect());
+  return () => {
+    const total = count + observer.takeRecords().length;
+    count = 0;
+    return total;
   };
 }

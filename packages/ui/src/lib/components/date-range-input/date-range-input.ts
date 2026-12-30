@@ -148,6 +148,7 @@ export class ScDateRangeInput implements FormValueControl<ScCalendarRange | null
     requiredState: computed(() => this.required()),
     showInvalid: this.showInvalid,
     canPick: (date) => this.canPick(date),
+    ɵrangeId: this.id,
     // Leaving one end for the other is not leaving the range: onFocusOut says.
     touch: { emit: () => undefined },
   };

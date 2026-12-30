@@ -30,11 +30,16 @@ export interface ScFieldContext {
    * part), or none; a click on the label focuses it.
    */
   customControl: WritableSignal<ScFieldCustomControl | null>;
-  /**
-   * The ids of its labels, as they are: yours, or `<field id>-label` — null
-   * for one whose `for` is at something else in the field.
-   */
-  readonly ɵlabelIds: WritableSignal<readonly Signal<string | null>[]>;
+  /** The labels in it, each registered by itself (see `ɵfieldLabelIds`). */
+  readonly ɵlabels: WritableSignal<readonly ScFieldLabel[]>;
+}
+
+/** A label in a field (see `ScFieldContext.ɵlabels`). */
+export interface ScFieldLabel {
+  /** Its id, if it has one of yours. */
+  ownId: () => string;
+  /** The field's label — not one whose `for` is at something else in it. */
+  isFieldLabel: () => boolean;
 }
 
 /** A field's custom control (see `ScFieldContext.customControl`). */
@@ -45,6 +50,23 @@ export interface ScFieldCustomControl {
 }
 
 export const SC_FIELD = new InjectionToken<ScFieldContext>('SC_FIELD');
+
+/**
+ * The ids of a field's labels: yours, or `<field id>-label` — then
+ * `<field id>-label-2`… for more than one, never the same twice.
+ */
+export function ɵfieldLabelIds(
+  field: ScFieldContext,
+): Map<ScFieldLabel, string> {
+  const ids = new Map<ScFieldLabel, string>();
+  let count = 0;
+  for (const label of field.ɵlabels()) {
+    if (!label.isFieldLabel()) continue;
+    const suffix = label.ownId() || ++count === 1 ? '' : `-${count}`;
+    ids.set(label, label.ownId() || `${field.id()}-label${suffix}`);
+  }
+  return ids;
+}
 
 /**
  * Called in a custom control's constructor: in a field, registers its element

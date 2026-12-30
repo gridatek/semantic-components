@@ -2403,6 +2403,13 @@ export const demosRoutes: Route[] = [
     path: 'demos/date-picker',
     children: [
       {
+        path: 'bindings-date-picker-demo',
+        loadComponent: () =>
+          import('../pages/docs/date-picker/demos/bindings-date-picker-demo').then(
+            (m) => m.BindingsDatePickerDemo,
+          ),
+      },
+      {
         path: 'stays-open-date-picker-demo',
         loadComponent: () =>
           import('../pages/docs/date-picker/demos/stays-open-date-picker-demo').then(

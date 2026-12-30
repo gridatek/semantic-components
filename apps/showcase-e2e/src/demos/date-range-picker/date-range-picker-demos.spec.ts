@@ -209,6 +209,13 @@ test('Typed, its button beside it: the range is the field’s control, not the b
   await expect(range).toBeVisible();
   await expect(trigger(page)).toHaveAccessibleName('Choose dates');
   await expect(trigger(page)).not.toHaveAttribute('id');
+  // The field's id on the range alone, not on its start too.
+  expect(
+    await page.locator('[data-slot="field"] [id]').evaluateAll((all) => {
+      const ids = all.map((element) => element.id);
+      return ids.filter((id, index) => ids.indexOf(id) !== index);
+    }),
+  ).toEqual([]);
   await page.getByText('Stay', { exact: true }).click();
   await expect(range.getByRole('spinbutton').first()).toBeFocused();
   await trigger(page).click();

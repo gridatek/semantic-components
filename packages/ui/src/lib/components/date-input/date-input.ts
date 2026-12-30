@@ -85,9 +85,17 @@ export class ScDateInput
   override readonly id = computed(
     () =>
       this.idInput() ||
-      (this.part() === 'end' ? null : this.field?.id()) ||
+      (this.part() === 'end' || this.picker?.ɵrangeId
+        ? null
+        : this.field?.id()) ||
       null,
   );
+  /** A range's start: the range's, which the field's label points to. */
+  override readonly ɵfirstPartId = computed(() => {
+    const id =
+      (this.part() === 'start' && this.picker?.ɵrangeId?.()) || this.id();
+    return id ? `${id}-first` : null;
+  });
 
   /** Its day: its value — or, in a date picker, the picker's (a range's end). */
   readonly date = computed<Temporal.PlainDate | null>(() => {

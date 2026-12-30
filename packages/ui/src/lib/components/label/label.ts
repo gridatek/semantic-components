@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
-import { SC_FIELD } from '../field';
+import { SC_FIELD, type ScFieldLabel, ɵfieldLabelIds } from '../field';
 
 /**
  * A label, in the style's look: its text alone; in a field — inside one, or
@@ -55,16 +55,18 @@ export class ScLabel {
     const own = this.forInput();
     return control && (!own || own === control.labelFor()) ? control : null;
   });
-  /** The field's label — not one whose `for` is at something else in it. */
-  private readonly isFieldLabel = computed(
-    () => !!this.field && (!this.forInput() || !!this.customControl()),
-  );
+  /** What its field knows of it. */
+  private readonly entry: ScFieldLabel = {
+    ownId: this.idInput,
+    isFieldLabel: computed(() => !this.forInput() || !!this.customControl()),
+  };
 
   /** In a field, `<field id>-label`: what names a control that is not an input (a group). */
   private readonly id = computed(
     () =>
       this.idInput() ||
-      (this.isFieldLabel() ? `${this.field?.id()}-label` : null),
+      (this.field && ɵfieldLabelIds(this.field).get(this.entry)) ||
+      null,
   );
 
   /**
@@ -82,12 +84,11 @@ export class ScLabel {
   });
 
   constructor() {
-    const labelIds = this.field?.ɵlabelIds;
-    if (!labelIds) return;
-    const id = computed(() => (this.isFieldLabel() ? this.id() : null));
-    labelIds.update((ids) => [...ids, id]);
+    const labels = this.field?.ɵlabels;
+    if (!labels) return;
+    labels.update((all) => [...all, this.entry]);
     inject(DestroyRef).onDestroy(() =>
-      labelIds.update((ids) => ids.filter((other) => other !== id)),
+      labels.update((all) => all.filter((other) => other !== this.entry)),
     );
   }
 
