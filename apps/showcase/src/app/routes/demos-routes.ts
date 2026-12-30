@@ -3784,6 +3784,13 @@ export const demosRoutes: Route[] = [
           ),
       },
       {
+        path: 'own-for-label-demo',
+        loadComponent: () =>
+          import('../pages/docs/label/demos/own-for-label-demo').then(
+            (m) => m.OwnForLabelDemo,
+          ),
+      },
+      {
         path: 'two-labels-label-demo',
         loadComponent: () =>
           import('../pages/docs/label/demos/two-labels-label-demo').then(
