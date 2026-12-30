@@ -6,6 +6,7 @@ import {
   type WritableSignal,
   effect,
   inject,
+  signal,
   untracked,
 } from '@angular/core';
 import type { FormField } from '@angular/forms/signals';
@@ -31,11 +32,9 @@ export interface ScFieldContext {
    * part), or none; a click on the label focuses it.
    */
   customControl: WritableSignal<ScFieldCustomControl | null>;
-  /** The labels in it, each registered by itself (see `ɵfieldLabelledBy`). */
-  readonly ɵlabels: WritableSignal<readonly ScFieldLabel[]>;
 }
 
-/** A label in a field (see `ScFieldContext.ɵlabels`). */
+/** A label in a field (see `ɵfieldLabels`). */
 export interface ScFieldLabel {
   element: HTMLElement;
   id: () => string | null;
@@ -47,12 +46,28 @@ export interface ScFieldLabel {
 export interface ScFieldCustomControl {
   element: HTMLElement;
   /** Its id: the field's, or one of yours. */
-  id: () => string | null;
+  id?: () => string | null;
   /** The id of the native element the label's `for` points to, if any. */
   labelFor: () => string | null;
 }
 
 export const SC_FIELD = new InjectionToken<ScFieldContext>('SC_FIELD');
+
+// Keep registration private to the library. Apps can provide SC_FIELD too.
+const labelsByField = new WeakMap<
+  ScFieldContext,
+  WritableSignal<readonly ScFieldLabel[]>
+>();
+
+/** Shared by a field's labels and controls, whichever is created first. */
+export function ɵfieldLabels(field: ScFieldContext) {
+  let labels = labelsByField.get(field);
+  if (!labels) {
+    labels = signal<readonly ScFieldLabel[]>([]);
+    labelsByField.set(field, labels);
+  }
+  return labels;
+}
 
 /** Labels as they come in the page: the same array when they are. */
 export function ɵinPageOrder(
@@ -70,7 +85,7 @@ export function ɵinPageOrder(
 export function ɵfieldLabelledBy(field: ScFieldContext | null): string | null {
   // Sorted here too: a label made with a new view (an `@if`) registers before
   // it is in the page, and nothing runs after a render on the server.
-  const labels = field ? ɵinPageOrder(field.ɵlabels()) : [];
+  const labels = field ? ɵinPageOrder(ɵfieldLabels(field)()) : [];
   return (
     labels
       .filter((label) => label.isFieldLabel())

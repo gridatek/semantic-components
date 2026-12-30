@@ -53,6 +53,20 @@ test('Your id, changed then removed: the label follows', async ({ page }) => {
   }
 });
 
+test('The trigger follows the label’s [attr.id] as it changes and clears', async ({
+  page,
+}) => {
+  const target = { id: 'check-in', for: 'check-in' };
+  await open(page, { ...target, labelId: 'original' });
+  const label = page.getByText('Arrival', { exact: true });
+  for (const labelId of ['original', 'changed', undefined, 'restored']) {
+    await bind(page, { ...target, labelId });
+    await expect(label).toHaveAttribute('id', labelId ?? /^sc-label-/);
+    await expect(trigger(page)).toHaveAccessibleName('Arrival Tomorrow');
+    await expect.poll(() => wrongIds(page)).toEqual([]);
+  }
+});
+
 test('Your name and description, equal to the field’s: still yours when the field’s change', async ({
   page,
 }) => {
@@ -158,8 +172,12 @@ test('The server’s HTML: the label at your id, before the page starts', async 
   request,
 }) => {
   test.skip(!process.env['SSR'], 'Rendered on the server only.');
-  const bindings = encodeURIComponent(JSON.stringify({ id: 'one' }));
+  const bindings = encodeURIComponent(
+    JSON.stringify({ id: 'one', labelId: 'arrival-name' }),
+  );
   const html = await (await request.get(`${demo}?bindings=${bindings}`)).text();
   expect(html).toMatch(/<label[^>]* for="one"/);
   expect(html).toMatch(/<button[^>]* id="one"/);
+  expect(html).toMatch(/<label[^>]* id="arrival-name"/);
+  expect(html).toMatch(/<button[^>]* aria-labelledby="arrival-name one"/);
 });

@@ -12,7 +12,13 @@ import {
 } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
-import { SC_FIELD, type ScFieldLabel, ɵinPageOrder } from '../field';
+import {
+  SC_FIELD,
+  type ScFieldLabel,
+  ɵfieldLabels,
+  ɵinPageOrder,
+} from '../field';
+import { bindFieldId } from '../field/field-attribute';
 
 /**
  * A label, in the style's look: its text alone; in a field — inside one, or
@@ -34,7 +40,7 @@ import { SC_FIELD, type ScFieldLabel, ɵinPageOrder } from '../field';
   selector: 'label[scLabel], div[scLabel]',
   host: {
     'data-slot': 'label',
-    '[attr.id]': 'id()',
+    '[attr.id]': 'id.bind()',
     '[attr.for]': 'for()',
     '[class]': 'class()',
     '(click)': 'focusCustomControl($event)',
@@ -60,7 +66,7 @@ export class ScLabel {
     return (
       !own ||
       own === this.field?.id() ||
-      own === control?.id() ||
+      own === control?.id?.() ||
       own === control?.labelFor()
     );
   });
@@ -75,7 +81,8 @@ export class ScLabel {
    * is not an input (a group). Not made of the field's id: you may have given
    * that one to something else.
    */
-  private readonly id = computed(
+  private readonly id = bindFieldId(
+    this.element,
     () =>
       this.idInput() ||
       (this.field && this.isFieldLabel() ? this.generatedId : null),
@@ -83,7 +90,7 @@ export class ScLabel {
   /** What its field knows of it. */
   private readonly entry: ScFieldLabel = {
     element: this.element,
-    id: this.id,
+    id: this.id.actual,
     isFieldLabel: this.isFieldLabel,
   };
 
@@ -102,8 +109,8 @@ export class ScLabel {
   });
 
   constructor() {
-    const labels = this.field?.ɵlabels;
-    if (!labels) return;
+    if (!this.field) return;
+    const labels = ɵfieldLabels(this.field);
     labels.update((all) => [...all, this.entry]);
     // An `@for` that moves its labels changes nothing they know of: looked at
     // after each render, once there is more than one.

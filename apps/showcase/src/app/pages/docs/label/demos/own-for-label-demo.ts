@@ -1,5 +1,6 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { Component, Directive, ViewEncapsulation, signal } from '@angular/core';
 import {
+  SC_FIELD,
   ScColorPicker,
   ScColorPickerInput,
   ScCombobox,
@@ -11,6 +12,7 @@ import {
   ScDateInput,
   ScDateRangeInput,
   ScField,
+  type ScFieldContext,
   ScFileInput,
   ScFileInputTrigger,
   ScInput,
@@ -32,6 +34,19 @@ import {
   ScTokenInputEditor,
 } from '@semantic-components/ui';
 
+/** An app providing the field context from before labels registered themselves. */
+@Directive({
+  selector: '[appCustomField]',
+  providers: [{ provide: SC_FIELD, useExisting: CustomField }],
+})
+class CustomField implements ScFieldContext {
+  readonly id = signal('custom-date');
+  readonly descriptionIds = signal<string[]>([]);
+  readonly formField = signal(undefined);
+  readonly control = signal<unknown>(null);
+  readonly customControl: ScFieldContext['customControl'] = signal(null);
+}
+
 /**
  * For the tests only (not on the docs page): a label's `for` written by hand,
  * though the field ties them by itself — at the field's `id`, then, for the
@@ -40,6 +55,7 @@ import {
 @Component({
   selector: 'app-own-for-label-demo',
   imports: [
+    CustomField,
     ScColorPicker,
     ScColorPickerInput,
     ScCombobox,
@@ -170,6 +186,18 @@ import {
     <div scField>
       <div scLabel for="own-token">Tags</div>
       <div scTokenInput><div scTokenInputEditor id="own-token"></div></div>
+    </div>
+    <div scField>
+      <label scLabel for="start-first">Booking</label>
+      <label scLabel>Dates</label>
+      <div scDateRangeInput id="booking">
+        <div scDateInput part="start" id="start" aria-label="From"></div>
+        <div scDateInput part="end" aria-label="To"></div>
+      </div>
+    </div>
+    <div appCustomField>
+      <label scLabel>Renewal</label>
+      <div scDateInput></div>
     </div>
   `,
   host: { class: 'grid w-full max-w-xs gap-6' },

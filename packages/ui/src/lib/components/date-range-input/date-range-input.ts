@@ -4,6 +4,7 @@ import {
   HostAttributeToken,
   booleanAttribute,
   computed,
+  contentChildren,
   inject,
   input,
   model,
@@ -13,6 +14,7 @@ import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
 import type { ScCalendarRange, ScCalendarValue } from '../calendar';
+import { ScDateInput } from '../date-input/date-input';
 import {
   SC_DATE_INPUT_HOST,
   type ScDateInputHost,
@@ -52,10 +54,14 @@ import { ɵfieldLabelledBy, ɵregisterFieldControl } from '../field';
   },
 })
 export class ScDateRangeInput implements FormValueControl<ScCalendarRange | null> {
+  private readonly ends = contentChildren(ScDateInput, { descendants: true });
   /** Named by its field's label: the `for` at its start's first part (`<id>-first`). */
   private readonly field = ɵregisterFieldControl({
     id: () => this.id(),
-    labelFor: () => (this.id() ? `${this.id()}-first` : null),
+    labelFor: () =>
+      this.ends()
+        .find((end) => end.part() === 'start')
+        ?.ɵfirstPartId() ?? null,
   });
   /** A Date Range Picker it is in: the value and the limits are its. */
   private readonly picker = inject(SC_DATE_INPUT_HOST, {

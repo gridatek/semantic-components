@@ -157,7 +157,7 @@ export interface ScFieldContext {
 export const SC_FIELD = new InjectionToken<ScFieldContext>('SC_FIELD');
 ```
 
-What a field and its parts share. `ScField` alone provides it, and what it holds changes with them: a component goes inside a `scField`, it doesn't provide the token itself.
+`ScField` provides this context to its controls and labels. Apps can also provide `SC_FIELD` with their own implementation of `ScFieldContext`. The library tracks labels for each context, so a custom provider needs no label registry.
 
 A control with parts of its own has a token for them (e.g. `SC_NUMBER_GROUP`).
 

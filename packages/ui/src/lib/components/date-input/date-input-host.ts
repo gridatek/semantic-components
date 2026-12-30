@@ -28,10 +28,7 @@ export interface ScDateInputHost {
   canPick(date: Temporal.PlainDate): boolean;
   /** An input left. */
   readonly touch: { emit(): void };
-  /**
-   * A range’s: its id. The first part of its start has `<id>-first`, which the
-   * field’s label points to; the start itself has none.
-   */
+  /** A range's id, used for its start's first part when the start has no id. */
   readonly ɵrangeId?: Signal<string | null>;
   /**
    * A picker’s: how many inputs type into it. While there is one, it is the

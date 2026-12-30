@@ -18,7 +18,6 @@ import {
   SC_FIELD_CHOICE,
   type ScFieldContext,
   type ScFieldCustomControl,
-  type ScFieldLabel,
 } from './field-context';
 
 const fieldVariants = cva('', {
@@ -72,8 +71,6 @@ export class ScField implements ScFieldContext {
   readonly control = signal<unknown>(null);
   /** The custom control named by its label (see ScFieldContext). */
   readonly customControl = signal<ScFieldCustomControl | null>(null);
-  /** The labels in it (see ScFieldContext). */
-  readonly ɵlabels = signal<readonly ScFieldLabel[]>([]);
   readonly classInput = input<string>('', { alias: 'class' });
   readonly orientation = input<ScFieldVariants['orientation']>('vertical');
   readonly invalidInput = input<boolean>(false, { alias: 'invalid' });

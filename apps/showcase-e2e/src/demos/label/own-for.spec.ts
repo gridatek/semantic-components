@@ -18,6 +18,31 @@ test('An input: the field’s id is the input’s, alone', async ({ page }) => {
   await expect(input).toBeFocused();
 });
 
+test('An app’s own field provider supports labels and focus', async ({
+  page,
+}) => {
+  const date = page.locator('#custom-date');
+  await expect(date).toHaveAccessibleName('Renewal');
+  await page.getByText('Renewal', { exact: true }).click();
+  await expect(date.getByRole('spinbutton').first()).toBeFocused();
+});
+
+test('A range with its own start id uses it for both labels', async ({
+  page,
+}) => {
+  const range = page.locator('#booking');
+  const first = range.getByRole('spinbutton').first();
+  await expect(first).toHaveAttribute('id', 'start-first');
+  await expect(range).toHaveAccessibleName('Booking Dates');
+  for (const text of ['Booking', 'Dates']) {
+    const label = page.getByText(text, { exact: true });
+    await expect(label).toHaveAttribute('for', 'start-first');
+    await label.click();
+    await expect(first).toBeFocused();
+    await first.blur();
+  }
+});
+
 for (const [slot, label, name] of [
   ['select-trigger', 'Fruit', 'Fruit'],
   ['combobox-trigger', 'City', 'City Pick'],

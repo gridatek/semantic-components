@@ -15,6 +15,7 @@ import {
 
 interface Bindings {
   id?: string;
+  labelId?: string;
   label?: string;
   labelledBy?: string;
   describedBy?: string;
@@ -50,7 +51,13 @@ interface Bindings {
       (input)="bindings.set(parse($any($event.target).value))"
     />
     <div scField id="arrival">
-      <label scLabel [for]="bindings().for ?? ''">Arrival</label>
+      <label
+        scLabel
+        [for]="bindings().for ?? ''"
+        [attr.id]="bindings().labelId"
+      >
+        Arrival
+      </label>
       @if (bindings().secondFor; as at) {
         <label scLabel [for]="at">Date</label>
       }

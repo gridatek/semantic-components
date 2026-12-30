@@ -90,10 +90,10 @@ export class ScDateInput
         : this.field?.id()) ||
       null,
   );
-  /** A range's start: the range's, which the field's label points to. */
+  /** A range's start keeps its own id, falling back to the range's. */
   override readonly ɵfirstPartId = computed(() => {
     const id =
-      (this.part() === 'start' && this.picker?.ɵrangeId?.()) || this.id();
+      this.id() || (this.part() === 'start' && this.picker?.ɵrangeId?.());
     return id ? `${id}-first` : null;
   });
 
