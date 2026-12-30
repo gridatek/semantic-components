@@ -62,7 +62,6 @@ export function ɵfieldLabelIds(
   const labels = field.ɵlabels();
   const taken = new Set([
     field.customControl()?.labelFor(),
-    ...field.descriptionIds(),
     ...labels.map((label) => label.ownId()),
   ]);
   let count = 0;
