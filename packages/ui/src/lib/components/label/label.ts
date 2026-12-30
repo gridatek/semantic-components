@@ -1,15 +1,18 @@
+import { _IdGenerator } from '@angular/cdk/a11y';
 import {
   DestroyRef,
   Directive,
   ElementRef,
+  afterEveryRender,
   computed,
   contentChild,
   inject,
   input,
+  untracked,
 } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
-import { SC_FIELD, type ScFieldLabel, ɵfieldLabelIds } from '../field';
+import { SC_FIELD, type ScFieldLabel, ɵinPageOrder } from '../field';
 
 /**
  * A label, in the style's look: its text alone; in a field — inside one, or
@@ -17,7 +20,7 @@ import { SC_FIELD, type ScFieldLabel, ɵfieldLabelIds } from '../field';
  * padding, focus ring, checked tint). In a field it names the field's
  * control (`for`); a custom control — a group, a listbox, a slider, a
  * trigger, which registers itself with the field — is named by it
- * (`aria-labelledby` to `<field id>-label`), with a `for` only at a button
+ * (`aria-labelledby` to its id), with a `for` only at a button
  * (a select's or a combobox's trigger: `for` ties only to a native element),
  * and a click on the label focuses that control (a group's first focusable
  * part) without pressing it.
@@ -65,20 +68,24 @@ export class ScLabel {
   private readonly customControl = computed(() =>
     this.isFieldLabel() ? this.field?.customControl() : null,
   );
-  /** What its field knows of it. */
-  private readonly entry: ScFieldLabel = {
-    element: this.element,
-    ownId: this.idInput,
-    isFieldLabel: this.isFieldLabel,
-  };
 
-  /** In a field, `<field id>-label`: what names a control that is not an input (a group). */
+  private readonly generatedId = inject(_IdGenerator).getId('sc-label-');
+  /**
+   * Yours; else, its field's label, one of its own: what names a control that
+   * is not an input (a group). Not made of the field's id: you may have given
+   * that one to something else.
+   */
   private readonly id = computed(
     () =>
       this.idInput() ||
-      (this.field && ɵfieldLabelIds(this.field).get(this.entry)) ||
-      null,
+      (this.field && this.isFieldLabel() ? this.generatedId : null),
   );
+  /** What its field knows of it. */
+  private readonly entry: ScFieldLabel = {
+    element: this.element,
+    id: this.id,
+    isFieldLabel: this.isFieldLabel,
+  };
 
   /**
    * Its own `for`, else the field's control: a native one (the field's id),
@@ -98,6 +105,10 @@ export class ScLabel {
     const labels = this.field?.ɵlabels;
     if (!labels) return;
     labels.update((all) => [...all, this.entry]);
+    // An `@for` that moves its labels changes nothing they know of: looked at
+    // after each render, once there is more than one.
+    if (untracked(labels).length > 1)
+      afterEveryRender({ read: () => labels.update(ɵinPageOrder) });
     inject(DestroyRef).onDestroy(() =>
       labels.update((all) => all.filter((other) => other !== this.entry)),
     );

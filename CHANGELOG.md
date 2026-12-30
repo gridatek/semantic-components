@@ -7,6 +7,7 @@ What changed for those who use the library, newest first. It starts after 0.85.0
 ### Changed
 
 - Date Picker and Date Range Picker: in a field, a click on the label focuses the trigger, as for every other control. It opened the calendar.
+- Label: in a field, without an `id` of yours, its id is one of its own (`sc-label-0`), no longer `<field id>-label`, which something else could have.
 
 ### Fixed
 

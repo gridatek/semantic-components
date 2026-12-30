@@ -53,8 +53,8 @@ Around a field, it is a choice card — the whole card picks:
 ## Keyboard and screen readers
 
 - A real label: a press on it focuses or toggles its control. In a field it is linked by `for`; around a control, by wrapping it.
-- A field's group of controls (radios, checkboxes) is named by the label's id (`<field id>-label`), not by `for`.
-- A custom control is named the same way — with a `for` only at a button trigger: a press on the label focuses the control (a group's first focusable part), as a native label's would, without pressing it. A control of yours does it with `ɵregisterFieldControl()` in its constructor. A `for` of yours at the control changes nothing — at the field's `id`, the control's own, or its native element's: it is still the field's label. More than one label can name it, read as they come in the page, with an `id` of yours or the field's (the second's: `<field id>-label-2`).
+- A field's group of controls (radios, checkboxes) is named by the label's id, not by `for`: give the label an `id`, and the group an `aria-labelledby` at it.
+- A custom control is named the same way — with a `for` only at a button trigger: a press on the label focuses the control (a group's first focusable part), as a native label's would, without pressing it. A control of yours does it with `ɵregisterFieldControl()` in its constructor. A `for` of yours at the control changes nothing — at the field's `id`, the control's own, or its native element's: it is still the field's label. More than one label can name it, read as they come in the page, with an `id` of yours or not (each has one of its own then: `sc-label-0`).
 - A field inside a label (a choice card) is not a `group`: its texts name the control.
 
 ## Not shadcn's

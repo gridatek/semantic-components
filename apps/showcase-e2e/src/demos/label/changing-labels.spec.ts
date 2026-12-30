@@ -27,11 +27,11 @@ test('A label moved to another control no longer names the combobox', async ({
   await expect(trigger).toHaveAccessibleName('City Pick');
 });
 
-test('A control with the id its label would have: the label takes another', async ({
+test('Two labels that change places are read as they are now', async ({
   page,
 }) => {
-  const input = page.locator('[data-slot="date-input"]').last();
-  await expect(input).toHaveAttribute('id', 'book-label');
-  await expect(input).toHaveAccessibleName('Book');
-  await expect(page.locator('#book-label')).toHaveCount(1);
+  const input = page.locator('[data-slot="date-input"]').nth(1);
+  await expect(input).toHaveAccessibleName('Return Trip');
+  await page.getByRole('button', { name: 'Swap' }).click();
+  await expect(input).toHaveAccessibleName('Trip Return');
 });

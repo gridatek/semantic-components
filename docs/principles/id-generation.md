@@ -119,6 +119,8 @@ Both the `<input>` and the `<label>` point to the same ID without any manual wir
 | 1. Explicit `for` | Consumer sets `for="terms"` | `terms`      |
 | 2. Field's ID     | From `SC_FIELD` token       | `sc-field-0` |
 
+Its own `id`, which names a control that isn't a native element (`aria-labelledby`), is yours — or, in a field, one of its own (`sc-label-0`).
+
 ## Consumer Override
 
 Consumers can override the auto-generated ID at the field level:
@@ -147,53 +149,40 @@ Or override at the control level for full manual control:
 // field-context.ts
 export interface ScFieldContext {
   id: () => string;
+  descriptionIds: WritableSignal<string[]>;
+  customControl: WritableSignal<ScFieldCustomControl | null>;
+  // …
 }
 
 export const SC_FIELD = new InjectionToken<ScFieldContext>('SC_FIELD');
 ```
 
-A minimal interface with a single `id` method. Any field component that provides `SC_FIELD` automatically connects to `ScLabel`.
+What a field and its parts share. `ScField` alone provides it, and what it holds changes with them: a component goes inside a `scField`, it doesn't provide the token itself.
 
-Each field also provides its own specific token (e.g. `SC_PASSWORD`, `SC_NUMBER_GROUP`) for domain-specific children that need more than just `id`.
+A control with parts of its own has a token for them (e.g. `SC_NUMBER_GROUP`).
 
 Every control reads it, so it has a file of its own. Bundlers split code by file: beside `ScField`, a control in an app's first load would bring the field there, and signal forms with it, once a lazy page uses one. The field's index exports whole files (`export *`) for the same reason: an index that names an export stays in the bundle with all it exports. `npx nx check-first-load ui` checks it, in CI too.
 
-## Implementing for New Field Components
+## In a New Control
 
-Every field component should:
+A native control (an `input`, a `select`, a `textarea`) takes the field's ID by default, as `ScCheckbox` above: the label's `for` names it.
 
-1. **Generate an ID** using `_IdGenerator` with a descriptive prefix
-2. **Provide `SC_FIELD`** so labels auto-connect
-3. **Expose the ID** to child controls via its own context token
-
-```typescript
-@Component({
-  selector: '[scMyField]',
-  providers: [
-    { provide: SC_MY_FIELD, useExisting: ScMyField },
-    { provide: SC_FIELD, useExisting: ScMyField },
-  ],
-})
-export class ScMyField {
-  readonly id = input(inject(_IdGenerator).getId('sc-my-field-'));
-}
-```
-
-The child control reads the field's ID as its default:
+Any other (a group, a listbox, a trigger) registers itself with the field, and is named by the field's labels:
 
 ```typescript
 @Directive({
-  selector: 'input[scMyInput]',
-  host: { '[id]': 'id()' },
+  selector: 'div[scMyControl]',
+  host: { '[attr.id]': 'id()', '[attr.aria-labelledby]': 'labelledBy()' },
 })
-export class ScMyInput {
-  private readonly field = inject(SC_MY_FIELD, { optional: true });
-  private readonly fallbackId = inject(_IdGenerator).getId('sc-my-input-');
+export class ScMyControl {
+  private readonly field = ɵregisterFieldControl({ id: () => this.id() });
 
   readonly idInput = input('', { alias: 'id' });
+  readonly labelledByInput = input('', { alias: 'aria-labelledby' });
 
-  readonly id = computed(() => this.idInput() || this.field?.id() || this.fallbackId);
+  private readonly id = computed(() => this.idInput() || this.field?.id() || null);
+  private readonly labelledBy = computed(() => this.labelledByInput() || ɵfieldLabelledBy(this.field));
 }
 ```
 
-This ensures that `ScLabel` works with any field component without extra configuration from the consumer.
+`labelFor` gives the ID of a native element in it for the label's `for`, if it has one (a trigger's button, a date's first part).

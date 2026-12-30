@@ -58,13 +58,12 @@ test('Your name and description, equal to the field’s: still yours when the fi
 }) => {
   await open(page);
   await expect(trigger(page)).toHaveAccessibleDescription('Your first night.');
+  await expect(trigger(page)).toHaveAccessibleName('Arrival Tomorrow');
+  const labelledBy = await trigger(page).getAttribute('aria-labelledby');
+  await bind(page, { describedBy: 'hint', labelledBy });
   await bind(page, {
     describedBy: 'hint',
-    labelledBy: 'arrival-label arrival',
-  });
-  await bind(page, {
-    describedBy: 'hint',
-    labelledBy: 'arrival-label arrival',
+    labelledBy,
     more: true,
     secondFor: 'arrival',
   });
@@ -102,12 +101,17 @@ test('Labels tied by you, one or two: each read once, then the date', async ({
   await expect(trigger(page)).toHaveAccessibleName('Arrival Tomorrow');
 });
 
-test('Your id, the one its label would have: the label takes another', async ({
-  page,
-}) => {
+test('Your id made of the field’s: never its label’s too', async ({ page }) => {
   await open(page, { id: 'arrival-label' });
   await expect(trigger(page)).toHaveAttribute('id', 'arrival-label');
   await expect(trigger(page)).toHaveAccessibleName('Arrival Tomorrow');
+  await expect.poll(() => wrongIds(page)).toEqual([]);
+  // A typed input is the field's control: the trigger keeps your id.
+  await bind(page, { id: 'arrival-label', typed: true });
+  await expect(page.locator('[data-slot="date-input"]')).toHaveAccessibleName(
+    'Arrival',
+  );
+  await expect(trigger(page)).toHaveAttribute('id', 'arrival-label');
   await expect.poll(() => wrongIds(page)).toEqual([]);
 });
 

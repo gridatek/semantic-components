@@ -31,15 +31,14 @@ export interface ScFieldContext {
    * part), or none; a click on the label focuses it.
    */
   customControl: WritableSignal<ScFieldCustomControl | null>;
-  /** The labels in it, each registered by itself (see `ɵfieldLabelIds`). */
+  /** The labels in it, each registered by itself (see `ɵfieldLabelledBy`). */
   readonly ɵlabels: WritableSignal<readonly ScFieldLabel[]>;
 }
 
 /** A label in a field (see `ScFieldContext.ɵlabels`). */
 export interface ScFieldLabel {
   element: HTMLElement;
-  /** Its id, if it has one of yours. */
-  ownId: () => string;
+  id: () => string | null;
   /** The field's label — not one whose `for` is at something else in it. */
   isFieldLabel: () => boolean;
 }
@@ -55,40 +54,29 @@ export interface ScFieldCustomControl {
 
 export const SC_FIELD = new InjectionToken<ScFieldContext>('SC_FIELD');
 
-/**
- * The ids of a field's labels, as they come in the page: yours, or
- * `<field id>-label` — then `<field id>-label-2`… for more than one, or when
- * that one is taken (the control's, another label's): never the same twice.
- */
-export function ɵfieldLabelIds(
-  field: ScFieldContext,
-): Map<ScFieldLabel, string> {
-  // Sorted here, not as they register: one made with a new view (an `@if`) is
-  // not in the page yet then.
-  const labels = [...field.ɵlabels()].sort((a, b) =>
+/** Labels as they come in the page: the same array when they are. */
+export function ɵinPageOrder(
+  labels: readonly ScFieldLabel[],
+): readonly ScFieldLabel[] {
+  const sorted = [...labels].sort((a, b) =>
     ɵinDocumentOrder(a.element, b.element),
   );
-  const control = field.customControl();
-  const taken = new Set([
-    control?.id(),
-    control?.labelFor(),
-    ...labels.map((label) => label.ownId()),
-  ]);
-  let count = 0;
-  const next = (): string => {
-    const id = `${field.id()}-label${++count === 1 ? '' : `-${count}`}`;
-    return taken.has(id) ? next() : id;
-  };
-  return new Map(
-    labels
-      .filter((label) => label.isFieldLabel())
-      .map((label) => [label, label.ownId() || next()]),
-  );
+  return sorted.every((label, index) => label === labels[index])
+    ? labels
+    : sorted;
 }
 
 /** What names a field's custom control (`aria-labelledby`): its labels, if any. */
 export function ɵfieldLabelledBy(field: ScFieldContext | null): string | null {
-  return (field && [...ɵfieldLabelIds(field).values()].join(' ')) || null;
+  // Sorted here too: a label made with a new view (an `@if`) registers before
+  // it is in the page, and nothing runs after a render on the server.
+  const labels = field ? ɵinPageOrder(field.ɵlabels()) : [];
+  return (
+    labels
+      .filter((label) => label.isFieldLabel())
+      .map((label) => label.id())
+      .join(' ') || null
+  );
 }
 
 /**
