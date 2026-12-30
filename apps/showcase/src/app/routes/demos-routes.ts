@@ -2403,6 +2403,20 @@ export const demosRoutes: Route[] = [
     path: 'demos/date-picker',
     children: [
       {
+        path: 'bindings-date-picker-demo',
+        loadComponent: () =>
+          import('../pages/docs/date-picker/demos/bindings-date-picker-demo').then(
+            (m) => m.BindingsDatePickerDemo,
+          ),
+      },
+      {
+        path: 'optional-date-picker-demo',
+        loadComponent: () =>
+          import('../pages/docs/date-picker/demos/optional-date-picker-demo').then(
+            (m) => m.OptionalDatePickerDemo,
+          ),
+      },
+      {
         path: 'stays-open-date-picker-demo',
         loadComponent: () =>
           import('../pages/docs/date-picker/demos/stays-open-date-picker-demo').then(
@@ -2578,6 +2592,13 @@ export const demosRoutes: Route[] = [
         loadComponent: () =>
           import('../pages/docs/date-range-picker/demos/typed-date-range-picker-demo').then(
             (m) => m.TypedDateRangePickerDemo,
+          ),
+      },
+      {
+        path: 'separate-button-date-range-picker-demo',
+        loadComponent: () =>
+          import('../pages/docs/date-range-picker/demos/separate-button-date-range-picker-demo').then(
+            (m) => m.SeparateButtonDateRangePickerDemo,
           ),
       },
     ],
@@ -3767,6 +3788,27 @@ export const demosRoutes: Route[] = [
         loadComponent: () =>
           import('../pages/docs/label/demos/label-usage-demo').then(
             (m) => m.LabelUsageDemo,
+          ),
+      },
+      {
+        path: 'changing-labels-label-demo',
+        loadComponent: () =>
+          import('../pages/docs/label/demos/changing-labels-label-demo').then(
+            (m) => m.ChangingLabelsLabelDemo,
+          ),
+      },
+      {
+        path: 'own-for-label-demo',
+        loadComponent: () =>
+          import('../pages/docs/label/demos/own-for-label-demo').then(
+            (m) => m.OwnForLabelDemo,
+          ),
+      },
+      {
+        path: 'two-labels-label-demo',
+        loadComponent: () =>
+          import('../pages/docs/label/demos/two-labels-label-demo').then(
+            (m) => m.TwoLabelsLabelDemo,
           ),
       },
       {

@@ -17,7 +17,7 @@ import {
 } from '@angular/core';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
-import { ɵregisterFieldControl } from '../field';
+import { ɵfieldLabelledBy, ɵregisterFieldControl } from '../field';
 import { ScTokenInput, type ScTokenInputEditorHost } from './token-input';
 import {
   SC_TOKEN_INPUT_TOKEN,
@@ -95,7 +95,7 @@ const ELEMENT = 1;
 })
 export class ScTokenInputEditor implements ScTokenInputEditorHost {
   private readonly root = inject(ScTokenInput);
-  private readonly field = ɵregisterFieldControl();
+  private readonly field = ɵregisterFieldControl({ id: () => this.id() });
   private readonly ariaLabel = inject(new HostAttributeToken('aria-label'), {
     optional: true,
   });
@@ -131,7 +131,7 @@ export class ScTokenInputEditor implements ScTokenInputEditorHost {
   private readonly labelledBy = computed(
     () =>
       this.labelledByInput() ||
-      (this.field && !this.ariaLabel ? `${this.field.id()}-label` : null),
+      (!this.ariaLabel ? ɵfieldLabelledBy(this.field) : null),
   );
   private readonly describedBy = computed(
     () =>

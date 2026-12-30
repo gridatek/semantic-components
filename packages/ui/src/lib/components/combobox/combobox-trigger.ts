@@ -57,7 +57,7 @@ export class ScComboboxTrigger {
   /** Its field's, when named by it: the label's `for`. */
   private field: ReturnType<typeof ɵregisterFieldControl> = null;
   private readonly fieldId = computed(() =>
-    !this.besideInput() && this.root.labelId() && this.field
+    !this.besideInput() && this.root.ɵinField() && this.field
       ? this.field.id()
       : null,
   );
@@ -100,12 +100,16 @@ export class ScComboboxTrigger {
     // The field itself, in a scField, not named by you: a name made of the
     // field's label and the value it shows — the label alone would leave its
     // text out of its name.
-    effect(() => {
+    effect((onCleanup) => {
       if (this.besideInput() || label || labelledBy) return;
-      const name = [this.root.labelId(), this.root.valueId()]
-        .filter(Boolean)
-        .join(' ');
-      if (this.root.labelId()) element.setAttribute('aria-labelledby', name);
+      const labels = this.root.labelId();
+      if (!labels) return;
+      element.setAttribute(
+        'aria-labelledby',
+        [labels, this.root.valueId()].filter(Boolean).join(' '),
+      );
+      // The field's labels gone, or an input beside it now: its own text.
+      onCleanup(() => element.removeAttribute('aria-labelledby'));
     });
 
     // Named by its field's label (not beside an input, nor a part of
@@ -113,7 +117,7 @@ export class ScComboboxTrigger {
     // a label's click would press the button — and a click on the label
     // focuses it without opening it.
     this.field = ɵregisterFieldControl({
-      when: () => !this.besideInput() && !!this.root.labelId(),
+      when: () => !this.besideInput() && this.root.ɵinField(),
       labelFor: () => this.fieldId(),
     });
     inject(DestroyRef).onDestroy(() => this.root.triggerElement.set(undefined));

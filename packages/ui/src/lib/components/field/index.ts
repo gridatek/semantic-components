@@ -3,6 +3,7 @@
 // an app's first load, signal forms with it (scripts/check-first-load.mjs).
 export * from './field';
 export * from './field-context';
+export * from './field-trigger';
 export * from './fieldset';
 export * from './legend';
 export * from './field-group';

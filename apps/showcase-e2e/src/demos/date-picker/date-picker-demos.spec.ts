@@ -167,6 +167,86 @@ test('In a form: required; marked once closed; booked', async ({ page }) => {
   );
 });
 
+test('In a field: named by its label and what it shows, described by the error; a click on the label focuses it', async ({
+  page,
+}) => {
+  await page.goto(demo('form'));
+  // The label alone would leave the date out of its name: never read.
+  await expect(trigger(page)).toHaveAccessibleName('Arrival Pick a date');
+  await expect(trigger(page)).toHaveAccessibleDescription('');
+  await page.getByRole('button', { name: 'Book' }).click();
+  await expect(trigger(page)).toHaveAttribute('aria-invalid', 'true');
+  await expect(trigger(page)).toHaveAccessibleDescription('Pick your arrival.');
+  // As every field's label: focus, the calendar stays closed.
+  await page.getByRole('button', { name: 'Book' }).focus();
+  await page.getByText('Arrival', { exact: true }).click();
+  await expect(trigger(page)).toBeFocused();
+  await expect(trigger(page)).toHaveAttribute('aria-expanded', 'false');
+  await trigger(page).click();
+  await day(page, '2026-10-28').click();
+  await expect(trigger(page)).toHaveAccessibleName('Arrival Oct 28, 2026');
+  await expect(trigger(page)).toHaveAccessibleDescription('');
+});
+
+test('In a field: yours win, however you bind them ([attr.aria-label], [attr.aria-describedby], [attr.id])', async ({
+  page,
+}) => {
+  await page.goto(demo('form'));
+  await expect(trigger(page)).toHaveAccessibleName(/^Arrival /);
+  // As `[attr.…]` writes them: on the element, before the trigger's own.
+  await trigger(page).evaluate((button) => {
+    button.setAttribute('id', 'yours');
+    button.setAttribute('aria-label', 'Arrival date');
+    button.setAttribute('aria-describedby', 'your-hint');
+    const hint = document.createElement('p');
+    hint.id = 'your-hint';
+    hint.textContent = 'Your hint.';
+    document.body.append(hint);
+  });
+  // The field's error would describe it.
+  await page.getByRole('button', { name: 'Book' }).click();
+  await expect(trigger(page)).toHaveAttribute('aria-invalid', 'true');
+  await expect(trigger(page)).toHaveAccessibleName('Arrival date');
+  await expect(trigger(page)).toHaveAccessibleDescription('Your hint.');
+  await expect(trigger(page)).toHaveAttribute('id', 'yours');
+});
+
+test('In a field: yours followed as they change, the field’s back once yours are gone', async ({
+  page,
+}) => {
+  await page.goto(demo('form'));
+  const label = page.getByText('Arrival', { exact: true });
+  await expect(trigger(page)).toHaveAccessibleName(/^Arrival /);
+  const [id, name] = await trigger(page).evaluate((button) => [
+    button.id,
+    button.getAttribute('aria-labelledby'),
+  ]);
+  // As `[attr.…]` writes them, then the page checked again.
+  const bind = async (values: Record<string, string | null>) => {
+    await trigger(page).evaluate((button, values) => {
+      for (const [name, value] of Object.entries(values))
+        if (value === null) button.removeAttribute(name);
+        else button.setAttribute(name, value);
+    }, values);
+    await trigger(page).press('Enter');
+    await expect(calendar(page)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(calendar(page)).toHaveCount(0);
+  };
+  for (const own of ['yours', 'yours-too']) {
+    await bind({ id: own });
+    await expect(trigger(page)).toHaveAttribute('id', own);
+    await expect(label).toHaveAttribute('for', own);
+    await expect(trigger(page)).toHaveAccessibleName(/^Arrival ./);
+  }
+  // The field's own values, written by you, then taken away.
+  await bind({ id, 'aria-labelledby': name });
+  await bind({ id: null, 'aria-labelledby': null });
+  await expect(trigger(page)).toHaveAttribute('id', id);
+  await expect(label).toHaveAttribute('for', id);
+  await expect(trigger(page)).toHaveAccessibleName(/^Arrival ./);
+});
+
 test('Locale: French, typed day first', async ({ page }) => {
   await page.goto(demo('locale'));
   const input = page.getByRole('group', { name: 'Date d’arrivée' });

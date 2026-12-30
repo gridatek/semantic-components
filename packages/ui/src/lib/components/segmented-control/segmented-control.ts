@@ -17,7 +17,7 @@ import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
 import { ɵinDocumentOrder } from '../../utils';
-import { ɵregisterFieldControl } from '../field';
+import { ɵfieldLabelledBy, ɵregisterFieldControl } from '../field';
 
 /** An item, as its control reaches it. */
 export interface ScSegmentedControlItemRef<T> {
@@ -63,7 +63,7 @@ export class ScSegmentedControl<
 > implements FormValueControl<T | null> {
   private readonly directionality = inject(Directionality);
   private readonly styles = injectStyle().segmentedControl;
-  private readonly field = ɵregisterFieldControl();
+  private readonly field = ɵregisterFieldControl({ id: () => this.id() });
   private readonly ariaLabel = inject(new HostAttributeToken('aria-label'), {
     optional: true,
   });
@@ -119,7 +119,7 @@ export class ScSegmentedControl<
   private readonly labelledBy = computed(
     () =>
       this.labelledByInput() ||
-      (this.field && !this.ariaLabel ? `${this.field.id()}-label` : null),
+      (!this.ariaLabel ? ɵfieldLabelledBy(this.field) : null),
   );
   private readonly describedBy = computed(
     () =>

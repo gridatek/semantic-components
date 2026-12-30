@@ -16,7 +16,7 @@ import {
   type ScDateTimeFields,
   ScSegmentedInput,
 } from '../segmented-input/segmented-input';
-import { SC_DATE_INPUT_HOST } from './date-input-host';
+import { SC_DATE_INPUT_HOST, ɵtypeInto } from './date-input-host';
 
 /**
  * A date, typed part by part — day, month, year — in the order and with the
@@ -72,6 +72,11 @@ export class ScDateInput
     () => this.disabled() || !!this.picker?.disabled(),
   );
 
+  constructor() {
+    super();
+    ɵtypeInto(this.picker);
+  }
+
   /** A date range input's end: the range is named by the field, not it. */
   protected override ɵnamedByField(): boolean {
     return !this.part();
@@ -80,9 +85,17 @@ export class ScDateInput
   override readonly id = computed(
     () =>
       this.idInput() ||
-      (this.part() === 'end' ? null : this.field?.id()) ||
+      (this.part() === 'end' || this.picker?.ɵrangeId
+        ? null
+        : this.field?.id()) ||
       null,
   );
+  /** A range's start keeps its own id, falling back to the range's. */
+  override readonly ɵfirstPartId = computed(() => {
+    const id =
+      this.id() || (this.part() === 'start' && this.picker?.ɵrangeId?.());
+    return id ? `${id}-first` : null;
+  });
 
   /** Its day: its value — or, in a date picker, the picker's (a range's end). */
   readonly date = computed<Temporal.PlainDate | null>(() => {

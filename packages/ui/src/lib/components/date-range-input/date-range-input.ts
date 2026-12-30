@@ -4,6 +4,7 @@ import {
   HostAttributeToken,
   booleanAttribute,
   computed,
+  contentChildren,
   inject,
   input,
   model,
@@ -13,11 +14,13 @@ import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
 import type { ScCalendarRange, ScCalendarValue } from '../calendar';
+import { ScDateInput } from '../date-input/date-input';
 import {
   SC_DATE_INPUT_HOST,
   type ScDateInputHost,
+  ɵtypeInto,
 } from '../date-input/date-input-host';
-import { ɵregisterFieldControl } from '../field';
+import { ɵfieldLabelledBy, ɵregisterFieldControl } from '../field';
 
 /**
  * A range of days, typed: your two `scDateInput`s — `part="start"` and
@@ -51,9 +54,18 @@ import { ɵregisterFieldControl } from '../field';
   },
 })
 export class ScDateRangeInput implements FormValueControl<ScCalendarRange | null> {
+  private readonly ends = contentChildren(ScDateInput, { descendants: true });
   /** Named by its field's label: the `for` at its start's first part (`<id>-first`). */
   private readonly field = ɵregisterFieldControl({
-    labelFor: () => (this.id() ? `${this.id()}-first` : null),
+    id: () => this.id(),
+    labelFor: () => {
+      const start = this.ends().find((end) => end.part() === 'start');
+      if (start) return start.ɵfirstPartId();
+      // A component's template is outside the content query. Its start
+      // still inherits the range's id for the first segment.
+      const id = this.id();
+      return id ? `${id}-first` : null;
+    },
   });
   /** A Date Range Picker it is in: the value and the limits are its. */
   private readonly picker = inject(SC_DATE_INPUT_HOST, {
@@ -133,7 +145,7 @@ export class ScDateRangeInput implements FormValueControl<ScCalendarRange | null
   private readonly labelledBy = computed(
     () =>
       this.labelledByInput() ||
-      (this.field && !this.ariaLabel ? `${this.field.id()}-label` : null),
+      (!this.ariaLabel ? ɵfieldLabelledBy(this.field) : null),
   );
 
   /** What its ends write into: this range, read and written — their leaving is the range's to say. */
@@ -147,6 +159,7 @@ export class ScDateRangeInput implements FormValueControl<ScCalendarRange | null
     requiredState: computed(() => this.required()),
     showInvalid: this.showInvalid,
     canPick: (date) => this.canPick(date),
+    ɵrangeId: this.id,
     // Leaving one end for the other is not leaving the range: onFocusOut says.
     touch: { emit: () => undefined },
   };
@@ -160,6 +173,10 @@ export class ScDateRangeInput implements FormValueControl<ScCalendarRange | null
       this.classInput(),
     ),
   );
+
+  constructor() {
+    ɵtypeInto(this.picker);
+  }
 
   /** A day within the limits — the picker's, or its own — not unavailable. */
   canPick(date: Temporal.PlainDate): boolean {

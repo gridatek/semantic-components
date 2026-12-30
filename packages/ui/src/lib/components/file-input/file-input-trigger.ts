@@ -12,7 +12,7 @@ import {
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
 import { type ScButtonVariants } from '../button/button';
-import { SC_FIELD } from '../field';
+import { SC_FIELD, ɵfieldLabelledBy } from '../field';
 import { ScFileInput } from './file-input';
 
 /**
@@ -65,8 +65,8 @@ export class ScFileInputTrigger {
   private readonly labelledBy = computed(() => {
     if (this.labelledByInput()) return this.labelledByInput();
     if (!this.first()) return null;
-    const id = this.id();
-    return !this.ariaLabel ? `${id}-label ${id}` : null;
+    const labels = ɵfieldLabelledBy(this.field);
+    return labels && !this.ariaLabel ? `${labels} ${this.id()}` : null;
   });
   private readonly describedBy = computed(
     () =>

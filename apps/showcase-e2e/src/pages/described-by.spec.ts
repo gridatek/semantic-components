@@ -13,6 +13,8 @@ const root = join(__dirname, '../../../../packages/ui');
 const ALLOWED = [
   // Hands the field's to the combobox's trigger, which takes yours.
   'src/lib/components/combobox/combobox-base.ts',
+  // Hands the field's to the date pickers' triggers, which take yours.
+  'src/lib/components/field/field-trigger.ts',
   // Its text box is inside: an attribute on it stays where you wrote it.
   'editor/src/lib/components/editor/editor-content.ts',
 ];

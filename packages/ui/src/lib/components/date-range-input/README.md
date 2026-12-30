@@ -17,6 +17,8 @@ A range of days typed in one box: your two [Date Inputs](../date-input/README.md
 
 The names of the ends and what goes between them are yours (the library writes no text). The ends lose their own box: the range draws the style's `segmentedInput` box round both.
 
+The field's label points to the first part of the start date. With `id="start"` on the start input, that part has `id="start-first"`. Without an explicit start ID, the first part uses the range's ID with `-first` appended.
+
 ## The value
 
 `ScCalendarRange | null` — `{ from, to }`, the Calendar's range — through `[formField]` or `[(value)]`. Each end writes its side once whole. A day outside `minDate` / `maxDate`, an `unavailable` one, or an end on the wrong side is marked invalid (`data-invalid` on the range and the end). Whether both ends are required is your schema's to say (`validate`).

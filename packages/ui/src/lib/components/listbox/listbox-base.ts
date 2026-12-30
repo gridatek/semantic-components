@@ -13,7 +13,7 @@ import {
 import { cn } from 'cn';
 import { injectStyle } from '../../config/style';
 import { type ScTargetInput, bindInput } from '../../utils';
-import { ɵregisterFieldControl } from '../field';
+import { ɵfieldLabelledBy, ɵregisterFieldControl } from '../field';
 
 /** An option part, as its listbox lists them. */
 export interface ScListboxItemHost<T> {
@@ -46,7 +46,7 @@ export interface ScListboxItemHost<T> {
 })
 export abstract class ScListboxBase<T> {
   protected readonly listbox = inject<Listbox<T>>(Listbox);
-  private readonly field = ɵregisterFieldControl();
+  private readonly field = ɵregisterFieldControl({ id: () => this.id() });
   private readonly ariaLabel = inject(new HostAttributeToken('aria-label'), {
     optional: true,
   });
@@ -98,7 +98,7 @@ export abstract class ScListboxBase<T> {
   private readonly labelledBy = computed(
     () =>
       this.labelledByInput() ||
-      (this.field && !this.ariaLabel ? `${this.field.id()}-label` : null),
+      (!this.ariaLabel ? ɵfieldLabelledBy(this.field) : null),
   );
   private readonly describedBy = computed(
     () =>

@@ -153,6 +153,11 @@ export class ScField implements ScFieldContext {
   private readonly isLabel =
     (this.elementRef.nativeElement as HTMLElement).tagName === 'LABEL';
 
+  constructor() {
+    // Written as a plain `id="…"`, it is on the field too: its control's alone.
+    this.elementRef.nativeElement.removeAttribute('id');
+  }
+
   private readonly class = computed(() =>
     cn(
       this.isLabel &&
